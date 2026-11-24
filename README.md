@@ -574,6 +574,165 @@ To investigate this hypothesis, several steps were undertaken:
 
 The objective of these experiments is to determine whether integer overflow can explain the observed discrepancies and whether the behavior of the historical implementation can reproduce the publicly distributed Illumina k-mer uniqueness mask.
 
+#### Calculation of the integer overflow boundary
+
+The position at which the cumulative genomic coordinate exceeds the maximum signed 32-bit integer value was calculated using the contig lengths and order reported in the Illumina FASTA index.
+
+```bash
+awk -v limit=2147483647 '
+{
+    if (cumulative + $2 > limit) {
+        printf "Contig: %s\n", $1
+        printf "Cumulative offset: %.0f\n", cumulative
+        printf "Local position at INT32_MAX (0-based): %.0f\n", limit - cumulative
+        printf "First overflowing position (1-based): %.0f\n", limit - cumulative + 2
+        exit
+    }
+
+    cumulative += $2
+}' references/illumina_GRCh38/WholeGenomeFasta/genome.fa.fai
+```
+
+Results:
+
+```text
+Contig: chr13
+Cumulative offset: 2077042982
+Local position at INT32_MAX (0-based): 70440665
+First overflowing position (1-based): 70440667
+```
+
+Assuming zero-based cumulative genomic coordinates, the first overflowing position is only 1,187 bases before the first observed discrepancy.
+
+| Event | Genomic position (1-based) |
+|---|---|
+| First overflowing position | chr13:70440667 |
+| First observed discrepancy | chr13:70441854 |
+| Distance | 1,187 bp |
+
+An exact correspondence between the overflow boundary and the first discrepancy is not necessarily expected. The first observable discrepancy would instead occur when an affected genomic coordinate is involved in an operation that incorrectly handles the overflowed value, such as updating the uniqueness status of a duplicated k-mer.
+
+#### Independent verification of k-mer uniqueness
+
+`bin/03c_checkkmer.py` extracts a k-mer from a specified genomic position and searches the entire reference genome for exact occurrences of both the sequence and its reverse complement.
+
+The FASTA is processed in overlapping chunks to limit memory consumption while ensuring that occurrences spanning chunk boundaries are detected.
+
+Requirements:
+
+- Python 3
+- SAMtools
+
+Usage:
+
+```bash
+python3 bin/03c_checkkmer.py \
+    --fasta <reference.fa> \
+    --chr <chromosome> \
+    --pos <position>
+```
+
+Optional arguments:
+
+| Argument | Description |
+|---|---|
+| `--k` | K-mer length (default: 35). |
+| `--max-hits` | Maximum number of individual occurrences displayed (default: 20). |
+
+The first discrepant position was investigated using:
+
+```bash
+python3 -u bin/03c_checkkmer.py \
+    --fasta references/illumina_GRCh38/WholeGenomeFasta/genome.fa \
+    --chr chr13 \
+    --pos 70441854
+```
+
+Results:
+
+```text
+Region:             chr13:70441854-70441888
+K-mer:              TAAATAGTGCTGCAATAAACATACTTGTGCATGTA
+Reverse complement: TACATGCACAAGTATGTTTATTGCAGCACTATTTA
+
+Hit 1: chr13:70441854 (+)
+Hit 2: chrX:34774759 (-)
+
+=== Results ===
+Forward occurrences:                     1
+Reverse-complement occurrences:          1
+Total occurrences:                       2
+RESULT: Non-unique 35-mer
+```
+
+The independent search identifies two occurrences of the 35-mer across the reference genome, confirming that it is non-unique.
+
+#### Inspection of individual mask annotations
+
+`bin/03d_inspectkmer.sh` allows direct comparison of selected genomic regions in two k-mer FASTA files.
+
+Requirements:
+
+- Bash
+- SAMtools
+- GNU Coreutils
+
+Usage:
+
+```bash
+bash bin/03d_inspectkmer.sh \
+    <reference_kmer.fa> <generated_kmer.fa> \
+    <region> [region ...]
+```
+
+Both occurrences identified by the independent uniqueness search were inspected:
+
+```bash
+bash bin/03d_inspectkmer.sh \
+    references/illumina_GRCh38/kmer.fa \
+    results/kmer_creation/1.40/illumina_GRCh38/kmer.fa \
+    chr13:70441854-70441854 \
+    chrX:34774759-34774759
+```
+
+Results:
+
+```text
+=== chr13:70441854-70441854 ===
+FASTA 1: T
+FASTA 2: t
+CASE DIFFERENCE
+
+=== chrX:34774759-34774759 ===
+FASTA 1: t
+FASTA 2: t
+MATCH
+```
+
+| Occurrence | Published Illumina | Canvas 1.40 | Expected classification |
+|---|---|---|---|
+| chr13:70441854 (+) | Unique | Non-unique | Non-unique |
+| chrX:34774759 (-) | Non-unique | Non-unique | Non-unique |
+
+#### Discussion
+
+The verification confirms that the first discrepancy corresponds to an incorrect uniqueness annotation in the published Illumina mask.
+
+Only the first occurrence of the duplicate k-mer is affected. The subsequent occurrence is correctly classified as non-unique by both masks.
+
+This asymmetric behavior suggests that the algorithm responsible for generating the published mask may have successfully detected the duplicate but failed to update the uniqueness status of its earlier occurrence.
+
+Together, the following observations support the integer overflow hypothesis:
+
+- The first discrepancy occurs shortly after the signed 32-bit integer boundary.
+- No discrepancies are observed on chromosomes preceding that boundary.
+- All 19,043,054 mask discrepancies occur in the same direction.
+- Independent sequence analysis confirms that the first discrepant k-mer is non-unique.
+- The published mask correctly annotates its later occurrence but incorrectly annotates its earlier occurrence.
+
+These observations motivate an investigation of historical Canvas implementations, focusing on the representation of cumulative genomic coordinates and the handling of previously encountered k-mers during duplicate detection.
+
+
 
 ## References
 
