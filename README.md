@@ -441,6 +441,66 @@ For this reason, smaller references are useful for testing software environments
 Generated k-mer FASTA files are excluded from version control due to their size.
 
 
+### K-mer uniqueness mask comparison
+
+The script `bin/03b_comparekmer.py` compares two k-mer FASTA files, accounting for both nucleotide sequences and the uniqueness information encoded by letter case.
+
+For each genomic position, the script distinguishes between:
+
+| Comparison | Interpretation |
+|---|---|
+| Identical nucleotide and case | Agreement between the two masks |
+| Different nucleotides, ignoring case | Nucleotide sequence discrepancy |
+| Uppercase in the reference, lowercase in the generated file | Unique in the reference, non-unique in the generated mask |
+| Lowercase in the reference, uppercase in the generated file | Non-unique in the reference, unique in the generated mask |
+
+The script processes one contig at a time to limit memory consumption and uses SAMtools to extract sequences from indexed FASTA files.
+
+#### Requirements
+
+- Python 3
+- SAMtools
+
+Missing or outdated FASTA indexes are generated automatically.
+
+#### Usage
+
+```bash
+python3 bin/03b_compare_kmer.py <reference.fa> <generated.fa> [options]
+```
+
+Available options:
+
+| Option | Description |
+|---|---|
+| `--all-contigs` | Compare all contigs shared by the two FASTA files. |
+| `--other-contigs` | Compare only non-primary contigs. |
+| `--max-diffs` | Maximum number of individual differences displayed per contig (default: 5). |
+
+By default, the comparison is restricted to primary chromosomes, including autosomes, allosomes and mitochondria.
+
+To compare the published Illumina k-mer mask with the mask regenerated using Canvas 1.40:
+
+```bash
+python3 -u bin/03b_compare_kmer.py \
+    references/illumina_GRCh38/kmer.fa \
+    results/kmer_creation/1.40/illumina_GRCh38/kmer.fa \
+    --all-contigs \
+    | tee results/kmer_creation/1.40/illumina_GRCh38/comparison.txt
+```
+
+#### Comparison output
+
+The script reports individual differences, per-contig statistics and an overall summary containing:
+
+- Number of contigs compared.
+- Number of matching contigs.
+- Number of contigs with differences.
+- Total nucleotide differences.
+- Number of positions classified as unique only in the reference mask.
+- Number of positions classified as unique only in the generated mask.
+- Total case differences.
+
 ## References
 
 - [Illumina Canvas — GitHub repository](https://github.com/Illumina/canvas)
