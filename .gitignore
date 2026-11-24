@@ -1,5 +1,6 @@
 # big reference files that can be downloaded with 00_download_refs.sh
 references/
 
-# results logs
+# results
 results/genome_size/*/CreateGenomeSizeFileLogs
+results/kmer_creation/**/kmer.fa
