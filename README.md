@@ -107,6 +107,105 @@ All reference FASTAs are stored as `genome.fa`, without modifying their sequence
 - [1000 Genomes Project — GRCh38 full analysis set plus decoy and HLA](https://42basepairs.com/download/s3/1000genomes/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa)
 - [NCBI — GRCh38 no ALT plus hs38d1 analysis set](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_plus_hs38d1_analysis_set.fna.gz)
 
+## Reference genome compatibility
+
+Before attempting to regenerate the reference-specific input files required by Canvas, the alternative reference genomes are compared against the GRCh38 reference provided by Illumina.
+
+Although all four references are based on GRCh38, they may differ in contig composition, contig order, nucleotide sequence and representation of ambiguous bases.
+
+### Usage
+
+The script `bin/01_check.sh` performs a series of comparisons between the Illumina reference and a selected alternative reference.
+
+Requirements:
+
+- SAMtools
+- Standard Linux command-line utilities
+
+```bash
+bash bin/01_check.sh <reference> <test>
+```
+
+Available references:
+
+- `igenomes_hg38`
+- `1000genomes_GRCh38`
+- `ncbi_GRCh38`
+
+Available tests:
+
+| Test | Description |
+|---|---|
+| `fai` | Compare contig names, lengths and order using FASTA indexes. |
+| `dict` | Compare per-contig sequence MD5 checksums using sequence dictionaries. |
+| `chr1` | Compare chromosome 1 sequences after conversion to uppercase. |
+| `normalized` | Compare all Illumina contigs after conversion to uppercase and replacement of non-ACGT bases with N. |
+| `knownbases` | Compare the number of A, C, G and T bases in chromosome 1. |
+| `all` | Run all available comparisons. |
+
+Missing or outdated FASTA indexes and sequence dictionaries are generated automatically when required.
+
+For example, to compare the contig structure of the three alternative references:
+
+```bash
+bash bin/01_check.sh igenomes_hg38 fai
+bash bin/01_check.sh 1000genomes_GRCh38 fai
+bash bin/01_check.sh ncbi_GRCh38 fai
+```
+
+To perform all comparisons for the iGenomes reference:
+
+```bash
+bash bin/01_check.sh igenomes_hg38 all
+```
+
+### Results
+
+#### Contig structure
+
+The comparison of FASTA indexes produced the following results:
+
+| Reference | Contig names, lengths and order |
+|---|---|
+| `igenomes_hg38` | Match |
+| `1000genomes_GRCh38` | Different |
+| `ncbi_GRCh38` | Different |
+
+The iGenomes reference has the same contig names, lengths and order as the Illumina reference.
+
+```text
+MATCH: Contig names, lengths and order
+```
+
+#### Sequence comparison: iGenomes
+
+Despite the identical contig structure, the per-contig sequence MD5 checksums of the iGenomes and Illumina references do not match.
+
+Conversion of the chromosome 1 sequences to uppercase is not sufficient to resolve the discrepancy, indicating that differences are not exclusively due to letter case.
+
+Inspection of the sequences revealed differences in the representation of ambiguous nucleotides. The Illumina reference contains IUPAC ambiguity codes, such as `M` and `R`, at positions where the iGenomes reference contains `N`.
+
+To account for these differences, both reference sequences are normalized by:
+
+1. Converting all nucleotides to uppercase.
+2. Replacing all characters other than A, C, G and T with N.
+3. Calculating and comparing the MD5 checksum of each normalized contig.
+
+Following this normalization, all Illumina contigs match their corresponding iGenomes contigs.
+
+| Comparison | Result |
+|---|---|
+| Contig names, lengths and order | Match |
+| Sequence dictionary MD5 checksums | Different |
+| Uppercase chromosome 1 sequence | Different |
+| IUPAC-normalized sequences | Match |
+
+```text
+MATCH: All Illumina contigs after normalization
+```
+
+The Illumina and iGenomes references share the same contig structure and nucleotide sequences under the applied normalization, despite differences in the representation of ambiguous bases.
+
 
 ## References
 
