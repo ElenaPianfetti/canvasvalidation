@@ -501,6 +501,80 @@ The script reports individual differences, per-contig statistics and an overall 
 - Number of positions classified as unique only in the generated mask.
 - Total case differences.
 
+### Comparison results: Canvas 1.40
+
+The k-mer uniqueness mask regenerated using Canvas 1.40 was compared against the publicly distributed Illumina GRCh38 `kmer.fa` across all 195 contigs.
+
+#### Overall results
+
+| Metric | Result |
+|---|---:|
+| Contigs compared | 195 |
+| Matching contigs | 81 |
+| Contigs with differences | 114 |
+| Nucleotide differences | 0 |
+| Published unique, generated non-unique | 19,043,054 |
+| Published non-unique, generated unique | 0 |
+| Total case differences | 19,043,054 |
+
+No nucleotide differences were detected when ignoring letter case, confirming that the regenerated k-mer FASTA reproduces the nucleotide sequence of the published Illumina file.
+
+However, substantial differences were detected in the uniqueness information encoded by letter case.
+
+#### Distribution of differences
+
+| Chromosome group | Case differences |
+|---|---:|
+| Autosomes | 12,193,004 |
+| Allosomes | 6,374,408 |
+| Mitochondria | 0 |
+| Non-primary contigs | 475,642 |
+| **Total** | **19,043,054** |
+
+The differences are not uniformly distributed across the reference genome:
+
+- Chromosomes 1–12 match the published Illumina mask.
+- The first discrepancy is observed at position `chr13:70441854`.
+- All remaining autosomes contain discrepancies.
+- Both sex chromosomes contain substantial discrepancies.
+- The mitochondrial chromosome matches.
+- Several non-primary contigs also contain discrepancies.
+
+#### Discussion
+
+Two observations are particularly noteworthy.
+
+First, the discrepancies exhibit a non-uniform distribution across the reference genome, with complete agreement for chromosomes 1–12 and the first difference occurring approximately 70.44 Mb into chromosome 13.
+
+Second, all discrepancies occur in the same direction: positions classified as unique in the published Illumina mask are classified as non-unique in the regenerated mask. No positions exhibit the opposite behavior.
+
+Since the regenerated mask was produced directly from the reference FASTA distributed by Illumina, these differences cannot be attributed to differences between the input reference sequences.
+
+The distribution and directionality of the discrepancies suggest a systematic difference in the behavior of the k-mer uniqueness algorithm, potentially associated with software version, duplicate handling or the sequential processing of genomic coordinates.
+
+#### Integer overflow hypothesis
+
+The location of the first discrepancy is particularly interesting when considering the cumulative length of the chromosomes in the reference FASTA.
+
+Considering the contig order of the Illumina reference, this threshold is reached approximately 70.44 Mb into chromosome 13, quite close to the position of the first observed discrepancy (`chr13:70441854`).
+
+This observation led to the hypothesis that a historical implementation of `FlagUniqueKmers` used a signed 32-bit integer to store cumulative genomic positions, potentially resulting in integer overflow during full-genome processing.
+
+Such an overflow could explain both the distribution of the discrepancies across the reference genome and their systematic directionality.
+
+To investigate this hypothesis, several steps were undertaken:
+
+- Calculation of the genomic position corresponding to the signed 32-bit integer limit.
+- Inspection of selected discrepant positions in the published and regenerated k-mer masks.
+- Independent verification of 35-mer uniqueness by searching the reference genome for both the forward sequence and its reverse complement.
+- Investigation of the Canvas source code and its version history to identify changes in the representation of genomic coordinates.
+- Inspection of historical `FlagUniqueKmers` executables to determine the data types used in different Canvas releases.
+- Development of controlled experiments using synthetic reference sequences to investigate integer overflow and duplicate k-mer handling.
+- Regeneration of the full GRCh38 k-mer mask using a historical Canvas implementation.
+
+The objective of these experiments is to determine whether integer overflow can explain the observed discrepancies and whether the behavior of the historical implementation can reproduce the publicly distributed Illumina k-mer uniqueness mask.
+
+
 ## References
 
 - [Illumina Canvas — GitHub repository](https://github.com/Illumina/canvas)
