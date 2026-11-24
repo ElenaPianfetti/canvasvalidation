@@ -4,3 +4,4 @@ references/
 # results
 results/genome_size/*/CreateGenomeSizeFileLogs
 results/kmer_creation/**/kmer.fa
+results/kmer_creation/**/kmer.fa.fai

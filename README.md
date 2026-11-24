@@ -359,6 +359,88 @@ python3 bin/02b_comparegenomesize.py \
 
 After this step the primary chromosomes (1-22, X, Y, M) match, while other elements still differ for type (Contig/Other) or Unknown. Further rules for the classification could be added to the annotation script if needed.
 
+## K-mer uniqueness mask generation
+
+`kmer.fa` file is a reference FASTA annotated with information about the uniqueness of 35-mers across the reference genome.
+
+The uniqueness information is encoded using nucleotide letter case:
+
+| Letter case | Meaning |
+|---|---|
+| Uppercase | Unique 35-mer starting at the corresponding position. |
+| Lowercase | Non-unique or invalid 35-mer starting at the corresponding position. |
+
+The uniqueness calculation also accounts for reverse-complement sequences.
+
+### Generation using Canvas
+
+Canvas provides the `FlagUniqueKmers` utility for generating the k-mer uniqueness mask from a reference FASTA.
+
+The version initially used in this investigation is [Canvas 1.40.0.1613](https://github.com/Illumina/canvas/releases/tag/1.40.0.1613%2Bmaster).
+
+The utility is distributed as `FlagUniqueKmers.dll` within the `Tools/FlagUniqueKmers/` directory of the Canvas release.
+
+A dedicated Docker image is provided to run the utility using the legacy .NET Core 2.0 runtime.
+
+### Requirements
+
+- Bash
+- Docker
+- GNU Coreutils
+
+### Build the Docker image
+
+The Docker image extends the environment previously created for the Pisces `CreateGenomeSizeFile` utility, reusing its .NET Core runtime.
+
+If the base image has not already been built:
+
+```bash
+docker build \
+    -t create-genome-size:5.2.10.49 \
+    containers/create-genome-size/
+```
+
+Build the Canvas image:
+
+```bash
+docker build \
+    -t canvas:1.40.0.1613 \
+    containers/canvas-1.40/
+```
+
+### Generate kmer.fa
+
+The script `bin/03a_createkmer.sh` executes the containerized `FlagUniqueKmers` utility.
+
+```bash
+bash bin/03a_createkmer.sh <reference.fa> <output_name>
+```
+
+To regenerate the k-mer uniqueness mask using the original Illumina GRCh38 reference:
+
+```bash
+bash bin/03a_createkmer.sh \
+    references/illumina_GRCh38/WholeGenomeFasta/genome.fa \
+    illumina_GRCh38
+```
+
+The input reference is mounted as read-only to prevent modification of the original FASTA.
+
+The generated file is saved in:
+
+```text
+results/kmer_creation/1.40/illumina_GRCh38/kmer.fa
+```
+
+### Computational considerations
+
+Full-genome k-mer generation is computationally expensive in terms of execution time and memory usage.
+
+For this reason, smaller references are useful for testing software environments and execution scripts before processing the entire genome.
+
+Generated k-mer FASTA files are excluded from version control due to their size.
+
+
 ## References
 
 - [Illumina Canvas — GitHub repository](https://github.com/Illumina/canvas)
