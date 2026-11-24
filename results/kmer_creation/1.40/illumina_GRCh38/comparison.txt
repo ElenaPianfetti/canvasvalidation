@@ -1,0 +1,1865 @@
+Fasta index missing, running samtools faidx
+Comparing 195 contigs
+
+PASS: chr1 matches
+
+PASS: chr2 matches
+
+PASS: chr3 matches
+
+PASS: chr4 matches
+
+PASS: chr5 matches
+
+PASS: chr6 matches
+
+PASS: chr7 matches
+
+PASS: chr8 matches
+
+PASS: chr9 matches
+
+PASS: chr10 matches
+
+PASS: chr11 matches
+
+PASS: chr12 matches
+
+Position                          Downloaded  Generated   Difference
+chr13:70441854                        T           t       CASE DIFFERENCE
+chr13:70441855                        A           a       CASE DIFFERENCE
+chr13:70441856                        A           a       CASE DIFFERENCE
+chr13:70441857                        A           a       CASE DIFFERENCE
+chr13:70441858                        T           t       CASE DIFFERENCE
+
+Chromosome: chr13
+Length:                                         114,364,328
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        278,185
+Downloaded non-unique, generated unique:        0
+Total case differences:                         278,185
+Case disagreement: 0.2432%
+
+Position                          Downloaded  Generated   Difference
+chr14:16022662                        C           c       CASE DIFFERENCE
+chr14:16022663                        C           c       CASE DIFFERENCE
+chr14:16022664                        G           g       CASE DIFFERENCE
+chr14:16022665                        T           t       CASE DIFFERENCE
+chr14:16022666                        G           g       CASE DIFFERENCE
+
+Chromosome: chr14
+Length:                                         107,043,718
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,245,320
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,245,320
+Case disagreement: 1.1634%
+
+Position                          Downloaded  Generated   Difference
+chr15:17000015                        A           a       CASE DIFFERENCE
+chr15:17000016                        C           c       CASE DIFFERENCE
+chr15:17000017                        C           c       CASE DIFFERENCE
+chr15:17000018                        T           t       CASE DIFFERENCE
+chr15:17000019                        T           t       CASE DIFFERENCE
+
+Chromosome: chr15
+Length:                                         101,991,189
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2,252,778
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2,252,778
+Case disagreement: 2.2088%
+
+Position                          Downloaded  Generated   Difference
+chr16:10002                           A           a       CASE DIFFERENCE
+chr16:10124                           C           c       CASE DIFFERENCE
+chr16:10125                           A           a       CASE DIFFERENCE
+chr16:10126                           A           a       CASE DIFFERENCE
+chr16:10127                           C           c       CASE DIFFERENCE
+
+Chromosome: chr16
+Length:                                         90,338,345
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2,375,102
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2,375,102
+Case disagreement: 2.6291%
+
+Position                          Downloaded  Generated   Difference
+chr17:63309                           G           g       CASE DIFFERENCE
+chr17:63310                           T           t       CASE DIFFERENCE
+chr17:63311                           G           g       CASE DIFFERENCE
+chr17:63312                           T           t       CASE DIFFERENCE
+chr17:63313                           G           g       CASE DIFFERENCE
+
+Chromosome: chr17
+Length:                                         83,257,441
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,736,333
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,736,333
+Case disagreement: 2.0855%
+
+Position                          Downloaded  Generated   Difference
+chr18:10208                           C           c       CASE DIFFERENCE
+chr18:10216                           A           a       CASE DIFFERENCE
+chr18:10217                           A           a       CASE DIFFERENCE
+chr18:10218                           C           c       CASE DIFFERENCE
+chr18:10219                           C           c       CASE DIFFERENCE
+
+Chromosome: chr18
+Length:                                         80,373,285
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        623,624
+Downloaded non-unique, generated unique:        0
+Total case differences:                         623,624
+Case disagreement: 0.7759%
+
+Position                          Downloaded  Generated   Difference
+chr19:107950                          T           t       CASE DIFFERENCE
+chr19:107951                          A           a       CASE DIFFERENCE
+chr19:107952                          T           t       CASE DIFFERENCE
+chr19:107953                          A           a       CASE DIFFERENCE
+chr19:107954                          T           t       CASE DIFFERENCE
+
+Chromosome: chr19
+Length:                                         58,617,616
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        746,490
+Downloaded non-unique, generated unique:        0
+Total case differences:                         746,490
+Case disagreement: 1.2735%
+
+Position                          Downloaded  Generated   Difference
+chr20:60287                           T           t       CASE DIFFERENCE
+chr20:60288                           C           c       CASE DIFFERENCE
+chr20:60289                           C           c       CASE DIFFERENCE
+chr20:60291                           G           g       CASE DIFFERENCE
+chr20:60309                           C           c       CASE DIFFERENCE
+
+Chromosome: chr20
+Length:                                         64,444,167
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        552,837
+Downloaded non-unique, generated unique:        0
+Total case differences:                         552,837
+Case disagreement: 0.8579%
+
+Position                          Downloaded  Generated   Difference
+chr21:5010022                         T           t       CASE DIFFERENCE
+chr21:5010023                         A           a       CASE DIFFERENCE
+chr21:5010024                         A           a       CASE DIFFERENCE
+chr21:5010025                         A           a       CASE DIFFERENCE
+chr21:5010026                         G           g       CASE DIFFERENCE
+
+Chromosome: chr21
+Length:                                         46,709,983
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,561,289
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,561,289
+Case disagreement: 3.3425%
+
+Position                          Downloaded  Generated   Difference
+chr22:10510819                        C           c       CASE DIFFERENCE
+chr22:10510820                        T           t       CASE DIFFERENCE
+chr22:10510821                        C           c       CASE DIFFERENCE
+chr22:10510822                        T           t       CASE DIFFERENCE
+chr22:10510823                        G           g       CASE DIFFERENCE
+
+Chromosome: chr22
+Length:                                         50,818,468
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        821,046
+Downloaded non-unique, generated unique:        0
+Total case differences:                         821,046
+Case disagreement: 1.6156%
+
+Position                          Downloaded  Generated   Difference
+chrX:10009                            A           a       CASE DIFFERENCE
+chrX:10010                            A           a       CASE DIFFERENCE
+chrX:10011                            C           c       CASE DIFFERENCE
+chrX:10012                            C           c       CASE DIFFERENCE
+chrX:10013                            C           c       CASE DIFFERENCE
+
+Chromosome: chrX
+Length:                                         156,040,895
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        3,865,874
+Downloaded non-unique, generated unique:        0
+Total case differences:                         3,865,874
+Case disagreement: 2.4775%
+
+Position                          Downloaded  Generated   Difference
+chrY:2802561                          G           g       CASE DIFFERENCE
+chrY:2805715                          G           g       CASE DIFFERENCE
+chrY:2807566                          T           t       CASE DIFFERENCE
+chrY:2807567                          G           g       CASE DIFFERENCE
+chrY:2807568                          A           a       CASE DIFFERENCE
+
+Chromosome: chrY
+Length:                                         57,227,415
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2,508,534
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2,508,534
+Case disagreement: 4.3834%
+
+PASS: chrM matches
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270706v1_random:398            G           g       CASE DIFFERENCE
+chr1_KI270706v1_random:399            G           g       CASE DIFFERENCE
+chr1_KI270706v1_random:400            A           a       CASE DIFFERENCE
+chr1_KI270706v1_random:401            T           t       CASE DIFFERENCE
+chr1_KI270706v1_random:402            C           c       CASE DIFFERENCE
+
+Chromosome: chr1_KI270706v1_random
+Length:                                         175,055
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        5,586
+Downloaded non-unique, generated unique:        0
+Total case differences:                         5,586
+Case disagreement: 3.1910%
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270707v1_random:3414           T           t       CASE DIFFERENCE
+chr1_KI270707v1_random:3415           T           t       CASE DIFFERENCE
+chr1_KI270707v1_random:3416           C           c       CASE DIFFERENCE
+chr1_KI270707v1_random:3417           C           c       CASE DIFFERENCE
+chr1_KI270707v1_random:3418           A           a       CASE DIFFERENCE
+
+Chromosome: chr1_KI270707v1_random
+Length:                                         32,032
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        184
+Downloaded non-unique, generated unique:        0
+Total case differences:                         184
+Case disagreement: 0.5744%
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270708v1_random:83             T           t       CASE DIFFERENCE
+chr1_KI270708v1_random:84             G           g       CASE DIFFERENCE
+chr1_KI270708v1_random:85             T           t       CASE DIFFERENCE
+chr1_KI270708v1_random:86             A           a       CASE DIFFERENCE
+chr1_KI270708v1_random:87             G           g       CASE DIFFERENCE
+
+Chromosome: chr1_KI270708v1_random
+Length:                                         127,682
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        20,619
+Downloaded non-unique, generated unique:        0
+Total case differences:                         20,619
+Case disagreement: 16.1487%
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270709v1_random:1              G           g       CASE DIFFERENCE
+chr1_KI270709v1_random:220            A           a       CASE DIFFERENCE
+chr1_KI270709v1_random:221            T           t       CASE DIFFERENCE
+chr1_KI270709v1_random:222            G           g       CASE DIFFERENCE
+chr1_KI270709v1_random:223            G           g       CASE DIFFERENCE
+
+Chromosome: chr1_KI270709v1_random
+Length:                                         66,860
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,311
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,311
+Case disagreement: 1.9608%
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270710v1_random:2582           T           t       CASE DIFFERENCE
+chr1_KI270710v1_random:2583           G           g       CASE DIFFERENCE
+chr1_KI270710v1_random:2584           T           t       CASE DIFFERENCE
+chr1_KI270710v1_random:2585           T           t       CASE DIFFERENCE
+chr1_KI270710v1_random:2586           C           c       CASE DIFFERENCE
+
+Chromosome: chr1_KI270710v1_random
+Length:                                         40,176
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        3,617
+Downloaded non-unique, generated unique:        0
+Total case differences:                         3,617
+Case disagreement: 9.0029%
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270711v1_random:1417           T           t       CASE DIFFERENCE
+chr1_KI270711v1_random:1418           C           c       CASE DIFFERENCE
+chr1_KI270711v1_random:1419           A           a       CASE DIFFERENCE
+chr1_KI270711v1_random:1420           T           t       CASE DIFFERENCE
+chr1_KI270711v1_random:1421           A           a       CASE DIFFERENCE
+
+Chromosome: chr1_KI270711v1_random
+Length:                                         42,210
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        163
+Downloaded non-unique, generated unique:        0
+Total case differences:                         163
+Case disagreement: 0.3862%
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270712v1_random:3485           A           a       CASE DIFFERENCE
+chr1_KI270712v1_random:3486           A           a       CASE DIFFERENCE
+chr1_KI270712v1_random:3487           A           a       CASE DIFFERENCE
+chr1_KI270712v1_random:3488           A           a       CASE DIFFERENCE
+chr1_KI270712v1_random:3489           A           a       CASE DIFFERENCE
+
+Chromosome: chr1_KI270712v1_random
+Length:                                         176,043
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        808
+Downloaded non-unique, generated unique:        0
+Total case differences:                         808
+Case disagreement: 0.4590%
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270713v1_random:39079          A           a       CASE DIFFERENCE
+chr1_KI270713v1_random:39080          A           a       CASE DIFFERENCE
+
+Chromosome: chr1_KI270713v1_random
+Length:                                         40,745
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2
+Case disagreement: 0.0049%
+
+Position                          Downloaded  Generated   Difference
+chr1_KI270714v1_random:27257          C           c       CASE DIFFERENCE
+chr1_KI270714v1_random:27258          A           a       CASE DIFFERENCE
+chr1_KI270714v1_random:27259          C           c       CASE DIFFERENCE
+chr1_KI270714v1_random:27260          A           a       CASE DIFFERENCE
+chr1_KI270714v1_random:27261          C           c       CASE DIFFERENCE
+
+Chromosome: chr1_KI270714v1_random
+Length:                                         41,717
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        19
+Downloaded non-unique, generated unique:        0
+Total case differences:                         19
+Case disagreement: 0.0455%
+
+Position                          Downloaded  Generated   Difference
+chr2_KI270715v1_random:918            A           a       CASE DIFFERENCE
+chr2_KI270715v1_random:919            G           g       CASE DIFFERENCE
+chr2_KI270715v1_random:920            A           a       CASE DIFFERENCE
+chr2_KI270715v1_random:921            G           g       CASE DIFFERENCE
+chr2_KI270715v1_random:922            C           c       CASE DIFFERENCE
+
+Chromosome: chr2_KI270715v1_random
+Length:                                         161,471
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,295
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,295
+Case disagreement: 0.8020%
+
+Position                          Downloaded  Generated   Difference
+chr2_KI270716v1_random:382            A           a       CASE DIFFERENCE
+chr2_KI270716v1_random:575            C           c       CASE DIFFERENCE
+chr2_KI270716v1_random:739            T           t       CASE DIFFERENCE
+chr2_KI270716v1_random:740            G           g       CASE DIFFERENCE
+chr2_KI270716v1_random:741            A           a       CASE DIFFERENCE
+
+Chromosome: chr2_KI270716v1_random
+Length:                                         153,799
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        735
+Downloaded non-unique, generated unique:        0
+Total case differences:                         735
+Case disagreement: 0.4779%
+
+Position                          Downloaded  Generated   Difference
+chr3_GL000221v1_random:97             C           c       CASE DIFFERENCE
+chr3_GL000221v1_random:98             C           c       CASE DIFFERENCE
+chr3_GL000221v1_random:99             T           t       CASE DIFFERENCE
+chr3_GL000221v1_random:100            T           t       CASE DIFFERENCE
+chr3_GL000221v1_random:101            G           g       CASE DIFFERENCE
+
+Chromosome: chr3_GL000221v1_random
+Length:                                         155,397
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        5,713
+Downloaded non-unique, generated unique:        0
+Total case differences:                         5,713
+Case disagreement: 3.6764%
+
+Position                          Downloaded  Generated   Difference
+chr4_GL000008v2_random:67             A           a       CASE DIFFERENCE
+chr4_GL000008v2_random:68             A           a       CASE DIFFERENCE
+chr4_GL000008v2_random:69             T           t       CASE DIFFERENCE
+chr4_GL000008v2_random:70             G           g       CASE DIFFERENCE
+chr4_GL000008v2_random:71             C           c       CASE DIFFERENCE
+
+Chromosome: chr4_GL000008v2_random
+Length:                                         209,709
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        15,285
+Downloaded non-unique, generated unique:        0
+Total case differences:                         15,285
+Case disagreement: 7.2887%
+
+Position                          Downloaded  Generated   Difference
+chr5_GL000208v1_random:441            A           a       CASE DIFFERENCE
+chr5_GL000208v1_random:442            T           t       CASE DIFFERENCE
+chr5_GL000208v1_random:443            G           g       CASE DIFFERENCE
+chr5_GL000208v1_random:444            C           c       CASE DIFFERENCE
+chr5_GL000208v1_random:445            A           a       CASE DIFFERENCE
+
+Chromosome: chr5_GL000208v1_random
+Length:                                         92,689
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        7,904
+Downloaded non-unique, generated unique:        0
+Total case differences:                         7,904
+Case disagreement: 8.5274%
+
+PASS: chr9_KI270717v1_random matches
+
+PASS: chr9_KI270718v1_random matches
+
+Position                          Downloaded  Generated   Difference
+chr9_KI270719v1_random:157279         A           a       CASE DIFFERENCE
+chr9_KI270719v1_random:157280         T           t       CASE DIFFERENCE
+chr9_KI270719v1_random:157281         A           a       CASE DIFFERENCE
+chr9_KI270719v1_random:157289         G           g       CASE DIFFERENCE
+
+Chromosome: chr9_KI270719v1_random
+Length:                                         176,845
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        4
+Downloaded non-unique, generated unique:        0
+Total case differences:                         4
+Case disagreement: 0.0023%
+
+Position                          Downloaded  Generated   Difference
+chr9_KI270720v1_random:685            T           t       CASE DIFFERENCE
+chr9_KI270720v1_random:686            G           g       CASE DIFFERENCE
+chr9_KI270720v1_random:687            T           t       CASE DIFFERENCE
+chr9_KI270720v1_random:886            T           t       CASE DIFFERENCE
+chr9_KI270720v1_random:887            G           g       CASE DIFFERENCE
+
+Chromosome: chr9_KI270720v1_random
+Length:                                         39,050
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        122
+Downloaded non-unique, generated unique:        0
+Total case differences:                         122
+Case disagreement: 0.3124%
+
+PASS: chr11_KI270721v1_random matches
+
+Position                          Downloaded  Generated   Difference
+chr14_GL000009v2_random:3686          T           t       CASE DIFFERENCE
+chr14_GL000009v2_random:3687          G           g       CASE DIFFERENCE
+chr14_GL000009v2_random:3688          C           c       CASE DIFFERENCE
+chr14_GL000009v2_random:3689          A           a       CASE DIFFERENCE
+chr14_GL000009v2_random:3690          C           c       CASE DIFFERENCE
+
+Chromosome: chr14_GL000009v2_random
+Length:                                         201,709
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        7,376
+Downloaded non-unique, generated unique:        0
+Total case differences:                         7,376
+Case disagreement: 3.6568%
+
+Position                          Downloaded  Generated   Difference
+chr14_GL000225v1_random:9             A           a       CASE DIFFERENCE
+chr14_GL000225v1_random:10            C           c       CASE DIFFERENCE
+chr14_GL000225v1_random:37            A           a       CASE DIFFERENCE
+chr14_GL000225v1_random:38            T           t       CASE DIFFERENCE
+chr14_GL000225v1_random:39            G           g       CASE DIFFERENCE
+
+Chromosome: chr14_GL000225v1_random
+Length:                                         211,173
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        34,197
+Downloaded non-unique, generated unique:        0
+Total case differences:                         34,197
+Case disagreement: 16.1938%
+
+Position                          Downloaded  Generated   Difference
+chr14_KI270722v1_random:21            A           a       CASE DIFFERENCE
+chr14_KI270722v1_random:321           T           t       CASE DIFFERENCE
+chr14_KI270722v1_random:322           G           g       CASE DIFFERENCE
+chr14_KI270722v1_random:323           C           c       CASE DIFFERENCE
+chr14_KI270722v1_random:894           A           a       CASE DIFFERENCE
+
+Chromosome: chr14_KI270722v1_random
+Length:                                         194,050
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2,864
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2,864
+Case disagreement: 1.4759%
+
+Position                          Downloaded  Generated   Difference
+chr14_GL000194v1_random:6140          T           t       CASE DIFFERENCE
+chr14_GL000194v1_random:6141          C           c       CASE DIFFERENCE
+chr14_GL000194v1_random:6142          T           t       CASE DIFFERENCE
+chr14_GL000194v1_random:6143          C           c       CASE DIFFERENCE
+chr14_GL000194v1_random:6144          T           t       CASE DIFFERENCE
+
+Chromosome: chr14_GL000194v1_random
+Length:                                         191,469
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,735
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,735
+Case disagreement: 0.9062%
+
+Position                          Downloaded  Generated   Difference
+chr14_KI270723v1_random:7             T           t       CASE DIFFERENCE
+chr14_KI270723v1_random:8             C           c       CASE DIFFERENCE
+chr14_KI270723v1_random:9             A           a       CASE DIFFERENCE
+chr14_KI270723v1_random:10            A           a       CASE DIFFERENCE
+chr14_KI270723v1_random:11            T           t       CASE DIFFERENCE
+
+Chromosome: chr14_KI270723v1_random
+Length:                                         38,115
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        8,502
+Downloaded non-unique, generated unique:        0
+Total case differences:                         8,502
+Case disagreement: 22.3062%
+
+Position                          Downloaded  Generated   Difference
+chr14_KI270724v1_random:911           C           c       CASE DIFFERENCE
+chr14_KI270724v1_random:7527          G           g       CASE DIFFERENCE
+chr14_KI270724v1_random:7528          T           t       CASE DIFFERENCE
+chr14_KI270724v1_random:7529          G           g       CASE DIFFERENCE
+chr14_KI270724v1_random:7530          C           c       CASE DIFFERENCE
+
+Chromosome: chr14_KI270724v1_random
+Length:                                         39,555
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        58
+Downloaded non-unique, generated unique:        0
+Total case differences:                         58
+Case disagreement: 0.1466%
+
+Position                          Downloaded  Generated   Difference
+chr14_KI270725v1_random:46            T           t       CASE DIFFERENCE
+chr14_KI270725v1_random:47            A           a       CASE DIFFERENCE
+chr14_KI270725v1_random:48            T           t       CASE DIFFERENCE
+chr14_KI270725v1_random:49            C           c       CASE DIFFERENCE
+chr14_KI270725v1_random:50            T           t       CASE DIFFERENCE
+
+Chromosome: chr14_KI270725v1_random
+Length:                                         172,810
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        8,905
+Downloaded non-unique, generated unique:        0
+Total case differences:                         8,905
+Case disagreement: 5.1531%
+
+Position                          Downloaded  Generated   Difference
+chr14_KI270726v1_random:24500         A           a       CASE DIFFERENCE
+chr14_KI270726v1_random:24501         A           a       CASE DIFFERENCE
+chr14_KI270726v1_random:24502         G           g       CASE DIFFERENCE
+chr14_KI270726v1_random:24503         A           a       CASE DIFFERENCE
+chr14_KI270726v1_random:24504         C           c       CASE DIFFERENCE
+
+Chromosome: chr14_KI270726v1_random
+Length:                                         43,739
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        25
+Downloaded non-unique, generated unique:        0
+Total case differences:                         25
+Case disagreement: 0.0572%
+
+PASS: chr15_KI270727v1_random matches
+
+Position                          Downloaded  Generated   Difference
+chr16_KI270728v1_random:90869         T           t       CASE DIFFERENCE
+chr16_KI270728v1_random:90870         A           a       CASE DIFFERENCE
+chr16_KI270728v1_random:90871         A           a       CASE DIFFERENCE
+chr16_KI270728v1_random:90872         A           a       CASE DIFFERENCE
+chr16_KI270728v1_random:90873         A           a       CASE DIFFERENCE
+
+Chromosome: chr16_KI270728v1_random
+Length:                                         1,872,759
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        40,504
+Downloaded non-unique, generated unique:        0
+Total case differences:                         40,504
+Case disagreement: 2.1628%
+
+Position                          Downloaded  Generated   Difference
+chr17_GL000205v2_random:105           T           t       CASE DIFFERENCE
+chr17_GL000205v2_random:106           G           g       CASE DIFFERENCE
+chr17_GL000205v2_random:107           T           t       CASE DIFFERENCE
+chr17_GL000205v2_random:108           G           g       CASE DIFFERENCE
+chr17_GL000205v2_random:109           A           a       CASE DIFFERENCE
+
+Chromosome: chr17_GL000205v2_random
+Length:                                         185,591
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        12,854
+Downloaded non-unique, generated unique:        0
+Total case differences:                         12,854
+Case disagreement: 6.9260%
+
+Position                          Downloaded  Generated   Difference
+chr17_KI270729v1_random:197           G           g       CASE DIFFERENCE
+chr17_KI270729v1_random:198           G           g       CASE DIFFERENCE
+chr17_KI270729v1_random:241           C           c       CASE DIFFERENCE
+chr17_KI270729v1_random:242           A           a       CASE DIFFERENCE
+chr17_KI270729v1_random:243           T           t       CASE DIFFERENCE
+
+Chromosome: chr17_KI270729v1_random
+Length:                                         280,839
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        67,076
+Downloaded non-unique, generated unique:        0
+Total case differences:                         67,076
+Case disagreement: 23.8841%
+
+Position                          Downloaded  Generated   Difference
+chr17_KI270730v1_random:7638          G           g       CASE DIFFERENCE
+chr17_KI270730v1_random:9916          A           a       CASE DIFFERENCE
+chr17_KI270730v1_random:9917          T           t       CASE DIFFERENCE
+chr17_KI270730v1_random:9918          C           c       CASE DIFFERENCE
+chr17_KI270730v1_random:9919          A           a       CASE DIFFERENCE
+
+Chromosome: chr17_KI270730v1_random
+Length:                                         112,551
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        832
+Downloaded non-unique, generated unique:        0
+Total case differences:                         832
+Case disagreement: 0.7392%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270731v1_random:1192          T           t       CASE DIFFERENCE
+chr22_KI270731v1_random:1193          T           t       CASE DIFFERENCE
+chr22_KI270731v1_random:1194          T           t       CASE DIFFERENCE
+chr22_KI270731v1_random:1195          A           a       CASE DIFFERENCE
+chr22_KI270731v1_random:1196          C           c       CASE DIFFERENCE
+
+Chromosome: chr22_KI270731v1_random
+Length:                                         150,754
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,499
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,499
+Case disagreement: 0.9943%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270732v1_random:2042          G           g       CASE DIFFERENCE
+chr22_KI270732v1_random:2043          G           g       CASE DIFFERENCE
+chr22_KI270732v1_random:2044          C           c       CASE DIFFERENCE
+chr22_KI270732v1_random:2045          T           t       CASE DIFFERENCE
+chr22_KI270732v1_random:2046          T           t       CASE DIFFERENCE
+
+Chromosome: chr22_KI270732v1_random
+Length:                                         41,543
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,397
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,397
+Case disagreement: 3.3628%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270733v1_random:13291         T           t       CASE DIFFERENCE
+chr22_KI270733v1_random:13292         T           t       CASE DIFFERENCE
+chr22_KI270733v1_random:13293         C           c       CASE DIFFERENCE
+chr22_KI270733v1_random:13294         A           a       CASE DIFFERENCE
+chr22_KI270733v1_random:17018         A           a       CASE DIFFERENCE
+
+Chromosome: chr22_KI270733v1_random
+Length:                                         179,772
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        6,282
+Downloaded non-unique, generated unique:        0
+Total case differences:                         6,282
+Case disagreement: 3.4944%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270734v1_random:116443        A           a       CASE DIFFERENCE
+chr22_KI270734v1_random:116444        A           a       CASE DIFFERENCE
+
+Chromosome: chr22_KI270734v1_random
+Length:                                         165,050
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2
+Case disagreement: 0.0012%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270735v1_random:4371          T           t       CASE DIFFERENCE
+chr22_KI270735v1_random:4372          T           t       CASE DIFFERENCE
+chr22_KI270735v1_random:4373          A           a       CASE DIFFERENCE
+chr22_KI270735v1_random:4374          A           a       CASE DIFFERENCE
+chr22_KI270735v1_random:4375          C           c       CASE DIFFERENCE
+
+Chromosome: chr22_KI270735v1_random
+Length:                                         42,811
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        303
+Downloaded non-unique, generated unique:        0
+Total case differences:                         303
+Case disagreement: 0.7078%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270736v1_random:12            A           a       CASE DIFFERENCE
+chr22_KI270736v1_random:13            G           g       CASE DIFFERENCE
+chr22_KI270736v1_random:14            T           t       CASE DIFFERENCE
+chr22_KI270736v1_random:15            G           g       CASE DIFFERENCE
+chr22_KI270736v1_random:16            G           g       CASE DIFFERENCE
+
+Chromosome: chr22_KI270736v1_random
+Length:                                         181,920
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,394
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,394
+Case disagreement: 0.7663%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270737v1_random:26820         T           t       CASE DIFFERENCE
+chr22_KI270737v1_random:26821         T           t       CASE DIFFERENCE
+chr22_KI270737v1_random:26822         C           c       CASE DIFFERENCE
+chr22_KI270737v1_random:26823         C           c       CASE DIFFERENCE
+chr22_KI270737v1_random:26824         A           a       CASE DIFFERENCE
+
+Chromosome: chr22_KI270737v1_random
+Length:                                         103,838
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        253
+Downloaded non-unique, generated unique:        0
+Total case differences:                         253
+Case disagreement: 0.2436%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270738v1_random:25398         T           t       CASE DIFFERENCE
+chr22_KI270738v1_random:25399         T           t       CASE DIFFERENCE
+chr22_KI270738v1_random:26478         C           c       CASE DIFFERENCE
+chr22_KI270738v1_random:26479         A           a       CASE DIFFERENCE
+chr22_KI270738v1_random:26480         T           t       CASE DIFFERENCE
+
+Chromosome: chr22_KI270738v1_random
+Length:                                         99,375
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        310
+Downloaded non-unique, generated unique:        0
+Total case differences:                         310
+Case disagreement: 0.3119%
+
+Position                          Downloaded  Generated   Difference
+chr22_KI270739v1_random:5238          A           a       CASE DIFFERENCE
+chr22_KI270739v1_random:5239          T           t       CASE DIFFERENCE
+chr22_KI270739v1_random:43894         A           a       CASE DIFFERENCE
+chr22_KI270739v1_random:43895         G           g       CASE DIFFERENCE
+chr22_KI270739v1_random:43896         T           t       CASE DIFFERENCE
+
+Chromosome: chr22_KI270739v1_random
+Length:                                         73,985
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        226
+Downloaded non-unique, generated unique:        0
+Total case differences:                         226
+Case disagreement: 0.3055%
+
+Position                          Downloaded  Generated   Difference
+chrY_KI270740v1_random:6176           A           a       CASE DIFFERENCE
+chrY_KI270740v1_random:6177           C           c       CASE DIFFERENCE
+chrY_KI270740v1_random:6178           A           a       CASE DIFFERENCE
+chrY_KI270740v1_random:6179           A           a       CASE DIFFERENCE
+chrY_KI270740v1_random:7209           T           t       CASE DIFFERENCE
+
+Chromosome: chrY_KI270740v1_random
+Length:                                         37,240
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        332
+Downloaded non-unique, generated unique:        0
+Total case differences:                         332
+Case disagreement: 0.8915%
+
+PASS: chrUn_KI270302v1 matches
+
+PASS: chrUn_KI270304v1 matches
+
+PASS: chrUn_KI270303v1 matches
+
+PASS: chrUn_KI270305v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270322v1:331                  A           a       CASE DIFFERENCE
+chrUn_KI270322v1:332                  T           t       CASE DIFFERENCE
+chrUn_KI270322v1:333                  C           c       CASE DIFFERENCE
+chrUn_KI270322v1:334                  C           c       CASE DIFFERENCE
+chrUn_KI270322v1:335                  T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270322v1
+Length:                                         21,476
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        6
+Downloaded non-unique, generated unique:        0
+Total case differences:                         6
+Case disagreement: 0.0279%
+
+PASS: chrUn_KI270320v1 matches
+
+PASS: chrUn_KI270310v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270316v1:1075                 A           a       CASE DIFFERENCE
+chrUn_KI270316v1:1076                 G           g       CASE DIFFERENCE
+chrUn_KI270316v1:1077                 C           c       CASE DIFFERENCE
+chrUn_KI270316v1:1078                 C           c       CASE DIFFERENCE
+chrUn_KI270316v1:1079                 G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270316v1
+Length:                                         1,444
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        121
+Downloaded non-unique, generated unique:        0
+Total case differences:                         121
+Case disagreement: 8.3795%
+
+PASS: chrUn_KI270315v1 matches
+
+PASS: chrUn_KI270312v1 matches
+
+PASS: chrUn_KI270311v1 matches
+
+PASS: chrUn_KI270317v1 matches
+
+PASS: chrUn_KI270412v1 matches
+
+PASS: chrUn_KI270411v1 matches
+
+PASS: chrUn_KI270414v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270419v1:904                  A           a       CASE DIFFERENCE
+chrUn_KI270419v1:905                  A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270419v1
+Length:                                         1,029
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2
+Case disagreement: 0.1944%
+
+PASS: chrUn_KI270418v1 matches
+
+PASS: chrUn_KI270420v1 matches
+
+PASS: chrUn_KI270424v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270417v1:39                   C           c       CASE DIFFERENCE
+chrUn_KI270417v1:40                   A           a       CASE DIFFERENCE
+chrUn_KI270417v1:41                   T           t       CASE DIFFERENCE
+chrUn_KI270417v1:1179                 C           c       CASE DIFFERENCE
+chrUn_KI270417v1:1180                 A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270417v1
+Length:                                         2,043
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        5
+Downloaded non-unique, generated unique:        0
+Total case differences:                         5
+Case disagreement: 0.2447%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270422v1:29                   T           t       CASE DIFFERENCE
+chrUn_KI270422v1:30                   G           g       CASE DIFFERENCE
+chrUn_KI270422v1:31                   C           c       CASE DIFFERENCE
+chrUn_KI270422v1:32                   T           t       CASE DIFFERENCE
+chrUn_KI270422v1:33                   T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270422v1
+Length:                                         1,445
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        117
+Downloaded non-unique, generated unique:        0
+Total case differences:                         117
+Case disagreement: 8.0969%
+
+PASS: chrUn_KI270423v1 matches
+
+PASS: chrUn_KI270425v1 matches
+
+PASS: chrUn_KI270429v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270442v1:241                  A           a       CASE DIFFERENCE
+chrUn_KI270442v1:242                  A           a       CASE DIFFERENCE
+chrUn_KI270442v1:243                  T           t       CASE DIFFERENCE
+chrUn_KI270442v1:1770                 A           a       CASE DIFFERENCE
+chrUn_KI270442v1:1771                 A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270442v1
+Length:                                         392,061
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        4,935
+Downloaded non-unique, generated unique:        0
+Total case differences:                         4,935
+Case disagreement: 1.2587%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270466v1:1                    C           c       CASE DIFFERENCE
+chrUn_KI270466v1:2                    A           a       CASE DIFFERENCE
+chrUn_KI270466v1:3                    G           g       CASE DIFFERENCE
+chrUn_KI270466v1:4                    T           t       CASE DIFFERENCE
+chrUn_KI270466v1:5                    A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270466v1
+Length:                                         1,233
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        323
+Downloaded non-unique, generated unique:        0
+Total case differences:                         323
+Case disagreement: 26.1963%
+
+PASS: chrUn_KI270465v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270467v1:898                  C           c       CASE DIFFERENCE
+chrUn_KI270467v1:899                  A           a       CASE DIFFERENCE
+chrUn_KI270467v1:900                  G           g       CASE DIFFERENCE
+chrUn_KI270467v1:901                  T           t       CASE DIFFERENCE
+chrUn_KI270467v1:902                  A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270467v1
+Length:                                         3,920
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        102
+Downloaded non-unique, generated unique:        0
+Total case differences:                         102
+Case disagreement: 2.6020%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270435v1:174                  T           t       CASE DIFFERENCE
+chrUn_KI270435v1:175                  G           g       CASE DIFFERENCE
+chrUn_KI270435v1:176                  C           c       CASE DIFFERENCE
+chrUn_KI270435v1:177                  A           a       CASE DIFFERENCE
+chrUn_KI270435v1:178                  A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270435v1
+Length:                                         92,983
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        3,088
+Downloaded non-unique, generated unique:        0
+Total case differences:                         3,088
+Case disagreement: 3.3210%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270438v1:1501                 A           a       CASE DIFFERENCE
+chrUn_KI270438v1:1502                 A           a       CASE DIFFERENCE
+chrUn_KI270438v1:1503                 C           c       CASE DIFFERENCE
+chrUn_KI270438v1:1504                 T           t       CASE DIFFERENCE
+chrUn_KI270438v1:1505                 A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270438v1
+Length:                                         112,505
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2,617
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2,617
+Case disagreement: 2.3261%
+
+PASS: chrUn_KI270468v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270510v1:67                   T           t       CASE DIFFERENCE
+chrUn_KI270510v1:68                   C           c       CASE DIFFERENCE
+chrUn_KI270510v1:140                  T           t       CASE DIFFERENCE
+chrUn_KI270510v1:141                  T           t       CASE DIFFERENCE
+chrUn_KI270510v1:142                  T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270510v1
+Length:                                         2,415
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        785
+Downloaded non-unique, generated unique:        0
+Total case differences:                         785
+Case disagreement: 32.5052%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270509v1:1                    A           a       CASE DIFFERENCE
+chrUn_KI270509v1:2                    T           t       CASE DIFFERENCE
+chrUn_KI270509v1:3                    G           g       CASE DIFFERENCE
+chrUn_KI270509v1:4                    A           a       CASE DIFFERENCE
+chrUn_KI270509v1:5                    G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270509v1
+Length:                                         2,318
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        443
+Downloaded non-unique, generated unique:        0
+Total case differences:                         443
+Case disagreement: 19.1113%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270518v1:129                  G           g       CASE DIFFERENCE
+chrUn_KI270518v1:130                  A           a       CASE DIFFERENCE
+chrUn_KI270518v1:131                  T           t       CASE DIFFERENCE
+chrUn_KI270518v1:132                  G           g       CASE DIFFERENCE
+chrUn_KI270518v1:133                  T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270518v1
+Length:                                         2,186
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        15
+Downloaded non-unique, generated unique:        0
+Total case differences:                         15
+Case disagreement: 0.6862%
+
+PASS: chrUn_KI270508v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270516v1:851                  T           t       CASE DIFFERENCE
+chrUn_KI270516v1:852                  G           g       CASE DIFFERENCE
+chrUn_KI270516v1:882                  C           c       CASE DIFFERENCE
+chrUn_KI270516v1:883                  T           t       CASE DIFFERENCE
+chrUn_KI270516v1:884                  A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270516v1
+Length:                                         1,300
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        174
+Downloaded non-unique, generated unique:        0
+Total case differences:                         174
+Case disagreement: 13.3846%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270512v1:8064                 G           g       CASE DIFFERENCE
+chrUn_KI270512v1:8065                 A           a       CASE DIFFERENCE
+chrUn_KI270512v1:8066                 T           t       CASE DIFFERENCE
+chrUn_KI270512v1:8067                 A           a       CASE DIFFERENCE
+chrUn_KI270512v1:8068                 T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270512v1
+Length:                                         22,689
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        56
+Downloaded non-unique, generated unique:        0
+Total case differences:                         56
+Case disagreement: 0.2468%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270519v1:13284                G           g       CASE DIFFERENCE
+chrUn_KI270519v1:13285                T           t       CASE DIFFERENCE
+chrUn_KI270519v1:13286                T           t       CASE DIFFERENCE
+chrUn_KI270519v1:13287                G           g       CASE DIFFERENCE
+chrUn_KI270519v1:13288                A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270519v1
+Length:                                         138,126
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,264
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,264
+Case disagreement: 0.9151%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270522v1:27                   A           a       CASE DIFFERENCE
+chrUn_KI270522v1:28                   C           c       CASE DIFFERENCE
+chrUn_KI270522v1:29                   A           a       CASE DIFFERENCE
+chrUn_KI270522v1:30                   C           c       CASE DIFFERENCE
+chrUn_KI270522v1:31                   A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270522v1
+Length:                                         5,674
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        90
+Downloaded non-unique, generated unique:        0
+Total case differences:                         90
+Case disagreement: 1.5862%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270511v1:1324                 C           c       CASE DIFFERENCE
+chrUn_KI270511v1:1325                 A           a       CASE DIFFERENCE
+chrUn_KI270511v1:1326                 T           t       CASE DIFFERENCE
+chrUn_KI270511v1:1327                 A           a       CASE DIFFERENCE
+chrUn_KI270511v1:1328                 G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270511v1
+Length:                                         8,127
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        45
+Downloaded non-unique, generated unique:        0
+Total case differences:                         45
+Case disagreement: 0.5537%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270515v1:4852                 A           a       CASE DIFFERENCE
+chrUn_KI270515v1:4853                 T           t       CASE DIFFERENCE
+chrUn_KI270515v1:4854                 A           a       CASE DIFFERENCE
+chrUn_KI270515v1:4855                 A           a       CASE DIFFERENCE
+chrUn_KI270515v1:4856                 A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270515v1
+Length:                                         6,361
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        13
+Downloaded non-unique, generated unique:        0
+Total case differences:                         13
+Case disagreement: 0.2044%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270507v1:2236                 T           t       CASE DIFFERENCE
+chrUn_KI270507v1:2237                 A           a       CASE DIFFERENCE
+chrUn_KI270507v1:2238                 T           t       CASE DIFFERENCE
+chrUn_KI270507v1:2239                 C           c       CASE DIFFERENCE
+chrUn_KI270507v1:2240                 T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270507v1
+Length:                                         5,353
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        111
+Downloaded non-unique, generated unique:        0
+Total case differences:                         111
+Case disagreement: 2.0736%
+
+PASS: chrUn_KI270517v1 matches
+
+PASS: chrUn_KI270529v1 matches
+
+PASS: chrUn_KI270528v1 matches
+
+PASS: chrUn_KI270530v1 matches
+
+PASS: chrUn_KI270539v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270538v1:2314                 A           a       CASE DIFFERENCE
+chrUn_KI270538v1:2420                 G           g       CASE DIFFERENCE
+chrUn_KI270538v1:2421                 T           t       CASE DIFFERENCE
+chrUn_KI270538v1:2422                 A           a       CASE DIFFERENCE
+chrUn_KI270538v1:2423                 G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270538v1
+Length:                                         91,309
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        2,592
+Downloaded non-unique, generated unique:        0
+Total case differences:                         2,592
+Case disagreement: 2.8387%
+
+PASS: chrUn_KI270544v1 matches
+
+PASS: chrUn_KI270548v1 matches
+
+PASS: chrUn_KI270583v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270587v1:1004                 C           c       CASE DIFFERENCE
+chrUn_KI270587v1:1005                 A           a       CASE DIFFERENCE
+chrUn_KI270587v1:1006                 A           a       CASE DIFFERENCE
+chrUn_KI270587v1:1007                 A           a       CASE DIFFERENCE
+chrUn_KI270587v1:1008                 T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270587v1
+Length:                                         2,969
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        70
+Downloaded non-unique, generated unique:        0
+Total case differences:                         70
+Case disagreement: 2.3577%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270580v1:730                  A           a       CASE DIFFERENCE
+chrUn_KI270580v1:731                  T           t       CASE DIFFERENCE
+chrUn_KI270580v1:732                  T           t       CASE DIFFERENCE
+chrUn_KI270580v1:733                  G           g       CASE DIFFERENCE
+chrUn_KI270580v1:734                  A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270580v1
+Length:                                         1,553
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        16
+Downloaded non-unique, generated unique:        0
+Total case differences:                         16
+Case disagreement: 1.0303%
+
+PASS: chrUn_KI270581v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270579v1:299                  T           t       CASE DIFFERENCE
+chrUn_KI270579v1:300                  T           t       CASE DIFFERENCE
+chrUn_KI270579v1:301                  G           g       CASE DIFFERENCE
+chrUn_KI270579v1:302                  T           t       CASE DIFFERENCE
+chrUn_KI270579v1:303                  G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270579v1
+Length:                                         31,033
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        23
+Downloaded non-unique, generated unique:        0
+Total case differences:                         23
+Case disagreement: 0.0741%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270589v1:36                   T           t       CASE DIFFERENCE
+chrUn_KI270589v1:37                   C           c       CASE DIFFERENCE
+chrUn_KI270589v1:38                   T           t       CASE DIFFERENCE
+chrUn_KI270589v1:39                   C           c       CASE DIFFERENCE
+chrUn_KI270589v1:40                   T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270589v1
+Length:                                         44,474
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        16,845
+Downloaded non-unique, generated unique:        0
+Total case differences:                         16,845
+Case disagreement: 37.8761%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270590v1:1                    C           c       CASE DIFFERENCE
+chrUn_KI270590v1:2                    T           t       CASE DIFFERENCE
+chrUn_KI270590v1:3                    T           t       CASE DIFFERENCE
+chrUn_KI270590v1:4                    A           a       CASE DIFFERENCE
+chrUn_KI270590v1:40                   T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270590v1
+Length:                                         4,685
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,141
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,141
+Case disagreement: 24.3543%
+
+PASS: chrUn_KI270584v1 matches
+
+PASS: chrUn_KI270582v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270588v1:56                   T           t       CASE DIFFERENCE
+chrUn_KI270588v1:57                   C           c       CASE DIFFERENCE
+chrUn_KI270588v1:58                   T           t       CASE DIFFERENCE
+chrUn_KI270588v1:59                   G           g       CASE DIFFERENCE
+chrUn_KI270588v1:60                   A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270588v1
+Length:                                         6,158
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        579
+Downloaded non-unique, generated unique:        0
+Total case differences:                         579
+Case disagreement: 9.4024%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270593v1:1185                 G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270593v1
+Length:                                         3,041
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1
+Case disagreement: 0.0329%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270591v1:119                  T           t       CASE DIFFERENCE
+chrUn_KI270591v1:120                  T           t       CASE DIFFERENCE
+chrUn_KI270591v1:121                  T           t       CASE DIFFERENCE
+chrUn_KI270591v1:122                  A           a       CASE DIFFERENCE
+chrUn_KI270591v1:123                  T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270591v1
+Length:                                         5,796
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        305
+Downloaded non-unique, generated unique:        0
+Total case differences:                         305
+Case disagreement: 5.2622%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270330v1:250                  G           g       CASE DIFFERENCE
+chrUn_KI270330v1:251                  G           g       CASE DIFFERENCE
+chrUn_KI270330v1:252                  T           t       CASE DIFFERENCE
+chrUn_KI270330v1:253                  T           t       CASE DIFFERENCE
+chrUn_KI270330v1:254                  C           c       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270330v1
+Length:                                         1,652
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        332
+Downloaded non-unique, generated unique:        0
+Total case differences:                         332
+Case disagreement: 20.0969%
+
+PASS: chrUn_KI270329v1 matches
+
+PASS: chrUn_KI270334v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270333v1:41                   C           c       CASE DIFFERENCE
+chrUn_KI270333v1:42                   C           c       CASE DIFFERENCE
+chrUn_KI270333v1:43                   C           c       CASE DIFFERENCE
+chrUn_KI270333v1:44                   A           a       CASE DIFFERENCE
+chrUn_KI270333v1:45                   A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270333v1
+Length:                                         2,699
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        161
+Downloaded non-unique, generated unique:        0
+Total case differences:                         161
+Case disagreement: 5.9652%
+
+PASS: chrUn_KI270335v1 matches
+
+PASS: chrUn_KI270338v1 matches
+
+PASS: chrUn_KI270340v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270336v1:300                  A           a       CASE DIFFERENCE
+chrUn_KI270336v1:301                  A           a       CASE DIFFERENCE
+chrUn_KI270336v1:701                  A           a       CASE DIFFERENCE
+chrUn_KI270336v1:702                  C           c       CASE DIFFERENCE
+chrUn_KI270336v1:705                  T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270336v1
+Length:                                         1,026
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        17
+Downloaded non-unique, generated unique:        0
+Total case differences:                         17
+Case disagreement: 1.6569%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270337v1:556                  T           t       CASE DIFFERENCE
+chrUn_KI270337v1:557                  A           a       CASE DIFFERENCE
+chrUn_KI270337v1:558                  C           c       CASE DIFFERENCE
+chrUn_KI270337v1:559                  C           c       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270337v1
+Length:                                         1,121
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        4
+Downloaded non-unique, generated unique:        0
+Total case differences:                         4
+Case disagreement: 0.3568%
+
+PASS: chrUn_KI270363v1 matches
+
+PASS: chrUn_KI270364v1 matches
+
+PASS: chrUn_KI270362v1 matches
+
+PASS: chrUn_KI270366v1 matches
+
+PASS: chrUn_KI270378v1 matches
+
+PASS: chrUn_KI270379v1 matches
+
+PASS: chrUn_KI270389v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270390v1:64                   A           a       CASE DIFFERENCE
+chrUn_KI270390v1:65                   G           g       CASE DIFFERENCE
+chrUn_KI270390v1:66                   T           t       CASE DIFFERENCE
+chrUn_KI270390v1:67                   G           g       CASE DIFFERENCE
+chrUn_KI270390v1:68                   G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270390v1
+Length:                                         2,387
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        118
+Downloaded non-unique, generated unique:        0
+Total case differences:                         118
+Case disagreement: 4.9434%
+
+PASS: chrUn_KI270387v1 matches
+
+PASS: chrUn_KI270395v1 matches
+
+PASS: chrUn_KI270396v1 matches
+
+PASS: chrUn_KI270388v1 matches
+
+PASS: chrUn_KI270394v1 matches
+
+PASS: chrUn_KI270386v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270391v1:715                  C           c       CASE DIFFERENCE
+chrUn_KI270391v1:716                  T           t       CASE DIFFERENCE
+chrUn_KI270391v1:717                  C           c       CASE DIFFERENCE
+chrUn_KI270391v1:718                  T           t       CASE DIFFERENCE
+chrUn_KI270391v1:719                  T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270391v1
+Length:                                         1,484
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        5
+Downloaded non-unique, generated unique:        0
+Total case differences:                         5
+Case disagreement: 0.3369%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270383v1:883                  T           t       CASE DIFFERENCE
+chrUn_KI270383v1:884                  G           g       CASE DIFFERENCE
+chrUn_KI270383v1:885                  T           t       CASE DIFFERENCE
+chrUn_KI270383v1:886                  T           t       CASE DIFFERENCE
+chrUn_KI270383v1:1277                 A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270383v1
+Length:                                         1,750
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        65
+Downloaded non-unique, generated unique:        0
+Total case differences:                         65
+Case disagreement: 3.7143%
+
+PASS: chrUn_KI270393v1 matches
+
+PASS: chrUn_KI270384v1 matches
+
+PASS: chrUn_KI270392v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270381v1:1039                 T           t       CASE DIFFERENCE
+chrUn_KI270381v1:1040                 A           a       CASE DIFFERENCE
+chrUn_KI270381v1:1041                 C           c       CASE DIFFERENCE
+chrUn_KI270381v1:1042                 A           a       CASE DIFFERENCE
+chrUn_KI270381v1:1043                 A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270381v1
+Length:                                         1,930
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        86
+Downloaded non-unique, generated unique:        0
+Total case differences:                         86
+Case disagreement: 4.4560%
+
+PASS: chrUn_KI270385v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270382v1:940                  A           a       CASE DIFFERENCE
+chrUn_KI270382v1:941                  A           a       CASE DIFFERENCE
+chrUn_KI270382v1:942                  C           c       CASE DIFFERENCE
+chrUn_KI270382v1:943                  T           t       CASE DIFFERENCE
+chrUn_KI270382v1:944                  T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270382v1
+Length:                                         4,215
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        66
+Downloaded non-unique, generated unique:        0
+Total case differences:                         66
+Case disagreement: 1.5658%
+
+PASS: chrUn_KI270376v1 matches
+
+PASS: chrUn_KI270374v1 matches
+
+PASS: chrUn_KI270372v1 matches
+
+PASS: chrUn_KI270373v1 matches
+
+PASS: chrUn_KI270375v1 matches
+
+PASS: chrUn_KI270371v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270448v1:2885                 T           t       CASE DIFFERENCE
+chrUn_KI270448v1:3798                 C           c       CASE DIFFERENCE
+chrUn_KI270448v1:3799                 A           a       CASE DIFFERENCE
+chrUn_KI270448v1:3800                 G           g       CASE DIFFERENCE
+chrUn_KI270448v1:3801                 A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270448v1
+Length:                                         7,992
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        160
+Downloaded non-unique, generated unique:        0
+Total case differences:                         160
+Case disagreement: 2.0020%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270521v1:2521                 T           t       CASE DIFFERENCE
+chrUn_KI270521v1:2522                 T           t       CASE DIFFERENCE
+chrUn_KI270521v1:2523                 C           c       CASE DIFFERENCE
+chrUn_KI270521v1:2524                 T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270521v1
+Length:                                         7,642
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        4
+Downloaded non-unique, generated unique:        0
+Total case differences:                         4
+Case disagreement: 0.0523%
+
+Position                          Downloaded  Generated   Difference
+chrUn_GL000195v1:23615                G           g       CASE DIFFERENCE
+chrUn_GL000195v1:23616                A           a       CASE DIFFERENCE
+chrUn_GL000195v1:23617                T           t       CASE DIFFERENCE
+chrUn_GL000195v1:23618                G           g       CASE DIFFERENCE
+chrUn_GL000195v1:23619                G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_GL000195v1
+Length:                                         182,896
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        136
+Downloaded non-unique, generated unique:        0
+Total case differences:                         136
+Case disagreement: 0.0744%
+
+Position                          Downloaded  Generated   Difference
+chrUn_GL000219v1:1                    G           g       CASE DIFFERENCE
+chrUn_GL000219v1:2                    A           a       CASE DIFFERENCE
+chrUn_GL000219v1:3                    A           a       CASE DIFFERENCE
+chrUn_GL000219v1:4                    T           t       CASE DIFFERENCE
+chrUn_GL000219v1:5                    T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_GL000219v1
+Length:                                         179,198
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        25,837
+Downloaded non-unique, generated unique:        0
+Total case differences:                         25,837
+Case disagreement: 14.4181%
+
+Position                          Downloaded  Generated   Difference
+chrUn_GL000220v1:102440               T           t       CASE DIFFERENCE
+chrUn_GL000220v1:102441               C           c       CASE DIFFERENCE
+chrUn_GL000220v1:102442               T           t       CASE DIFFERENCE
+chrUn_GL000220v1:102443               C           c       CASE DIFFERENCE
+chrUn_GL000220v1:102444               T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_GL000220v1
+Length:                                         161,802
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        46
+Downloaded non-unique, generated unique:        0
+Total case differences:                         46
+Case disagreement: 0.0284%
+
+Position                          Downloaded  Generated   Difference
+chrUn_GL000224v1:271                  A           a       CASE DIFFERENCE
+chrUn_GL000224v1:272                  G           g       CASE DIFFERENCE
+chrUn_GL000224v1:273                  G           g       CASE DIFFERENCE
+chrUn_GL000224v1:274                  A           a       CASE DIFFERENCE
+chrUn_GL000224v1:275                  G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_GL000224v1
+Length:                                         179,693
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        92,459
+Downloaded non-unique, generated unique:        0
+Total case differences:                         92,459
+Case disagreement: 51.4539%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270741v1:80713                C           c       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270741v1
+Length:                                         157,432
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1
+Case disagreement: 0.0006%
+
+Position                          Downloaded  Generated   Difference
+chrUn_GL000226v1:2476                 G           g       CASE DIFFERENCE
+chrUn_GL000226v1:2944                 T           t       CASE DIFFERENCE
+chrUn_GL000226v1:2945                 A           a       CASE DIFFERENCE
+chrUn_GL000226v1:2946                 T           t       CASE DIFFERENCE
+chrUn_GL000226v1:2947                 G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_GL000226v1
+Length:                                         15,008
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        71
+Downloaded non-unique, generated unique:        0
+Total case differences:                         71
+Case disagreement: 0.4731%
+
+PASS: chrUn_GL000213v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270743v1:2711                 A           a       CASE DIFFERENCE
+chrUn_KI270743v1:2712                 A           a       CASE DIFFERENCE
+chrUn_KI270743v1:2713                 A           a       CASE DIFFERENCE
+chrUn_KI270743v1:2714                 T           t       CASE DIFFERENCE
+chrUn_KI270743v1:2715                 G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270743v1
+Length:                                         210,658
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        568
+Downloaded non-unique, generated unique:        0
+Total case differences:                         568
+Case disagreement: 0.2696%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270744v1:62                   A           a       CASE DIFFERENCE
+chrUn_KI270744v1:63                   A           a       CASE DIFFERENCE
+chrUn_KI270744v1:64                   T           t       CASE DIFFERENCE
+chrUn_KI270744v1:65                   C           c       CASE DIFFERENCE
+chrUn_KI270744v1:66                   T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270744v1
+Length:                                         168,472
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        16,502
+Downloaded non-unique, generated unique:        0
+Total case differences:                         16,502
+Case disagreement: 9.7951%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270745v1:21745                T           t       CASE DIFFERENCE
+chrUn_KI270745v1:21746                C           c       CASE DIFFERENCE
+chrUn_KI270745v1:21747                A           a       CASE DIFFERENCE
+chrUn_KI270745v1:21748                C           c       CASE DIFFERENCE
+chrUn_KI270745v1:21749                A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270745v1
+Length:                                         41,891
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        22
+Downloaded non-unique, generated unique:        0
+Total case differences:                         22
+Case disagreement: 0.0525%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270746v1:14054                T           t       CASE DIFFERENCE
+chrUn_KI270746v1:14055                G           g       CASE DIFFERENCE
+chrUn_KI270746v1:14056                A           a       CASE DIFFERENCE
+chrUn_KI270746v1:14057                A           a       CASE DIFFERENCE
+chrUn_KI270746v1:14058                A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270746v1
+Length:                                         66,486
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        7
+Downloaded non-unique, generated unique:        0
+Total case differences:                         7
+Case disagreement: 0.0105%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270747v1:93649                A           a       CASE DIFFERENCE
+chrUn_KI270747v1:93650                C           c       CASE DIFFERENCE
+chrUn_KI270747v1:93651                A           a       CASE DIFFERENCE
+chrUn_KI270747v1:105053               A           a       CASE DIFFERENCE
+chrUn_KI270747v1:105054               A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270747v1
+Length:                                         198,735
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,215
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,215
+Case disagreement: 0.6114%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270748v1:61460                C           c       CASE DIFFERENCE
+chrUn_KI270748v1:61461                C           c       CASE DIFFERENCE
+chrUn_KI270748v1:61462                G           g       CASE DIFFERENCE
+chrUn_KI270748v1:61463                A           a       CASE DIFFERENCE
+chrUn_KI270748v1:61464                G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270748v1
+Length:                                         93,321
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        267
+Downloaded non-unique, generated unique:        0
+Total case differences:                         267
+Case disagreement: 0.2861%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270749v1:26460                G           g       CASE DIFFERENCE
+chrUn_KI270749v1:26461                G           g       CASE DIFFERENCE
+chrUn_KI270749v1:26462                C           c       CASE DIFFERENCE
+chrUn_KI270749v1:78142                A           a       CASE DIFFERENCE
+chrUn_KI270749v1:78143                T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270749v1
+Length:                                         158,759
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        107
+Downloaded non-unique, generated unique:        0
+Total case differences:                         107
+Case disagreement: 0.0674%
+
+PASS: chrUn_KI270750v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270751v1:259                  T           t       CASE DIFFERENCE
+chrUn_KI270751v1:260                  C           c       CASE DIFFERENCE
+chrUn_KI270751v1:261                  C           c       CASE DIFFERENCE
+chrUn_KI270751v1:262                  A           a       CASE DIFFERENCE
+chrUn_KI270751v1:263                  T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270751v1
+Length:                                         150,742
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        28,775
+Downloaded non-unique, generated unique:        0
+Total case differences:                         28,775
+Case disagreement: 19.0889%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270752v1:19676                T           t       CASE DIFFERENCE
+chrUn_KI270752v1:19677                G           g       CASE DIFFERENCE
+chrUn_KI270752v1:19678                T           t       CASE DIFFERENCE
+chrUn_KI270752v1:19679                A           a       CASE DIFFERENCE
+chrUn_KI270752v1:19680                G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270752v1
+Length:                                         27,745
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        31
+Downloaded non-unique, generated unique:        0
+Total case differences:                         31
+Case disagreement: 0.1117%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270753v1:20755                G           g       CASE DIFFERENCE
+chrUn_KI270753v1:20756                G           g       CASE DIFFERENCE
+chrUn_KI270753v1:20757                A           a       CASE DIFFERENCE
+chrUn_KI270753v1:20758                A           a       CASE DIFFERENCE
+chrUn_KI270753v1:20759                T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270753v1
+Length:                                         62,944
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        114
+Downloaded non-unique, generated unique:        0
+Total case differences:                         114
+Case disagreement: 0.1811%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270754v1:13491                A           a       CASE DIFFERENCE
+chrUn_KI270754v1:13492                G           g       CASE DIFFERENCE
+chrUn_KI270754v1:13493                G           g       CASE DIFFERENCE
+chrUn_KI270754v1:13494                G           g       CASE DIFFERENCE
+chrUn_KI270754v1:13495                G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270754v1
+Length:                                         40,191
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        1,828
+Downloaded non-unique, generated unique:        0
+Total case differences:                         1,828
+Case disagreement: 4.5483%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270755v1:17372                T           t       CASE DIFFERENCE
+chrUn_KI270755v1:17373                A           a       CASE DIFFERENCE
+chrUn_KI270755v1:17374                G           g       CASE DIFFERENCE
+chrUn_KI270755v1:17375                A           a       CASE DIFFERENCE
+chrUn_KI270755v1:17376                A           a       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270755v1
+Length:                                         36,723
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        102
+Downloaded non-unique, generated unique:        0
+Total case differences:                         102
+Case disagreement: 0.2778%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270756v1:2039                 T           t       CASE DIFFERENCE
+chrUn_KI270756v1:2191                 A           a       CASE DIFFERENCE
+chrUn_KI270756v1:2192                 T           t       CASE DIFFERENCE
+chrUn_KI270756v1:2193                 T           t       CASE DIFFERENCE
+chrUn_KI270756v1:2194                 C           c       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270756v1
+Length:                                         79,590
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        67
+Downloaded non-unique, generated unique:        0
+Total case differences:                         67
+Case disagreement: 0.0842%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270757v1:14670                T           t       CASE DIFFERENCE
+chrUn_KI270757v1:14671                G           g       CASE DIFFERENCE
+chrUn_KI270757v1:14672                G           g       CASE DIFFERENCE
+chrUn_KI270757v1:14673                A           a       CASE DIFFERENCE
+chrUn_KI270757v1:14674                G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270757v1
+Length:                                         71,251
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        59
+Downloaded non-unique, generated unique:        0
+Total case differences:                         59
+Case disagreement: 0.0828%
+
+Position                          Downloaded  Generated   Difference
+chrUn_GL000214v1:117011               A           a       CASE DIFFERENCE
+chrUn_GL000214v1:117012               A           a       CASE DIFFERENCE
+chrUn_GL000214v1:117013               A           a       CASE DIFFERENCE
+chrUn_GL000214v1:117014               T           t       CASE DIFFERENCE
+chrUn_GL000214v1:117046               G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_GL000214v1
+Length:                                         137,718
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        791
+Downloaded non-unique, generated unique:        0
+Total case differences:                         791
+Case disagreement: 0.5744%
+
+Position                          Downloaded  Generated   Difference
+chrUn_KI270742v1:1202                 G           g       CASE DIFFERENCE
+chrUn_KI270742v1:1203                 C           c       CASE DIFFERENCE
+chrUn_KI270742v1:1204                 A           a       CASE DIFFERENCE
+chrUn_KI270742v1:1205                 C           c       CASE DIFFERENCE
+chrUn_KI270742v1:1206                 T           t       CASE DIFFERENCE
+
+Chromosome: chrUn_KI270742v1
+Length:                                         186,739
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        37
+Downloaded non-unique, generated unique:        0
+Total case differences:                         37
+Case disagreement: 0.0198%
+
+Position                          Downloaded  Generated   Difference
+chrUn_GL000216v2:2                    A           a       CASE DIFFERENCE
+chrUn_GL000216v2:843                  G           g       CASE DIFFERENCE
+chrUn_GL000216v2:844                  T           t       CASE DIFFERENCE
+chrUn_GL000216v2:845                  T           t       CASE DIFFERENCE
+chrUn_GL000216v2:846                  G           g       CASE DIFFERENCE
+
+Chromosome: chrUn_GL000216v2
+Length:                                         176,608
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        4,314
+Downloaded non-unique, generated unique:        0
+Total case differences:                         4,314
+Case disagreement: 2.4427%
+
+PASS: chrUn_GL000218v1 matches
+
+Position                          Downloaded  Generated   Difference
+chrEBV:7450                           A           a       CASE DIFFERENCE
+chrEBV:7451                           G           g       CASE DIFFERENCE
+chrEBV:7452                           G           g       CASE DIFFERENCE
+chrEBV:7453                           A           a       CASE DIFFERENCE
+chrEBV:7454                           T           t       CASE DIFFERENCE
+
+Chromosome: chrEBV
+Length:                                         171,823
+Nucleotide differences:                         0
+Downloaded unique, generated non-unique:        5,091
+Downloaded non-unique, generated unique:        0
+Total case differences:                         5,091
+Case disagreement: 2.9629%
+
+============================================================
+FINAL SUMMARY
+============================================================
+Contigs compared:                               195
+Matching contigs:                               81
+Contigs with differences:                       114
+Total nucleotide differences:                   0
+Total downloaded unique, generated non-unique:  19,043,054
+Total downloaded non-unique, generated unique:  0
+Total case differences:                         19,043,054
