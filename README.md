@@ -64,6 +64,50 @@ Using the `genome.fa` provided by Illumina for GRCh38 as a starting point:
 
 The ultimate goal is to enable germline CNV analysis using the nf-core `canvas_germline` module with alternative or custom reference genomes.
 
+
+## Reference genomes
+
+Four GRCh38 reference genomes are considered in this investigation.
+
+| Directory | Source | Reference genome |
+|---|---|---|
+| `illumina_GRCh38` | Illumina Canvas | GRCh38 |
+| `igenomes_hg38` | AWS iGenomes | UCSC hg38 |
+| `1000genomes_GRCh38` | 1000 Genomes Project | GRCh38 full analysis set plus decoy and HLA |
+| `ncbi_GRCh38` | NCBI | GRCh38 no ALT plus hs38d1 analysis set (GCA_000001405.15) |
+
+The Illumina reference is used as the baseline for comparison and validation.
+
+### Download
+
+Requirements:
+
+- AWS CLI
+- wget
+- gzip
+
+All reference files can be downloaded using:
+
+```bash
+bash bin/00_download_refs.sh
+```
+
+By default, the files are stored in the `references/` directory. An alternative destination can be specified:
+
+```bash
+bash bin/00_download_refs.sh /path/to/references
+```
+
+All reference FASTAs are stored as `genome.fa`, without modifying their sequence content. The original directory structure of the Illumina Canvas reference bundle is preserved.
+
+### Reference sources
+
+- [Illumina Canvas public reference files](https://canvas-cnv-public.s3.amazonaws.com/)
+- [AWS iGenomes — UCSC hg38](https://ngi-igenomes.s3.amazonaws.com/igenomes/Homo_sapiens/UCSC/hg38/Sequence/BWAIndex/genome.fa)
+- [1000 Genomes Project — GRCh38 full analysis set plus decoy and HLA](https://42basepairs.com/download/s3/1000genomes/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa)
+- [NCBI — GRCh38 no ALT plus hs38d1 analysis set](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_plus_hs38d1_analysis_set.fna.gz)
+
+
 ## References
 
 - [Illumina Canvas — GitHub repository](https://github.com/Illumina/canvas)
