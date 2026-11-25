@@ -1,3 +1,4 @@
+Chromosome name normalization enabled
 Reference XML: references/illumina_hg19/WholeGenomeFasta/GenomeSize.xml
 Generated XML: results/genome_size/igenomes_hg19/GenomeSize.xml
 
@@ -12,35 +13,35 @@ Annotation differences: 25
 
 === SEQUENCE METADATA DIFFERENCES (2) ===
 Contig  Attribute   Reference                         Generated                       
-chrY    knownBases  22984529                          25653566                        
-chrY    md5         1fa3474750af0948bdf97d5a0ee52e51  1e86411d73e6f00a10590f976be01623
+Y       knownBases  22984529                          25653566                        
+Y       md5         1fa3474750af0948bdf97d5a0ee52e51  1e86411d73e6f00a10590f976be01623
 
 === ANNOTATION DIFFERENCES (25) ===
 Contig  Attribute  Reference     Generated
-chr1    type       Autosome      Unknown  
-chr10   type       Autosome      Unknown  
-chr11   type       Autosome      Unknown  
-chr12   type       Autosome      Unknown  
-chr13   type       Autosome      Unknown  
-chr14   type       Autosome      Unknown  
-chr15   type       Autosome      Unknown  
-chr16   type       Autosome      Unknown  
-chr17   type       Autosome      Unknown  
-chr18   type       Autosome      Unknown  
-chr19   type       Autosome      Unknown  
-chr2    type       Autosome      Unknown  
-chr20   type       Autosome      Unknown  
-chr21   type       Autosome      Unknown  
-chr22   type       Autosome      Unknown  
-chr3    type       Autosome      Unknown  
-chr4    type       Autosome      Unknown  
-chr5    type       Autosome      Unknown  
-chr6    type       Autosome      Unknown  
-chr7    type       Autosome      Unknown  
-chr8    type       Autosome      Unknown  
-chr9    type       Autosome      Unknown  
-chrM    type       Mitochondria  Unknown  
-chrX    type       Allosome      Unknown  
-chrY    type       Allosome      Unknown  
+1       type       Autosome      Unknown  
+10      type       Autosome      Unknown  
+11      type       Autosome      Unknown  
+12      type       Autosome      Unknown  
+13      type       Autosome      Unknown  
+14      type       Autosome      Unknown  
+15      type       Autosome      Unknown  
+16      type       Autosome      Unknown  
+17      type       Autosome      Unknown  
+18      type       Autosome      Unknown  
+19      type       Autosome      Unknown  
+2       type       Autosome      Unknown  
+20      type       Autosome      Unknown  
+21      type       Autosome      Unknown  
+22      type       Autosome      Unknown  
+3       type       Autosome      Unknown  
+4       type       Autosome      Unknown  
+5       type       Autosome      Unknown  
+6       type       Autosome      Unknown  
+7       type       Autosome      Unknown  
+8       type       Autosome      Unknown  
+9       type       Autosome      Unknown  
+MT      type       Mitochondria  Unknown  
+X       type       Allosome      Unknown  
+Y       type       Allosome      Unknown  
 
 RESULT: DIFFERENT

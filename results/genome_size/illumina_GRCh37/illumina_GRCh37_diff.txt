@@ -1,3 +1,4 @@
+Chromosome name normalization enabled
 Reference XML: references/illumina_GRCh37/WholeGenomeFasta/GenomeSize.xml
 Generated XML: results/genome_size/illumina_GRCh37/GenomeSize.xml
 
