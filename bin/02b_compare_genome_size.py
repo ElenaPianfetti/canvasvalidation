@@ -12,7 +12,22 @@ SEQUENCE_FIELDS = {
 }
 
 
-def load_chromosomes(path):
+def normalize_contig_name(name):
+    canonical = name.removeprefix("chr")
+
+    if canonical in {"M", "MT"}:
+        return "MT"
+
+    if canonical in {"X", "Y"}:
+        return canonical
+
+    if canonical in {str(i) for i in range(1, 23)}:
+        return canonical
+
+    return name
+
+
+def load_chromosomes(path, normalize_names=False):
     if not path.is_file():
         raise FileNotFoundError(f"XML file not found: {path}")
 
@@ -23,16 +38,21 @@ def load_chromosomes(path):
         name = chrom.get("contigName")
 
         if not name:
-            raise ValueError(
-                f"Chromosome without contigName in {path}"
-            )
+            raise ValueError(f"Chromosome without contigName in {path}")
 
         if name in chromosomes:
-            raise ValueError(
-                f"Duplicate contigName '{name}' in {path}"
-            )
+            raise ValueError(f"Duplicate contigName '{name}' in {path}")
 
-        chromosomes[name] = dict(chrom.attrib)
+        attrs = dict(chrom.attrib)
+
+        if normalize_names:
+            name = normalize_contig_name(name)
+            attrs["contigName"] = name
+
+            if name in chromosomes:
+                raise ValueError(f"Duplicate normalized contigName '{name}' in {path}")
+
+        chromosomes[name] = attrs
 
     if not chromosomes:
         raise ValueError(f"No chromosome entries found in {path}")
@@ -110,13 +130,21 @@ def print_differences(title, differences):
 
 def main():
     parser = argparse.ArgumentParser(description="Compare two Canvas GenomeSize.xml files.")
-    parser.add_argument("reference", type=Path, help="Reference XML file")
-    parser.add_argument("generated", type=Path, help="Generated XML file")
+    parser.add_argument("--reference", type=Path, help="Reference XML file")
+    parser.add_argument("--generated", type=Path, help="Generated XML file")
+    parser.add_argument(
+        "--normalize-contig-names",
+        action="store_true",
+        help="Normalize canonical chromosome names across UCSC and GRCh reference conventions"
+    )
     args = parser.parse_args()
 
     try:
-        reference = load_chromosomes(args.reference)
-        generated = load_chromosomes(args.generated)
+        if args.normalize_contig_names:
+            print(f"Chromosome name normalization enabled")
+        normalize_names=args.normalize_contig_names
+        reference = load_chromosomes(args.reference, normalize_names)
+        generated = load_chromosomes(args.generated, normalize_names)
     except (OSError, ET.ParseError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
@@ -146,15 +174,9 @@ def main():
         for name in results["extra"]:
             print(name)
 
-    print_differences(
-        "SEQUENCE METADATA DIFFERENCES",
-        results["sequence_diffs"],
-    )
+    print_differences("SEQUENCE METADATA DIFFERENCES", results["sequence_diffs"])
 
-    print_differences(
-        "ANNOTATION DIFFERENCES",
-        results["annotation_diffs"],
-    )
+    print_differences("ANNOTATION DIFFERENCES", results["annotation_diffs"])
 
     has_differences = (
         results["missing"]
@@ -167,7 +189,10 @@ def main():
         print("\nRESULT: DIFFERENT")
         return 1
 
-    print("\nRESULT: MATCH (chromosome attributes)")
+    if args.normalize_contig_names:
+        print("\nRESULT: MATCH AFTER NAME NORMALIZATION")
+    else:
+        print("\nRESULT: EXACT MATCH")
     return 0
 
 
