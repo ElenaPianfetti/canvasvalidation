@@ -733,6 +733,107 @@ Together, the following observations support the integer overflow hypothesis:
 These observations motivate an investigation of historical Canvas implementations, focusing on the representation of cumulative genomic coordinates and the handling of previously encountered k-mers during duplicate detection.
 
 
+#### Identification of a historical Canvas release
+
+To experimentally reproduce the integer overflow behavior, a historical version of `FlagUniqueKmers` containing the signed 32-bit `GenomePosition` counter was required.
+
+The [Canvas GitHub repository](https://github.com/Illumina/canvas) was cloned and the declaration of `GenomePosition` inspected across the available Git tags:
+
+```bash
+git clone https://github.com/Illumina/canvas.git
+cd canvas
+
+while IFS= read -r tag; do
+    declaration=$(git grep -h -E \
+        'private (int|long) GenomePosition;' \
+        "$tag" -- '*KmerChecker.cs' 2>/dev/null || true)
+
+    printf "%-30s %s\n" "$tag" "$declaration"
+done < <(git tag | sort -V)
+```
+
+The relevant results are summarized below:
+
+| Git tag | GenomePosition type |
+|---|---|
+| `v1.11.0` | Int32 |
+| `1.19.1` | Int32 |
+| `v1.25.0` | Int32 |
+| `1.28.0.272` | Int32 |
+| `1.29.0` | Int32 |
+| `1.30.0-test` | Int32 |
+| `1.30.0.722+master` | Int64 |
+| Subsequent examined tags | Int64 |
+
+Based on these results, Canvas 1.29 was initially selected and downloaded from the official GitHub releases:
+
+```bash
+mkdir -p releases/Canvas-1.29
+
+wget https://github.com/Illumina/canvas/releases/download/1.29.0/Canvas-1.29_x64.tar.gz \
+    -O releases/Canvas-1.29_x64.tar.gz
+
+tar -xzf releases/Canvas-1.29_x64.tar.gz \
+    -C releases/Canvas-1.29 \
+    && rm releases/Canvas-1.29_x64.tar.gz
+```
+
+The compiled assembly was inspected using `monodis`:
+
+```bash
+monodis --fields \
+    releases/Canvas-1.29/Tools/FlagUniqueKmers/FlagUniqueKmers.dll \
+    | grep GenomePosition
+```
+
+The compiled assembly already contained a signed 64-bit counter:
+
+```text
+7: int64 GenomePosition: private
+```
+
+The assembly metadata was inspected to verify the version:
+
+```bash
+monodis --assembly \
+    Canvas-1.29/Tools/FlagUniqueKmers/FlagUniqueKmers.dll
+```
+
+```text
+Name:          FlagUniqueKmers
+Version:       1.29.0.277
+```
+
+This revealed a discrepancy between the source code associated with the `1.29.0` Git tag and the distributed binary.
+
+An earlier release, Canvas 1.11, was therefore downloaded:
+
+```bash
+mkdir -p releases/Canvas-1.11
+
+wget https://github.com/Illumina/canvas/releases/download/v1.11.0/Canvas-1.11.0_x64.zip \
+    -O releases/Canvas-1.11.0_x64.zip
+
+unzip releases/Canvas-1.11.0_x64.zip \
+    -d releases/Canvas-1.11 \
+    && rm releases/Canvas-1.11.0_x64.zip
+```
+
+Inspection of the compiled executable confirmed that it retained the signed 32-bit counter:
+
+```bash
+monodis --fields \
+    releases/Canvas-1.11/1.11.0/Tools/FlagUniqueKmers/FlagUniqueKmers.exe \
+    | grep GenomePosition
+```
+
+```text
+7: int32 GenomePosition: private
+```
+
+Canvas 1.11 was consequently selected for the experimental reproduction of the integer overflow behavior.
+
+>For convenience, the original FlagUniqueKmers assemblies are included in this repository, allowing direct inspection without downloading the complete Canvas distributions.
 
 ## References
 
