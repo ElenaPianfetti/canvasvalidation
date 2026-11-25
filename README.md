@@ -410,6 +410,32 @@ python3 bin/02b_comparegenomesize.py \
 
 After this step the primary chromosomes (1-22, X, Y, M) match, while other elements still differ for type (Contig/Other) or Unknown. Further rules for the classification could be added to the annotation script if needed.
 
+#### GenomeSize.xml generation for extended GRCh38 references
+
+Following the shared-contig sequence comparison, the existing GenomeSize.xml generation and annotation procedure was applied to the NCBI and 1000 Genomes GRCh38 references without modifying the scripts.
+
+The generated XML files were compared against the original Illumina GenomeSize.xml before and after annotation.
+
+| Metric | NCBI GRCh38 | 1000 Genomes GRCh38 |
+|---|---:|---:|
+| Generated contigs | 2580 | 3366 |
+| Missing contigs | 0 | 0 |
+| Additional contigs | 2385 | 3171 |
+| Sequence metadata differences | 0 | 0 |
+| Annotation differences before correction | 585 | 585 |
+| Annotation differences after correction | 170 | 170 |
+| Fully matching contigs after correction | 25 | 25 |
+
+The NCBI reference contains 2385 additional decoy contigs, while the 1000 Genomes reference contains 2385 decoy contigs, 261 alternative loci and 525 HLA sequences.
+
+For both references, the annotation procedure successfully restored the `build` and `species` attributes and the chromosome types of the 22 autosomes, two allosomes and mitochondrial chromosome.
+
+The remaining annotation differences are identical to those previously observed for the iGenomes reference: 169 contigs classified as `Contig` and one sequence (`chrEBV`) classified as `Other` in the Illumina XML remain classified as `Unknown`.
+
+These results demonstrate that the existing GenomeSize.xml generation and annotation procedure can accommodate GRCh38 reference distributions with substantially different contig compositions without requiring reference-specific modifications.
+
+The functional impact of non-primary contig classification remains to be assessed during Canvas execution.
+
 ## K-mer uniqueness mask generation
 
 `kmer.fa` file is a reference FASTA annotated with information about the uniqueness of 35-mers across the reference genome.
