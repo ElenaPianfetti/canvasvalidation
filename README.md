@@ -1193,6 +1193,112 @@ Together, the two controlled experiments demonstrate two distinct consequences o
 
 To regenerate the historical Illumina k-mer mask using a reduced dictionary capacity, the multipass bookkeeping must therefore be corrected while preserving the incorrect duplicate-handling behavior associated with integer overflow.
 
+
+#### Correction of multipass bookkeeping
+
+The controlled experiments demonstrated that integer overflow affects both duplicate k-mer annotation and the termination of multipass processing.
+
+To reproduce the historical Illumina k-mer mask, the termination problem must be resolved while preserving the incorrect duplicate annotation behavior.
+
+The [`patchBookkeeping.cs`](bin/patches/patchBookkeeping.cs) patch modifies only the end-of-pass bookkeeping:
+
+- Replaces the negative-position check with an explicit check for the duplicate sentinel (`-1`).
+- Recovers the unsigned genomic coordinate represented by the overflowed signed 32-bit integer.
+- Compensates for the artificial starting offset used in the synthetic experiments.
+- Uses a 64-bit integer for cumulative chromosome offsets during finalization.
+
+The `GenomePosition` field remains a signed 32-bit integer, and the duplicate-handling instructions remain unchanged.
+
+##### Compilation of the patching utility
+
+```bash
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/bin/patches:/patching" \
+    --entrypoint mcs \
+    canvas:1.11.0 \
+    -r:/usr/lib/mono/gac/Mono.Cecil/0.11.1.0__0738eb9f132ed756/Mono.Cecil.dll \
+    -out:/patching/patchBookkeeping.exe \
+    /patching/patchBookkeeping.cs
+```
+
+##### Application of the patch
+
+The bookkeeping patch was applied to the executable previously used to reproduce the multipass termination failure:
+
+```bash
+mkdir -p patches/Canvas-1.11/dict2_overflow_bookkeeping
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/bin/patches:/patching:ro" \
+    -v "$PWD/patches:/patches" \
+    --entrypoint mono \
+    canvas:1.11.0 \
+    /patching/patchBookkeeping.exe \
+    /patches/Canvas-1.11/dict2_overflow/FlagUniqueKmers.exe \
+    /patches/Canvas-1.11/dict2_overflow_bookkeeping/FlagUniqueKmers.exe \
+    2147483627
+```
+
+##### Validation of multipass termination
+
+The `MultipassOverflowTest` experiment was repeated using the bookkeeping-patched executable.
+
+```bash
+mkdir -p results/kmer_creation/1.11/MultipassOverflowTest/bookkeeping
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/patches/Canvas-1.11/dict2_overflow_bookkeeping/FlagUniqueKmers.exe:/opt/FlagUniqueKmers/FlagUniqueKmers.exe:ro" \
+    -v "$PWD/references/MultipassOverflowTest:/reference:ro" \
+    -v "$PWD/results/kmer_creation/1.11/MultipassOverflowTest/bookkeeping:/output" \
+    canvas:1.11.0 \
+    /reference/genome.fa \
+    /output/kmer.fa
+```
+
+Unlike the previous overflow experiment, the patched executable terminated successfully.
+
+Comparison against the control experiment identified no nucleotide or case differences.
+
+##### Validation of historical duplicate annotation
+
+To verify that the bookkeeping correction did not alter the historical duplicate-handling behavior, the same patch was applied to the executable used in the `TwoChromOverflowTest` experiment.
+
+```bash
+mkdir -p patches/Canvas-1.11/overflow_bookkeeping
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/bin/patches:/patching:ro" \
+    -v "$PWD/patches:/patches" \
+    --entrypoint mono \
+    canvas:1.11.0 \
+    /patching/patchBookkeeping.exe \
+    /patches/Canvas-1.11/overflow_test/FlagUniqueKmers.exe \
+    /patches/Canvas-1.11/overflow_bookkeeping/FlagUniqueKmers.exe \
+    2147483627
+```
+
+The two-chromosome reference was processed again using the resulting executable.
+
+| Reference | Comparison | Nucleotide differences | Case differences |
+|---|---|---:|---:|
+| MultipassOverflowTest | Control vs. bookkeeping | 0 | 0 |
+| TwoChromOverflowTest | Overflow vs. bookkeeping | 0 | 0 |
+| TwoChromOverflowTest | Control vs. bookkeeping | 0 | 1 |
+
+The single difference against the two-chromosome control remained at `chrA:41`, where the first occurrence of the duplicated 35-mer was incorrectly annotated as unique.
+
+##### Discussion
+
+The controlled experiments demonstrate that the bookkeeping correction resolves the multipass termination problem while preserving the historical integer overflow behavior responsible for incorrect duplicate annotation.
+
+The patched executable can therefore be used to investigate whether the historical Illumina GRCh38 k-mer mask can be reproduced using a reduced dictionary capacity.
+
+For full-genome processing, the artificial genomic position offset must be set to zero.
+
 ## References
 
 - [Illumina Canvas — GitHub repository](https://github.com/Illumina/canvas)
