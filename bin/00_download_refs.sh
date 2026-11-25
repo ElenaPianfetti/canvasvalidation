@@ -9,7 +9,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Reference directory (optionally specified by the user)
 REF_DIR="${1:-${ROOT_DIR}/references}"
 
-mkdir -p "${REF_DIR}"/{illumina_GRCh38,igenomes_hg38,1000genomes_GRCh38,ncbi_GRCh38}
+mkdir -p "${REF_DIR}"/{igenomes_hg38,1000genomes_GRCh38,ncbi_GRCh38}
 
 # Check dependencies
 for cmd in aws wget gzip; do
@@ -19,13 +19,19 @@ for cmd in aws wget gzip; do
     fi
 done
 
-# Illumina Canvas GRCh38
-echo "Downloading Illumina Canvas reference files..."
+# Illumina Canvas references
+ILLUMINA_BASE_URL="s3://canvas-cnv-public"
 
-aws s3 sync \
-    s3://canvas-cnv-public/GRCh38/ \
-    "${REF_DIR}/illumina_GRCh38/" \
-    --no-sign-request
+for BUILD in GRCh38 GRCh37 hg19; do
+    echo "Downloading Illumina Canvas ${BUILD}..."
+
+    mkdir -p "${REF_DIR}/illumina_${BUILD}"
+
+    aws s3 sync \
+        "${ILLUMINA_BASE_URL}/${BUILD}/" \
+        "${REF_DIR}/illumina_${BUILD}/" \
+        --no-sign-request
+done
 
 # iGenomes UCSC hg38
 echo "Downloading iGenomes UCSC hg38..."
@@ -76,8 +82,8 @@ echo "Reference directory: ${REF_DIR}"
 
 
 echo "Downloading GRC reference for centromeres and heterochromatin regions"
-mkdir -p references/GRC_GRCh38
+mkdir -p "${REF_DIR}/GRC_GRCh38"
 
 wget \
     https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/human/data/38/Modeled_regions_for_GRCh38.tsv \
-    -O references/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv
+    -O "${REF_DIR}/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv"
