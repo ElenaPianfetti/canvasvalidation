@@ -5,3 +5,10 @@ references/
 results/genome_size/*/CreateGenomeSizeFileLogs
 results/kmer_creation/**/kmer.fa
 results/kmer_creation/**/kmer.fa.fai
+
+# Only keep FlagUniqueKmers on the releases
+# Ignore downloaded Canvas releases except FlagUniqueKmers binaries
+/releases/**/*
+!/releases/**/
+!/releases/**/FlagUniqueKmers.exe
+!/releases/**/FlagUniqueKmers.dll
