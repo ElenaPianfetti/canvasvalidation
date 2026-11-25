@@ -1,0 +1,16 @@
+Comparing 2 contigs
+
+PASS: chrA matches
+
+PASS: chrB matches
+
+============================================================
+FINAL SUMMARY
+============================================================
+Contigs compared:                               2
+Matching contigs:                               2
+Contigs with differences:                       0
+Total nucleotide differences:                   0
+Total downloaded unique, generated non-unique:  0
+Total downloaded non-unique, generated unique:  0
+Total case differences:                         0
