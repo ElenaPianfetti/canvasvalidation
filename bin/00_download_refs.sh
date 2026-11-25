@@ -9,7 +9,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Reference directory (optionally specified by the user)
 REF_DIR="${1:-${ROOT_DIR}/references}"
 
-mkdir -p "${REF_DIR}"/{igenomes_hg38,1000genomes_GRCh38,ncbi_GRCh38}
+mkdir -p "${REF_DIR}"/{1000genomes_GRCh38,ncbi_GRCh38}
 
 # Check dependencies
 for cmd in aws wget gzip; do
@@ -33,18 +33,25 @@ for BUILD in GRCh38 GRCh37 hg19; do
         --no-sign-request
 done
 
-# iGenomes UCSC hg38
-echo "Downloading iGenomes UCSC hg38..."
+# iGenomes UCSC references
+IGENOMES_BASE_URL="s3://ngi-igenomes/igenomes/Homo_sapiens/UCSC"
 
-if [[ ! -s "${REF_DIR}/igenomes_hg38/genome.fa" ]]; then
-    aws s3 cp \
-        s3://ngi-igenomes/igenomes/Homo_sapiens/UCSC/hg38/Sequence/BWAIndex/genome.fa \
-        "${REF_DIR}/igenomes_hg38/genome.fa.part" \
-        --no-sign-request
+for BUILD in hg38 hg19; do
+    echo "Downloading iGenomes UCSC ${BUILD}..."
 
-    mv "${REF_DIR}/igenomes_hg38/genome.fa.part" \
-       "${REF_DIR}/igenomes_hg38/genome.fa"
-fi
+    OUTDIR="${REF_DIR}/igenomes_${BUILD}"
+    mkdir -p "${OUTDIR}"
+
+    if [[ ! -s "${OUTDIR}/genome.fa" ]]; then
+        aws s3 cp \
+            "${IGENOMES_BASE_URL}/${BUILD}/Sequence/BWAIndex/genome.fa" \
+            "${OUTDIR}/genome.fa.part" \
+            --no-sign-request
+
+        mv "${OUTDIR}/genome.fa.part" \
+           "${OUTDIR}/genome.fa"
+    fi
+done
 
 # 1000 Genomes GRCh38 full analysis set plus decoy and HLA
 echo "Downloading 1000 Genomes GRCh38..."
