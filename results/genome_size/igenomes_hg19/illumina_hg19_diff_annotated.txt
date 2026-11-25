@@ -1,0 +1,22 @@
+Chromosome name normalization enabled
+Reference XML: references/illumina_hg19/WholeGenomeFasta/GenomeSize.xml
+Generated XML: results/genome_size/igenomes_hg19/GenomeSize_annotated.xml
+
+=== SUMMARY ===
+Reference contigs:      25
+Generated contigs:      25
+Matching contigs:       24
+Missing contigs:        0
+Extra contigs:          0
+Sequence differences:   2
+Annotation differences: 0
+
+=== SEQUENCE METADATA DIFFERENCES (2) ===
+Contig  Attribute   Reference                         Generated                       
+Y       knownBases  22984529                          25653566                        
+Y       md5         1fa3474750af0948bdf97d5a0ee52e51  1e86411d73e6f00a10590f976be01623
+
+=== ANNOTATION DIFFERENCES (0) ===
+None
+
+RESULT: DIFFERENT

@@ -1,0 +1,20 @@
+Chromosome name normalization enabled
+Reference XML: references/illumina_GRCh37/WholeGenomeFasta/GenomeSize.xml
+Generated XML: results/genome_size/illumina_GRCh37/GenomeSize_annotated.xml
+
+=== SUMMARY ===
+Reference contigs:      25
+Generated contigs:      25
+Matching contigs:       25
+Missing contigs:        0
+Extra contigs:          0
+Sequence differences:   0
+Annotation differences: 0
+
+=== SEQUENCE METADATA DIFFERENCES (0) ===
+None
+
+=== ANNOTATION DIFFERENCES (0) ===
+None
+
+RESULT: MATCH AFTER NAME NORMALIZATION
