@@ -915,6 +915,41 @@ IL_000c:  stsfld int32 FlagUniqueKmers.KmerChecker::MaxDictEntries
 
 The dictionary capacity can therefore be adjusted according to the memory available on the execution system, while retaining the historical integer overflow behavior required for this investigation.
 
+#### Attempt to regenerate the full GRCh38 k-mer mask
+
+Following the adjustment of the maximum dictionary capacity, an attempt was made to regenerate the full GRCh38 k-mer mask using Canvas 1.11.
+
+The algorithm eventually became trapped in an infinite loop, repeatedly performing additional passes without completing the uniqueness annotation.
+
+This behavior was observed when processing chromosome 13, where the cumulative genomic position exceeds the maximum value of a signed 32-bit integer. This observation further supported the integer overflow hypothesis and suggested that the overflow might also interfere with the termination of the multipass algorithm.
+
+Investigating this behavior directly on the full human reference was computationally expensive.
+
+To isolate the effects of integer overflow, two small synthetic references were generated and an additional patching utility was developed to initialize the genomic position counter close to `Int32.MaxValue`.
+
+#### Generation of synthetic test references
+
+To isolate the effects of integer overflow, two deterministic synthetic references were generated using a fixed random seed.
+
+| Reference | Generator | Purpose |
+|---|---|---|
+| `TwoChromOverflowTest` | [`multichromref.py`](bin/test_references/multichromref.py) | Investigation of duplicate k-mer handling after integer overflow |
+| `MultipassOverflowTest` | [`multipasstest.py`](bin/test_references/multipasstest.py) | Investigation of multipass processing after integer overflow |
+
+The references can be generated using:
+
+```bash
+python3 bin/test_references/multichromref.py
+python3 bin/test_references/multipasstest.py
+```
+
+Both references contain 40 initial `N` bases, allowing the genomic position counter to overflow before encountering the first valid 35-mer when initialized sufficiently close to the signed 32-bit integer limit.
+
+The first reference consists of two chromosomes containing three valid 35-mers each, with one 35-mer shared between the two chromosomes.
+
+The second reference consists of a single chromosome containing four distinct valid 35-mers. By reducing the dictionary capacity below four entries, the algorithm can be forced to perform multiple processing passes on a very small reference.
+
+
 ## References
 
 - [Illumina Canvas — GitHub repository](https://github.com/Illumina/canvas)
