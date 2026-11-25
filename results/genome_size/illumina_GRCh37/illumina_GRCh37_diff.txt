@@ -1,0 +1,44 @@
+Reference XML: references/illumina_GRCh37/WholeGenomeFasta/GenomeSize.xml
+Generated XML: results/genome_size/illumina_GRCh37/GenomeSize.xml
+
+=== SUMMARY ===
+Reference contigs:      25
+Generated contigs:      25
+Matching contigs:       0
+Missing contigs:        0
+Extra contigs:          0
+Sequence differences:   0
+Annotation differences: 25
+
+=== SEQUENCE METADATA DIFFERENCES (0) ===
+None
+
+=== ANNOTATION DIFFERENCES (25) ===
+Contig  Attribute  Reference     Generated
+1       type       Autosome      Unknown  
+10      type       Autosome      Unknown  
+11      type       Autosome      Unknown  
+12      type       Autosome      Unknown  
+13      type       Autosome      Unknown  
+14      type       Autosome      Unknown  
+15      type       Autosome      Unknown  
+16      type       Autosome      Unknown  
+17      type       Autosome      Unknown  
+18      type       Autosome      Unknown  
+19      type       Autosome      Unknown  
+2       type       Autosome      Unknown  
+20      type       Autosome      Unknown  
+21      type       Autosome      Unknown  
+22      type       Autosome      Unknown  
+3       type       Autosome      Unknown  
+4       type       Autosome      Unknown  
+5       type       Autosome      Unknown  
+6       type       Autosome      Unknown  
+7       type       Autosome      Unknown  
+8       type       Autosome      Unknown  
+9       type       Autosome      Unknown  
+MT      type       Mitochondria  Unknown  
+X       type       Allosome      Unknown  
+Y       type       Allosome      Unknown  
+
+RESULT: DIFFERENT

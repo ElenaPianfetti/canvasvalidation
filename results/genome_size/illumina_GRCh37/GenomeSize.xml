@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sequenceSizes genomeName="Homo sapiens (NCBI GRCh37)">
+	<chromosome fileName="genome.fa" contigName="1" totalBases="249250621" isCircular="false" md5="1b22b98cdeb4a9304cb5d48026a85128" ploidy="2" knownBases="225280621" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="2" totalBases="243199373" isCircular="false" md5="a0d9851da00400dec1098a9255ac712e" ploidy="2" knownBases="238204518" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="3" totalBases="198022430" isCircular="false" md5="641e4338fa8d52a5b781bd2a2c08d3c3" ploidy="2" knownBases="194797135" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="4" totalBases="191154276" isCircular="false" md5="23dccd106897542ad87d2765d28a19a1" ploidy="2" knownBases="187661676" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="5" totalBases="180915260" isCircular="false" md5="0740173db9ffd264d728f32784845cd7" ploidy="2" knownBases="177695260" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="6" totalBases="171115067" isCircular="false" md5="1d3a93a248d92a729ee764823acbbc6b" ploidy="2" knownBases="167395066" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="7" totalBases="159138663" isCircular="false" md5="618366e953d6aaad97dbe4777c29375e" ploidy="2" knownBases="155353663" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="8" totalBases="146364022" isCircular="false" md5="96f514a9929e410c6651697bded59aec" ploidy="2" knownBases="142888922" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="9" totalBases="141213431" isCircular="false" md5="3e273117f15e0a400f01055d9f393768" ploidy="2" knownBases="120143431" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="10" totalBases="135534747" isCircular="false" md5="988c28e000e84c26d552359af1ea2e1d" ploidy="2" knownBases="131314738" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="11" totalBases="135006516" isCircular="false" md5="98c59049a2df285c76ffb1c6db8f8b96" ploidy="2" knownBases="131129516" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="12" totalBases="133851895" isCircular="false" md5="51851ac0e1a115847ad36449b0015864" ploidy="2" knownBases="130481393" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="13" totalBases="115169878" isCircular="false" md5="283f8d7892baa81b510a015719ca7b0b" ploidy="2" knownBases="95589878" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="14" totalBases="107349540" isCircular="false" md5="98f3cae32b2a2e9524bc19813927542e" ploidy="2" knownBases="88289540" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="15" totalBases="102531392" isCircular="false" md5="e5645a794a8238215b2cd77acb95a078" ploidy="2" knownBases="81694766" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="16" totalBases="90354753" isCircular="false" md5="fc9b1a7b42b97a864f56b348b06095e6" ploidy="2" knownBases="78884753" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="17" totalBases="81195210" isCircular="false" md5="351f64d4f4f9ddd45b35336ad97aa6de" ploidy="2" knownBases="77795210" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="18" totalBases="78077248" isCircular="false" md5="b15d4b2d29dde9d3e4f93d1d0f2cbc9c" ploidy="2" knownBases="74657229" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="19" totalBases="59128983" isCircular="false" md5="1aacd71f30db8e561810913e0b72636d" ploidy="2" knownBases="55808983" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="20" totalBases="63025520" isCircular="false" md5="0dec9660ec1efaaf33281c0d5ea2560f" ploidy="2" knownBases="59505520" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="21" totalBases="48129895" isCircular="false" md5="2979a6085bfe28e3ad6f552f361ed74d" ploidy="2" knownBases="35106642" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="22" totalBases="51304566" isCircular="false" md5="a718acaa6135fdca8357d5bfe94211dd" ploidy="2" knownBases="34894545" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="X" totalBases="155270560" isCircular="false" md5="7e0e2e580297b7764e31dbc80c2540dd" ploidy="2" knownBases="151100560" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="Y" totalBases="59373566" isCircular="false" md5="1fa3474750af0948bdf97d5a0ee52e51" ploidy="2" knownBases="22984529" type="Unknown" />
+	<chromosome fileName="genome.fa" contigName="MT" totalBases="16569" isCircular="false" md5="c68f52674c9fb33aef52dcf399755519" ploidy="2" knownBases="16568" type="Unknown" />
+</sequenceSizes>
