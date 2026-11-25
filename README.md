@@ -177,6 +177,57 @@ The iGenomes reference has the same contig names, lengths and order as the Illum
 MATCH: Contig names, lengths and order
 ```
 
+#### Shared-contig sequence comparison
+
+The initial reference comparison required identical contig names, lengths and order before performing sequence-level comparisons. Consequently, references containing additional contigs were classified as structurally different without investigating the sequences of their shared contigs.
+
+To address this limitation, `01_check.sh` was extended with a `shared` test.
+
+This test:
+
+- Identifies contigs present in both references.
+- Reports contigs exclusive to either reference.
+- Identifies shared contigs with different sequence lengths.
+- Compares shared contigs of identical length using MD5 checksums after uppercase and IUPAC-to-N normalization.
+
+Unlike the strict reference comparison, the presence of additional or missing contigs does not cause the shared-contig test to fail.
+
+The comparison was performed for the NCBI and 1000 Genomes GRCh38 references:
+
+```bash
+bash bin/01_check.sh ncbi_GRCh38 shared
+bash bin/01_check.sh 1000genomes_GRCh38 shared
+```
+
+**Results**
+
+| Metric | NCBI GRCh38 | 1000 Genomes GRCh38 |
+|---|---:|---:|
+| Shared contigs | 195 | 195 |
+| Matching normalized sequences | 195 | 195 |
+| Illumina-only contigs | 0 | 0 |
+| Reference-only contigs | 2385 | 3171 |
+| Contigs with different lengths | 0 | 0 |
+| Contigs with different normalized sequences | 0 | 0 |
+
+Both references contain all 195 contigs present in the Illumina GRCh38 reference, with identical lengths and identical sequences after normalization.
+
+The differences in contig composition are therefore attributable to additional sequences rather than missing or modified normalized Illumina contigs.
+
+**Implications for Canvas input generation**
+
+These results establish normalized sequence equivalence across the shared contigs, but do not establish equivalence of the complete references.
+
+In particular, additional contigs may introduce further occurrences of otherwise unique 35-mers, potentially modifying the k-mer uniqueness annotation even within shared contigs.
+
+Consequently:
+
+- `GenomeSize.xml` should be regenerated to reflect the complete contig composition.
+- `kmer.fa` should be regenerated using the complete reference sequence.
+- `filter13.bed` and the reference ploidy VCFs can be reused because the relevant chromosome names, lengths and genomic coordinates are unchanged.
+
+This distinction is particularly relevant when generating Canvas inputs for samples aligned to GRCh38 reference distributions containing additional decoy or alternative sequences.
+
 #### Sequence comparison: iGenomes
 
 Despite the identical contig structure, the per-contig sequence MD5 checksums of the iGenomes and Illumina references do not match.
