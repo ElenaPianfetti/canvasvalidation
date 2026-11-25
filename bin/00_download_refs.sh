@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 set -euo pipefail
@@ -94,3 +93,23 @@ mkdir -p "${REF_DIR}/GRC_GRCh38"
 wget \
     https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/human/data/38/Modeled_regions_for_GRCh38.tsv \
     -O "${REF_DIR}/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv"
+
+
+# UCSC hg19 assembly gaps, including centromeres
+echo "Downloading UCSC hg19 assembly gap annotations..."
+
+mkdir -p "${REF_DIR}/UCSC_hg19"
+
+if [[ ! -s "${REF_DIR}/UCSC_hg19/gap.txt" ]]; then
+    wget -c \
+        https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/gap.txt.gz \
+        -O "${REF_DIR}/UCSC_hg19/gap.txt.gz"
+
+    gzip -dc "${REF_DIR}/UCSC_hg19/gap.txt.gz" \
+        > "${REF_DIR}/UCSC_hg19/gap.txt.part"
+
+    mv "${REF_DIR}/UCSC_hg19/gap.txt.part" \
+       "${REF_DIR}/UCSC_hg19/gap.txt"
+
+    rm "${REF_DIR}/UCSC_hg19/gap.txt.gz"
+fi
