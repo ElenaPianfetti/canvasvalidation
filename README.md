@@ -949,6 +949,143 @@ The first reference consists of two chromosomes containing three valid 35-mers e
 
 The second reference consists of a single chromosome containing four distinct valid 35-mers. By reducing the dictionary capacity below four entries, the algorithm can be forced to perform multiple processing passes on a very small reference.
 
+#### Controlled reproduction of integer overflow
+
+To reproduce the integer overflow [`patchGenomePosition.cs`](bin/patches/patchGenomePosition.cs).
+
+The utility locates the initialization of `GenomePosition` within `KmerChecker.Main` and replaces its initial value of zero with a user-specified integer. It verifies that the field is a signed 32-bit integer and that exactly one initialization instruction is modified, leaving subsequent counter increments unchanged.
+
+##### Compilation of the patching utility
+
+```bash
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/bin/patches:/patching" \
+    --entrypoint mcs \
+    canvas:1.11.0 \
+    -r:/usr/lib/mono/gac/Mono.Cecil/0.11.1.0__0738eb9f132ed756/Mono.Cecil.dll \
+    -out:/patching/patchGenomePosition.exe \
+    /patching/patchGenomePosition.cs
+```
+
+##### Application of the patch
+
+The genomic position counter was initialized to `2147483627` (`Int32.MaxValue - 20`), causing integer overflow after 21 increments.
+
+```bash
+mkdir -p patches/Canvas-1.11/overflow_test
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/bin/patches:/patching:ro" \
+    -v "$PWD/patches:/patches" \
+    --entrypoint mono \
+    canvas:1.11.0 \
+    /patching/patchGenomePosition.exe \
+    /opt/FlagUniqueKmers/FlagUniqueKmers.exe \
+    /patches/Canvas-1.11/overflow_test/FlagUniqueKmers.exe \
+    2147483627
+```
+
+The modification can be verified using:
+
+```bash
+monodis patches/Canvas-1.11/overflow_test/FlagUniqueKmers.exe \
+    | grep -B 3 'stfld.*GenomePosition'
+```
+
+Since the synthetic references contain 40 initial `N` bases, the genomic position counter overflows before encountering the first valid 35-mer.
+
+##### Investigation of duplicate k-mer handling
+
+The `TwoChromOverflowTest` reference was processed using both the original and the patched Canvas 1.11 executables.
+
+The original executable was used as a control:
+
+```bash
+mkdir -p results/kmer_creation/1.11/TwoChromOverflowTest/control
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/references/TwoChromOverflowTest:/reference:ro" \
+    -v "$PWD/results/kmer_creation/1.11/TwoChromOverflowTest/control:/output" \
+    canvas:1.11.0 \
+    /reference/genome.fa \
+    /output/kmer.fa
+```
+
+The experiment was repeated using the executable with the modified genomic position initialization:
+
+```bash
+mkdir -p results/kmer_creation/1.11/TwoChromOverflowTest/overflow
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/patches/Canvas-1.11/overflow_test/FlagUniqueKmers.exe:/opt/FlagUniqueKmers/FlagUniqueKmers.exe:ro" \
+    -v "$PWD/references/TwoChromOverflowTest:/reference:ro" \
+    -v "$PWD/results/kmer_creation/1.11/TwoChromOverflowTest/overflow:/output" \
+    canvas:1.11.0 \
+    /reference/genome.fa \
+    /output/kmer.fa
+```
+
+The resulting k-mer masks were compared using:
+
+```bash
+python3 -u bin/03b_comparekmer.py \
+    results/kmer_creation/1.11/TwoChromOverflowTest/control/kmer.fa \
+    results/kmer_creation/1.11/TwoChromOverflowTest/overflow/kmer.fa \
+    --all-contigs
+```
+
+##### Results
+
+The comparison identified a single difference in the uniqueness annotation at position `chrA:41`.
+
+| Metric | Result |
+|---|---:|
+| Contigs compared | 2 |
+| Matching contigs | 1 |
+| Contigs with differences | 1 |
+| Nucleotide differences | 0 |
+| Control unique, overflow non-unique | 0 |
+| Control non-unique, overflow unique | 1 |
+| Total case differences | 1 |
+
+The annotations of the two occurrences of the shared 35-mer were:
+
+| Position | Control | Overflow |
+|---|---|---|
+| `chrA:41` | `a` (non-unique) | `A` (unique) |
+| `chrB:41` | Non-unique | Non-unique |
+
+##### Discussion
+
+In the control experiment, both occurrences of the duplicated 35-mer were correctly annotated as non-unique.
+
+In the overflow experiment, the first occurrence was incorrectly annotated as unique, while the second occurrence remained correctly annotated as non-unique.
+
+This behavior is consistent with the historical duplicate-handling implementation:
+
+```csharp
+long oldPos = Kmers[key];
+
+if (oldPos >= 0)
+{
+    // Mark the previous occurrence as non-unique.
+}
+```
+
+Following integer overflow, the genomic position of the first occurrence becomes negative before being stored in the dictionary. When the duplicated k-mer is subsequently encountered, the condition `oldPos >= 0` is not satisfied, preventing the first occurrence from being marked as non-unique.
+
+The current occurrence, however, is still correctly marked as non-unique.
+
+This experimentally reproduces the asymmetric annotation previously observed for the duplicated 35-mer at `chr13:70441854` and `chrX:34774759` in the Illumina GRCh38 k-mer mask.
+
+The experiment therefore confirms that the signed 32-bit integer overflow can produce the observed incorrect uniqueness annotations.
+
+However, it does not yet explain the failure of the algorithm to terminate during full-genome processing. This behavior is investigated separately using the `MultipassOverflowTest` reference.
+
 
 ## References
 
