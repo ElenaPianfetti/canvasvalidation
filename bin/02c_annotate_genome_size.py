@@ -6,7 +6,17 @@ import xml.etree.ElementTree as ET
 parser = argparse.ArgumentParser(description="Annotate Canvas GenomeSize.xml")
 parser.add_argument("--input", help="Path to original GenomeSize.xml", required=True)
 parser.add_argument("--output", help="Path to annotated XML", required=True)
-parser.add_argument("--build", choices=["GRCh37", "GRCh38"], required=True)
+parser.add_argument("--build", choices=["GRCh37", "GRCh38"])
+parser.add_argument("--no-build", action="store_true", help="Do not add the build attribute")
+parser.add_argument("--no-species", action="store_true", help="Do not add the species attribute")
+
+args = parser.parse_args()
+
+if not args.no_build and args.build is None:
+    parser.error("--build is required unless --no-build is specified")
+
+if args.no_build and args.build is not None:
+    parser.error("--build and --no-build are mutually exclusive")
 args = parser.parse_args()
 
 if os.path.realpath(args.input) == os.path.realpath(args.output):
@@ -38,8 +48,11 @@ for chromosome in root.iter("chromosome"):
     else:
         chrom_type = "Unknown"
 
-    chromosome.set("build", args.build)
-    chromosome.set("species", SPECIES)
+    if not args.no_build:
+        chromosome.set("build", args.build)
+
+    if not args.no_species:
+        chromosome.set("species", SPECIES)
     chromosome.set("type", chrom_type)
 
     counts[chrom_type] = counts.get(chrom_type, 0) + 1
