@@ -1,0 +1,14 @@
+Comparing 1 contigs
+
+PASS: chrTest matches
+
+============================================================
+FINAL SUMMARY
+============================================================
+Contigs compared:                               1
+Matching contigs:                               1
+Contigs with differences:                       0
+Total nucleotide differences:                   0
+Total downloaded unique, generated non-unique:  0
+Total downloaded non-unique, generated unique:  0
+Total case differences:                         0
