@@ -78,6 +78,14 @@ Four GRCh38 reference genomes are considered in this investigation.
 
 The Illumina reference is used as the baseline for comparison and validation.
 
+Three GRCh37 reference genomes are considered.
+
+| Directory | Source | Reference genome |
+|---|---|---|
+| `illumina_GRCh37` | Illumina Canvas | GRCh37 |
+| `illumina_hg19` | Illumina Canvas | hg19 |
+| `igenomes_hg19` | AWS iGenomes | UCSC hg19 |
+
 ### Download
 
 Requirements:
@@ -104,6 +112,7 @@ All reference FASTAs are stored as `genome.fa`, without modifying their sequence
 
 - [Illumina Canvas public reference files](https://canvas-cnv-public.s3.amazonaws.com/)
 - [AWS iGenomes — UCSC hg38](https://ngi-igenomes.s3.amazonaws.com/igenomes/Homo_sapiens/UCSC/hg38/Sequence/BWAIndex/genome.fa)
+- [AWS iGenomes — UCSC hg19](https://ngi-igenomes.s3.amazonaws.com/igenomes/Homo_sapiens/UCSC/hg19/Sequence/BWAIndex/genome.fa)
 - [1000 Genomes Project — GRCh38 full analysis set plus decoy and HLA](https://42basepairs.com/download/s3/1000genomes/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa)
 - [NCBI — GRCh38 no ALT plus hs38d1 analysis set](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_plus_hs38d1_analysis_set.fna.gz)
 
