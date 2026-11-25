@@ -1299,6 +1299,63 @@ The patched executable can therefore be used to investigate whether the historic
 
 For full-genome processing, the artificial genomic position offset must be set to zero.
 
+#### Reproduction of the historical Illumina GRCh38 k-mer mask
+
+Following the identification of the integer overflow bug and the correction of the multipass bookkeeping, the full Illumina GRCh38 reference was processed using the historical Canvas 1.11 implementation.
+
+The following configuration was used for the initial successful reproduction:
+
+| Parameter | Value |
+|---|---|
+| Canvas version | 1.11.0 |
+| K-mer length | 35 |
+| Maximum dictionary capacity | 60,000,000 |
+| GenomePosition type | Int32 |
+| Initial GenomePosition | 0 |
+| Multipass bookkeeping | Corrected |
+| Historical duplicate-handling behavior | Preserved |
+
+The initial successful reproduction was performed using a source-level bookkeeping patch followed by recompilation of the historical implementation.
+
+The generated k-mer mask was compared against the original Illumina mask using `03b_compare_kmer.py`, including all reference contigs.
+
+##### Results
+
+```text
+============================================================
+FINAL SUMMARY
+============================================================
+Contigs compared:                               195
+Matching contigs:                               195
+Contigs with differences:                         0
+Total nucleotide differences:                     0
+Total downloaded unique, generated non-unique:    0
+Total downloaded non-unique, generated unique:    0
+Total case differences:                           0
+```
+
+Comparison with the initial regeneration attempt using Canvas 1.40:
+
+| Metric | Canvas 1.40 | Patched Canvas 1.11 |
+|---|---:|---:|
+| Contigs compared | 195 | 195 |
+| Matching contigs | 81 | 195 |
+| Contigs with differences | 114 | 0 |
+| Nucleotide differences | 0 | 0 |
+| Case differences | 19,043,054 | 0 |
+
+##### Discussion
+
+The reconstructed k-mer mask exhibits complete nucleotide and case agreement with the original Illumina GRCh38 k-mer mask across all 195 contigs.
+
+These results strongly support the hypothesis that the discrepancies observed when regenerating the mask using Canvas 1.40 originate from the historical signed 32-bit integer overflow in `FlagUniqueKmers`.
+
+By preserving the historical duplicate-handling behavior while correcting the multipass bookkeeping, it was possible to reproduce the original uniqueness annotations using a reduced dictionary capacity.
+
+To eliminate potential discrepancies between the publicly available source code and the distributed Canvas executables, an equivalent bookkeeping patch was subsequently implemented directly at the assembly level using `Mono.Cecil`.
+
+The assembly-level implementation was successfully validated using both synthetic overflow references. Independent full-genome validation of this implementation remains in progress.
+
 ## References
 
 - [Illumina Canvas — GitHub repository](https://github.com/Illumina/canvas)
