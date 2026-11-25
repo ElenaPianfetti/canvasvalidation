@@ -445,6 +445,60 @@ These results demonstrate that the existing GenomeSize.xml generation and annota
 
 The functional impact of non-primary contig classification remains to be assessed during Canvas execution.
 
+#### GenomeSize.xml generation for hg19 and GRCh37 references
+
+The investigation was extended to three additional reference distributions:
+
+- Illumina hg19
+- Illumina GRCh37
+- iGenomes UCSC hg19
+
+GenomeSize.xml files were generated using the existing generation procedure.
+
+##### Chromosome name normalization
+
+The initial comparison between the Illumina GRCh37 and iGenomes hg19 references reported all 25 chromosomes as missing and extra due to different chromosome naming conventions.
+
+The `02b_comparegenomesize.py` script was therefore extended with an optional `--normalize-contig-names` argument, allowing equivalent canonical chromosome names to be compared across reference distributions.
+
+The normalization handles the following naming conventions:
+
+- `chr1`–`chr22` and `1`–`22`
+- `chrX` and `X`
+- `chrY` and `Y`
+- `chrM`, `M`, `chrMT` and `MT`
+
+Strict chromosome name comparison remains the default behaviour. Normalization is performed only during comparison and does not modify the input XML files or reference sequences.
+
+##### Comparison results before annotation
+
+| Original reference | Generated reference | Missing contigs | Extra contigs | Sequence metadata differences | Annotation differences |
+|---|---|---:|---:|---:|---:|
+| Illumina hg19 | Illumina hg19 | 0 | 0 | 0 | 25 |
+| Illumina GRCh37 | Illumina GRCh37 | 0 | 0 | 0 | 25 |
+| Illumina hg19 | iGenomes hg19 | 0 | 0 | 2 | 25 |
+| Illumina GRCh37 | iGenomes hg19 | 0 | 0 | 5 | 25 |
+
+For both Illumina references, the generated GenomeSize.xml files reproduce the original sequence metadata without differences. Unlike the GRCh38 results, the only annotation differences concern the chromosome `type` attribute.
+
+##### Reference-specific sequence differences
+
+After chromosome name normalization, the comparison between the iGenomes and Illumina references identified sequence metadata differences restricted to chromosome Y and the mitochondrial chromosome.
+
+| Chromosome | Attribute | Illumina hg19 | Illumina GRCh37 | iGenomes hg19 |
+|---|---|---:|---:|---:|
+| Y | knownBases | 22984529 | 22984529 | 25653566 |
+| MT | totalBases | 16571 | 16569 | 16571 |
+| MT | knownBases | 16571 | 16568 | 16571 |
+
+Both Illumina references have the same chromosome Y MD5 checksum, which differs from that of the iGenomes reference. The iGenomes reference contains 2669037 additional known bases on chromosome Y.
+
+The mitochondrial sequence metadata match between Illumina hg19 and iGenomes hg19 but differ from Illumina GRCh37, including chromosome length and MD5 checksum.
+
+These results demonstrate that chromosome name normalization enables meaningful comparisons across reference naming conventions without concealing underlying sequence metadata differences.
+
+The origin of the chromosome Y discrepancy and its implications for Canvas reference compatibility require further investigation.
+
 ## K-mer uniqueness mask generation
 
 `kmer.fa` file is a reference FASTA annotated with information about the uniqueness of 35-mers across the reference genome.
