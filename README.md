@@ -497,7 +497,60 @@ The mitochondrial sequence metadata match between Illumina hg19 and iGenomes hg1
 
 These results demonstrate that chromosome name normalization enables meaningful comparisons across reference naming conventions without concealing underlying sequence metadata differences.
 
-The origin of the chromosome Y discrepancy and its implications for Canvas reference compatibility require further investigation.
+##### Build and species annotations
+
+Unlike the Illumina GRCh38 GenomeSize.xml, the original Illumina hg19 and GRCh37 XML files do not contain `build` and `species` attributes. Their absence in the generated XML files therefore does not represent an annotation discrepancy.
+
+Only the chromosome `type` attribute requires correction to reproduce the original annotations.
+
+##### Mitochondrial reference differences
+
+The mitochondrial sequence discrepancy between hg19 and GRCh37 reflects the use of different mitochondrial reference sequences.
+
+The UCSC hg19 reference retains a mitochondrial sequence of 16571 bases, while GRCh37 uses the revised Cambridge Reference Sequence (rCRS), containing 16569 bases.
+
+The generated sequence metadata correctly describe the respective input FASTA files. No correction is therefore required.
+
+##### Investigation of chromosome Y sequence differences
+
+Both Illumina hg19 and GRCh37 contain 2669037 fewer known bases on chromosome Y than the iGenomes hg19 reference.
+
+Illumina documents the use of reference genomes in which the pseudoautosomal regions (PARs) of chromosome Y are hard-masked to reduce ambiguous read mapping between chromosomes X and Y.
+
+The two PAR intervals were extracted from the Illumina and iGenomes hg19 reference FASTAs and their known and unknown bases were counted.
+
+Coordinates are expressed as 1-based inclusive intervals.
+
+| Region | Coordinates | Total bases | Illumina known bases | iGenomes known bases |
+|---|---|---:|---:|---:|
+| PAR1 | chrY:10001-2649520 | 2639520 | 0 | 2339520 |
+| PAR2 | chrY:59034050-59363566 | 329517 | 0 | 329517 |
+| Total | | 2969037 | 0 | 2669037 |
+
+The iGenomes PAR1 interval already contains 300000 unknown bases, explaining why the difference in known-base counts is smaller than the combined length of the two PAR intervals.
+
+To verify whether PAR masking entirely explains the chromosome Y sequence discrepancy, both chromosome sequences were converted to uppercase and the two PAR intervals of the iGenomes sequence were hard-masked in memory. The original reference FASTA was not modified.
+
+The resulting MD5 checksums were:
+
+```text
+Illumina MD5:  1fa3474750af0948bdf97d5a0ee52e51
+iGenomes MD5:  1e86411d73e6f00a10590f976be01623
+Masked MD5:    1fa3474750af0948bdf97d5a0ee52e51
+Exact match after PAR masking: True
+```
+
+The exact sequence match demonstrates that PAR masking fully accounts for the observed chromosome Y discrepancy between the Illumina and iGenomes hg19 references.
+
+##### Implications for GenomeSize.xml generation
+
+The mitochondrial and chromosome Y discrepancies reflect genuine differences between reference distributions rather than errors in GenomeSize.xml generation.
+
+The generated sequence metadata should therefore be retained, ensuring that GenomeSize.xml describes the actual reference FASTA used for alignment.
+
+Reference-specific k-mer masks must also be generated. The implications of using an unmasked chromosome Y reference for ploidy modelling and Canvas CNV calling remain to be evaluated.
+
+Reference documentation: [Illumina – Reference Genomes](https://support.illumina.com/help/DRAGEN_Germline_Pipeline_v337_OLH_1000000083701/content/source/informatics/apps/refgenomes_swbs_appdraggp.htm).
 
 ## K-mer uniqueness mask generation
 
