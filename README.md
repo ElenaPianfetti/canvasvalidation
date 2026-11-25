@@ -552,6 +552,48 @@ Reference-specific k-mer masks must also be generated. The implications of using
 
 Reference documentation: [Illumina – Reference Genomes](https://support.illumina.com/help/DRAGEN_Germline_Pipeline_v337_OLH_1000000083701/content/source/informatics/apps/refgenomes_swbs_appdraggp.htm).
 
+##### Optional build and species annotations
+
+Since the original Illumina hg19 and GRCh37 GenomeSize.xml files do not contain `build` and `species` attributes, the annotation script (`02c_annotate_genomesize.py`) was extended with two independent optional arguments:
+
+- `--no-build`: skip build annotation.
+- `--no-species`: skip species annotation.
+
+The existing annotation behaviour for GRCh38 remains unchanged.
+
+The three generated XML files were annotated using:
+
+```bash
+for NAME in illumina_hg19 illumina_GRCh37 igenomes_hg19; do
+    OUT="results/genome_size/${NAME}"
+
+    python3 bin/02c_annotate_genomesize.py \
+        --input "${OUT}/GenomeSize.xml" \
+        --output "${OUT}/GenomeSize_annotated.xml" \
+        --no-build \
+        --no-species
+done
+```
+
+##### Final comparison after annotation
+
+| Original reference | Generated reference | Matching contigs | Sequence metadata differences | Annotation differences |
+|---|---|---:|---:|---:|
+| Illumina hg19 | Illumina hg19 | 25/25 | 0 | 0 |
+| Illumina GRCh37 | Illumina GRCh37 | 25/25 | 0 | 0 |
+| Illumina hg19 | iGenomes hg19 | 24/25 | 2 | 0 |
+| Illumina GRCh37 | iGenomes hg19 | 23/25 | 5 | 0 |
+
+All comparisons were performed with chromosome name normalization enabled.
+
+The generated and annotated GenomeSize.xml files reproduce all compared attributes of the original Illumina hg19 and GRCh37 XML files.
+
+For the iGenomes hg19 reference, the remaining sequence metadata differences are fully explained by chromosome Y PAR masking and the different mitochondrial reference sequences.
+
+These differences are intentionally retained because the generated GenomeSize.xml must describe the actual input reference FASTA.
+
+The generation and annotation procedure therefore supports both GRCh37 and GRCh38 reference distributions without requiring changes to the underlying generation tool. Functional validation during Canvas execution remains necessary.
+
 ## K-mer uniqueness mask generation
 
 `kmer.fa` file is a reference FASTA annotated with information about the uniqueness of 35-mers across the reference genome.
