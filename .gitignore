@@ -15,3 +15,6 @@ results/kmer_creation/**/kmer.fa.fai
 
 # patched executables
 patches/*/*/*.exe
+
+# log of infinite loop
+/results/kmer_creation/1.11/MultipassOverflowTest/overflow/run.log
