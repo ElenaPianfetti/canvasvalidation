@@ -73,3 +73,11 @@ fi
 
 echo "Reference downloads completed."
 echo "Reference directory: ${REF_DIR}"
+
+
+echo "Downloading GRC reference for centromeres and heterochromatin regions"
+mkdir -p references/GRC_GRCh38
+
+wget \
+    https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/human/data/38/Modeled_regions_for_GRCh38.tsv \
+    -O references/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv
