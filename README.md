@@ -835,6 +835,86 @@ Canvas 1.11 was consequently selected for the experimental reproduction of the i
 
 >For convenience, the original FlagUniqueKmers assemblies are included in this repository, allowing direct inspection without downloading the complete Canvas distributions.
 
+#### Adjustment of the maximum dictionary capacity
+
+The historical `FlagUniqueKmers` implementation defines a maximum dictionary capacity of 400 million entries:
+
+```csharp
+static private int MaxDictEntries = 400000000;
+Dictionary<string, long> Kmers = new Dictionary<string, long>();
+```
+
+Depending on the amount of available RAM, this limit may be too high, causing the application to run out of memory during a pass before reaching the limit, or at the end of the pass before starting the next one.
+
+Reducing the maximum dictionary capacity allows the algorithm to process the reference in smaller batches at the cost of an increased number of passes and longer execution times.
+
+##### Patching the dictionary limit
+
+To adjust the dictionary[`patchKmerLimit.cs`](bin/patches/patchKmerLimit.cs), was developed using the `Mono.Cecil` library.
+
+The utility:
+
+- Reads the original compiled assembly.
+- Locates the `FlagUniqueKmers.KmerChecker` class and its static constructor (`.cctor`).
+- Identifies the IL instruction containing the original dictionary limit of 400 million entries.
+- Replaces its operand with a user-specified positive integer.
+- Verifies that exactly one instruction has been modified.
+- Writes the modified assembly to a separate output file.
+
+##### Compilation of the patching utility
+
+The utility can be compiled within the Canvas 1.11 Docker environment using the Mono C# compiler and `Mono.Cecil`:
+
+```bash
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/bin/patches:/patching" \
+    --entrypoint mcs \
+    canvas:1.11.0 \
+    -r:/usr/lib/mono/gac/Mono.Cecil/0.11.1.0__0738eb9f132ed756/Mono.Cecil.dll \
+    -out:/patching/patchKmerLimit.exe \
+    /patching/patchKmerLimit.cs
+```
+
+##### Application of the patch
+
+For example, to reduce the maximum dictionary capacity to 80 million entries:
+
+```bash
+mkdir -p patches/Canvas-1.11/dict80M
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    -v "$PWD/bin/patches:/patching:ro" \
+    -v "$PWD/patches:/patches" \
+    --entrypoint mono \
+    canvas:1.11.0 \
+    /patching/patchKmerLimit.exe \
+    /opt/FlagUniqueKmers/FlagUniqueKmers.exe \
+    /patches/Canvas-1.11/dict80M/FlagUniqueKmers.exe \
+    80000000
+```
+
+Expected output:
+
+```text
+Patched MaxDictEntries: 400000000 -> 80000000
+```
+
+The modification can be verified by inspecting the IL instructions of the patched executable:
+
+```bash
+monodis patches/Canvas-1.11/dict80M/FlagUniqueKmers.exe \
+    | grep -B 2 'stsfld.*MaxDictEntries'
+```
+
+```text
+IL_0007:  ldc.i4 80000000
+IL_000c:  stsfld int32 FlagUniqueKmers.KmerChecker::MaxDictEntries
+```
+
+The dictionary capacity can therefore be adjusted according to the memory available on the execution system, while retaining the historical integer overflow behavior required for this investigation.
+
 ## References
 
 - [Illumina Canvas — GitHub repository](https://github.com/Illumina/canvas)

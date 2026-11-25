@@ -12,3 +12,6 @@ results/kmer_creation/**/kmer.fa.fai
 !/releases/**/
 !/releases/**/FlagUniqueKmers.exe
 !/releases/**/FlagUniqueKmers.dll
+
+# patched executables
+patches/*/*/*.exe
