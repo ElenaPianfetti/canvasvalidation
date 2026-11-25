@@ -16,6 +16,7 @@ Tests:
   dict         Compare original dictionary MD5 checksums
   chr1         Compare uppercase-normalized chr1 sequence
   normalized   Compare all contigs after IUPAC-to-N normalization
+  shared       Compare normalized sequences of shared contigs
   knownbases   Compare chr1 A/C/G/T base counts
   all          Run every test
 
@@ -23,6 +24,7 @@ Examples:
   bash bin/01_check.sh igenomes_hg38 fai
   bash bin/01_check.sh igenomes_hg38 normalized
   bash bin/01_check.sh igenomes_hg38 all
+  bash bin/01_check.sh ncbi_GRCh38 shared
 EOF
 }
 
@@ -48,7 +50,7 @@ case "$REFERENCE" in
 esac
 
 case "$TEST" in
-    fai|dict|chr1|normalized|knownbases|all) ;;
+    fai|dict|chr1|normalized|shared|knownbases|all) ;;
     *)
         usage
         exit 2
@@ -94,6 +96,7 @@ run_test() {
         dict)       check_dict ;;
         chr1)       check_chr1 ;;
         normalized) check_normalized ;;
+        shared)     check_shared ;;
         knownbases) check_knownbases ;;
     esac
 }
@@ -102,7 +105,7 @@ run_test() {
 if [[ "$TEST" == "all" ]]; then
     failures=0
     errors=0
-    for test_name in fai dict chr1 normalized knownbases; do
+    for test_name in fai dict chr1 normalized shared knownbases; do
         if run_test "$test_name"; then
             :
         else

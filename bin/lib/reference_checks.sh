@@ -157,3 +157,79 @@ count_known_bases() {
         tr -cd 'ACGT' |
         wc -c
 }
+
+check_shared() {
+    echo "=== Shared-contig IUPAC-normalized comparison ==="
+
+    local chr len a b
+    local shared=0
+    local compared=0
+    local different=0
+    local length_mismatch=0
+    local illumina_only=0
+    local ref_only=0
+
+    local -A ref_lengths=()
+    local -A illumina_lengths=()
+
+    # Load reference contig names and lengths.
+    while IFS=$'\t' read -r chr len _; do
+        ref_lengths["$chr"]="$len"
+    done < "${REF}.fai"
+
+    # Compare shared contigs in Illumina contig order.
+    while IFS=$'\t' read -r chr len _; do
+        illumina_lengths["$chr"]="$len"
+
+        if [[ ! ${ref_lengths[$chr]+exists} ]]; then
+            ((illumina_only += 1))
+            continue
+        fi
+
+        ((shared += 1))
+
+        if [[ "$len" != "${ref_lengths[$chr]}" ]]; then
+            printf 'LENGTH_DIFFERENT\t%s\t%s\t%s\n' \
+                "$chr" "$len" "${ref_lengths[$chr]}"
+
+            ((length_mismatch += 1))
+            continue
+        fi
+
+        a=$(sequence_md5 "$ILLUMINA_REF" "$chr" normalized) || return 2
+        b=$(sequence_md5 "$REF" "$chr" normalized) || return 2
+
+        ((compared += 1))
+
+        if [[ "$a" == "$b" ]]; then
+            printf 'MATCH\t%s\n' "$chr"
+        else
+            printf 'DIFFERENT\t%s\t%s\t%s\n' "$chr" "$a" "$b"
+            ((different += 1))
+        fi
+
+    done < "${ILLUMINA_REF}.fai"
+
+    # Count contigs present only in the reference.
+    while IFS=$'\t' read -r chr len _; do
+        if [[ ! ${illumina_lengths[$chr]+exists} ]]; then
+            ((ref_only += 1))
+        fi
+    done < "${REF}.fai"
+
+    echo
+    echo "Shared contigs: $shared"
+    echo "Illumina-only contigs: $illumina_only"
+    echo "Reference-only contigs: $ref_only"
+    echo "Contigs with different lengths: $length_mismatch"
+    echo "Contigs compared: $compared"
+    echo "Matching contigs: $((compared - different))"
+    echo "Contigs differing: $different"
+
+    if (( different > 0 || length_mismatch > 0 || compared == 0 )); then
+        echo "DIFFERENT: Shared-contig comparison"
+        return 1
+    fi
+
+    echo "MATCH: All shared contigs after normalization"
+}
