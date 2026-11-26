@@ -27,13 +27,11 @@ Following this normalisation, all Illumina contigs match their corresponding iGe
 | Uppercase chromosome 1 sequence | Different |
 | IUPAC-normalised sequences | Match |
 
-```text
-MATCH: All Illumina contigs after normalization
-```
-
 The Illumina and iGenomes references share the same contig structure and nucleotide sequences under the applied normalisation, despite differences in the representation of ambiguous bases.
 
 ## Additional GRCh38 contigs
+
+FASTA index comparisons showed that the NCBI and 1000 Genomes references differ from the Illumina reference in contig composition, while iGenomes hg38 matches its contig names, lengths and order.
 
 | Metric | NCBI GRCh38 | 1000 Genomes GRCh38 |
 |---|---:|---:|
@@ -131,4 +129,11 @@ Reference documentation: [Illumina – Reference Genomes](https://support.illumi
 
 ## Evidence
 
-[Reference comparison reports](../../results/reference_comparison/) and [GenomeSize reports](../../results/genome_size/). See [reference genome usage](../01_reference_genomes.md) and [GenomeSize usage](../02_genome_size.md).
+- [iGenomes hg38 reference comparisons](../../results/reference_comparison/igenomes_hg38_all.txt)
+- [NCBI GRCh38 contig structure](../../results/reference_comparison/ncbi_GRCh38_fai.txt)
+- [1000 Genomes GRCh38 contig structure](../../results/reference_comparison/1000genomes_GRCh38_fai.txt)
+- [NCBI GRCh38 shared-contig comparison](../../results/reference_comparison/ncbi_GRCh38_shared.txt)
+- [1000 Genomes GRCh38 shared-contig comparison](../../results/reference_comparison/1000genomes_GRCh38_shared.txt)
+- [Chromosome Y PAR masking verification](../../results/reference_comparison/igenomes_hg19_PAR_masking.txt)
+
+See the [GenomeSize comparison reports](../02_genome_size.md#comparison-reports) for the underlying XML metadata comparisons, and the [reference genome guide](../01_reference_genomes.md) for usage.

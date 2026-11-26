@@ -119,30 +119,7 @@ An exact correspondence between the overflow boundary and the first discrepancy 
 
 ## Independent verification of k-mer uniqueness
 
-`bin/03c_check_kmer.py` extracts a k-mer from a specified genomic position and searches the entire reference genome for exact occurrences of both the sequence and its reverse complement.
-
-The FASTA is processed in overlapping chunks to limit memory consumption while ensuring that occurrences spanning chunk boundaries are detected.
-
-Requirements:
-
-- Python 3
-- SAMtools
-
-Usage:
-
-```bash
-python3 bin/03c_check_kmer.py \
-    --fasta <reference.fa> \
-    --chr <chromosome> \
-    --pos <position>
-```
-
-Optional arguments:
-
-| Argument | Description |
-|---|---|
-| `--k` | K-mer length (default: 35). |
-| `--max-hits` | Maximum number of individual occurrences displayed (default: 20). |
+The independent search uses `03c_check_kmer.py` (see the [k-mer guide](../03_kmer.md#check-individual-k-mers) for usage).
 
 The first discrepant position was investigated using:
 
@@ -174,21 +151,7 @@ The independent search identifies two occurrences of the 35-mer across the refer
 
 ### Inspection of individual mask annotations
 
-`bin/03d_inspect_kmer.sh` allows direct comparison of selected genomic regions in two k-mer FASTA files.
-
-Requirements:
-
-- Bash
-- SAMtools
-- GNU Coreutils
-
-Usage:
-
-```bash
-bash bin/03d_inspect_kmer.sh \
-    <reference_kmer.fa> <generated_kmer.fa> \
-    <region> [region ...]
-```
+The mask annotations were inspected using `03d_inspect_kmer.sh` (see the [k-mer guide](../03_kmer.md#inspect-individual-positions)).
 
 Both occurrences identified by the independent uniqueness search were inspected:
 
@@ -891,6 +854,12 @@ The assembly-level implementation was successfully validated using both syntheti
 ## Reproducibility and evidence
 
 - [Modern mask comparison](../../results/kmer_creation/1.40/illumina_GRCh38/comparison.txt)
+- [Integer overflow boundary calculation](../../results/kmer_creation/investigation/overflow_boundary.txt)
+- [Independent 35-mer uniqueness verification](../../results/kmer_creation/investigation/first_discrepancy_uniqueness.txt)
+- [Inspection of individual mask annotations](../../results/kmer_creation/investigation/first_discrepancy_annotations.txt)
+- [GenomePosition declarations across source versions](../../results/kmer_creation/investigation/genome_position_source_versions.txt)
+- [Compiled binary inspection](../../results/kmer_creation/investigation/genome_position_binary_versions.txt)
+- [IL patch verification](../../results/kmer_creation/investigation/patch_verification.txt)
 - [Two-chromosome overflow comparison](../../results/kmer_creation/1.11/TwoChromOverflowTest/comparison.txt)
 - [Multipass failure log summary](../../results/kmer_creation/1.11/MultipassOverflowTest/overflow_summary.txt)
 - [Multipass bookkeeping comparison](../../results/kmer_creation/1.11/MultipassOverflowTest/comparison_bookkeeping.txt)

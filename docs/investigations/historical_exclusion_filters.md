@@ -206,7 +206,11 @@ The functional impact of including additional assembly gaps or heterochromatic r
 
 ## Evidence
 
+- [hg19 and GRCh37 filter identity](../../results/filter_creation/UCSC_hg19/GRCh37_filter_comparison.txt)
+
 - [hg19 centromeres](../../results/filter_creation/UCSC_hg19/centromere_comparison.txt)
 - [hg19 all gaps](../../results/filter_creation/UCSC_hg19/full_comparison.txt)
 - [hg38 centromere models](../../results/filter_creation/UCSC_hg38/centromere_comparison.txt)
 - [hg38 all gaps](../../results/filter_creation/UCSC_hg38/full_comparison.txt)
+
+See [GRCh38 filter validation](../04_filter.md#validate-reproduction) for the exact reproduction report and generated BED.

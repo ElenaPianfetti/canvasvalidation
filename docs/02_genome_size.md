@@ -202,7 +202,7 @@ The generation and annotation procedure therefore supports both GRCh37 and GRCh3
 
 Non-primary contig types remain unresolved; sequence metadata must describe the actual alignment reference. See [reference sequence differences](investigations/reference_sequence_differences.md) for the mitochondrial and chromosome Y investigations.
 
-Detailed comparison reports:
+## Comparison reports
 
 | Reference | Before annotation | After annotation |
 |---|---|---|

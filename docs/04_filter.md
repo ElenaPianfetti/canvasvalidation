@@ -7,8 +7,6 @@ The Illumina GRCh38 `filter13.bed` contains 24 intervals corresponding to the ce
 The coordinates were compared against the [GRCh38 modeled regions annotation](https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/human/data/38/Modeled_regions_for_GRCh38.tsv) provided by the Genome Reference Consortium (GRC).
 
 All 24 centromere coordinates match the GRC annotation exactly.
-See the [comparison report](../results/filter_creation/GRC_GRCh38/comparison.txt)
-and the [generated filter](../results/filter_creation/GRC_GRCh38/filter13.bed).
 
 ## Requirements
 
@@ -36,7 +34,7 @@ diff -u \
     results/filter_creation/GRC_GRCh38/filter13.bed
 ```
 
-The comparison returned no differences, confirming exact reproduction of the original Illumina `filter13.bed`.
+The comparison returned no differences, confirming exact reproduction of the original Illumina `filter13.bed`. See the [comparison report](../results/filter_creation/GRC_GRCh38/comparison.txt) and the [generated filter](../results/filter_creation/GRC_GRCh38/filter13.bed).
 
 The original filter is a candidate for reuse with GRCh38 references sharing the same primary chromosome coordinates and naming conventions; end-to-end validation remains pending.
 
@@ -82,8 +80,8 @@ python3 bin/04b_compare_filter.py \
 | PARTIAL | Some but not all bases covered |
 | NOT_COVERED | No overlap |
 
-## Results and limitations
+## Limitations
 
-GRCh38 exact reproduction is validated.
+The current generator supports GRCh38 only. It does not include all assembly gaps, and the extended filter adds only HET7. The comparison does not correct the historical GRCh38 coordinate convention.
 
-For hg19, 17 centromeres match exactly and seven are covered by larger intervals  ([comparison report](../results/filter_creation/UCSC_hg19/centromere_comparison.txt)). The current generator supports GRCh38 only. It does not include all assembly gaps, and the extended filter adds only HET7. The comparison does not correct the historical GRCh38 coordinate convention. See [historical exclusion filters](investigations/historical_exclusion_filters.md) for complete results and unresolved questions.
+See [historical exclusion filters](investigations/historical_exclusion_filters.md) for the hg19 and GRCh37 investigation, UCSC comparison results and unresolved questions.

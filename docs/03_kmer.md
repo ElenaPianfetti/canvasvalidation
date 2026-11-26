@@ -126,7 +126,7 @@ python3 -u bin/03b_compare_kmer.py \
     references/illumina_GRCh38/kmer.fa \
     results/kmer_creation/1.40/illumina_GRCh38/kmer.fa \
     --all-contigs \
-    | tee results/kmer_creation/1.40/illumina_GRCh38/comparison.txt
+    > results/kmer_creation/1.40/illumina_GRCh38/comparison.txt
 ```
 
 **Comparison output**
@@ -140,11 +140,6 @@ The script reports individual differences, per-contig statistics and an overall 
 - Number of positions classified as unique only in the reference mask.
 - Number of positions classified as unique only in the generated mask.
 - Total case differences.
-
-Comparison reports:
-
-- [Canvas 1.40](../results/kmer_creation/1.40/illumina_GRCh38/comparison.txt)
-- [Canvas 1.11 with source-level bookkeeping patch](../results/kmer_creation/1.11/dict60M_source_bookkeeping/illumina_GRCh38/comparison.txt)
 
 ### Check individual k-mers
 
@@ -189,12 +184,10 @@ Usage:
 bash bin/03d_inspect_kmer.sh <reference_kmer.fa> <generated_kmer.fa> <region> [region ...]
 ```
 
-## Results and limitations
+## Limitations
 
-Canvas 1.40 reproduced the nucleotide sequence but differed at 19,043,054 case annotations.
+The standard generation script uses Canvas 1.40. The published Illumina GRCh38 mask differs from the mask generated using this version due to historical software behaviour.
 
-The historical Canvas 1.11 source-level bookkeeping patch reproduced all 195 contigs exactly. The assembly-level patch has passed synthetic tests but full-genome validation is pending.
+See the [integer overflow investigation](investigations/kmer_integer_overflow.md) for experimental results, comparison reports and reproduction of the historical mask.
 
-The standard generation script runs Canvas 1.40, not the historical patched executable. Historical reproduction intentionally retains incorrect duplicate annotations and is not a recommendation to use them for new masks. End-to-end CNV validation remains pending.
-
-See the [integer overflow investigation](investigations/kmer_integer_overflow.md) and [Canvas 1.40 report](../results/kmer_creation/1.40/illumina_GRCh38/comparison.txt).
+Historical reproduction intentionally preserves incorrect uniqueness annotations. End-to-end CNV validation remains pending.

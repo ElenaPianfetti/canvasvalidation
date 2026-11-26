@@ -108,19 +108,7 @@ To perform all comparisons for the iGenomes reference:
 bash bin/01_check.sh igenomes_hg38 all
 ```
 
-## Results
-
-### Contig structure
-
-The comparison of FASTA indexes produced the following results:
-
-| Reference | Contig names, lengths and order |
-|---|---|
-| `igenomes_hg38` | [Match](../results/reference_comparison/igenomes_hg38_all.txt) |
-| `1000genomes_GRCh38` | [Different](../results/reference_comparison/1000genomes_GRCh38_fai.txt) |
-| `ncbi_GRCh38` | [Different](../results/reference_comparison/ncbi_GRCh38_fai.txt) |
-
-### Shared-contig sequence comparison
+### Shared-contig comparisons
 
 The `shared` test compares references with different contig sets without requiring identical contig order or composition.
 
@@ -133,42 +121,19 @@ This test:
 
 Unlike the strict reference comparison, the presence of additional or missing contigs does not cause the shared-contig test to fail.
 
-The comparison was performed for the NCBI and 1000 Genomes GRCh38 references:
+For example, to compare shared contigs in the NCBI and 1000 Genomes GRCh38 references:
 
 ```bash
 bash bin/01_check.sh ncbi_GRCh38 shared
 bash bin/01_check.sh 1000genomes_GRCh38 shared
 ```
 
-| Metric | NCBI GRCh38 | 1000 Genomes GRCh38 |
-|---|---:|---:|
-| Shared contigs | 195 | 195 |
-| Matching normalised sequences | 195 | 195 |
-| Illumina-only contigs | 0 | 0 |
-| Reference-only contigs | 2385 | 3171 |
-| Contigs with different lengths | 0 | 0 |
-| Contigs with different normalised sequences | 0 | 0 |
+## Results
 
-Both references contain all 195 contigs present in the Illumina GRCh38 reference, with identical lengths and identical sequences after normalisation.
-
-The differences in contig composition are therefore attributable to additional sequences rather than missing or modified normalised Illumina contigs.
-
-The iGenomes hg38 reference matches all 195 Illumina contigs after uppercase and non-ACGT-to-N normalisation. See [sequence differences](investigations/reference_sequence_differences.md) for details.
-
-Reports:  [iGenomes](../results/reference_comparison/igenomes_hg38_all.txt), [NCBI](../results/reference_comparison/ncbi_GRCh38_shared.txt), [1000 Genomes](../results/reference_comparison/1000genomes_GRCh38_shared.txt).
+All three alternative GRCh38 references contain the 195 Illumina contigs with identical sequences after normalisation. See the [reference sequence investigation](investigations/reference_sequence_differences.md) for detailed results, comparison reports and implications for Canvas input generation.
 
 ## Limitations
 
-These results establish normalised sequence equivalence across the shared contigs, but do not establish equivalence of the complete references.
+The reference comparison script [`01_check.sh`](../bin/01_check.sh) currently uses a hardcoded Illumina GRCh38 baseline. Support for hg19 and GRCh37 comparisons has not yet been implemented.
 
-In particular, additional contigs may introduce further occurrences of otherwise unique 35-mers, potentially modifying the k-mer uniqueness annotation even within shared contigs.
-
-Consequently:
-
-- `GenomeSize.xml` should be regenerated to reflect the complete contig composition.
-- `kmer.fa` should be regenerated using the complete reference sequence.
-- `filter13.bed` and the reference ploidy VCFs are candidates for reuse when the relevant chromosome names, lengths and coordinates agree; functional equivalence has not yet been tested.
-
-This distinction is particularly relevant when generating Canvas inputs for samples aligned to GRCh38 reference distributions containing additional decoy or alternative sequences.
-
-The compatibility script currently supports GRCh38 comparisons only. Custom download destinations are not automatically used by the other scripts.
+Custom download destinations specified using [`00_download_refs.sh`](../bin/00_download_refs.sh) are not automatically used by the other scripts.
