@@ -2,18 +2,25 @@
 
 set -euo pipefail
 
-INPUT="references/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv"
-OUTDIR="results/filter_creation/GRC_GRCh38"
+# Repository root
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# Project directories
+REF_DIR="${ROOT_DIR}/references"
+RESULTS_DIR="${ROOT_DIR}/results"
+
+INPUT="${REF_DIR}/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv"
+OUT_DIR="${RESULTS_DIR}/filter_creation/GRC_GRCh38"
 
 ALL_REGIONS=0
 
 case "${1:-}" in
     "")
-        OUTPUT="$OUTDIR/filter13.bed"
+        OUTPUT="${OUT_DIR}/filter13.bed"
         ;;
     --all-regions)
         ALL_REGIONS=1
-        OUTPUT="$OUTDIR/filter13_extended.bed"
+        OUTPUT="${OUT_DIR}/filter13_extended.bed"
         ;;
     *)
         echo "Usage: $0 [--all-regions]" >&2
@@ -21,9 +28,18 @@ case "${1:-}" in
         ;;
 esac
 
-mkdir -p "$OUTDIR"
+# Activate project environment
+if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
+    set +u
+    CONDA_BASE="$(conda info --base)" || exit 2
+    source "${CONDA_BASE}/etc/profile.d/conda.sh" || exit 2
+    conda activate canvas-input-files || exit 2
+    set -u
+fi
 
-awk -F '\t' -v all_regions="$ALL_REGIONS" '
+mkdir -p "${OUT_DIR}"
+
+awk -F '\t' -v all_regions="${ALL_REGIONS}" '
 BEGIN { OFS = "\t" }
 
 $1 ~ /^CEN/ {
@@ -33,7 +49,7 @@ $1 ~ /^CEN/ {
 $1 ~ /^HET/ && all_regions {
     print "chr" $2, $3, $4, "heterochromatin"
 }
-' "$INPUT" > "$OUTPUT"
+' "${INPUT}" > "${OUTPUT}"
 
-echo "Output written to $OUTPUT"
-echo "Intervals generated: $(wc -l < "$OUTPUT")"
+echo "Output written to ${OUTPUT}"
+echo "Intervals generated: $(wc -l < "${OUTPUT}")"

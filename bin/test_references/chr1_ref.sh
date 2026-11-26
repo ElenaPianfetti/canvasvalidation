@@ -2,15 +2,30 @@
 
 set -euo pipefail
 
-REFERENCE="references/illumina_GRCh38/WholeGenomeFasta/genome.fa"
-OUTPUT="references/Chr1Reference/genome.fa"
+# Repository root
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-mkdir -p "$(dirname "$OUTPUT")"
+# Project directories
+REF_DIR="${ROOT_DIR}/references"
 
-if [[ ! -f "${REFERENCE}.fai" ]]; then
-    samtools faidx "$REFERENCE"
+REFERENCE="${REF_DIR}/illumina_GRCh38/WholeGenomeFasta/genome.fa"
+OUTPUT="${REF_DIR}/Chr1Reference/genome.fa"
+
+# Activate project environment
+if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
+    set +u
+    CONDA_BASE="$(conda info --base)" || exit 2
+    source "${CONDA_BASE}/etc/profile.d/conda.sh" || exit 2
+    conda activate canvas-input-files || exit 2
+    set -u
 fi
 
-samtools faidx "$REFERENCE" chr1 > "$OUTPUT"
+mkdir -p "$(dirname "${OUTPUT}")"
 
-echo "Created: $OUTPUT"
+if [[ ! -f "${REFERENCE}.fai" ]]; then
+    samtools faidx "${REFERENCE}"
+fi
+
+samtools faidx "${REFERENCE}" chr1 > "${OUTPUT}"
+
+echo "Created: ${OUTPUT}"

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
+
 set -euo pipefail
 
 usage() {
     cat >&2 <<EOF
 Usage:
-  bash bin/03d_inspectkmer.sh <kmer1.fa> <kmer2.fa> <region> [region ...]
+  bash bin/03d_inspect_kmer.sh <kmer1.fa> <kmer2.fa> <region> [region ...]
 
 Example:
-  bash bin/03d_inspectkmer.sh \\
+  bash bin/03d_inspect_kmer.sh \\
     references/illumina_GRCh38/kmer.fa \\
     results/kmer_creation/1.40/illumina_GRCh38/kmer.fa \\
     chr13:70441854-70441854 \\
@@ -29,41 +30,45 @@ KMER1="$1"
 KMER2="$2"
 shift 2
 
-command -v samtools >/dev/null || {
-    echo "ERROR: samtools not installed" >&2
-    exit 2
-}
+# Activate project environment
+if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
+    set +u
+    CONDA_BASE="$(conda info --base)" || exit 2
+    source "${CONDA_BASE}/etc/profile.d/conda.sh" || exit 2
+    conda activate canvas-input-files || exit 2
+    set -u
+fi
 
-for fasta in "$KMER1" "$KMER2"; do
-    if [[ ! -f "$fasta" ]]; then
-        echo "ERROR: FASTA not found: $fasta" >&2
+for fasta in "${KMER1}" "${KMER2}"; do
+    if [[ ! -f "${fasta}" ]]; then
+        echo "ERROR: FASTA not found: ${fasta}" >&2
         exit 1
     fi
 
-    if [[ ! -f "${fasta}.fai" || "$fasta" -nt "${fasta}.fai" ]]; then
-        samtools faidx "$fasta"
+    if [[ ! -f "${fasta}.fai" || "${fasta}" -nt "${fasta}.fai" ]]; then
+        samtools faidx "${fasta}"
     fi
 done
 
-echo "FASTA 1: $KMER1"
-echo "FASTA 2: $KMER2"
+echo "FASTA 1: ${KMER1}"
+echo "FASTA 2: ${KMER2}"
 echo
 
 for region in "$@"; do
-    echo "=== $region ==="
+    echo "=== ${region} ==="
 
-    seq1=$(samtools faidx "$KMER1" "$region" | tail -n +2 | tr -d '\n\r')
-    seq2=$(samtools faidx "$KMER2" "$region" | tail -n +2 | tr -d '\n\r')
+    seq1=$(samtools faidx "${KMER1}" "${region}" | tail -n +2 | tr -d '\n\r')
+    seq2=$(samtools faidx "${KMER2}" "${region}" | tail -n +2 | tr -d '\n\r')
 
-    if [[ -z "$seq1" || -z "$seq2" ]]; then
-        echo "ERROR: Empty sequence for $region" >&2
+    if [[ -z "${seq1}" || -z "${seq2}" ]]; then
+        echo "ERROR: Empty sequence for ${region}" >&2
         exit 1
     fi
 
-    printf "FASTA 1: %s\n" "$seq1"
-    printf "FASTA 2: %s\n" "$seq2"
+    printf "FASTA 1: %s\n" "${seq1}"
+    printf "FASTA 2: %s\n" "${seq2}"
 
-    if [[ "$seq1" == "$seq2" ]]; then
+    if [[ "${seq1}" == "${seq2}" ]]; then
         echo "MATCH"
     elif [[ "${seq1^^}" == "${seq2^^}" ]]; then
         echo "CASE DIFFERENCE"
