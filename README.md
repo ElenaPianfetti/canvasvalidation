@@ -1772,6 +1772,101 @@ The same assembly gap comparison procedure can also be applied to GRCh38 using t
 The historical selection criteria for the additional Illumina exclusion intervals remain unresolved. Consequently, newly generated annotation-based filters should not be considered equivalent to the original 416-interval filter without further functional validation.
 
 
+#### Comparison with UCSC hg38 annotations
+
+The investigation was extended to the UCSC hg38 annotation tables to further characterize the original Illumina GRCh38 exclusion filter.
+
+Two additional annotation sources were downloaded:
+
+- Assembly gap annotations: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/gap.txt.gz
+- Centromere model annotations: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/centromeres.txt.gz
+
+Unlike hg19, where centromeres are represented by assembly gaps, hg38 describes centromere models in a separate annotation table.
+
+The `04b_compare_filter.py` script was therefore extended with an optional `--format` argument to support both UCSC annotation formats:
+
+- `--format gap`: UCSC assembly gap table (default).
+- `--format centromeres`: UCSC centromere model table.
+
+##### Comparison of centromere models
+
+The comparison was performed using:
+
+```bash
+python3 bin/04b_compare_filter.py \
+    references/UCSC_hg38/centromeres.txt \
+    references/illumina_GRCh38/filter13.bed \
+    --format centromeres \
+    --category centromere
+```
+
+| Total model intervals | Exact | Covered | Partial | Not covered |
+|---:|---:|---:|---:|---:|
+| 109 | 0 | 87 | 21 | 1 |
+
+The UCSC table describes individual centromere model sequences, whereas the Illumina filter contains a single exclusion interval per nuclear chromosome encompassing the corresponding centromeric region.
+
+The 21 partially covered intervals each differ by exactly one base at their start coordinate. This is consistent with the previously identified coordinate convention discrepancy: the original Illumina GRCh38 filter retains the 1-based start coordinates from the GRC modeled regions table, whereas UCSC annotations use zero-based, half-open coordinates.
+
+The only completely uncovered model interval is:
+
+```text
+chr7    61377788    61528020
+```
+
+This corresponds to the HET7 modeled heterochromatic region in the GRC annotation table:
+
+```text
+HET7    7    61377789    61528020
+```
+
+Although included in the UCSC centromere model table, this interval is classified as heterochromatin in the GRC modeled regions table and is not included in the original Illumina GRCh38 exclusion filter.
+
+These results are consistent with the previous exact reproduction of the Illumina GRCh38 filter using the GRC modeled regions table.
+
+##### Comparison of assembly gaps
+
+The assembly gap comparison was performed using:
+
+```bash
+python3 bin/04b_compare_filter.py \
+    references/UCSC_hg38/gap.txt \
+    references/illumina_GRCh38/filter13.bed
+```
+
+| Category | Total | Exact | Covered | Partial | Not covered |
+|---|---:|---:|---:|---:|---:|
+| Contig | 285 | 0 | 119 | 0 | 166 |
+| Heterochromatin | 11 | 0 | 0 | 0 | 11 |
+| Scaffold | 254 | 0 | 92 | 0 | 162 |
+| Short arm | 5 | 0 | 0 | 0 | 5 |
+| Telomere | 48 | 0 | 0 | 0 | 48 |
+| **Total** | **603** | **0** | **211** | **0** | **392** |
+
+Of the 603 assembly gaps located on the primary nuclear chromosomes, 211 are fully contained within the Illumina centromeric exclusion intervals.
+
+The covered gaps belong exclusively to the `contig` and `scaffold` categories and are included as a consequence of their location within the excluded centromeric regions.
+
+None of the annotated heterochromatin, short arm or telomere gaps are covered by the original Illumina GRCh38 filter.
+
+##### Comparison between GRCh37 and GRCh38 exclusion strategies
+
+The original Illumina filters differ substantially in their scope.
+
+| Property | hg19 / GRCh37 | GRCh38 |
+|---|---:|---:|
+| Exclusion intervals | 416 | 24 |
+| Assembly gaps on primary nuclear chromosomes | 357 | 603 |
+| Fully covered assembly gaps | 155 | 211 |
+| Uncovered assembly gaps | 202 | 392 |
+| Heterochromatin gaps covered | 4/12 | 0/11 |
+
+While the historical hg19 and GRCh37 filters contain numerous additional exclusion intervals of unresolved origin, the GRCh38 filter is restricted to centromeric regions.
+
+The GRC modeled regions table remains the preferred annotation source for reproducing the original Illumina GRCh38 filter. The UCSC assembly gap tables provide complementary annotation sources for generating extended exclusion filters for both assemblies.
+
+The functional impact of including additional assembly gaps or heterochromatic regions remains to be evaluated.
+
 ### 5. Reference ploidy VCFs
 
 Canvas uses reference ploidy VCFs to specify genomic regions where the expected copy number differs from the default diploid state (`CN=2`).
