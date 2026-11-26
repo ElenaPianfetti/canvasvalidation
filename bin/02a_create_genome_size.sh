@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 set -euo pipefail
@@ -10,13 +9,21 @@ OUTPUT_BASE="$PROJECT_DIR/results/genome_size"
 IMAGE="create-genome-size:5.2.10.49"
 
 usage() {
-    echo "Usage: $0 <reference.fa> <output_name> <GRCh37|GRCh38>"
+    echo "Usage: $0 <reference.fa> <output_name> <GRCh37|GRCh38> [--force]"
+    echo "  --force  Remove existing GenomeSize.xml and regenerate it"
     echo "Example: $0 references/illumina_GRCh38/WholeGenomeFasta/genome.fa illumina_GRCh38 GRCh38"
 }
 
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
     usage
     exit 0
+fi
+
+FORCE=false
+
+if [[ $# -eq 4 && "$4" == "--force" ]]; then
+    FORCE=true
+    set -- "$1" "$2" "$3"
 fi
 
 if [[ $# -ne 3 ]]; then
@@ -54,6 +61,16 @@ echo "Output:    $OUT_DIR"
 echo "Build:     $BUILD"
 echo
 
+XML="$OUT_DIR/GenomeSize.xml"
+
+if [[ "$FORCE" == false && -s "$XML" ]]; then
+    echo "Reusing existing: $XML"
+    exit 0
+fi
+
+# Remove an existing output only when forced or empty.
+rm -f -- "$XML"
+
 # Generate GenomeSize.xml
 docker run --rm \
     --user "$(id -u):$(id -g)" \
@@ -63,8 +80,6 @@ docker run --rm \
     -s "Homo sapiens (NCBI $BUILD)" \
     -g /reference \
     -out /output
-
-XML="$OUT_DIR/GenomeSize.xml"
 
 if [[ ! -s "$XML" ]]; then
     echo "ERROR: GenomeSize.xml was not generated or is empty" >&2
