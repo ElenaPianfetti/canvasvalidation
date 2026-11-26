@@ -9,7 +9,12 @@ source "$SCRIPT_DIR/lib/reference_checks.sh"
 
 usage() {
     cat <<EOF
-Usage: bash bin/01_check.sh <igenomes_hg38|1000genomes_GRCh38|ncbi_GRCh38> <test>
+Usage: bash bin/01_check.sh <reference> <test> [--baseline <illumina_GRCh38|illumina_hg19|illumina_GRCh37>] [--normalize-contig-names]
+
+References: igenomes_hg38, 1000genomes_GRCh38, ncbi_GRCh38, igenomes_hg19,
+            illumina_hg19, illumina_GRCh37, illumina_GRCh38
+Default baseline: Illumina GRCh38 for GRCh38 references; Illumina hg19 for hg19/GRCh37 references.
+--normalize-contig-names: compare canonical chromosome aliases; other names remain unchanged.
 
 Tests:
   fai          Compare contig names, lengths, order
@@ -33,7 +38,7 @@ if [[ $# -eq 1 && "$1" == "--help" ]]; then
     exit 0
 fi
 
-if [[ $# -ne 2 ]]; then
+if [[ $# -lt 2 ]]; then
     usage
     exit 2
 fi
@@ -41,13 +46,42 @@ fi
 REFERENCE="$1"
 TEST="$2"
 REF_DIR="${PROJECT_DIR}/references"
-ILLUMINA_REF="$REF_DIR/illumina_GRCh38/WholeGenomeFasta/genome.fa"
+shift 2
+BASELINE=""
+NORMALIZE_NAMES=0
+while (( $# > 0 )); do
+    case "$1" in
+        --baseline)
+            [[ $# -ge 2 ]] || { usage >&2; exit 2; }
+            BASELINE="$2"; shift 2 ;;
+        --normalize-contig-names) NORMALIZE_NAMES=1; shift ;;
+        *) usage >&2; exit 2 ;;
+    esac
+done
 
 case "$REFERENCE" in
-    igenomes_hg38|1000genomes_GRCh38|ncbi_GRCh38)
+    igenomes_hg38|1000genomes_GRCh38|ncbi_GRCh38|igenomes_hg19)
         REF="$REF_DIR/$REFERENCE/genome.fa" ;;
-    *) usage; exit 2 ;;
+    illumina_hg19|illumina_GRCh37|illumina_GRCh38)
+        REF="$REF_DIR/$REFERENCE/WholeGenomeFasta/genome.fa" ;;
+    *) usage >&2; exit 2 ;;
 esac
+
+case "$REFERENCE" in
+    *hg19|*GRCh37) DEFAULT_BASELINE=illumina_hg19 ;;
+    *) DEFAULT_BASELINE=illumina_GRCh38 ;;
+esac
+BASELINE="${BASELINE:-$DEFAULT_BASELINE}"
+case "$BASELINE" in
+    illumina_GRCh38|illumina_hg19|illumina_GRCh37) ;;
+    *) usage >&2; exit 2 ;;
+esac
+if [[ "$DEFAULT_BASELINE" == illumina_GRCh38 && "$BASELINE" != illumina_GRCh38 ]] ||
+   [[ "$DEFAULT_BASELINE" == illumina_hg19 && "$BASELINE" == illumina_GRCh38 ]]; then
+    echo "ERROR: Reference and baseline must belong to the same assembly family" >&2
+    exit 2
+fi
+ILLUMINA_REF="$REF_DIR/$BASELINE/WholeGenomeFasta/genome.fa"
 
 case "$TEST" in
     fai|dict|chr1|normalized|shared|knownbases|all) ;;
@@ -83,7 +117,11 @@ for fasta in "$ILLUMINA_REF" "$REF"; do
     fi
 done
 
+load_contig_maps || exit 2
+
 echo "Reference: $REFERENCE"
+echo "Baseline:  $BASELINE"
+echo "Normalize contig names: $NORMALIZE_NAMES"
 echo "Input:     $REF"
 echo "Illumina:  $ILLUMINA_REF"
 echo
