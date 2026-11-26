@@ -1,0 +1,10 @@
+PAR1 10001 2649520
+Illumina known: 0 unknown: 2639520
+iGenomes known: 2339520 unknown: 300000
+PAR2 59034050 59363566
+Illumina known: 0 unknown: 329517
+iGenomes known: 329517 unknown: 0
+Illumina MD5: 1fa3474750af0948bdf97d5a0ee52e51
+iGenomes MD5: 1e86411d73e6f00a10590f976be01623
+Masked MD5: 1fa3474750af0948bdf97d5a0ee52e51
+Exact match after PAR masking: True

@@ -1,0 +1,12 @@
+Region:             chr13:70441854-70441888
+K-mer:              TAAATAGTGCTGCAATAAACATACTTGTGCATGTA
+Reverse complement: TACATGCACAAGTATGTTTATTGCAGCACTATTTA
+
+Hit 1: chr13:70441854 (+)
+Hit 2: chrX:34774759 (-)
+
+=== Results ===
+Forward occurrences:                     1
+Reverse-complement occurrences:          1
+Total occurrences:                       2
+RESULT: Non-unique 35-mer
