@@ -22,6 +22,7 @@ def main():
     parser.add_argument('gap', help='Uncompressed UCSC gap.txt')
     parser.add_argument('filter', help='Canvas exclusion BED')
     parser.add_argument('--category', action='append', help='Gap category (repeatable; default: all)')
+    parser.add_argument("--format", choices=["gap", "centromeres"], default="gap", help="UCSC annotation table format (default: gap)")
     args = parser.parse_args()
     primary = {str(i) for i in range(1, 23)} | {'X', 'Y'}
     raw = defaultdict(list)
@@ -45,7 +46,8 @@ def main():
             if not line.strip() or line.startswith('#'):
                 continue
             fields = line.split()
-            chrom, start, end, category = canonical(fields[1]), int(fields[2]), int(fields[3]), fields[7]
+            chrom, start, end = canonical(fields[1]), int(fields[2]), int(fields[3])
+            category = fields[7] if args.format == "gap" else "centromere"
             if chrom not in primary or (args.category and category not in args.category):
                 continue
             if not 0 <= start < end:
