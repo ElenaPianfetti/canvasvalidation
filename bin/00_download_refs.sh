@@ -90,26 +90,49 @@ echo "Reference directory: ${REF_DIR}"
 echo "Downloading GRC reference for centromeres and heterochromatin regions"
 mkdir -p "${REF_DIR}/GRC_GRCh38"
 
-wget \
-    https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/human/data/38/Modeled_regions_for_GRCh38.tsv \
+wget https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/human/data/38/Modeled_regions_for_GRCh38.tsv \
     -O "${REF_DIR}/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv"
 
 
-# UCSC hg19 assembly gaps, including centromeres
-echo "Downloading UCSC hg19 assembly gap annotations..."
+# UCSC assembly gap annotations
+UCSC_BASE_URL="https://hgdownload.soe.ucsc.edu/goldenPath"
+# UCSC hg38 centromere annotations
+echo "Downloading UCSC hg38 centromere annotations..."
 
-mkdir -p "${REF_DIR}/UCSC_hg19"
+for BUILD in hg19 hg38; do
+    echo "Downloading UCSC ${BUILD} assembly gap annotations..."
 
-if [[ ! -s "${REF_DIR}/UCSC_hg19/gap.txt" ]]; then
+    OUTDIR="${REF_DIR}/UCSC_${BUILD}"
+    mkdir -p "${OUTDIR}"
+
+    if [[ ! -s "${OUTDIR}/gap.txt" ]]; then
+        wget -c \
+            "${UCSC_BASE_URL}/${BUILD}/database/gap.txt.gz" \
+            -O "${OUTDIR}/gap.txt.gz"
+
+        gzip -dc "${OUTDIR}/gap.txt.gz" \
+            > "${OUTDIR}/gap.txt.part"
+
+        mv "${OUTDIR}/gap.txt.part" \
+           "${OUTDIR}/gap.txt"
+
+        rm "${OUTDIR}/gap.txt.gz"
+    fi
+done
+
+
+OUTDIR="${REF_DIR}/UCSC_hg38"
+
+if [[ ! -s "${OUTDIR}/centromeres.txt" ]]; then
     wget -c \
-        https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/gap.txt.gz \
-        -O "${REF_DIR}/UCSC_hg19/gap.txt.gz"
+        "${UCSC_BASE_URL}/hg38/database/centromeres.txt.gz" \
+        -O "${OUTDIR}/centromeres.txt.gz"
 
-    gzip -dc "${REF_DIR}/UCSC_hg19/gap.txt.gz" \
-        > "${REF_DIR}/UCSC_hg19/gap.txt.part"
+    gzip -dc "${OUTDIR}/centromeres.txt.gz" \
+        > "${OUTDIR}/centromeres.txt.part"
 
-    mv "${REF_DIR}/UCSC_hg19/gap.txt.part" \
-       "${REF_DIR}/UCSC_hg19/gap.txt"
+    mv "${OUTDIR}/centromeres.txt.part" \
+       "${OUTDIR}/centromeres.txt"
 
-    rm "${REF_DIR}/UCSC_hg19/gap.txt.gz"
+    rm "${OUTDIR}/centromeres.txt.gz"
 fi
