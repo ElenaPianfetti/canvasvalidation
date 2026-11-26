@@ -7,6 +7,10 @@ SKIP_KMER=0
 SKIP_KMER_FULLGENOME=0
 SKIP_KMER_CREATION=0
 SKIP_DOWNLOAD=0
+SKIP_REFERENCE_COMPARISON=0
+SKIP_GENOME_SIZE=0
+SKIP_FILTER13=0
+SKIP_PLOIDY=0
 MEMORY_TESTS=0
 FORCE=0
 while (($#)); do
@@ -17,6 +21,10 @@ while (($#)); do
                 kmer-fullgenome) SKIP_KMER_FULLGENOME=1 ;;
                 kmer-creation) SKIP_KMER_CREATION=1 ;;
                 downloads) SKIP_DOWNLOAD=1 ;;
+                reference_comparison) SKIP_REFERENCE_COMPARISON=1 ;;
+                genome_size) SKIP_GENOME_SIZE=1 ;;
+                filter13) SKIP_FILTER13=1 ;;
+                ploidy) SKIP_PLOIDY=1 ;;
                 *) echo 'Unknown skip target' >&2; exit 2 ;;
             esac
             shift 2 ;;
@@ -29,6 +37,10 @@ Usage: bash reproduce_project.sh [--skip TARGET] [--skip downloads] [--memory-te
   --skip kmer-fullgenome Skip full-genome mask generation only; run smaller experiments.
   --skip kmer-creation  Skip all mask generation; analyse existing masks when available.
   --skip downloads      Use already downloaded references and any existing Canvas source checkout.
+  --skip reference_comparison  Skip reference compatibility (01) and PAR masking analysis.
+  --skip genome_size    Skip all GenomeSize generation, annotation and comparison (02).
+  --skip filter13       Skip all exclusion filter generation and comparison (04).
+  --skip ploidy         Skip all ploidy VCF generation and comparison (05).
   --memory-tests        Also repeat chr1 dictionary capacity trials (can run out of memory; opt-in).
   --force               Regenerate outputs even if they exist; --skip takes precedence.
 Optional environment variables:
@@ -41,7 +53,10 @@ HELP
         *) echo "Unknown argument: $1" >&2; exit 2 ;;
     esac
 done
-for cmd in python3 samtools docker awk diff git realpath; do command -v "$cmd" >/dev/null || { echo "Missing dependency: $cmd" >&2; exit 2; }; done
+for cmd in python3 samtools awk diff git realpath; do command -v "$cmd" >/dev/null || { echo "Missing dependency: $cmd" >&2; exit 2; }; done
+if ((!SKIP_GENOME_SIZE || !SKIP_KMER)); then
+    command -v docker >/dev/null || { echo "Missing dependency: docker" >&2; exit 2; }
+fi
 [[ -f bin/01_check.sh ]] || { echo 'Place this script in the repository root' >&2; exit 2; }
 R=references
 G=results/genome_size
@@ -49,7 +64,7 @@ K=results/kmer_creation
 F=results/filter_creation
 C=results/reference_comparison
 I="$R/illumina_GRCh38"
-mkdir -p "$C" "$F/UCSC_hg19" "$F/UCSC_hg38"
+mkdir -p "$C"
 # Comparison tools return 1 for differences, not execution errors.
 compare() {
     local report="$1" rc=0; shift
@@ -104,64 +119,55 @@ if [[ ! -s "$R/GRC_GRCh38/PAR_GRCh38.tsv" ]]; then
 fi
 
 # 01 — Reference compatibility.
-compare "$C/igenomes_hg38_all.txt" bash bin/01_check.sh igenomes_hg38 all
-for name in ncbi_GRCh38 1000genomes_GRCh38; do
-    compare "$C/${name}_fai.txt" bash bin/01_check.sh "$name" fai
-    compare "$C/${name}_shared.txt" bash bin/01_check.sh "$name" shared
-done
+if ((!SKIP_REFERENCE_COMPARISON)); then
+    compare "$C/igenomes_hg38_all.txt" bash bin/01_check.sh igenomes_hg38 all
+    for name in ncbi_GRCh38 1000genomes_GRCh38; do
+        compare "$C/${name}_fai.txt" bash bin/01_check.sh "$name" fai
+        compare "$C/${name}_shared.txt" bash bin/01_check.sh "$name" shared
+    done
+
+    # Verify chromosome Y PAR masking independently, without modifying either FASTA.
+    python3 bin/01b_check_par_masking.py "$R" > "$C/igenomes_hg19_PAR_masking.txt"
+else
+    echo "Skipping reference comparison section (01) and PAR masking analysis"
+fi
 
 # 02 — Generate, annotate and compare XML for all seven references.
-image create-genome-size:5.2.10.49 containers/create-genome-size
-for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumina_hg19 illumina_GRCh37 igenomes_hg19; do
-    ref="$R/$name/genome.fa"
-    [[ "$name" != illumina_* ]] || ref="$R/$name/WholeGenomeFasta/genome.fa"
-    build=GRCh38; [[ "$name" != *hg19 && "$name" != *GRCh37 ]] || build=GRCh37
-    out="$G/$name"
-    regenerate_xml=0
-    if ((FORCE)) || [[ ! -s "$out/GenomeSize.xml" ]]; then regenerate_xml=1; fi
-    generate "$out/GenomeSize.xml" bash bin/02a_create_genome_size.sh "$ref" "$name" "$build"
-    index "$ref"
-    cp "$ref.fai" "$out/genome.fa.fai"
-    samtools dict "$ref" > "$out/genome.dict"
-    annotated="$out/GenomeSize_annotated.xml"
-    [[ "$name" != illumina_GRCh38 ]] || annotated="$out/GenomeSize.annotated.xml"
-    if ((regenerate_xml)); then rm -f -- "$annotated"; fi
-    if [[ "$build" == GRCh38 ]]; then
-        generate "$annotated" python3 bin/02c_annotate_genome_size.py --input "$out/GenomeSize.xml" --output "$annotated" --build GRCh38
-        baselines=(illumina_GRCh38)
-    else
-        generate "$annotated" python3 bin/02c_annotate_genome_size.py --input "$out/GenomeSize.xml" --output "$annotated" --no-build --no-species
-        if [[ "$name" == igenomes_hg19 ]]; then baselines=(illumina_hg19 illumina_GRCh37); else baselines=("$name"); fi
-    fi
-    for baseline in "${baselines[@]}"; do
-        prefix=illumina; opts=()
-        if [[ "$build" == GRCh37 ]]; then prefix="$baseline"; opts=(--normalize-contig-names); fi
-        compare "$out/${prefix}_diff.txt" python3 bin/02b_compare_genome_size.py --reference "$R/$baseline/WholeGenomeFasta/GenomeSize.xml" --generated "$out/GenomeSize.xml" "${opts[@]}"
-        compare "$out/${prefix}_diff_annotated.txt" python3 bin/02b_compare_genome_size.py --reference "$R/$baseline/WholeGenomeFasta/GenomeSize.xml" --generated "$annotated" "${opts[@]}"
+if ((!SKIP_GENOME_SIZE)); then
+    image create-genome-size:5.2.10.49 containers/create-genome-size
+    for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumina_hg19 illumina_GRCh37 igenomes_hg19; do
+        ref="$R/$name/genome.fa"
+        [[ "$name" != illumina_* ]] || ref="$R/$name/WholeGenomeFasta/genome.fa"
+        build=GRCh38; [[ "$name" != *hg19 && "$name" != *GRCh37 ]] || build=GRCh37
+        out="$G/$name"
+        regenerate_xml=0
+        if ((FORCE)) || [[ ! -s "$out/GenomeSize.xml" ]]; then regenerate_xml=1; fi
+        generate "$out/GenomeSize.xml" bash bin/02a_create_genome_size.sh "$ref" "$name" "$build"
+        index "$ref"
+        cp "$ref.fai" "$out/genome.fa.fai"
+        samtools dict "$ref" > "$out/genome.dict"
+        annotated="$out/GenomeSize_annotated.xml"
+        [[ "$name" != illumina_GRCh38 ]] || annotated="$out/GenomeSize.annotated.xml"
+        if ((regenerate_xml)); then rm -f -- "$annotated"; fi
+        if [[ "$build" == GRCh38 ]]; then
+            generate "$annotated" python3 bin/02c_annotate_genome_size.py --input "$out/GenomeSize.xml" --output "$annotated" --build GRCh38
+            baselines=(illumina_GRCh38)
+        else
+            generate "$annotated" python3 bin/02c_annotate_genome_size.py --input "$out/GenomeSize.xml" --output "$annotated" --no-build --no-species
+            if [[ "$name" == igenomes_hg19 ]]; then baselines=(illumina_hg19 illumina_GRCh37); else baselines=("$name"); fi
+        fi
+        for baseline in "${baselines[@]}"; do
+            prefix=illumina; opts=()
+            if [[ "$build" == GRCh37 ]]; then prefix="$baseline"; opts=(--normalize-contig-names); fi
+            compare "$out/${prefix}_diff.txt" python3 bin/02b_compare_genome_size.py --reference "$R/$baseline/WholeGenomeFasta/GenomeSize.xml" --generated "$out/GenomeSize.xml" "${opts[@]}"
+            compare "$out/${prefix}_diff_annotated.txt" python3 bin/02b_compare_genome_size.py --reference "$R/$baseline/WholeGenomeFasta/GenomeSize.xml" --generated "$annotated" "${opts[@]}"
+        done
     done
-done
+else
+    echo "Skipping GenomeSize section (02)"
+fi
 
-# Verify chromosome Y PAR masking independently, without modifying either FASTA.
-python3 - "$R" > "$C/igenomes_hg19_PAR_masking.txt" <<'PY'
-import hashlib, subprocess, sys
-from pathlib import Path
-root = Path(sys.argv[1])
-def sequence(path):
-    return b''.join(subprocess.check_output(['samtools','faidx',str(path),'chrY']).splitlines()[1:]).upper()
-a = sequence(root/'illumina_hg19/WholeGenomeFasta/genome.fa')
-b = sequence(root/'igenomes_hg19/genome.fa')
-masked = bytearray(b)
-for name, start, end in [('PAR1',10001,2649520),('PAR2',59034050,59363566)]:
-    print(name, start, end)
-    for label, seq in [('Illumina',a),('iGenomes',b)]:
-        region = seq[start-1:end]
-        known = sum(region.count(bytes([base])) for base in b'ACGT')
-        print(label, 'known:',known,'unknown:',len(region)-known)
-    masked[start-1:end] = b'N'*(end-start+1)
-for label, seq in [('Illumina',a),('iGenomes',b),('Masked',masked)]:
-    print(label, 'MD5:',hashlib.md5(seq).hexdigest())
-print('Exact match after PAR masking:',a == masked)
-PY
+
 
 # 03 — K-mer comparisons and historical experiments.
 if ((!SKIP_KMER)); then
@@ -305,25 +311,34 @@ else
 fi
 
 # 04 — Exclusion filters and comparison with UCSC annotations.
-generate "$F/GRC_GRCh38/filter13.bed" bash bin/04_create_filter13.sh
-generate "$F/GRC_GRCh38/filter13_extended.bed" bash bin/04_create_filter13.sh --all-regions
-{ echo 'Illumina GRCh38 vs generated filter'; if diff -u "$I/filter13.bed" "$F/GRC_GRCh38/filter13.bed"; then echo 'MATCH'; else rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo 'DIFFERENT'; fi; } > "$F/GRC_GRCh38/comparison.txt"
-{ echo 'Illumina hg19 vs GRCh37 (normalised chromosome names)'; if diff -u <(sed 's/^chr//' "$R/illumina_hg19/filter13.bed") "$R/illumina_GRCh37/filter13.bed"; then echo 'MATCH'; else rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo 'DIFFERENT'; fi; } > "$F/UCSC_hg19/GRCh37_filter_comparison.txt"
-python3 bin/04b_compare_filter.py "$R/UCSC_hg19/gap.txt" "$R/illumina_hg19/filter13.bed" --category centromere > "$F/UCSC_hg19/centromere_comparison.txt"
-python3 bin/04b_compare_filter.py "$R/UCSC_hg19/gap.txt" "$R/illumina_hg19/filter13.bed" > "$F/UCSC_hg19/full_comparison.txt"
-python3 bin/04b_compare_filter.py "$R/UCSC_hg38/centromeres.txt" "$I/filter13.bed" --format centromeres --category centromere > "$F/UCSC_hg38/centromere_comparison.txt"
-python3 bin/04b_compare_filter.py "$R/UCSC_hg38/gap.txt" "$I/filter13.bed" > "$F/UCSC_hg38/full_comparison.txt"
+if ((!SKIP_FILTER13)); then
+    mkdir -p "$F/UCSC_hg19" "$F/UCSC_hg38"
+    generate "$F/GRC_GRCh38/filter13.bed" bash bin/04_create_filter13.sh
+    generate "$F/GRC_GRCh38/filter13_extended.bed" bash bin/04_create_filter13.sh --all-regions
+    { echo 'Illumina GRCh38 vs generated filter'; if diff -u "$I/filter13.bed" "$F/GRC_GRCh38/filter13.bed"; then echo 'MATCH'; else rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo 'DIFFERENT'; fi; } > "$F/GRC_GRCh38/comparison.txt"
+    { echo 'Illumina hg19 vs GRCh37 (normalised chromosome names)'; if diff -u <(sed 's/^chr//' "$R/illumina_hg19/filter13.bed") "$R/illumina_GRCh37/filter13.bed"; then echo 'MATCH'; else rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo 'DIFFERENT'; fi; } > "$F/UCSC_hg19/GRCh37_filter_comparison.txt"
+    python3 bin/04b_compare_filter.py "$R/UCSC_hg19/gap.txt" "$R/illumina_hg19/filter13.bed" --category centromere > "$F/UCSC_hg19/centromere_comparison.txt"
+    python3 bin/04b_compare_filter.py "$R/UCSC_hg19/gap.txt" "$R/illumina_hg19/filter13.bed" > "$F/UCSC_hg19/full_comparison.txt"
+    python3 bin/04b_compare_filter.py "$R/UCSC_hg38/centromeres.txt" "$I/filter13.bed" --format centromeres --category centromere > "$F/UCSC_hg38/centromere_comparison.txt"
+    python3 bin/04b_compare_filter.py "$R/UCSC_hg38/gap.txt" "$I/filter13.bed" > "$F/UCSC_hg38/full_comparison.txt"
+else
+    echo "Skipping exclusion filter section (04)"
+fi
 
 # 05 — Ploidy VCFs. Set NFCORE_PLOIDY_DIR to the directory of the exact templates if available.
-if ((FORCE)) || [[ ! -s results/ploidy_creation/GRCh38/ploidy_male.vcf || ! -s results/ploidy_creation/GRCh38/ploidy_female.vcf ]]; then
-    rm -f -- results/ploidy_creation/GRCh38/ploidy_{male,female}.vcf
-    python3 bin/05_create_ploidy.py "$I/WholeGenomeFasta/genome.fa.fai" "$R/GRC_GRCh38/PAR_GRCh38.tsv" GRCh38
+if ((!SKIP_PLOIDY)); then
+    if ((FORCE)) || [[ ! -s results/ploidy_creation/GRCh38/ploidy_male.vcf || ! -s results/ploidy_creation/GRCh38/ploidy_female.vcf ]]; then
+        rm -f -- results/ploidy_creation/GRCh38/ploidy_{male,female}.vcf
+        python3 bin/05_create_ploidy.py "$I/WholeGenomeFasta/genome.fa.fai" "$R/GRC_GRCh38/PAR_GRCh38.tsv" GRCh38
+    else
+        echo 'Reusing existing ploidy VCFs'
+    fi
+    if [[ -n "${NFCORE_PLOIDY_DIR:-}" ]]; then
+        for sex in male female; do [[ -s "$NFCORE_PLOIDY_DIR/ploidy_$sex.vcf" ]] || { echo "Missing $sex template" >&2; exit 2; }; done
+        { for sex in male female; do echo "$sex: $NFCORE_PLOIDY_DIR/ploidy_$sex.vcf"; if diff -u "$NFCORE_PLOIDY_DIR/ploidy_$sex.vcf" "results/ploidy_creation/GRCh38/ploidy_$sex.vcf"; then echo MATCH; else rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo DIFFERENT; fi; done; } > results/ploidy_creation/GRCh38/comparison.txt
+    else echo 'Skipping nf-core template comparison: NFCORE_PLOIDY_DIR not set'; fi
 else
-    echo 'Reusing existing ploidy VCFs'
+    echo "Skipping ploidy section (05)"
 fi
-if [[ -n "${NFCORE_PLOIDY_DIR:-}" ]]; then
-    for sex in male female; do [[ -s "$NFCORE_PLOIDY_DIR/ploidy_$sex.vcf" ]] || { echo "Missing $sex template" >&2; exit 2; }; done
-    { for sex in male female; do echo "$sex: $NFCORE_PLOIDY_DIR/ploidy_$sex.vcf"; if diff -u "$NFCORE_PLOIDY_DIR/ploidy_$sex.vcf" "results/ploidy_creation/GRCh38/ploidy_$sex.vcf"; then echo MATCH; else rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo DIFFERENT; fi; done; } > results/ploidy_creation/GRCh38/comparison.txt
-else echo 'Skipping nf-core template comparison: NFCORE_PLOIDY_DIR not set'; fi
 
 echo 'Reproduction commands completed. Review reports for differences.'
