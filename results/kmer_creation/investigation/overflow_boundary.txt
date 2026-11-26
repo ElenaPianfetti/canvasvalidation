@@ -1,0 +1,4 @@
+Contig: chr13
+Cumulative offset: 2077042982
+Local position at INT32_MAX (0-based): 70440665
+First overflowing position (1-based): 70440667
