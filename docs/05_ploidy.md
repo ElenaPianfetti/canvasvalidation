@@ -71,4 +71,6 @@ results/ploidy_creation/GRCh38/
 
 ## Validation and limitations
 
-The generated GRCh38 male and female files were compared with the nf-core templates and reported to match. See [male VCF](../results/ploidy_creation/GRCh38/ploidy_male.vcf) and [female VCF](../results/ploidy_creation/GRCh38/ploidy_female.vcf). The generator uses X PAR intervals only, derives X/Y lengths from the FASTA index and preserves the historical template coordinate convention, including POS 0. These are Canvas-specific templates, not a general-purpose standards-compliant VCF generator. GRCh37 generation and functional validation remain pending.
+The generated GRCh38 male and female files were compared with the nf-core templates and reported to match. See [male VCF](../results/ploidy_creation/GRCh38/ploidy_male.vcf) and [female VCF](../results/ploidy_creation/GRCh38/ploidy_female.vcf). The generator uses X PAR intervals only, derives X/Y lengths from the FASTA index and preserves the historical template coordinate convention, including POS 0.
+
+These are Canvas-specific templates, not a general-purpose standards-compliant VCF generator. GRCh37 generation and functional validation remain pending.

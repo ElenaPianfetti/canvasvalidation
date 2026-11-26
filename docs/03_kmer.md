@@ -36,17 +36,13 @@ The Docker image extends the environment previously created for the Pisces `Crea
 If the base image has not already been built:
 
 ```bash
-docker build \
-    -t create-genome-size:5.2.10.49 \
-    containers/create-genome-size/
+docker build -t create-genome-size:5.2.10.49 containers/create-genome-size/
 ```
 
 Build the Canvas image:
 
 ```bash
-docker build \
-    -t canvas:1.40.0.1613 \
-    containers/canvas-1.40/
+docker build -t canvas:1.40.0.1613 containers/canvas-1.40/
 ```
 
 ## Usage
@@ -185,13 +181,15 @@ Requirements:
 Usage:
 
 ```bash
-bash bin/03d_inspect_kmer.sh \
-    <reference_kmer.fa> <generated_kmer.fa> \
-    <region> [region ...]
+bash bin/03d_inspect_kmer.sh <reference_kmer.fa> <generated_kmer.fa> <region> [region ...]
 ```
 
 ## Results and limitations
 
-Canvas 1.40 reproduced the nucleotide sequence but differed at 19,043,054 case annotations. The historical Canvas 1.11 source-level bookkeeping patch reproduced all 195 contigs exactly. The assembly-level patch has passed synthetic tests but full-genome validation is pending. The standard generation script runs Canvas 1.40, not the historical patched executable. Historical reproduction intentionally retains incorrect duplicate annotations and is not a recommendation to use them for new masks. End-to-end CNV validation remains pending.
+Canvas 1.40 reproduced the nucleotide sequence but differed at 19,043,054 case annotations.
+
+The historical Canvas 1.11 source-level bookkeeping patch reproduced all 195 contigs exactly. The assembly-level patch has passed synthetic tests but full-genome validation is pending.
+
+The standard generation script runs Canvas 1.40, not the historical patched executable. Historical reproduction intentionally retains incorrect duplicate annotations and is not a recommendation to use them for new masks. End-to-end CNV validation remains pending.
 
 See the [integer overflow investigation](investigations/kmer_integer_overflow.md) and [Canvas 1.40 report](../results/kmer_creation/1.40/illumina_GRCh38/comparison.txt).

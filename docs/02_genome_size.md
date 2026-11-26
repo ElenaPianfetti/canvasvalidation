@@ -25,9 +25,7 @@ The annotation output filename is user-specified. The existing Illumina GRCh38 r
 ### Generate the XML
 
 ```bash
-docker build \
-    -t create-genome-size:5.2.10.49 \
-    containers/create-genome-size/
+docker build -t create-genome-size:5.2.10.49 containers/create-genome-size/
 ```
 
 The Dockerfile downloads and installs both the Pisces utility and the required .NET runtime.

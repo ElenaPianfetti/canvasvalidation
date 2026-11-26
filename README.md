@@ -13,7 +13,7 @@ This project investigates how to regenerate the reference files distributed by I
 | Component | Result |
 |---|---|
 | Reference genomes | All 195 Illumina GRCh38 contigs match the three alternative GRCh38 references after sequence normalisation. |
-| GenomeSize.xml | Exact compared attributes for Illumina hg19 and GRCh37; primary GRCh38 metadata reproduced, non-primary classifications remain unresolved. |
+| GenomeSize.xml | Exact compared attributes for Illumina hg19 and GRCh37; primary GRCh38 metadata reproduced, non-primary classifications has to be improved. |
 | K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with a source-level bookkeeping patch reproduces all 195 contigs with zero differences. |
 | Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
 | Ploidy | GRCh38 male/female files match nf-core templates. |
@@ -100,7 +100,13 @@ patches/       Local patched executables (experimental)
 
 ## Current status and limitations
 
-The historical source-level k-mer reproduction is complete; the assembly-level Mono.Cecil patch is validated on synthetic references, with full-genome validation pending. Extended references require their own uniqueness masks. Historical GRCh37 exclusion filter reconstruction and GRCh37 ploidy generation remain incomplete. End-to-end Canvas CNV validation is still required; matching reference files alone does not establish equivalent CNV calls.
+The historical source-level k-mer reproduction is complete, the assembly-level Mono.Cecil patch is validated on synthetic references, with full-genome validation pending.
+
+Extended references require their own uniqueness masks.
+
+Historical GRCh37 exclusion filter reconstruction and GRCh37 ploidy generation remain incomplete.
+
+End-to-end Canvas CNV validation is still required; matching reference files alone does not establish equivalent CNV calls.
 
 ## References
 

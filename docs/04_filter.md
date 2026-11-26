@@ -2,13 +2,11 @@
 
 ## Background
 
-The Illumina `filter13.bed` contains 24 intervals corresponding to the centromeric regions of chromosomes 1–22, X and Y.
+The Illumina GRCh38 `filter13.bed` contains 24 intervals corresponding to the centromeric regions of chromosomes 1–22, X and Y.
 
 The coordinates were compared against the [GRCh38 modeled regions annotation](https://www.ncbi.nlm.nih.gov/projects/genome/assembly/grc/human/data/38/Modeled_regions_for_GRCh38.tsv) provided by the Genome Reference Consortium (GRC).
 
 All 24 centromere coordinates match the GRC annotation exactly.
-
-> The original Illumina file retains the 1-based start coordinates of the GRC annotation without converting them to the standard 0-based BED convention. This behaviour is intentionally preserved during reproduction.
 
 ## Requirements
 
@@ -44,7 +42,7 @@ The original filter is a candidate for reuse with GRCh38 references sharing the 
 
 The GRC annotation also contains an additional modeled heterochromatic region on chromosome 7 (`HET7`), which is not included in the original Illumina filter.
 
-Given the repetitive nature of heterochromatic sequences and their potential impact on read mapping and copy number estimation, the generation script provides an optional argument to include this region:
+Given the [repetitive nature of heterochromatic sequences](https://pmc.ncbi.nlm.nih.gov/articles/PMC9549924/) and their potential impact on read mapping and copy number estimation, the generation script provides an optional argument to include this region:
 
 ```bash
 bash bin/04_create_filter13.sh --all-regions
@@ -65,7 +63,8 @@ The impact of including this additional region on Canvas performance has not bee
 `bin/04b_compare_filter.py` compares UCSC annotations with Canvas BED files. It normalises chromosome names, restricts analysis to the 24 primary nuclear chromosomes and calculates union coverage under zero-based half-open semantics.
 
 ```bash
-python3 bin/04b_compare_filter.py references/UCSC_hg19/gap.txt references/illumina_hg19/filter13.bed --category centromere
+python3 bin/04b_compare_filter.py \
+    references/UCSC_hg19/gap.txt references/illumina_hg19/filter13.bed --category centromere
 ```
 
 | Option | Description |
@@ -83,4 +82,6 @@ python3 bin/04b_compare_filter.py references/UCSC_hg19/gap.txt references/illumi
 
 ## Results and limitations
 
-GRCh38 exact reproduction is validated. For hg19, 17 centromeres match exactly and seven are covered by larger intervals. The current generator supports GRCh38 only. It does not include all assembly gaps, and the extended filter adds only HET7. The comparison does not correct the historical GRCh38 coordinate convention. See [historical exclusion filters](investigations/historical_exclusion_filters.md) for complete results and unresolved questions.
+GRCh38 exact reproduction is validated.
+
+For hg19, 17 centromeres match exactly and seven are covered by larger intervals. The current generator supports GRCh38 only. It does not include all assembly gaps, and the extended filter adds only HET7. The comparison does not correct the historical GRCh38 coordinate convention. See [historical exclusion filters](investigations/historical_exclusion_filters.md) for complete results and unresolved questions.
