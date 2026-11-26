@@ -1,0 +1,19 @@
+Dictionary limit patch (80M):
+	IL_0002:  stsfld int32 FlagUniqueKmers.KmerChecker::KmerLength
+	IL_0007:  ldc.i4 80000000
+	IL_000c:  stsfld int32 FlagUniqueKmers.KmerChecker::MaxDictEntries
+GenomePosition initialization patch:
+	IL_0273:  ldfld int32 FlagUniqueKmers.KmerChecker::GenomePosition
+	IL_0278:  ldc.i4.1 
+	IL_0279:  add 
+	IL_027a:  stfld int32 FlagUniqueKmers.KmerChecker::GenomePosition
+--
+	IL_0056:  callvirt instance void class [mscorlib]System.Collections.Generic.Dictionary`2<string, int64>::Clear()
+	IL_005b:  ldarg.0 
+	IL_005c:  ldc.i4 2147483627
+	IL_0061:  stfld int32 FlagUniqueKmers.KmerChecker::GenomePosition
+--
+	  IL_0093:  ldfld string [SequencingFiles]SequencingFiles.GenericRead::Bases
+	  IL_0098:  callvirt instance int32 string::get_Length()
+	  IL_009d:  add 
+	  IL_009e:  stfld int32 FlagUniqueKmers.KmerChecker::GenomePosition

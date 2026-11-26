@@ -1,0 +1,27 @@
+Source checkout: references/canvas_source
+7d032d8c43bb241cf62404c298d48bbd05cb1082
+1.0.1.1                                private int GenomePosition;
+1.3.1                          
+1.3.4                                  private int GenomePosition;
+1.3.5                                  private int GenomePosition;
+1.3.9                                  private int GenomePosition;
+1.19.1                                 private int GenomePosition;
+1.28.0.272                             private int GenomePosition;
+1.29.0                                 private int GenomePosition;
+1.30.0-test                            private int GenomePosition;
+1.30.0.722+master                      private long GenomePosition;
+1.30.0.724+master                      private long GenomePosition;
+1.30.0.725+master                      private long GenomePosition;
+1.30.0.842+master                      private long GenomePosition;
+1.31.0.843+master                      private long GenomePosition;
+1.32.0.918+master                      private long GenomePosition;
+1.34.0.1201+master                     private long GenomePosition;
+1.35.0.1280+master                     private long GenomePosition;
+1.35.1.1316+master                     private long GenomePosition;
+1.38.0.1554+master                     private long GenomePosition;
+1.39.0.1                               private long GenomePosition;
+1.39.0.1598+master                     private long GenomePosition;
+1.40.0.1613+master                     private long GenomePosition;
+v1.10.0                                private int GenomePosition;
+v1.11.0                                private int GenomePosition;
+v1.25.0                                private int GenomePosition;

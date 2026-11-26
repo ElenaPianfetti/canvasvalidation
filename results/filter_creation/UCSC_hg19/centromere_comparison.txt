@@ -1,31 +1,31 @@
 Gap table: references/UCSC_hg19/gap.txt
 Filter: references/illumina_hg19/filter13.bed
 Primary nuclear chromosomes only; names normalized; BED half-open coordinates
-Chromosome           Start           End  Category          Status        Covered bases  Overlapping filter intervals
-1                121535434     124535434  centromere        COVERED             3000000  121353623-142542394
-10                39254935      42254935  centromere        EXACT               3000000  39254935-42254935
-11                51644205      54644205  centromere        COVERED             3000000  51569059-54799555
-12                34856694      37856694  centromere        EXACT               3000000  34856694-37856694
-13                16000000      19000000  centromere        EXACT               3000000  16000000-19000000
-14                16000000      19000000  centromere        EXACT               3000000  16000000-19000000
-15                17000000      20000000  centromere        COVERED             3000000  0-20052798
-16                35335801      38335801  centromere        COVERED             3000000  35271805-46500223
-17                22263006      25263006  centromere        COVERED             3000000  22258903-25303219
-18                15460898      18460898  centromere        EXACT               3000000  15460898-18460898
-19                24681782      27681782  centromere        EXACT               3000000  24681782-27681782
-2                 92326171      95326171  centromere        EXACT               3000000  92326171-95326171
-20                26369569      29369569  centromere        COVERED             3000000  26280165-29470984
-21                11288129      14288129  centromere        EXACT               3000000  11288129-14288129
-22                13000000      16000000  centromere        EXACT               3000000  13000000-16000000
-3                 90504854      93504854  centromere        EXACT               3000000  90504854-93504854
-4                 49660117      52660117  centromere        EXACT               3000000  49660117-52660117
-5                 46405641      49405641  centromere        EXACT               3000000  46405641-49405641
-6                 58830166      61830166  centromere        COVERED             3000000  58753131-61887716
-7                 58054331      61054331  centromere        EXACT               3000000  58054331-61054331
-8                 43838887      46838887  centromere        EXACT               3000000  43838887-46838887
-9                 47367679      50367679  centromere        EXACT               3000000  47367679-50367679
-X                 58632012      61632012  centromere        EXACT               3000000  58632012-61632012
-Y                 10104553      13104553  centromere        EXACT               3000000  10104553-13104553
+Chromosome         Start           End  Category          Status          Covered bases  Overlapping filter intervals
+1              121535434     124535434  centromere        COVERED               3000000  121353623-142542394
+10              39254935      42254935  centromere        EXACT                 3000000  39254935-42254935
+11              51644205      54644205  centromere        COVERED               3000000  51569059-54799555
+12              34856694      37856694  centromere        EXACT                 3000000  34856694-37856694
+13              16000000      19000000  centromere        EXACT                 3000000  16000000-19000000
+14              16000000      19000000  centromere        EXACT                 3000000  16000000-19000000
+15              17000000      20000000  centromere        COVERED               3000000  0-20052798
+16              35335801      38335801  centromere        COVERED               3000000  35271805-46500223
+17              22263006      25263006  centromere        COVERED               3000000  22258903-25303219
+18              15460898      18460898  centromere        EXACT                 3000000  15460898-18460898
+19              24681782      27681782  centromere        EXACT                 3000000  24681782-27681782
+2               92326171      95326171  centromere        EXACT                 3000000  92326171-95326171
+20              26369569      29369569  centromere        COVERED               3000000  26280165-29470984
+21              11288129      14288129  centromere        EXACT                 3000000  11288129-14288129
+22              13000000      16000000  centromere        EXACT                 3000000  13000000-16000000
+3               90504854      93504854  centromere        EXACT                 3000000  90504854-93504854
+4               49660117      52660117  centromere        EXACT                 3000000  49660117-52660117
+5               46405641      49405641  centromere        EXACT                 3000000  46405641-49405641
+6               58830166      61830166  centromere        COVERED               3000000  58753131-61887716
+7               58054331      61054331  centromere        EXACT                 3000000  58054331-61054331
+8               43838887      46838887  centromere        EXACT                 3000000  43838887-46838887
+9               47367679      50367679  centromere        EXACT                 3000000  47367679-50367679
+X               58632012      61632012  centromere        EXACT                 3000000  58632012-61632012
+Y               10104553      13104553  centromere        EXACT                 3000000  10104553-13104553
 
 === SUMMARY ===
 Category           Total         EXACT       COVERED       PARTIAL   NOT_COVERED

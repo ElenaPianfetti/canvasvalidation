@@ -1,0 +1,22 @@
+releases/Canvas-1.11/1.11.0/Tools/FlagUniqueKmers/FlagUniqueKmers.exe
+7: int32 GenomePosition: private 
+Assembly Table
+Name:          FlagUniqueKmers
+Hash Algoritm: 0x00008004
+Version:       1.11.0.0
+Flags:         0x00000000
+PublicKey:     BlobPtr (0x00000000)
+	Zero sized public key
+Culture:       
+
+releases/Canvas-1.29/Tools/FlagUniqueKmers/FlagUniqueKmers.dll
+7: int64 GenomePosition: private 
+Assembly Table
+Name:          FlagUniqueKmers
+Hash Algoritm: 0x00008004
+Version:       1.29.0.277
+Flags:         0x00000000
+PublicKey:     BlobPtr (0x00000000)
+	Zero sized public key
+Culture:       
+

@@ -1,0 +1,13 @@
+FASTA 1: references/illumina_GRCh38/kmer.fa
+FASTA 2: results/kmer_creation/1.40/illumina_GRCh38/kmer.fa
+
+=== chr13:70441854-70441854 ===
+FASTA 1: T
+FASTA 2: t
+CASE DIFFERENCE
+
+=== chrX:34774759-34774759 ===
+FASTA 1: t
+FASTA 2: t
+MATCH
+
