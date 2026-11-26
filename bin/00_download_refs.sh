@@ -5,13 +5,18 @@ set -euo pipefail
 # Repository root
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-# Reference directory (optionally specified by the user)
-REF_DIR="${1:-${ROOT_DIR}/references}"
+# Project directories
+REF_DIR="${ROOT_DIR}/references"
+RELEASE_DIR="${ROOT_DIR}/releases"
+if (($#)); then
+    echo "Usage: bash bin/00_download_refs.sh" >&2
+    exit 2
+fi
 
 mkdir -p "${REF_DIR}"/{1000genomes_GRCh38,ncbi_GRCh38}
 
 # Check dependencies
-for cmd in aws wget gzip; do
+for cmd in aws wget gzip git unzip tar; do
     if ! command -v "${cmd}" >/dev/null 2>&1; then
         echo "ERROR: ${cmd} is required." >&2
         exit 1
@@ -136,3 +141,26 @@ if [[ ! -s "${OUTDIR}/centromeres.txt" ]]; then
 
     rm "${OUTDIR}/centromeres.txt.gz"
 fi
+
+# Canvas source history (including tags).
+if [[ ! -d "${REF_DIR}/canvas_source/.git" ]]; then
+    git clone https://github.com/Illumina/canvas.git "${REF_DIR}/canvas_source"
+fi
+
+# Historical release binaries, using the original versioned archives.
+mkdir -p "${RELEASE_DIR}/Canvas-1.11" "${RELEASE_DIR}/Canvas-1.29"
+if [[ ! -s "${RELEASE_DIR}/Canvas-1.11/1.11.0/Tools/FlagUniqueKmers/FlagUniqueKmers.exe" ]]; then
+    wget https://github.com/Illumina/canvas/releases/download/v1.11.0/Canvas-1.11.0_x64.zip \
+        -O "${RELEASE_DIR}/Canvas-1.11.0_x64.zip"
+    unzip -o "${RELEASE_DIR}/Canvas-1.11.0_x64.zip" -d "${RELEASE_DIR}/Canvas-1.11"
+    rm "${RELEASE_DIR}/Canvas-1.11.0_x64.zip"
+fi
+if [[ ! -s "${RELEASE_DIR}/Canvas-1.29/Tools/FlagUniqueKmers/FlagUniqueKmers.dll" ]]; then
+    wget https://github.com/Illumina/canvas/releases/download/1.29.0/Canvas-1.29_x64.tar.gz \
+        -O "${RELEASE_DIR}/Canvas-1.29_x64.tar.gz"
+    tar -xzf "${RELEASE_DIR}/Canvas-1.29_x64.tar.gz" -C "${RELEASE_DIR}/Canvas-1.29"
+    rm "${RELEASE_DIR}/Canvas-1.29_x64.tar.gz"
+fi
+
+# Original nf-core templates: retain in this fixed directory until their source revision is established.
+mkdir -p "${REF_DIR}/nf-core_ploidy"
