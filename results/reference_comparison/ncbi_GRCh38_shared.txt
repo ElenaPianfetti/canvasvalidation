@@ -1,4 +1,6 @@
 Reference: ncbi_GRCh38
+Baseline:  illumina_GRCh38
+Normalize contig names: 0
 Input:     /home/elena/Projects/Canvas-input-files/references/ncbi_GRCh38/genome.fa
 Illumina:  /home/elena/Projects/Canvas-input-files/references/illumina_GRCh38/WholeGenomeFasta/genome.fa
 
