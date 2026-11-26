@@ -116,15 +116,9 @@ The comparison of FASTA indexes produced the following results:
 
 | Reference | Contig names, lengths and order |
 |---|---|
-| `igenomes_hg38` | Match |
-| `1000genomes_GRCh38` | Different |
-| `ncbi_GRCh38` | Different |
-
-The iGenomes reference has the same contig names, lengths and order as the Illumina reference.
-
-```text
-MATCH: Contig names, lengths and order
-```
+| `igenomes_hg38` | [Match](../results/reference_comparison/igenomes_hg38_all.txt) |
+| `1000genomes_GRCh38` | [Different](../results/reference_comparison/1000genomes_GRCh38_fai.txt) |
+| `ncbi_GRCh38` | [Different](../results/reference_comparison/ncbi_GRCh38_fai.txt) |
 
 ### Shared-contig sequence comparison
 
@@ -161,7 +155,7 @@ The differences in contig composition are therefore attributable to additional s
 
 The iGenomes hg38 reference matches all 195 Illumina contigs after uppercase and non-ACGT-to-N normalisation. See [sequence differences](investigations/reference_sequence_differences.md) for details.
 
-Reports: [NCBI](../results/reference_comparison/ncbi_GRCh38_shared.txt), [1000 Genomes](../results/reference_comparison/1000genomes_GRCh38_shared.txt).
+Reports:  [iGenomes](../results/reference_comparison/igenomes_hg38_all.txt), [NCBI](../results/reference_comparison/ncbi_GRCh38_shared.txt), [1000 Genomes](../results/reference_comparison/1000genomes_GRCh38_shared.txt).
 
 ## Limitations
 

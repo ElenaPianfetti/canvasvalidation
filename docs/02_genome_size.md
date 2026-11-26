@@ -206,6 +206,8 @@ Detailed comparison reports:
 
 | Reference | Before annotation | After annotation |
 |---|---|---|
+| Illumina GRCh38 | [Report](../results/genome_size/illumina_GRCh38/illumina_diff.txt) | [Report](../results/genome_size/illumina_GRCh38/illumina_diff_annotated.txt) |
+| iGenomes hg38 | [Report](../results/genome_size/igenomes_hg38/illumina_diff.txt) | [Report](../results/genome_size/igenomes_hg38/illumina_diff_annotated.txt) |
 | NCBI GRCh38 | [Report](../results/genome_size/ncbi_GRCh38/illumina_diff.txt) | [Report](../results/genome_size/ncbi_GRCh38/illumina_diff_annotated.txt) |
 | 1000 Genomes GRCh38 | [Report](../results/genome_size/1000genomes_GRCh38/illumina_diff.txt) | [Report](../results/genome_size/1000genomes_GRCh38/illumina_diff_annotated.txt) |
 | Illumina hg19 | [Report](../results/genome_size/illumina_hg19/illumina_hg19_diff.txt) | [Report](../results/genome_size/illumina_hg19/illumina_hg19_diff_annotated.txt) |

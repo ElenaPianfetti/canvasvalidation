@@ -141,6 +141,11 @@ The script reports individual differences, per-contig statistics and an overall 
 - Number of positions classified as unique only in the generated mask.
 - Total case differences.
 
+Comparison reports:
+
+- [Canvas 1.40](../results/kmer_creation/1.40/illumina_GRCh38/comparison.txt)
+- [Canvas 1.11 with source-level bookkeeping patch](../results/kmer_creation/1.11/dict60M_source_bookkeeping/illumina_GRCh38/comparison.txt)
+
 ### Check individual k-mers
 
 `bin/03c_check_kmer.py` extracts a k-mer from a specified genomic position and searches the entire reference genome for exact occurrences of both the sequence and its reverse complement.
