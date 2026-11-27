@@ -46,7 +46,7 @@ for BUILD in hg38 hg19; do
     mkdir -p "${OUT_DIR}"
 
     if [[ ! -s "${OUT_DIR}/genome.fa" ]]; then
-        aws s3 cp \ 
+        aws s3 cp \
         "${IGENOMES_BASE_URL}/${BUILD}/Sequence/BWAIndex/genome.fa" \
         "${OUT_DIR}/genome.fa.part" \
         --no-sign-request
