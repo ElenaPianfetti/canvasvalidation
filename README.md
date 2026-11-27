@@ -13,10 +13,10 @@ This project investigates how to regenerate the reference files distributed by I
 | Component | Result |
 |---|---|
 | Reference genomes | All 195 Illumina GRCh38 contigs match the three alternative GRCh38 references after sequence normalisation. |
-| GenomeSize.xml | Exact compared attributes for Illumina hg19 and GRCh37; primary GRCh38 metadata reproduced, non-primary classifications has to be improved. |
+| GenomeSize.xml | Exact compared attributes for Illumina hg19 and GRCh37; primary GRCh38 metadata reproduced, non-primary classifications remain incomplete. |
 | K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with a source-level bookkeeping patch reproduces all 195 contigs with zero differences. |
 | Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
-| Ploidy | GRCh38 male/female files match nf-core templates. |
+| Ploidy | GRCh38 male/female files match nf-core templates after whitespace normalisation. |
 
 ## Technical investigations
 
@@ -41,40 +41,53 @@ The [investigations directory](docs/investigations/README.md) contains the main 
 | `filter13.bed` | Excluded genomic regions |
 | Ploidy VCF | Expected regional copy number |
 
-## Quick start
+## Setup and reproduction
 
-Run commands from the repository root. Requirements: Bash, Docker, Python 3.9+, SAMtools, AWS CLI, wget, gzip and standard Linux utilities. Full-genome downloads and k-mer generation require substantial disk space, memory and processing time.
-
-```bash
-bash bin/00_download_refs.sh
-```
-
-The following example uses the original Illumina GRCh38 FASTA. Run it in a fresh checkout or use separate output names where supported to avoid replacing existing results. For other references, consult the component documentation before running the commands.
+Run commands from the repository root on a Linux host with Conda, Docker and standard command-line utilities (including Git, wget, gzip, unzip and tar). The shared environment defines Python, SAMtools and AWS CLI versions and dependencies.
 
 ```bash
-REF=references/illumina_GRCh38/WholeGenomeFasta/genome.fa
-
-docker build -t create-genome-size:5.2.10.49 containers/create-genome-size/
-docker build -t canvas:1.40.0.1613 containers/canvas-1.40/
-
-bash bin/02a_create_genome_size.sh "$REF" illumina_GRCh38 GRCh38
-python3 bin/02c_annotate_genome_size.py \
-    --input results/genome_size/illumina_GRCh38/GenomeSize.xml \
-    --output results/genome_size/illumina_GRCh38/GenomeSize_annotated.xml \
-    --build GRCh38
-
-bash bin/03a_create_kmer.sh "$REF" illumina_GRCh38
-bash bin/04a_create_filter13.sh
+conda env create -f env.yml
+conda activate canvas-input-files
 ```
 
-For ploidy generation, first prepare the PAR annotation TSV as described in [ploidy documentation](docs/05_ploidy.md); the download script does not create it.
+The Bash entry points activate the project environment automatically. Activate it explicitly before running Python scripts directly. Dedicated Docker images isolate the legacy Pisces and Canvas runtimes; the reproduction scripts build these images when missing. Docker must be running for the container-based experiments.
+
+A general-purpose Dockerfile is also provided for non-container-launching operations. Run the full reproduction workflow on the host rather than inside this image.
+
+### Reproduce the experiments
+
+Before running the ploidy comparison, place the original nf-core templates in `references/nf-core_ploidy/ploidy_male.vcf` and `references/nf-core_ploidy/ploidy_female.vcf`. They are not downloaded automatically. See [ploidy documentation](docs/05_ploidy.md).
 
 ```bash
-samtools faidx "$REF"
-python3 bin/05_create_ploidy.py "$REF.fai" references/GRC_GRCh38/PAR_GRCh38.tsv GRCh38
+bash reproduce_project.sh
 ```
 
-The standard k-mer generation command uses Canvas 1.40 and does not reproduce the historical overflow defect. Historical reproduction is documented separately. Existing outputs may be overwritten by some generation scripts; the k-mer script refuses an existing output.
+Full-genome downloads and mask generation require substantial disk space, memory and time. To reuse downloaded references and avoid full-genome mask generation:
+
+```bash
+bash reproduce_project.sh --skip downloads --skip kmer-fullgenome
+```
+
+| Skip target | Behaviour |
+|---|---|
+| `downloads` | Skip reference, source and release downloads |
+| `reference_comparison` | Skip reference comparisons and PAR masking |
+| `genome_size` | Skip XML generation, annotation and comparison |
+| `kmer` | Skip the entire k-mer investigation |
+| `kmer-fullgenome` | Skip full-genome mask generation only |
+| `kmer-creation` | Skip synthetic and full-genome mask generation; analyse existing masks |
+| `filter13` | Skip filter generation and comparison |
+| `ploidy` | Skip ploidy generation and comparison |
+
+Repeat `--skip` for multiple targets. Both k-mer generation skip modes retain patch preparation and comparisons of available masks. Missing masks are reported with absolute paths and existing reports are retained.
+
+Generation scripts reuse nonempty outputs by default. Use `--force` to regenerate them; skip options take precedence. Comparisons are rerun, and patch preparation and the synthetic timeout experiment run whenever their respective sections are enabled. Use `--help` to see the supported arguments of individual scripts.
+
+The historical 60M source-patched mask is comparison-only; its original generation procedure is not automated. The workflow generates the separate 80M assembly-patched mask when full-genome generation is enabled.
+
+### Reports
+
+Comparison reports are saved under `results/`. Comparison exit status 1 indicates differences, not an execution error; handled errors use status 2. Raw historical execution logs (`run.log`) are local, while `run_sanitized.log` and `overflow_summary.txt` omit timestamps. The timeout summary still contains execution-dependent pass counts.
 
 ## Documentation
 
@@ -100,7 +113,7 @@ patches/       Local patched executables (experimental)
 
 ## Current status and limitations
 
-The historical source-level k-mer reproduction is complete, the assembly-level Mono.Cecil patch is validated on synthetic references, with full-genome validation pending.
+The historical source-level k-mer reproduction is complete, the assembly-level Mono.Cecil patch is validated on synthetic references, with the 80M full-genome experiment implemented but its result not established here.
 
 Extended references require their own uniqueness masks.
 

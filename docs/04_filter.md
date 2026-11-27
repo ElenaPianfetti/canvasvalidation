@@ -8,10 +8,6 @@ The coordinates were compared against the [GRCh38 modeled regions annotation](ht
 
 All 24 centromere coordinates match the GRC annotation exactly.
 
-## Requirements
-
-Bash, awk and standard Linux utilities for generation; Python 3 for comparisons.
-
 ## Usage
 
 ### Generation
@@ -23,6 +19,8 @@ The script [`04a_create_filter13.sh`](../bin/04a_create_filter13.sh) generates t
 ```bash
 bash bin/04a_create_filter13.sh
 ```
+
+Both filter variants reuse existing nonempty outputs unless `--force` is supplied.
 
 ### Validate reproduction
 
@@ -48,7 +46,7 @@ Given the [repetitive nature of heterochromatic sequences](https://pmc.ncbi.nlm.
 bash bin/04a_create_filter13.sh --all-regions
 ```
 
-This generates  [`filter13_extended.bed`](../results/filter_creation/GRC_GRCh38/filter13_extended.bed), containing the original 24 centromeric intervals and the additional heterochromatic interval:
+This generates [`filter13_extended.bed`](../results/filter_creation/GRC_GRCh38/filter13_extended.bed), containing the original 24 centromeric intervals and the additional heterochromatic interval:
 
 ```text
 chr7	61377789	61528020	heterochromatin
@@ -79,6 +77,14 @@ python3 bin/04b_compare_filter.py \
 | COVERED | Entire annotation covered without an exact interval |
 | PARTIAL | Some but not all bases covered |
 | NOT_COVERED | No overlap |
+
+## Automated reproduction
+
+```bash
+bash bin/experiments/reproduce_filter13.sh [--force]
+```
+
+This generates both filter variants and runs the original-filter and UCSC annotation comparisons.
 
 ## Limitations
 

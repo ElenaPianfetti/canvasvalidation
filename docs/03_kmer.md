@@ -13,7 +13,9 @@ The uniqueness information is encoded using nucleotide letter case:
 
 The uniqueness calculation also accounts for reverse-complement sequences.
 
-## Requirements and setup
+## Setup
+
+See the [shared setup instructions](../README.md#setup-and-reproduction).
 
 Canvas provides the `FlagUniqueKmers` utility for generating the k-mer uniqueness mask from a reference FASTA.
 
@@ -22,12 +24,6 @@ The standard generation script uses [Canvas 1.40.0.1613](https://github.com/Illu
 The utility is distributed as `FlagUniqueKmers.dll` within the `Tools/FlagUniqueKmers/` directory of the Canvas release.
 
 A dedicated Docker image is provided to run the utility using the legacy .NET Core 2.0 runtime.
-
-**Requirements**
-
-- Bash
-- Docker
-- GNU Coreutils
 
 ### Build the Docker images
 
@@ -52,7 +48,7 @@ docker build -t canvas:1.40.0.1613 containers/canvas-1.40/
 The script `bin/03a_create_kmer.sh` executes the containerised `FlagUniqueKmers` utility.
 
 ```bash
-bash bin/03a_create_kmer.sh <reference.fa> <output_name>
+bash bin/03a_create_kmer.sh <reference.fa> <output_name> [--force]
 ```
 
 To regenerate the k-mer uniqueness mask using the original Illumina GRCh38 reference:
@@ -77,7 +73,7 @@ Full-genome k-mer generation is computationally expensive in terms of execution 
 
 For this reason, smaller references are useful for testing software environments and execution scripts before processing the entire genome.
 
-The generation script refuses to overwrite an existing `kmer.fa`. Generated k-mer FASTA files are excluded from version control due to their size.
+The generation script reuses an existing nonempty `kmer.fa` unless `--force` is supplied. Generated k-mer FASTA files are excluded from version control due to their size.
 
 ## Validation utilities
 
@@ -95,11 +91,6 @@ For each genomic position, the script distinguishes between:
 | Lowercase in the reference, uppercase in the generated file | Non-unique in the reference, unique in the generated mask |
 
 The script processes one contig at a time to limit memory consumption and uses SAMtools to extract sequences from indexed FASTA files.
-
-**Requirements**
-
-- Python 3
-- SAMtools
 
 Missing or outdated FASTA indexes are generated automatically. Contigs are paired by exact name; unmatched contigs are reported. Exit status is 0 for agreement within the selected scope, 1 for differences (including selected unmatched contigs), and 2 for handled errors.
 
@@ -147,11 +138,6 @@ The script reports individual differences, per-contig statistics and an overall 
 
 The start position is 1-based. The FASTA is processed in overlapping chunks to limit memory consumption while ensuring that occurrences spanning chunk boundaries are detected.
 
-Requirements:
-
-- Python 3
-- SAMtools
-
 Usage:
 
 ```bash
@@ -172,17 +158,21 @@ Optional arguments:
 
 `bin/03d_inspect_kmer.sh` allows direct comparison of selected genomic regions in two k-mer FASTA files.
 
-Requirements:
-
-- Bash
-- SAMtools
-- GNU Coreutils
-
 Usage:
 
 ```bash
 bash bin/03d_inspect_kmer.sh <reference_kmer.fa> <generated_kmer.fa> <region> [region ...]
 ```
+
+## Historical generation
+
+The independent legacy generator uses Canvas 1.11:
+
+```bash
+bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [--patch PATCH] [--force]
+```
+
+The reference directory must contain `genome.fa`. Omit `--patch` for the unmodified executable. See the [integer overflow investigation](investigations/kmer_integer_overflow.md#reproducibility-and-evidence) for the automated historical experiments.
 
 ## Limitations
 

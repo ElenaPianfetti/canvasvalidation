@@ -23,23 +23,13 @@ Three GRCh37 reference genomes are considered.
 
 ## Download
 
-Requirements:
-
-- AWS CLI
-- wget
-- gzip
-
 All reference bundles, alternative FASTAs and downloadable annotations can be retrieved using:
 
 ```bash
 bash bin/00_download_refs.sh
 ```
 
-By default, the files are stored in the `references/` directory. An alternative destination can be specified:
-
-```bash
-bash bin/00_download_refs.sh /path/to/references
-```
+Files are stored in the`references/` directory. Historical Canvas releases are downloaded to `releases/` and the Canvas source history to `references/canvas_source/`. See the [setup instructions](../README.md#setup-and-reproduction).
 
 All reference FASTAs are stored as `genome.fa`, without modifying their sequence content. The original directory structure of the Illumina Canvas reference bundle is preserved.
 
@@ -53,11 +43,11 @@ All reference FASTAs are stored as `genome.fa`, without modifying their sequence
 
 ### Annotation downloads
 
-The download script also retrieves the GRC GRCh38 modeled regions table, the UCSC hg19 and hg38 assembly gap tables, and the UCSC hg38 centromere model table. See [filter documentation](04_filter.md) for their roles and coordinate conventions. The GRCh38 PAR TSV is prepared separately as described in [ploidy documentation](05_ploidy.md).
+The download script also retrieves the GRC GRCh38 modeled regions table, the UCSC hg19 and hg38 assembly gap tables, and the UCSC hg38 centromere model table. See [filter documentation](04_filter.md) for their roles and coordinate conventions. The GRCh38 PAR TSV is supplied in the repository as described in [ploidy documentation](05_ploidy.md).
 
 ## Compatibility checks
 
-Before attempting to regenerate the reference-specific input files required by Canvas, the alternative reference genomes are compared against the GRCh38 reference provided by Illumina.
+Before attempting to regenerate the reference-specific input files required by Canvas, the alternative reference genomes are compared against the corresponding reference provided by Illumina.
 
 Although all four references are based on GRCh38, they may differ in contig composition, contig order, nucleotide sequence and representation of ambiguous bases.
 
@@ -65,13 +55,8 @@ Although all four references are based on GRCh38, they may differ in contig comp
 
 The script `bin/01a_check_reference.sh` performs a series of comparisons between the Illumina reference and a selected alternative reference.
 
-Requirements:
-
-- SAMtools
-- Standard Linux command-line utilities
-
 ```bash
-bash bin/01a_check_reference.sh <reference> <test>
+bash bin/01a_check_reference.sh <reference> <test> [--baseline BASELINE] [--normalize-contig-names]
 ```
 
 Available references:
@@ -79,6 +64,19 @@ Available references:
 - `igenomes_hg38`
 - `1000genomes_GRCh38`
 - `ncbi_GRCh38`
+- `igenomes_hg19`
+- `illumina_hg19`
+- `illumina_GRCh37`
+- `illumina_GRCh38`
+
+The default baseline is `illumina_GRCh38` for GRCh38 references and `illumina_hg19` for hg19/GRCh37 references. Use `--baseline` to select another Illumina reference in the same assembly family. Use `--normalize-contig-names` to compare canonical chromosome aliases (including mitochondrial M/MT), without changing the FASTAs.
+
+```bash
+bash bin/01a_check_reference.sh igenomes_hg19 all
+bash bin/01a_check_reference.sh igenomes_hg19 all --baseline illumina_GRCh37 --normalize-contig-names
+```
+
+The `fai` test reports counts of shared and exclusive contigs, length differences and shared-contig order instead of a full diff. Exit status 0 means agreement, 1 differences and 2 a handled error.
 
 Available tests:
 
@@ -132,8 +130,10 @@ bash bin/01a_check_reference.sh 1000genomes_GRCh38 shared
 
 All three alternative GRCh38 references contain the 195 Illumina contigs with identical sequences after normalisation. See the [reference sequence investigation](investigations/reference_sequence_differences.md) for detailed results, comparison reports and implications for Canvas input generation.
 
-## Limitations
+## Automated reproduction
 
-The reference comparison script [`01a_check_reference.sh`](../bin/01a_check_reference.sh) currently uses a hardcoded Illumina GRCh38 baseline. Support for hg19 and GRCh37 comparisons has not yet been implemented.
+```bash
+bash bin/experiments/reproduce_reference_comparison.sh
+```
 
-Custom download destinations specified using [`00_download_refs.sh`](../bin/00_download_refs.sh) are not automatically used by the other scripts.
+This runs the documented GRCh38 compatibility checks and the independent hg19 chromosome Y PAR masking experiment. The hg19/GRCh37 compatibility commands above can be run separately; they are not included in this wrapper.

@@ -849,9 +849,23 @@ By preserving the historical duplicate-handling behaviour while correcting the m
 
 To eliminate potential discrepancies between the publicly available source code and the distributed Canvas executables, an equivalent bookkeeping patch was subsequently implemented directly at the assembly level using `Mono.Cecil`.
 
-The assembly-level implementation was successfully validated using both synthetic overflow references. Independent full-genome validation of this implementation remains pending. A run with a dictionary capacity of 85 million entries is planned; no full-genome result is claimed for that configuration.
+The assembly-level implementation was successfully validated using both synthetic overflow references. Independent full-genome validation of this implementation remains pending. The automated full-genome experiment uses a dictionary capacity of 80 million entries; no full-genome result is claimed for that configuration here.
 
 ## Reproducibility and evidence
+
+The manual commands above document the original investigation. The current independent experiment scripts automate the same controlled experiments and prepare the 80M assembly-level full-genome run. With the shared environment and reference downloads prepared as described in the [README](../../README.md#setup-and-reproduction), run:
+
+```bash
+bash bin/patches/create_patches.sh
+bash bin/experiments/check_kmer_overflow.sh
+bash bin/experiments/generate_synthetic_masks.sh
+bash bin/experiments/generate_fullgenome_masks.sh
+bash bin/experiments/compare_kmer_masks.sh
+bash bin/experiments/inspect_canvas_versions.sh
+```
+
+Omit the full-genome generation command to analyse existing masks. The two generation wrappers accept `--force`. Patch creation prepares all seven patched executables together. Historical generation retains raw logs locally and writes timestamp-sanitised logs; the timeout summary retains the actual pass counts and can differ between runs.
+
 
 - [Modern mask comparison](../../results/kmer_creation/1.40/illumina_GRCh38/comparison.txt)
 - [Integer overflow boundary calculation](../../results/kmer_creation/investigation/overflow_boundary.txt)
@@ -867,4 +881,4 @@ The assembly-level implementation was successfully validated using both syntheti
 - [Control versus bookkeeping](../../results/kmer_creation/1.11/TwoChromOverflowTest/comparison_control_bookkeeping.txt)
 - [Successful full-genome source-level comparison](../../results/kmer_creation/1.11/dict60M_source_bookkeeping/illumina_GRCh38/comparison.txt)
 
-The source-level Python patch and its exact compilation procedure are not currently tracked in the supplied repository listing. The report records the successful result, but the repository does not yet provide a complete standalone reproduction recipe for that run. The tracked C# assembly patch is a separate implementation. Full-genome agreement does not prove which exact historical executable originally generated the published file, nor establish functional equivalence in CNV calling.
+The source-level Python patch and its exact compilation procedure are not currently included in the reproduction workflow. The report records the successful result, but the repository does not yet provide a complete standalone reproduction recipe for that run. The tracked C# assembly patch is a separate implementation. Full-genome agreement does not prove which exact historical executable originally generated the published file, nor establish functional equivalence in CNV calling.
