@@ -2,7 +2,7 @@
 import hashlib, subprocess, sys
 from pathlib import Path
 
-root = Path(sys.argv[1])
+root = Path(__file__).resolve().parents[1] / "references"
 
 
 def sequence(path):
