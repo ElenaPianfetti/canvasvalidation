@@ -14,13 +14,9 @@ The version used in this investigation is [CreateGenomeSizeFile 5.2.10.49](https
 
 Since this utility requires the legacy .NET Core 2.0 runtime, a Docker environment based on Ubuntu 18.04 is provided to isolate its dependencies.
 
-## Requirements
-
-Bash, Docker, GNU Coreutils and Python 3.
-
 ## Usage
 
-The annotation output filename is user-specified. The existing Illumina GRCh38 result uses `GenomeSize.annotated.xml`; the other annotated results use `GenomeSize_annotated.xml`. Both are retained to avoid renaming tracked outputs during this documentation refactor.
+See the [shared setup instructions](../README.md#setup-and-reproduction). All annotated results use `GenomeSize_annotated.xml`.
 
 ### Generate the XML
 
@@ -33,7 +29,7 @@ The Dockerfile downloads and installs both the Pisces utility and the required .
 **Generate GenomeSize.xml**
 
 ```bash
-bash bin/02a_create_genome_size.sh <reference.fa> <output_name> <GRCh37|GRCh38>
+bash bin/02a_create_genome_size.sh <reference.fa> <output_name> <GRCh37|GRCh38> [--force]
 ```
 
 To reproduce the Illumina GRCh38 file:
@@ -52,6 +48,8 @@ The generated XML is saved in:
 ```text
 results/genome_size/illumina_GRCh38/GenomeSize.xml
 ```
+
+Existing nonempty XML files are reused unless `--force` is supplied.
 
 ### Annotate the XML
 
@@ -79,11 +77,13 @@ All other existing chromosome attributes are preserved.
 ```bash
 python3 bin/02c_annotate_genome_size.py \
     --input results/genome_size/illumina_GRCh38/GenomeSize.xml \
-    --output results/genome_size/illumina_GRCh38/GenomeSize.annotated.xml \
+    --output results/genome_size/illumina_GRCh38/GenomeSize_annotated.xml \
     --build GRCh38
 ```
 
 Use `--no-build` and `--no-species` for historical hg19 and GRCh37 XMLs, which lack these attributes. `--build` is required unless `--no-build` is supplied; the two options are mutually exclusive. These flags skip annotation rather than remove existing attributes.
+
+The annotation script accepts `--force` and otherwise reuses a nonempty output if it is at least as recent as the input XML. Use `--force` when changing annotation options.
 
 The three generated XML files were annotated using:
 
@@ -104,10 +104,18 @@ done
 ```bash
 python3 bin/02b_compare_genome_size.py \
     --reference references/illumina_GRCh38/WholeGenomeFasta/GenomeSize.xml \
-    --generated results/genome_size/illumina_GRCh38/GenomeSize.annotated.xml
+    --generated results/genome_size/illumina_GRCh38/GenomeSize_annotated.xml
 ```
 
-Both paths should be supplied explicitly. The comparison ignores XML formatting and contig order and distinguishes sequence metadata from annotation differences. Optional `--normalize-contig-names` normalises canonical chromosome names only (including M/MT); strict comparison is the default. Exit status 0 indicates a match, 1 differences, and 2 a handled input error.
+Both paths are required. The comparison ignores XML formatting and contig order and distinguishes sequence metadata from annotation differences. Optional `--normalize-contig-names` normalises canonical chromosome names only (including M/MT); strict comparison is the default. Exit status 0 indicates a match, 1 differences, and 2 a handled input error.
+
+To reproduce generation, annotation and comparisons for all seven references:
+
+```bash
+bash bin/experiments/reproduce_genome_size.sh [--force]
+```
+
+The optional `--force` flag regenerates the XML outputs. Comparison reports use the baseline-specific names `<baseline>_diff.txt` and `<baseline>_diff_annotated.txt`.
 
 ## Results
 
@@ -206,10 +214,10 @@ Non-primary contig types remain unresolved; sequence metadata must describe the 
 
 | Reference | Before annotation | After annotation |
 |---|---|---|
-| Illumina GRCh38 | [Report](../results/genome_size/illumina_GRCh38/illumina_diff.txt) | [Report](../results/genome_size/illumina_GRCh38/illumina_diff_annotated.txt) |
-| iGenomes hg38 | [Report](../results/genome_size/igenomes_hg38/illumina_diff.txt) | [Report](../results/genome_size/igenomes_hg38/illumina_diff_annotated.txt) |
-| NCBI GRCh38 | [Report](../results/genome_size/ncbi_GRCh38/illumina_diff.txt) | [Report](../results/genome_size/ncbi_GRCh38/illumina_diff_annotated.txt) |
-| 1000 Genomes GRCh38 | [Report](../results/genome_size/1000genomes_GRCh38/illumina_diff.txt) | [Report](../results/genome_size/1000genomes_GRCh38/illumina_diff_annotated.txt) |
+| Illumina GRCh38 | [Report](../results/genome_size/illumina_GRCh38/illumina_GRCh38_diff.txt) | [Report](../results/genome_size/illumina_GRCh38/illumina_GRCh38_diff_annotated.txt) |
+| iGenomes hg38 | [Report](../results/genome_size/igenomes_hg38/illumina_GRCh38_diff.txt) | [Report](../results/genome_size/igenomes_hg38/illumina_GRCh38_diff_annotated.txt) |
+| NCBI GRCh38 | [Report](../results/genome_size/ncbi_GRCh38/illumina_GRCh38_diff.txt) | [Report](../results/genome_size/ncbi_GRCh38/illumina_GRCh38_diff_annotated.txt) |
+| 1000 Genomes GRCh38 | [Report](../results/genome_size/1000genomes_GRCh38/illumina_GRCh38_diff.txt) | [Report](../results/genome_size/1000genomes_GRCh38/illumina_GRCh38_diff_annotated.txt) |
 | Illumina hg19 | [Report](../results/genome_size/illumina_hg19/illumina_hg19_diff.txt) | [Report](../results/genome_size/illumina_hg19/illumina_hg19_diff_annotated.txt) |
 | Illumina GRCh37 | [Report](../results/genome_size/illumina_GRCh37/illumina_GRCh37_diff.txt) | [Report](../results/genome_size/illumina_GRCh37/illumina_GRCh37_diff_annotated.txt) |
 | iGenomes hg19 vs Illumina hg19 | [Report](../results/genome_size/igenomes_hg19/illumina_hg19_diff.txt) | [Report](../results/genome_size/igenomes_hg19/illumina_hg19_diff_annotated.txt) |

@@ -1,8 +1,18 @@
 Reference: igenomes_hg38
+Baseline:  illumina_GRCh38
+Normalize contig names: 0
 Input:     /home/elena/Projects/Canvas-input-files/references/igenomes_hg38/genome.fa
 Illumina:  /home/elena/Projects/Canvas-input-files/references/illumina_GRCh38/WholeGenomeFasta/genome.fa
 
 === FASTA index comparison ===
+Illumina contigs:                     195
+Reference contigs:                    195
+Shared contigs:                       195
+Illumina-only contigs:                  0
+Reference-only contigs:                 0
+Contigs with different lengths:         0
+Shared contig order matches:          Yes
+
 MATCH: Contig names, lengths and order
 
 === Sequence dictionary MD5 comparison ===
@@ -214,6 +224,7 @@ MATCH	chrEBV
 
 Contigs compared: 195
 Contigs differing: 0
+Illumina-only contigs: 0
 MATCH: All Illumina contigs after normalization
 
 === Shared-contig IUPAC-normalized comparison ===

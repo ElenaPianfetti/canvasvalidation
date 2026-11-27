@@ -28,14 +28,14 @@ def normalize_contig_name(name):
 
 
 def load_chromosomes(path, normalize_names=False):
-    if not path.is_file():
-        raise FileNotFoundError(f"XML file not found: {path}")
+    if not path.is_file() or not path.stat().st_size:
+        raise FileNotFoundError(f"Missing or empty XML file: {path}")
 
     root = ET.parse(path).getroot()
     chromosomes = {}
 
-    for chrom in root.iter("chromosome"):
-        name = chrom.get("contigName")
+    for chromosome in root.iter("chromosome"):
+        name = chromosome.get("contigName")
 
         if not name:
             raise ValueError(f"Chromosome without contigName in {path}")
@@ -43,7 +43,7 @@ def load_chromosomes(path, normalize_names=False):
         if name in chromosomes:
             raise ValueError(f"Duplicate contigName '{name}' in {path}")
 
-        attrs = dict(chrom.attrib)
+        attrs = dict(chromosome.attrib)
 
         if normalize_names:
             name = normalize_contig_name(name)
@@ -61,34 +61,34 @@ def load_chromosomes(path, normalize_names=False):
 
 
 def compare_xml(reference, generated):
-    ref_names = set(reference)
-    gen_names = set(generated)
+    reference_names = set(reference)
+    generated_names = set(generated)
 
-    missing = sorted(ref_names - gen_names)
-    extra = sorted(gen_names - ref_names)
-    common = sorted(ref_names & gen_names)
+    missing = sorted(reference_names - generated_names)
+    extra = sorted(generated_names - reference_names)
+    common = sorted(reference_names & generated_names)
 
     sequence_diffs = []
     annotation_diffs = []
     matching = 0
 
     for name in common:
-        ref_attrs = reference[name]
-        gen_attrs = generated[name]
+        reference_attrs = reference[name]
+        generated_attrs = generated[name]
 
-        fields = sorted(set(ref_attrs) | set(gen_attrs))
+        fields = sorted(set(reference_attrs) | set(generated_attrs))
         contig_different = False
 
         for field in fields:
-            a = ref_attrs.get(field, "<missing>")
-            b = gen_attrs.get(field, "<missing>")
+            reference_value = reference_attrs.get(field, "<missing>")
+            generated_value = generated_attrs.get(field, "<missing>")
 
-            if a == b:
+            if reference_value == generated_value:
                 continue
 
             contig_different = True
 
-            difference = (name, field, a, b)
+            difference = (name, field, reference_value, generated_value)
 
             if field in SEQUENCE_FIELDS:
                 sequence_diffs.append(difference)
@@ -123,15 +123,12 @@ def print_differences(title, differences):
     ]
 
     for row in rows:
-        print("  ".join(
-            f"{str(value):<{width}}"
-            for value, width in zip(row, widths)
-        ))
+        print(f"{'  '.join(f'{str(value):<{width}}' for value, width in zip(row, widths))}")
 
 def main():
     parser = argparse.ArgumentParser(description="Compare two Canvas GenomeSize.xml files.")
-    parser.add_argument("--reference", type=Path, help="Reference XML file")
-    parser.add_argument("--generated", type=Path, help="Generated XML file")
+    parser.add_argument("--reference", type=Path, required=True, help="Reference XML file")
+    parser.add_argument("--generated", type=Path, required=True, help="Generated XML file")
     parser.add_argument(
         "--normalize-contig-names",
         action="store_true",
@@ -141,8 +138,8 @@ def main():
 
     try:
         if args.normalize_contig_names:
-            print(f"Chromosome name normalization enabled")
-        normalize_names=args.normalize_contig_names
+            print("Chromosome name normalization enabled")
+        normalize_names = args.normalize_contig_names
         reference = load_chromosomes(args.reference, normalize_names)
         generated = load_chromosomes(args.generated, normalize_names)
     except (OSError, ET.ParseError, ValueError) as exc:
@@ -167,12 +164,12 @@ def main():
     if results["missing"]:
         print("\n=== MISSING CONTIGS ===")
         for name in results["missing"]:
-            print(name)
+            print(f"{name}")
 
     if results["extra"]:
         print("\n=== EXTRA CONTIGS ===")
         for name in results["extra"]:
-            print(name)
+            print(f"{name}")
 
     print_differences("SEQUENCE METADATA DIFFERENCES", results["sequence_diffs"])
 

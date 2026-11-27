@@ -1,76 +1,99 @@
 import argparse
+import sys
 import os
 import tempfile
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
-parser = argparse.ArgumentParser(description="Annotate Canvas GenomeSize.xml")
-parser.add_argument("--input", help="Path to original GenomeSize.xml", required=True)
-parser.add_argument("--output", help="Path to annotated XML", required=True)
-parser.add_argument("--build", choices=["GRCh37", "GRCh38"])
-parser.add_argument("--no-build", action="store_true", help="Do not add the build attribute")
-parser.add_argument("--no-species", action="store_true", help="Do not add the species attribute")
-
-args = parser.parse_args()
-
-if not args.no_build and args.build is None:
-    parser.error("--build is required unless --no-build is specified")
-
-if args.no_build and args.build is not None:
-    parser.error("--build and --no-build are mutually exclusive")
-args = parser.parse_args()
-
-if os.path.realpath(args.input) == os.path.realpath(args.output):
-    parser.error("Input and output must be different files")
 
 SPECIES = "Homo_sapiens"
+AUTOSOMES = {str(i) for i in range(1, 23)}
+ALLOSOMES = {"X", "Y"}
+MITOCHONDRIA = {"M", "MT"}
 
-autosomes = {str(i) for i in range(1, 23)}
-allosomes = {"X", "Y"}
-mitochondria = {"M", "MT"}
 
-tree = ET.parse(args.input)
-root = tree.getroot()
+def main():
+    parser = argparse.ArgumentParser(description="Annotate Canvas GenomeSize.xml")
+    parser.add_argument("--input", type=Path, help="Path to original GenomeSize.xml", required=True)
+    parser.add_argument("--output", type=Path, help="Path to annotated XML", required=True)
+    parser.add_argument("--build", choices=["GRCh37", "GRCh38"], help="Assembly build; required unless --no-build is specified")
+    parser.add_argument("--no-build", action="store_true", help="Do not add the build attribute")
+    parser.add_argument("--no-species", action="store_true", help="Do not add the species attribute")
 
-counts = {}
+    parser.add_argument("--force", action="store_true", help="Regenerate existing output")
+    args = parser.parse_args()
 
-for chromosome in root.iter("chromosome"):
-    name = chromosome.get("contigName", "")
+    if not args.no_build and args.build is None:
+        parser.error("--build is required unless --no-build is specified")
 
-    # Normalize names: chr1 -> 1, chrX -> X, chrMT -> MT
-    canonical = name[3:] if name.startswith("chr") else name
+    if args.no_build and args.build is not None:
+        parser.error("--build and --no-build are mutually exclusive")
 
-    if canonical in autosomes:
-        chrom_type = "Autosome"
-    elif canonical in allosomes:
-        chrom_type = "Allosome"
-    elif canonical in mitochondria:
-        chrom_type = "Mitochondria"
-    else:
-        chrom_type = "Unknown"
+    if args.input.resolve() == args.output.resolve():
+        parser.error("Input and output must be different files")
 
-    if not args.no_build:
-        chromosome.set("build", args.build)
+    if not args.input.is_file() or not args.input.stat().st_size:
+        parser.error(f"Missing or empty XML file: {args.input}")
 
-    if not args.no_species:
-        chromosome.set("species", SPECIES)
-    chromosome.set("type", chrom_type)
+    if not args.force and args.output.is_file() and args.output.stat().st_size and args.output.stat().st_mtime_ns >= args.input.stat().st_mtime_ns:
+        print(f"Reusing existing: {args.output}")
+        return 0
 
-    counts[chrom_type] = counts.get(chrom_type, 0) + 1
+    tree = ET.parse(args.input)
+    root = tree.getroot()
 
-# Write atomically to avoid leaving a partially written XML
-output_dir = os.path.dirname(os.path.abspath(args.output))
+    counts = {}
 
-fd, temp_path = tempfile.mkstemp(suffix=".xml", dir=output_dir)
-os.close(fd)
+    for chromosome in root.iter("chromosome"):
+        name = chromosome.get("contigName", "")
+        if not name:
+            raise ValueError(f"Chromosome without contigName in {args.input}")
 
-try:
-    tree.write(temp_path, encoding="utf-8", xml_declaration=True)
-    os.replace(temp_path, args.output)
-finally:
-    if os.path.exists(temp_path):
-        os.unlink(temp_path)
+        # Normalize names: chr1 -> 1, chrX -> X, chrMT -> MT
+        canonical = name[3:] if name.startswith("chr") else name
 
-print(f"Annotated: {args.output}")
+        if canonical in AUTOSOMES:
+            chromosome_type = "Autosome"
+        elif canonical in ALLOSOMES:
+            chromosome_type = "Allosome"
+        elif canonical in MITOCHONDRIA:
+            chromosome_type = "Mitochondria"
+        else:
+            chromosome_type = "Unknown"
 
-for chrom_type, count in sorted(counts.items()):
-    print(f"  {chrom_type}: {count}")
+        if not args.no_build:
+            chromosome.set("build", args.build)
+
+        if not args.no_species:
+            chromosome.set("species", SPECIES)
+        chromosome.set("type", chromosome_type)
+
+        counts[chromosome_type] = counts.get(chromosome_type, 0) + 1
+
+    if not counts:
+        raise ValueError(f"No chromosome entries found in {args.input}")
+
+    # Write atomically to avoid leaving a partially written XML
+    output_dir = args.output.resolve().parent
+
+    fd, temp_path = tempfile.mkstemp(suffix=".xml", dir=output_dir)
+    os.close(fd)
+
+    try:
+        tree.write(temp_path, encoding="utf-8", xml_declaration=True)
+        os.replace(temp_path, args.output)
+    finally:
+        Path(temp_path).unlink(missing_ok=True)
+
+    print(f"Annotated: {args.output}")
+
+    for chromosome_type, count in sorted(counts.items()):
+        print(f"  {chromosome_type}: {count}")
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, ET.ParseError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)
