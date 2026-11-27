@@ -1,0 +1,4 @@
+male: references/nf-core_ploidy/ploidy_male.vcf
+MATCH
+female: references/nf-core_ploidy/ploidy_female.vcf
+MATCH
