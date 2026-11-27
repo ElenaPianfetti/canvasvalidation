@@ -2,6 +2,9 @@ import argparse
 import csv
 from pathlib import Path
 
+ROOT_DIR = Path(__file__).resolve().parents[1]
+RESULTS_DIR = ROOT_DIR / "results"
+
 
 HEADER = """##fileformat=VCFv4.1
 ##INFO=<ID=END,Number=1,Type=Integer,Description="End position of the variant described in this record">
@@ -11,19 +14,19 @@ HEADER = """##fileformat=VCFv4.1
 
 
 def read_fai(path):
-    lengths = {}
+    contig_lengths = {}
 
     with open(path) as handle:
         for line in handle:
             fields = line.rstrip("\n").split("\t")
-            lengths[fields[0]] = int(fields[1])
+            contig_lengths[fields[0]] = int(fields[1])
 
-    return lengths
+    return contig_lengths
 
 
-def find_chromosome(lengths, chromosome):
+def find_chromosome(contig_lengths, chromosome):
     for name in (chromosome, f"chr{chromosome}"):
-        if name in lengths:
+        if name in contig_lengths:
             return name
 
     raise ValueError(f"Chromosome {chromosome} not found in FASTA index")
@@ -61,10 +64,7 @@ def write_vcf(path, records):
         handle.write(HEADER)
 
         for chromosome, start, end, cn in records:
-            handle.write(
-                f"{chromosome}\t{start}\t.\tN\t<CNV>\t."
-                f"\tPASS\tEND={end}\tCN\t{cn}\n"
-            )
+            handle.write(f"{chromosome}\t{start}\t.\tN\t<CNV>\t.\tPASS\tEND={end}\tCN\t{cn}\n")
 
 
 def main():
@@ -76,10 +76,10 @@ def main():
 
     args = parser.parse_args()
 
-    lengths = read_fai(args.fai)
+    contig_lengths = read_fai(args.fai)
 
-    chr_x = find_chromosome(lengths, "X")
-    chr_y = find_chromosome(lengths, "Y")
+    chr_x = find_chromosome(contig_lengths, "X")
+    chr_y = find_chromosome(contig_lengths, "Y")
 
     par_x = read_par(args.par, "X")
 
@@ -88,25 +88,25 @@ def main():
 
     male_records = [
         (chr_x, start, end, 1)
-        for start, end in non_par_intervals(par_x, lengths[chr_x])
+        for start, end in non_par_intervals(par_x, contig_lengths[chr_x])
     ]
 
-    male_records.append((chr_y, 0, lengths[chr_y], 1))
+    male_records.append((chr_y, 0, contig_lengths[chr_y], 1))
 
-    female_records = [(chr_y, 0, lengths[chr_y], 0)]
+    female_records = [(chr_y, 0, contig_lengths[chr_y], 0)]
 
-    outdir = Path("results/ploidy_creation") / args.output_name
-    outdir.mkdir(parents=True, exist_ok=True)
+    out_dir = RESULTS_DIR / "ploidy_creation" / args.output_name
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    write_vcf(outdir / "ploidy_male.vcf", male_records)
-    write_vcf(outdir / "ploidy_female.vcf", female_records)
+    write_vcf(out_dir / "ploidy_male.vcf", male_records)
+    write_vcf(out_dir / "ploidy_female.vcf", female_records)
 
-    print(f"Chromosome X length: {lengths[chr_x]}")
-    print(f"Chromosome Y length: {lengths[chr_y]}")
+    print(f"Chromosome X length: {contig_lengths[chr_x]}")
+    print(f"Chromosome Y length: {contig_lengths[chr_y]}")
     print(f"Chromosome X PAR intervals: {len(par_x)}")
     print(f"Male VCF records: {len(male_records)}")
     print(f"Female VCF records: {len(female_records)}")
-    print(f"Output directory: {outdir}")
+    print(f"Output directory: {out_dir}")
 
 
 if __name__ == "__main__":

@@ -4,28 +4,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-parser = argparse.ArgumentParser(description="Compare Canvas kmer.fa sequences and case annotations")
-
-parser.add_argument("kmer1", help="Downloaded kmer.fa")
-parser.add_argument("kmer2", help="Generated kmer.fa")
-parser.add_argument("--max-diffs", type=int, default=5, help="Maximum number of differing positions to print per contig (default: 5)")
-
-group = parser.add_mutually_exclusive_group()
-group.add_argument("--all-contigs", action="store_true", help="Compare all contigs, including ALT/decoy/random")
-group.add_argument("--other-contigs", action="store_true",help="Compare only nonprimary contigs")
-
-args = parser.parse_args()
-
-if args.max_diffs < 0:
-    parser.error("--max-diffs must be >= 0")
-
-
 def get_contigs(fasta):
     """Read contig names and lengths from the FASTA index."""
     contigs = {}
 
     path = Path(fasta)
-    index = Path(fasta + ".fai")
+    index = Path(f"{fasta}.fai")
     if not path.is_file():
         raise FileNotFoundError(f"FASTA not found: {fasta}")
     if not index.exists() or index.stat().st_mtime < path.stat().st_mtime:
@@ -51,45 +35,55 @@ def is_primary(name):
 
 def get_sequence(fasta, chromosome):
     """Extract one contig using samtools faidx."""
-    result = subprocess.run(
-        ["samtools", "faidx", fasta, chromosome],
-        check=True,
-        capture_output=True,
-        text=True
-    )
+    result = subprocess.run(["samtools", "faidx", fasta, chromosome], check=True, capture_output=True, text=True)
 
     return "".join(result.stdout.splitlines()[1:])
 
-def selected(name):
+def selected(name, args):
     return args.all_contigs or (not is_primary(name) if args.other_contigs else is_primary(name))
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Compare Canvas kmer.fa sequences and case annotations")
+
+    parser.add_argument("reference", metavar="kmer1", type=Path, help="Downloaded kmer.fa")
+    parser.add_argument("generated", metavar="kmer2", type=Path, help="Generated kmer.fa")
+    parser.add_argument("--max-diffs", type=int, default=5, help="Maximum number of differing positions to print per contig (default: 5)")
+
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--all-contigs", action="store_true", help="Compare all contigs, including ALT/decoy/random")
+    group.add_argument("--other-contigs", action="store_true", help="Compare only nonprimary contigs")
+
+    args = parser.parse_args()
+
+    if args.max_diffs < 0:
+        parser.error("--max-diffs must be >= 0")
+
     # Read FASTA indexes
-    contigs1 = get_contigs(args.kmer1)
-    contigs2 = get_contigs(args.kmer2)
+    reference_contigs = get_contigs(args.reference)
+    generated_contigs = get_contigs(args.generated)
 
     # Check contig sets
-    missing_in_2 = set(contigs1) - set(contigs2)
-    missing_in_1 = set(contigs2) - set(contigs1)
+    missing_in_2 = set(reference_contigs) - set(generated_contigs)
+    missing_in_1 = set(generated_contigs) - set(reference_contigs)
 
     if missing_in_1 or missing_in_2:
         print("WARNING: Contig sets differ")
 
-        for chrom in sorted(missing_in_1):
-            print(f"  Only in second FASTA: {chrom}")
+        for chromosome in sorted(missing_in_1):
+            print(f"  Only in second FASTA: {chromosome}")
 
-        for chrom in sorted(missing_in_2):
-            print(f"  Only in first FASTA: {chrom}")
+        for chromosome in sorted(missing_in_2):
+            print(f"  Only in first FASTA: {chromosome}")
 
     # Preserve the order of the first FASTA
-    chromosomes = [chrom for chrom in contigs1 if chrom in contigs2]
+    chromosomes = [chromosome for chromosome in reference_contigs if chromosome in generated_contigs]
 
     # Select chromosome group
     if args.other_contigs:
-        chromosomes = [chrom for chrom in chromosomes if not is_primary(chrom)]
+        chromosomes = [chromosome for chromosome in chromosomes if not is_primary(chromosome)]
     elif not args.all_contigs:
-        chromosomes = [chrom for chrom in chromosomes if is_primary(chrom)]
+        chromosomes = [chromosome for chromosome in chromosomes if is_primary(chromosome)]
 
     if not chromosomes:
         raise ValueError("No shared contigs selected for comparison")
@@ -102,47 +96,47 @@ def main():
     total_generated_unique = 0
     matching_contigs = 0
 
-    for chrom in chromosomes:
+    for chromosome in chromosomes:
 
         # Validate chromosome length
-        if contigs1[chrom] != contigs2[chrom]:
-            raise ValueError(f"Length mismatch for {chrom}: {contigs1[chrom]} vs {contigs2[chrom]}")
+        if reference_contigs[chromosome] != generated_contigs[chromosome]:
+            raise ValueError(f"Length mismatch for {chromosome}: {reference_contigs[chromosome]} vs {generated_contigs[chromosome]}")
 
-        seq1 = get_sequence(args.kmer1, chrom)
-        seq2 = get_sequence(args.kmer2, chrom)
+        reference_sequence = get_sequence(args.reference, chromosome)
+        generated_sequence = get_sequence(args.generated, chromosome)
 
-        if len(seq1) != contigs1[chrom] or len(seq2) != contigs2[chrom]:
-            raise ValueError(f"Extracted sequence length differs from index for {chrom}")
+        if len(reference_sequence) != reference_contigs[chromosome] or len(generated_sequence) != generated_contigs[chromosome]:
+            raise ValueError(f"Extracted sequence length differs from index for {chromosome}")
 
         base_diffs = 0
         downloaded_unique = 0
         generated_unique = 0
         shown = 0
 
-        if seq1 != seq2 and args.max_diffs:
+        if reference_sequence != generated_sequence and args.max_diffs:
             print(f"{'Position':<32}  {'Downloaded':^10}  {'Generated':^10}  Difference")
 
-        for i, (a, b) in enumerate(zip(seq1, seq2), start=1):
+        for position, (reference_base, generated_base) in enumerate(zip(reference_sequence, generated_sequence), start=1):
 
-            if a.upper() != b.upper():
+            if reference_base.upper() != generated_base.upper():
                 base_diffs += 1
 
                 if shown < args.max_diffs:
-                    print(f"{chrom + ':' + str(i):<32}  {a:^10}  {b:^10}  BASE DIFFERENCE")
+                    print(f"{f'{chromosome}:{position}':<32}  {reference_base:^10}  {generated_base:^10}  BASE DIFFERENCE")
                     shown += 1
 
-            elif a.isupper() and b.islower():
+            elif reference_base.isupper() and generated_base.islower():
                 downloaded_unique += 1
 
                 if shown < args.max_diffs:
-                    print(f"{chrom + ':' + str(i):<32}  {a:^10}  {b:^10}  CASE DIFFERENCE")
+                    print(f"{f'{chromosome}:{position}':<32}  {reference_base:^10}  {generated_base:^10}  CASE DIFFERENCE")
                     shown += 1
 
-            elif a.islower() and b.isupper():
+            elif reference_base.islower() and generated_base.isupper():
                 generated_unique += 1
 
                 if shown < args.max_diffs:
-                    print(f"{chrom + ':' + str(i):<32}  {a:^10}  {b:^10}  CASE DIFFERENCE")
+                    print(f"{f'{chromosome}:{position}':<32}  {reference_base:^10}  {generated_base:^10}  CASE DIFFERENCE")
                     shown += 1
 
         total_base_diffs += base_diffs
@@ -153,16 +147,16 @@ def main():
 
         if base_diffs == 0 and case_diffs == 0:
             matching_contigs += 1
-            print(f"PASS: {chrom} matches")
+            print(f"PASS: {chromosome} matches")
 
         else:
-            print(f"\nChromosome: {chrom}")
-            print(f"{'Length:':<46}  {len(seq1):,}")
+            print(f"\nChromosome: {chromosome}")
+            print(f"{'Length:':<46}  {len(reference_sequence):,}")
             print(f"{'Nucleotide differences:':<46}  {base_diffs:,}")
             print(f"{'Downloaded unique, generated non-unique:':<46}  {downloaded_unique:,}")
             print(f"{'Downloaded non-unique, generated unique:':<46}  {generated_unique:,}")
             print(f"{'Total case differences:':<46}  {case_diffs:,}")
-            print(f"Case disagreement: {case_diffs / len(seq1) * 100 if seq1 else 0:.4f}%")
+            print(f"Case disagreement: {case_diffs / len(reference_sequence) * 100 if reference_sequence else 0:.4f}%")
 
         print()
 
@@ -180,7 +174,7 @@ def main():
     print(f"{'Total downloaded non-unique, generated unique:':<46}  {total_generated_unique:,}")
     print(f"{'Total case differences:':<46}  {total_downloaded_unique + total_generated_unique:,}")
 
-    return int(bool(total_base_diffs or total_downloaded_unique or total_generated_unique or any(selected(c) for c in missing_in_1 | missing_in_2)))
+    return int(bool(total_base_diffs or total_downloaded_unique or total_generated_unique or any(selected(c, args) for c in missing_in_1 | missing_in_2)))
 
 
 if __name__ == "__main__":

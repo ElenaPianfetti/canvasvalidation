@@ -1,55 +1,64 @@
-from pathlib import Path
 import random
+from pathlib import Path
 
-rng = random.Random(2026)
-complement = str.maketrans("ACGT", "TGCA")
+ROOT_DIR = Path(__file__).resolve().parents[2]
+REF_DIR = ROOT_DIR / "references"
 
-def canonical(kmer):
-    rc = kmer.translate(complement)[::-1]
-    return min(kmer, rc)
+COMPLEMENT = str.maketrans("ACGT", "TGCA")
 
-# Generate five distinct canonical 35-mers.
-kmers = {}
-used = set()
+def canonical_kmer(kmer):
+    reverse_complement = kmer.translate(COMPLEMENT)[::-1]
+    return min(kmer, reverse_complement)
 
-for label in "ABCDE":
-    while True:
-        kmer = "".join(rng.choices("ACGT", k=35))
-        key = canonical(kmer)
 
-        if key not in used:
-            kmers[label] = kmer
-            used.add(key)
-            break
+def main():
+    rng = random.Random(2026)
+    # Generate five distinct canonical 35-mers.
+    kmers = {}
+    used = set()
 
-def make_chromosome(labels):
-    return (
-        "N" * 40
-        + ("N" * 10).join(kmers[label] for label in labels)
-        + "N" * 40
-    )
+    for label in "ABCDE":
+        while True:
+            kmer = "".join(rng.choices("ACGT", k=35))
+            key = canonical_kmer(kmer)
 
-chromosomes = {
-    "chrA": make_chromosome("ABC"),
-    "chrB": make_chromosome("ADE"),
-}
+            if key not in used:
+                kmers[label] = kmer
+                used.add(key)
+                break
 
-path = Path("references/TwoChromOverflowTest/genome.fa")
-path.parent.mkdir(parents=True, exist_ok=True)
+    def make_chromosome(labels):
+        return (
+            "N" * 40
+            + ("N" * 10).join(kmers[label] for label in labels)
+            + "N" * 40
+        )
 
-with path.open("w") as handle:
+    chromosomes = {
+        "chrA": make_chromosome("ABC"),
+        "chrB": make_chromosome("ADE"),
+    }
+
+    output_path = REF_DIR / "TwoChromOverflowTest/genome.fa"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w") as handle:
+        for name, sequence in chromosomes.items():
+            handle.write(f">{name}\n{sequence}\n")
+
+    print(f"Created: {output_path}")
+
     for name, sequence in chromosomes.items():
-        handle.write(f">{name}\n{sequence}\n")
+        print(f"{name}: {len(sequence)} bases")
 
-print(f"Created: {path}")
+    print("\nK-mer positions:")
+    for name, labels in [("chrA", "ABC"), ("chrB", "ADE")]:
+        for i, label in enumerate(labels):
+            print(f"  {name}:{41 + 45 * i}  {label}")
 
-for name, seq in chromosomes.items():
-    print(f"{name}: {len(seq)} bases")
+    print("\nShared 35-mer:")
+    print(f'{kmers["A"]}')
 
-print("\nK-mer positions:")
-for name, labels in [("chrA", "ABC"), ("chrB", "ADE")]:
-    for i, label in enumerate(labels):
-        print(f"  {name}:{41 + 45*i}  {label}")
 
-print("\nShared 35-mer:")
-print(kmers["A"])
+if __name__ == "__main__":
+    main()

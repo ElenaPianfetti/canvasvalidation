@@ -1,27 +1,34 @@
-#!/usr/bin/env python3
-import hashlib, subprocess, sys
+import hashlib
+import subprocess
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1] / "references"
+ROOT_DIR = Path(__file__).resolve().parents[1]
+REF_DIR = ROOT_DIR / "references"
+PAR_INTERVALS = [("PAR1", 10001, 2649520), ("PAR2", 59034050, 59363566)]
 
 
-def sequence(path):
-    return b''.join(subprocess.check_output(['samtools','faidx',str(path),'chrY']).splitlines()[1:]).upper()
+def get_sequence(fasta):
+    return b"".join(subprocess.check_output(["samtools", "faidx", str(fasta), "chrY"]).splitlines()[1:]).upper()
 
 
-a = sequence(root/'illumina_hg19/WholeGenomeFasta/genome.fa')
-b = sequence(root/'igenomes_hg19/genome.fa')
-masked = bytearray(b)
+def main():
+    reference_sequence = get_sequence(REF_DIR / "illumina_hg19/WholeGenomeFasta/genome.fa")
+    generated_sequence = get_sequence(REF_DIR / "igenomes_hg19/genome.fa")
+    masked_sequence = bytearray(generated_sequence)
 
-for name, start, end in [('PAR1',10001,2649520),('PAR2',59034050,59363566)]:
-    print(name, start, end)
-    for label, seq in [('Illumina',a),('iGenomes',b)]:
-        region = seq[start-1:end]
-        known = sum(region.count(bytes([base])) for base in b'ACGT')
-        print(label, 'known:',known,'unknown:',len(region)-known)
-    masked[start-1:end] = b'N'*(end-start+1)
+    for name, start, end in PAR_INTERVALS:
+        print(f"{name} {start} {end}")
+        for label, sequence in [("Illumina", reference_sequence), ("iGenomes", generated_sequence)]:
+            region = sequence[start - 1:end]
+            known = sum(region.count(bytes([base])) for base in b"ACGT")
+            print(f"{label} known: {known} unknown: {len(region) - known}")
+        masked_sequence[start - 1:end] = b"N" * (end - start + 1)
 
-for label, seq in [('Illumina',a),('iGenomes',b),('Masked',masked)]:
-    print(label, 'MD5:',hashlib.md5(seq).hexdigest())
+    for label, sequence in [("Illumina", reference_sequence), ("iGenomes", generated_sequence), ("Masked", masked_sequence)]:
+        print(f"{label} MD5: {hashlib.md5(sequence).hexdigest()}")
 
-print('Exact match after PAR masking:',a == masked)
+    print(f"Exact match after PAR masking: {reference_sequence == masked_sequence}")
+
+
+if __name__ == "__main__":
+    main()
