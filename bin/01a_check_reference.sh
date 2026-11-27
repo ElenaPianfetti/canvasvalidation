@@ -143,7 +143,7 @@ for fasta in "${ILLUMINA_REF}" "${REF}"; do
     if [[ "${TEST}" == dict || "${TEST}" == all ]]; then
         dict="$(dirname "${fasta}")/genome.dict"
         if [[ ! -s "${dict}" || "${fasta}" -nt "${dict}" ]]; then
-            echo "Fasta dict is missing, running samtools dict"
+            echo "Fasta dict is missing, running samtools dict" >&2
             samtools dict "${fasta}" > "${dict}.part" || exit 2
             mv "${dict}.part" "${dict}"
         fi
