@@ -138,10 +138,24 @@ if [[ ! -s "${OUT_DIR}/centromeres.txt" ]]; then
     rm "${OUT_DIR}/centromeres.txt.gz"
 fi
 
-# Canvas source history (including tags).
-if [[ ! -d "${REF_DIR}/canvas_source/.git" ]]; then
-    git clone https://github.com/Illumina/canvas.git "${REF_DIR}/canvas_source"
+# Canvas source history (including tags), pinned to the investigated revision.
+CANVAS_SOURCE_DIR="${REF_DIR}/canvas_source"
+CANVAS_REVISION="7d032d8c43bb241cf62404c298d48bbd05cb1082"
+
+if [[ ! -d "${CANVAS_SOURCE_DIR}/.git" ]]; then
+    git clone https://github.com/Illumina/canvas.git "${CANVAS_SOURCE_DIR}"
 fi
+
+if [[ -n "$(git -C "${CANVAS_SOURCE_DIR}" status --porcelain)" ]]; then
+    echo "ERROR: Canvas source checkout contains local changes: ${CANVAS_SOURCE_DIR}" >&2
+    exit 2
+fi
+
+if ! git -C "${CANVAS_SOURCE_DIR}" cat-file -e "${CANVAS_REVISION}^{commit}" 2>/dev/null; then
+    git -C "${CANVAS_SOURCE_DIR}" fetch --tags origin
+fi
+
+git -C "${CANVAS_SOURCE_DIR}" checkout --detach "${CANVAS_REVISION}"
 
 # Historical release binaries, using the original versioned archives.
 mkdir -p "${RELEASE_DIR}/Canvas-1.11" "${RELEASE_DIR}/Canvas-1.29"
