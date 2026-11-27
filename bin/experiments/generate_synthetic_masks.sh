@@ -20,7 +20,7 @@ Usage: bash bin/experiments/generate_synthetic_masks.sh [--force]
 Generate synthetic references and masks and run the multipass timeout experiment.
 
 Options:
-    --force        Regenerate existing synthetic masks
+    --force        Regenerate existing synthetic references and masks
     -h, --help     Show this help message
 EOF
 }
@@ -40,8 +40,8 @@ source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
 original=/opt/FlagUniqueKmers/FlagUniqueKmers.exe
-python3 bin/test_references/create_multichrom_ref.py
-python3 bin/test_references/create_multipass_ref.py
+python3 bin/test_references/create_multichrom_ref.py "${FORCE_ARGS[@]}"
+python3 bin/test_references/create_multipass_ref.py "${FORCE_ARGS[@]}"
 
 bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/control" "${FORCE_ARGS[@]}"
 bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/overflow" --patch "${PATCH_DIR}/overflow_test/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"

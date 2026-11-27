@@ -23,9 +23,9 @@ Options:
 EOF
 }
 
-FORCE=0
+FORCE_ARGS=()
 case "${1:-}" in
-    --force) FORCE=1; shift ;;
+    --force) FORCE_ARGS=(--force); shift ;;
     -h|--help) usage; exit 0 ;;
 esac
 if (( $# )); then
@@ -37,8 +37,8 @@ source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
 mkdir -p "${FILTER_DIR}/UCSC_hg19" "${FILTER_DIR}/UCSC_hg38"
-generate "${FILTER_DIR}/GRC_GRCh38/filter13.bed" bash bin/04a_create_filter13.sh
-generate "${FILTER_DIR}/GRC_GRCh38/filter13_extended.bed" bash bin/04a_create_filter13.sh --all-regions
+bash bin/04a_create_filter13.sh "${FORCE_ARGS[@]}"
+bash bin/04a_create_filter13.sh --all-regions "${FORCE_ARGS[@]}"
 {
     echo 'Illumina GRCh38 vs generated filter'
     if diff -u "${ILLUMINA_DIR}/filter13.bed" "${FILTER_DIR}/GRC_GRCh38/filter13.bed"; then

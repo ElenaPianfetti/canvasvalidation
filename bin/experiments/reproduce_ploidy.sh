@@ -22,9 +22,9 @@ Options:
 EOF
 }
 
-FORCE=0
+FORCE_ARGS=()
 case "${1:-}" in
-    --force) FORCE=1; shift ;;
+    --force) FORCE_ARGS=(--force); shift ;;
     -h|--help) usage; exit 0 ;;
 esac
 if (( $# )); then
@@ -40,12 +40,7 @@ if [[ ! -s "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv" ]]; then
     cp bin/data/PAR_GRCh38.tsv "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv"
 fi
 ensure_index "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa"
-if ((FORCE)) || [[ ! -s results/ploidy_creation/GRCh38/ploidy_male.vcf || ! -s results/ploidy_creation/GRCh38/ploidy_female.vcf ]]; then
-    rm -f -- results/ploidy_creation/GRCh38/ploidy_{male,female}.vcf
-    python3 bin/05_create_ploidy.py "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa.fai" "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv" GRCh38
-else
-    echo 'Reusing existing ploidy VCFs'
-fi
+python3 bin/05_create_ploidy.py "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa.fai" "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv" GRCh38 "${FORCE_ARGS[@]}"
 for sex in male female; do
     [[ -s "references/nf-core_ploidy/ploidy_$sex.vcf" ]] || { echo "Missing references/nf-core_ploidy/ploidy_$sex.vcf" >&2; exit 2; }
 done

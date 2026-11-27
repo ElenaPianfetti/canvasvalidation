@@ -14,7 +14,13 @@ def canonical_kmer(kmer):
 
 def main():
     parser = argparse.ArgumentParser(description='Generate the deterministic multipass overflow test reference.')
-    parser.parse_args()
+    parser.add_argument("--force", action="store_true", help="Regenerate existing reference")
+    args = parser.parse_args()
+
+    output_path = REF_DIR / "MultipassOverflowTest/genome.fa"
+    if not args.force and output_path.is_file() and output_path.stat().st_size:
+        print(f"Reusing existing: {output_path}")
+        return 0
 
     rng = random.Random(2026)
     kmers = []
@@ -33,7 +39,6 @@ def main():
     sequence += ("N" * 10).join(kmers)
     sequence += "N" * 40
 
-    output_path = REF_DIR / "MultipassOverflowTest/genome.fa"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(f">chrTest\n{sequence}\n")
 

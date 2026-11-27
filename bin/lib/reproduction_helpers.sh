@@ -59,18 +59,6 @@ ensure_index() {
     [[ -s "$1.fai" && ! "$1" -nt "$1.fai" ]] || samtools faidx "$1" || return 2
 }
 
-# Reuse nonempty generated files unless forced. Remove only named outputs.
-generate() {
-    local output="$1"; shift
-    if ((!FORCE)) && [[ -s "$output" ]]; then
-        echo "Reusing $output"
-        return 0
-    fi
-    rm -f -- "$output"
-    "$@"
-    [[ -s "$output" ]] || { echo "Missing or empty output: $output" >&2; exit 2; }
-}
-
 sanitize_output() {
     sed -E 's@^[0-9]{2}/[0-9]{2}/[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} @@'
 }

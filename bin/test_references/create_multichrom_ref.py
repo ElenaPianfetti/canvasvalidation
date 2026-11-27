@@ -14,7 +14,13 @@ def canonical_kmer(kmer):
 
 def main():
     parser = argparse.ArgumentParser(description='Generate the deterministic two-chromosome overflow test reference.')
-    parser.parse_args()
+    parser.add_argument("--force", action="store_true", help="Regenerate existing reference")
+    args = parser.parse_args()
+
+    output_path = REF_DIR / "TwoChromOverflowTest/genome.fa"
+    if not args.force and output_path.is_file() and output_path.stat().st_size:
+        print(f"Reusing existing: {output_path}")
+        return 0
 
     rng = random.Random(2026)
     # Generate five distinct canonical 35-mers.
@@ -43,7 +49,6 @@ def main():
         "chrB": make_chromosome("ADE"),
     }
 
-    output_path = REF_DIR / "TwoChromOverflowTest/genome.fa"
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with output_path.open("w") as handle:

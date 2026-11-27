@@ -13,11 +13,12 @@ OUTPUT="${REF_DIR}/Chr1Reference/genome.fa"
 
 usage() {
     cat <<'EOF'
-Usage: bash bin/test_references/create_chr1_ref.sh
+Usage: bash bin/test_references/create_chr1_ref.sh [--force]
 
 Extract chromosome 1 from the Illumina GRCh38 reference.
 
 Options:
+    --force        Regenerate existing reference
     -h, --help     Show this help message
 EOF
 }
@@ -25,6 +26,12 @@ EOF
 if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
     usage
     exit 0
+fi
+
+FORCE=0
+if [[ "${1:-}" == --force ]]; then
+    FORCE=1
+    shift
 fi
 
 if (( $# )); then
@@ -44,6 +51,11 @@ fi
 if [[ ! -f "${REFERENCE}" || ! -s "${REFERENCE}" ]]; then
     echo "ERROR: Missing or empty FASTA: ${REFERENCE}" >&2
     exit 2
+fi
+
+if (( !FORCE )) && [[ -f "${OUTPUT}" && -s "${OUTPUT}" ]]; then
+    echo "Reusing existing: ${OUTPUT}"
+    exit 0
 fi
 
 mkdir -p "$(dirname "${OUTPUT}")"

@@ -82,6 +82,7 @@ def main():
     parser.add_argument("par", type=Path, help="PAR coordinates TSV")
     parser.add_argument("output_name", help="Output directory name under results/ploidy_creation")
 
+    parser.add_argument("--force", action="store_true", help="Regenerate existing output")
     args = parser.parse_args()
 
     for path in (args.fai, args.par):
@@ -89,6 +90,12 @@ def main():
             parser.error(f"Missing or empty input file: {path}")
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.output_name):
         parser.error(f"Invalid output directory name: {args.output_name}")
+
+    out_dir = RESULTS_DIR / "ploidy_creation" / args.output_name
+    outputs = [out_dir / "ploidy_male.vcf", out_dir / "ploidy_female.vcf"]
+    if not args.force and all(path.is_file() and path.stat().st_size for path in outputs):
+        print(f"Reusing existing ploidy VCFs: {out_dir}")
+        return 0
 
     contig_lengths = read_fai(args.fai)
 
@@ -112,7 +119,6 @@ def main():
 
     female_records = [(chr_y, 0, contig_lengths[chr_y], 0)]
 
-    out_dir = RESULTS_DIR / "ploidy_creation" / args.output_name
     out_dir.mkdir(parents=True, exist_ok=True)
 
     write_vcf(out_dir / "ploidy_male.vcf", male_records)

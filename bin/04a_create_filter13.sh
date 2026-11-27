@@ -14,12 +14,13 @@ OUT_DIR="${RESULTS_DIR}/filter_creation/GRC_GRCh38"
 
 usage() {
     cat <<'EOF'
-Usage: bash bin/04a_create_filter13.sh [--all-regions]
+Usage: bash bin/04a_create_filter13.sh [--all-regions] [--force]
 
 Generate the GRCh38 exclusion filter from GRC modelled regions.
 
 Options:
     --all-regions  Include heterochromatic regions as well as centromeres
+    --force        Regenerate existing filter
     -h, --help     Show this help message
 
 Output: results/filter_creation/GRC_GRCh38/filter13.bed
@@ -32,26 +33,21 @@ if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
     exit 0
 fi
 
-if (( $# > 1 )); then
-    usage >&2
-    exit 2
-fi
-
 ALL_REGIONS=0
+FORCE=0
+while (( $# )); do
+    case "$1" in
+        --all-regions) ALL_REGIONS=1 ;;
+        --force) FORCE=1 ;;
+        *) usage >&2; exit 2 ;;
+    esac
+    shift
+done
 
-case "${1:-}" in
-    "")
-        OUTPUT="${OUT_DIR}/filter13.bed"
-        ;;
-    --all-regions)
-        ALL_REGIONS=1
-        OUTPUT="${OUT_DIR}/filter13_extended.bed"
-        ;;
-    *)
-        usage >&2
-        exit 2
-        ;;
-esac
+OUTPUT="${OUT_DIR}/filter13.bed"
+if (( ALL_REGIONS )); then
+    OUTPUT="${OUT_DIR}/filter13_extended.bed"
+fi
 
 # Activate project environment
 if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
@@ -65,6 +61,11 @@ fi
 if [[ ! -f "${INPUT}" || ! -s "${INPUT}" ]]; then
     echo "ERROR: Missing or empty TSV: ${INPUT}" >&2
     exit 2
+fi
+
+if (( !FORCE )) && [[ -f "${OUTPUT}" && -s "${OUTPUT}" ]]; then
+    echo "Reusing existing: ${OUTPUT}"
+    exit 0
 fi
 
 mkdir -p "${OUT_DIR}"

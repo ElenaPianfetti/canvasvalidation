@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--no-build", action="store_true", help="Do not add the build attribute")
     parser.add_argument("--no-species", action="store_true", help="Do not add the species attribute")
 
+    parser.add_argument("--force", action="store_true", help="Regenerate existing output")
     args = parser.parse_args()
 
     if not args.no_build and args.build is None:
@@ -33,6 +34,10 @@ def main():
 
     if not args.input.is_file() or not args.input.stat().st_size:
         parser.error(f"Missing or empty XML file: {args.input}")
+
+    if not args.force and args.output.is_file() and args.output.stat().st_size and args.output.stat().st_mtime_ns >= args.input.stat().st_mtime_ns:
+        print(f"Reusing existing: {args.output}")
+        return 0
 
     tree = ET.parse(args.input)
     root = tree.getroot()

@@ -53,12 +53,6 @@ for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumin
     fi
 
     out="${GENOME_SIZE_DIR}/${name}"
-    regenerate_xml=0
-
-    if (( FORCE )) || [[ ! -s "${out}/GenomeSize.xml" ]]; then
-        regenerate_xml=1
-    fi
-
     # Generate GenomeSize.xml
     bash bin/02a_create_genome_size.sh "${ref}" "${name}" "${build}" "${FORCE_ARGS[@]}"
 
@@ -69,18 +63,14 @@ for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumin
     # Annotate GenomeSize.xml
     annotated="${out}/GenomeSize_annotated.xml"
 
-    if (( regenerate_xml )); then
-        rm -f -- "${annotated}"
-    fi
-
     if [[ "${build}" == GRCh38 ]]; then
-        generate "${annotated}" python3 bin/02c_annotate_genome_size.py \
-            --input "${out}/GenomeSize.xml" --output "${annotated}" --build GRCh38
+        python3 bin/02c_annotate_genome_size.py \
+            --input "${out}/GenomeSize.xml" --output "${annotated}" --build GRCh38 "${FORCE_ARGS[@]}"
 
         baselines=(illumina_GRCh38)
     else
-        generate "${annotated}" python3 bin/02c_annotate_genome_size.py \
-            --input "${out}/GenomeSize.xml" --output "${annotated}" --no-build --no-species
+        python3 bin/02c_annotate_genome_size.py \
+            --input "${out}/GenomeSize.xml" --output "${annotated}" --no-build --no-species "${FORCE_ARGS[@]}"
 
         if [[ "${name}" == igenomes_hg19 ]]; then
             baselines=(illumina_hg19 illumina_GRCh37)
