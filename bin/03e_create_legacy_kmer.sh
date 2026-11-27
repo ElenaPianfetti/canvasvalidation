@@ -8,16 +8,16 @@ cd "${ROOT_DIR}"
 
 usage() {
     cat <<'EOF'
-Usage: bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [patch.exe] [--force]
+Usage: bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [--patch PATCH] [--force]
 
 Generate a historical k-mer mask using Canvas 1.11.
 
 Arguments:
     reference_directory  Directory containing genome.fa
     output_directory     Directory for kmer.fa and logs
-    patch.exe            Optional patched executable (positional)
 
 Options:
+    --patch PATCH  Use the specified patched executable
     --force        Regenerate existing mask
     -h, --help     Show this help message
 EOF
@@ -26,23 +26,42 @@ if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
     usage
     exit 0
 fi
-FORCE=0
-if (( $# )) && [[ "${!#}" == --force ]]; then
-    FORCE=1
-    set -- "${@:1:$#-1}"
-fi
-if (( $# < 2 || $# > 3 )); then
+if (( $# < 2 )); then
     usage >&2
     exit 2
 fi
 
-source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
-activate_environment
-
 # Resolve paths relative to the repository root.
 REF_DIR="$1"
 OUT_DIR="$2"
-PATCH_EXE="${3:-}"
+shift 2
+
+FORCE=0
+PATCH_EXE=""
+while (( $# )); do
+    case "$1" in
+        --patch)
+            if (( $# < 2 )) || [[ -z "$2" || "$2" == -* ]]; then
+                echo "ERROR: --patch requires a path" >&2
+                exit 2
+            fi
+            PATCH_EXE="$2"
+            shift 2
+            ;;
+        --force)
+            FORCE=1
+            shift
+            ;;
+        *)
+            usage >&2
+            exit 2
+            ;;
+    esac
+done
+
+source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
+activate_environment
+
 mounts=()
 if [[ ! -s "${REF_DIR}/genome.fa" ]]; then
     echo "ERROR: Missing or empty FASTA: $(realpath -m "${REF_DIR}/genome.fa")" >&2

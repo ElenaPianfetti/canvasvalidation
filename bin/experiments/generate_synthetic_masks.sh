@@ -43,11 +43,11 @@ original=/opt/FlagUniqueKmers/FlagUniqueKmers.exe
 python3 bin/test_references/create_multichrom_ref.py
 python3 bin/test_references/create_multipass_ref.py
 
-bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/control" "" "${FORCE_ARGS[@]}"
-bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/overflow" "${PATCH_DIR}/overflow_test/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
-bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/bookkeeping" "${PATCH_DIR}/overflow_bookkeeping/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
-bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/MultipassOverflowTest" "${MULTIPASS_DIR}/control" "${PATCH_DIR}/dict2/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
-bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/MultipassOverflowTest" "${MULTIPASS_DIR}/bookkeeping" "${PATCH_DIR}/dict2_overflow_bookkeeping/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/control" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/overflow" --patch "${PATCH_DIR}/overflow_test/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/bookkeeping" --patch "${PATCH_DIR}/overflow_bookkeeping/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/MultipassOverflowTest" "${MULTIPASS_DIR}/control" --patch "${PATCH_DIR}/dict2/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/MultipassOverflowTest" "${MULTIPASS_DIR}/bookkeeping" --patch "${PATCH_DIR}/dict2_overflow_bookkeeping/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
 
 
 mkdir -p "${MULTIPASS_DIR}/overflow"

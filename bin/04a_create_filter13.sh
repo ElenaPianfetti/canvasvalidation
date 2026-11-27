@@ -32,6 +32,11 @@ if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
     exit 0
 fi
 
+if (( $# > 1 )); then
+    usage >&2
+    exit 2
+fi
+
 ALL_REGIONS=0
 
 case "${1:-}" in

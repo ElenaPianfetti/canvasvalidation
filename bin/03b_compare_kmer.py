@@ -46,8 +46,8 @@ def selected(name, args):
 def main():
     parser = argparse.ArgumentParser(description="Compare Canvas kmer.fa sequences and case annotations (primary contigs by default)")
 
-    parser.add_argument("reference", metavar="kmer1", type=Path, help="Downloaded kmer.fa")
-    parser.add_argument("generated", metavar="kmer2", type=Path, help="Generated kmer.fa")
+    parser.add_argument("reference", type=Path, help="Reference k-mer FASTA")
+    parser.add_argument("generated", type=Path, help="Generated kmer.fa")
     parser.add_argument("--max-diffs", type=int, default=5, help="Maximum number of differing positions to print per contig (default: 5)")
 
     group = parser.add_mutually_exclusive_group()

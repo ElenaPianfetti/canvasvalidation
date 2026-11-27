@@ -127,8 +127,8 @@ def print_differences(title, differences):
 
 def main():
     parser = argparse.ArgumentParser(description="Compare two Canvas GenomeSize.xml files.")
-    parser.add_argument("--reference", type=Path, help="Reference XML file")
-    parser.add_argument("--generated", type=Path, help="Generated XML file")
+    parser.add_argument("--reference", type=Path, required=True, help="Reference XML file")
+    parser.add_argument("--generated", type=Path, required=True, help="Generated XML file")
     parser.add_argument(
         "--normalize-contig-names",
         action="store_true",
