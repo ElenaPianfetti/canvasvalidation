@@ -1,27 +1,27 @@
 Exit status: 124
-11/26/2026 13:25:42 Start
+Start
 Load FASTA file at /reference/genome.fa, write kmer-flagged output to /output/kmer.fa
 >>>1 chrTest 0 dict 0 incomplete 0
-11/26/2026 13:25:42 >>>Pass 1: flagged 0 unique kmers
+>>>Pass 1: flagged 0 unique kmers
 
 >>>2 chrTest 0 dict 0 incomplete 0
-11/26/2026 13:25:42 >>>Pass 2: flagged 0 unique kmers
+>>>Pass 2: flagged 0 unique kmers
 
 >>>3 chrTest 0 dict 0 incomplete 0
-11/26/2026 13:25:42 >>>Pass 3: flagged 0 unique kmers
+>>>Pass 3: flagged 0 unique kmers
 
 >>>4 chrTest 0 dict 0 incomplete 0
-11/26/2026 13:25:42 >>>Pass 4: flagged 0 unique kmers
+>>>Pass 4: flagged 0 unique kmers
 
 >>>5 chrTest 0 dict 0 incomplete 0
 ...
->>>92941 chrTest 0 dict 0 incomplete 0
-11/26/2026 13:25:44 >>>Pass 92941: flagged 0 unique kmers
+>>>96770 chrTest 0 dict 0 incomplete 0
+>>>Pass 96770: flagged 0 unique kmers
 
->>>92942 chrTest 0 dict 0 incomplete 0
-11/26/2026 13:25:44 >>>Pass 92942: flagged 0 unique kmers
+>>>96771 chrTest 0 dict 0 incomplete 0
+>>>Pass 96771: flagged 0 unique kmers
 
->>>92943 chrTest 0 dict 0 incomplete 0
-11/26/2026 13:25:44 >>>Pass 92943: flagged 0 unique kmers
+>>>96772 chrTest 0 dict 0 incomplete 0
+>>>Pass 96772: flagged 0 unique kmers
 
->>>92944 chrTest 0 dict 0 incomplete 0
+>>>96773 chrTest 0 dict 0 incomplete 0

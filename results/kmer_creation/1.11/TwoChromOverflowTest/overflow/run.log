@@ -1,8 +1,0 @@
-11/26/2026 13:25:41 Start
-Load FASTA file at /reference/genome.fa, write kmer-flagged output to /output/kmer.fa
->>>1 chrA 0 dict 0 incomplete 0
->>>1 chrB 0 dict 3 incomplete 0
-11/26/2026 13:25:41 >>>Pass 1: flagged 0 unique kmers
-
-11/26/2026 13:25:41 Flagging complete
-11/26/2026 13:25:41 Output written to /output/kmer.fa

@@ -1,0 +1,8 @@
+Start
+Load FASTA file at /reference/genome.fa, write kmer-flagged output to /output/kmer.fa
+>>>1 chrA 0 dict 0 incomplete 0
+>>>1 chrB 0 dict 3 incomplete 0
+>>>Pass 1: flagged 4 unique kmers
+
+Flagging complete
+Output written to /output/kmer.fa
