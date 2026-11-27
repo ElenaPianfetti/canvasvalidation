@@ -11,13 +11,25 @@ REF_DIR="references"
 FILTER_DIR="results/filter_creation"
 ILLUMINA_DIR="${REF_DIR}/illumina_GRCh38"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/experiments/reproduce_filter13.sh [--force]
+
+Generate exclusion filters and compare historical filters with assembly annotations.
+
+Options:
+    --force        Regenerate existing outputs
+    -h, --help     Show this help message
+EOF
+}
+
 FORCE=0
 case "${1:-}" in
     --force) FORCE=1; shift ;;
-    -h|--help) echo "Usage: bash ${BASH_SOURCE[0]} [--force]"; exit 0 ;;
+    -h|--help) usage; exit 0 ;;
 esac
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]} [--force]" >&2
+    usage >&2
     exit 2
 fi
 

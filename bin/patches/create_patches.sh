@@ -9,12 +9,23 @@ cd "${ROOT_DIR}"
 # Project directories
 PATCH_DIR="patches/Canvas-1.11"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/patches/create_patches.sh
+
+Compile patch tools and create the seven historical Canvas patches.
+
+Options:
+    -h, --help     Show this help message
+EOF
+}
+
 if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
-    echo "Usage: bash ${BASH_SOURCE[0]}"
+    usage
     exit 0
 fi
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]}" >&2
+    usage >&2
     exit 2
 fi
 

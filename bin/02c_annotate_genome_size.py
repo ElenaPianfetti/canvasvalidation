@@ -15,7 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description="Annotate Canvas GenomeSize.xml")
     parser.add_argument("--input", type=Path, help="Path to original GenomeSize.xml", required=True)
     parser.add_argument("--output", type=Path, help="Path to annotated XML", required=True)
-    parser.add_argument("--build", choices=["GRCh37", "GRCh38"])
+    parser.add_argument("--build", choices=["GRCh37", "GRCh38"], help="Assembly build; required unless --no-build is specified")
     parser.add_argument("--no-build", action="store_true", help="Do not add the build attribute")
     parser.add_argument("--no-species", action="store_true", help="Do not add the species attribute")
 

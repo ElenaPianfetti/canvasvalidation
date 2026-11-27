@@ -70,9 +70,9 @@ def write_vcf(path, records):
 def main():
     parser = argparse.ArgumentParser(description="Generate Canvas male and female ploidy VCFs")
 
-    parser.add_argument("fai", type=Path)
-    parser.add_argument("par", type=Path)
-    parser.add_argument("output_name")
+    parser.add_argument("fai", type=Path, help="Reference genome FASTA index")
+    parser.add_argument("par", type=Path, help="PAR coordinates TSV")
+    parser.add_argument("output_name", help="Output directory name under results/ploidy_creation")
 
     args = parser.parse_args()
 

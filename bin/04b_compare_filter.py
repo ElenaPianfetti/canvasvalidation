@@ -19,7 +19,7 @@ def merge(intervals):
 
 def main():
     parser = argparse.ArgumentParser(description='Compare UCSC assembly gaps against a Canvas BED filter')
-    parser.add_argument('gap', type=Path, help='Uncompressed UCSC gap.txt')
+    parser.add_argument('gap', type=Path, help='Uncompressed UCSC gap or centromere annotation table')
     parser.add_argument('filter', type=Path, help='Canvas exclusion BED')
     parser.add_argument('--category', action='append', help='Gap category (repeatable; default: all)')
     parser.add_argument("--format", choices=["gap", "centromeres"], default="gap", help="UCSC annotation table format (default: gap)")

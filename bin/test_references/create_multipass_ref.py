@@ -1,3 +1,4 @@
+import argparse
 import random
 from pathlib import Path
 
@@ -12,6 +13,9 @@ def canonical_kmer(kmer):
 
 
 def main():
+    parser = argparse.ArgumentParser(description='Generate the deterministic multipass overflow test reference.')
+    parser.parse_args()
+
     rng = random.Random(2026)
     kmers = []
     used = set()

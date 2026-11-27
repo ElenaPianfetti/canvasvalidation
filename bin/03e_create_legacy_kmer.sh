@@ -6,9 +6,24 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT_DIR}"
 
-# Usage: fixed historical Canvas image; optional patched binary.
+usage() {
+    cat <<'EOF'
+Usage: bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [patch.exe] [--force]
+
+Generate a historical k-mer mask using Canvas 1.11.
+
+Arguments:
+    reference_directory  Directory containing genome.fa
+    output_directory     Directory for kmer.fa and logs
+    patch.exe            Optional patched executable (positional)
+
+Options:
+    --force        Regenerate existing mask
+    -h, --help     Show this help message
+EOF
+}
 if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
-    echo "Usage: bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [patch.exe] [--force]"
+    usage
     exit 0
 fi
 FORCE=0
@@ -17,7 +32,7 @@ if (( $# )) && [[ "${!#}" == --force ]]; then
     set -- "${@:1:$#-1}"
 fi
 if (( $# < 2 || $# > 3 )); then
-    echo "Usage: bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [patch.exe] [--force]" >&2
+    usage >&2
     exit 2
 fi
 

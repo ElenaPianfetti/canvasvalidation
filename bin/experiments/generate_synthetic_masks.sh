@@ -13,14 +13,26 @@ PATCH_DIR="patches/Canvas-1.11"
 TWO_CHROM_DIR="${KMER_DIR}/1.11/TwoChromOverflowTest"
 MULTIPASS_DIR="${KMER_DIR}/1.11/MultipassOverflowTest"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/experiments/generate_synthetic_masks.sh [--force]
+
+Generate synthetic references and masks and run the multipass timeout experiment.
+
+Options:
+    --force        Regenerate existing synthetic masks
+    -h, --help     Show this help message
+EOF
+}
+
 FORCE=0
 FORCE_ARGS=()
 case "${1:-}" in
     --force) FORCE=1; FORCE_ARGS=(--force); shift ;;
-    -h|--help) echo "Usage: bash ${BASH_SOURCE[0]} [--force]"; exit 0 ;;
+    -h|--help) usage; exit 0 ;;
 esac
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]} [--force]" >&2
+    usage >&2
     exit 2
 fi
 

@@ -9,12 +9,23 @@ cd "${ROOT_DIR}"
 # Project directories
 COMPARISON_DIR="results/reference_comparison"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/experiments/reproduce_reference_comparison.sh
+
+Run reference compatibility checks and chromosome Y PAR masking analysis.
+
+Options:
+    -h, --help     Show this help message
+EOF
+}
+
 if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
-    echo "Usage: bash ${BASH_SOURCE[0]}"
+    usage
     exit 0
 fi
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]}" >&2
+    usage >&2
     exit 2
 fi
 

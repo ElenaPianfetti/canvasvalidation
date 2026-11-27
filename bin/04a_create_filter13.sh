@@ -12,6 +12,26 @@ RESULTS_DIR="${ROOT_DIR}/results"
 INPUT="${REF_DIR}/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv"
 OUT_DIR="${RESULTS_DIR}/filter_creation/GRC_GRCh38"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/04a_create_filter13.sh [--all-regions]
+
+Generate the GRCh38 exclusion filter from GRC modelled regions.
+
+Options:
+    --all-regions  Include heterochromatic regions as well as centromeres
+    -h, --help     Show this help message
+
+Output: results/filter_creation/GRC_GRCh38/filter13.bed
+        or filter13_extended.bed with --all-regions
+EOF
+}
+
+if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
+    usage
+    exit 0
+fi
+
 ALL_REGIONS=0
 
 case "${1:-}" in
@@ -23,7 +43,7 @@ case "${1:-}" in
         OUTPUT="${OUT_DIR}/filter13_extended.bed"
         ;;
     *)
-        echo "Usage: $0 [--all-regions]" >&2
+        usage >&2
         exit 1
         ;;
 esac

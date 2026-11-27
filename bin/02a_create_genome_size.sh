@@ -10,9 +10,22 @@ RESULTS_DIR="${ROOT_DIR}/results/genome_size"
 IMAGE="create-genome-size:5.2.10.49"
 
 usage() {
-    echo "Usage: $0 <reference.fa> <output_name> <GRCh37|GRCh38> [--force]"
-    echo "  --force  Remove existing GenomeSize.xml and regenerate it"
-    echo "Example: $0 references/illumina_GRCh38/WholeGenomeFasta/genome.fa illumina_GRCh38 GRCh38"
+    cat <<'EOF'
+Usage: bash bin/02a_create_genome_size.sh <reference.fa> <output_name> <GRCh37|GRCh38> [--force]
+
+Generate GenomeSize.xml using Pisces.
+
+Arguments:
+    reference.fa   Reference genome FASTA
+    output_name    Output directory name
+    build          GRCh37 or GRCh38
+
+Options:
+    --force        Regenerate existing GenomeSize.xml
+    -h, --help     Show this help message
+
+Output: results/genome_size/<output_name>/GenomeSize.xml
+EOF
 }
 
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then

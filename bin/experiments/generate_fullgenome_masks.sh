@@ -12,14 +12,26 @@ KMER_DIR="results/kmer_creation"
 ILLUMINA_DIR="${REF_DIR}/illumina_GRCh38"
 PATCH_DIR="patches/Canvas-1.11"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/experiments/generate_fullgenome_masks.sh [--force]
+
+Generate modern and historical full-genome k-mer masks.
+
+Options:
+    --force        Regenerate existing outputs
+    -h, --help     Show this help message
+EOF
+}
+
 FORCE=0
 FORCE_ARGS=()
 case "${1:-}" in
     --force) FORCE=1; FORCE_ARGS=(--force); shift ;;
-    -h|--help) echo "Usage: bash ${BASH_SOURCE[0]} [--force]"; exit 0 ;;
+    -h|--help) usage; exit 0 ;;
 esac
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]} [--force]" >&2
+    usage >&2
     exit 2
 fi
 

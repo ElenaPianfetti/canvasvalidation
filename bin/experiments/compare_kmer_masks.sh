@@ -13,12 +13,23 @@ ILLUMINA_DIR="${REF_DIR}/illumina_GRCh38"
 TWO_CHROM_DIR="${KMER_DIR}/1.11/TwoChromOverflowTest"
 MULTIPASS_DIR="${KMER_DIR}/1.11/MultipassOverflowTest"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/experiments/compare_kmer_masks.sh
+
+Compare existing full-genome and synthetic masks; retain reports when inputs are missing.
+
+Options:
+    -h, --help     Show this help message
+EOF
+}
+
 if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
-    echo "Usage: bash ${BASH_SOURCE[0]}"
+    usage
     exit 0
 fi
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]}" >&2
+    usage >&2
     exit 2
 fi
 

@@ -10,12 +10,23 @@ cd "${ROOT_DIR}"
 KMER_DIR="results/kmer_creation"
 PATCH_DIR="patches/Canvas-1.11"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/experiments/inspect_canvas_versions.sh
+
+Inspect historical Canvas source, release binaries and patched IL.
+
+Options:
+    -h, --help     Show this help message
+EOF
+}
+
 if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
-    echo "Usage: bash ${BASH_SOURCE[0]}"
+    usage
     exit 0
 fi
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]}" >&2
+    usage >&2
     exit 2
 fi
 

@@ -12,13 +12,21 @@ export LC_ALL=C
 source "${ROOT_DIR}/bin/lib/reference_checks.sh"
 
 usage() {
-    cat <<EOF
-Usage: bash bin/01a_check_reference.sh <reference> <test> [--baseline <illumina_GRCh38|illumina_hg19|illumina_GRCh37>] [--normalize-contig-names]
+    cat <<'EOF'
+Usage: bash bin/01a_check_reference.sh <reference> <test> [--baseline BASELINE] [--normalize-contig-names]
 
-References: igenomes_hg38, 1000genomes_GRCh38, ncbi_GRCh38, igenomes_hg19,
-            illumina_hg19, illumina_GRCh37, illumina_GRCh38
-Default baseline: Illumina GRCh38 for GRCh38 references; Illumina hg19 for hg19/GRCh37 references.
---normalize-contig-names: compare canonical chromosome aliases; other names remain unchanged.
+Compare reference genome structure and sequences against an Illumina baseline.
+
+Arguments:
+    reference      igenomes_hg38, 1000genomes_GRCh38, ncbi_GRCh38, igenomes_hg19,
+                   illumina_hg19, illumina_GRCh37, illumina_GRCh38
+    test           Comparison to run (see below)
+
+Options:
+    --baseline BASELINE       illumina_GRCh38, illumina_hg19 or illumina_GRCh37
+                              Default: illumina_GRCh38 for GRCh38; illumina_hg19 for hg19/GRCh37
+    --normalize-contig-names  Compare canonical chromosome aliases
+    -h, --help     Show this help message
 
 Tests:
   fai          Compare contig names, lengths, order
@@ -37,13 +45,13 @@ Examples:
 EOF
 }
 
-if [[ $# -eq 1 && "$1" == "--help" ]]; then
+if [[ $# -eq 1 && ( "$1" == "--help" || "$1" == "-h" ) ]]; then
     usage
     exit 0
 fi
 
 if [[ $# -lt 2 ]]; then
-    usage
+    usage >&2
     exit 2
 fi
 
@@ -108,7 +116,7 @@ ILLUMINA_REF="${REF_DIR}/${BASELINE}/WholeGenomeFasta/genome.fa"
 case "${TEST}" in
     fai|dict|chr1|normalized|shared|knownbases|all) ;;
     *)
-        usage
+        usage >&2
         exit 2
         ;;
 esac

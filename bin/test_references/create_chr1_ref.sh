@@ -11,6 +11,22 @@ REF_DIR="${ROOT_DIR}/references"
 REFERENCE="${REF_DIR}/illumina_GRCh38/WholeGenomeFasta/genome.fa"
 OUTPUT="${REF_DIR}/Chr1Reference/genome.fa"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/test_references/create_chr1_ref.sh
+
+Extract chromosome 1 from the Illumina GRCh38 reference.
+
+Options:
+    -h, --help     Show this help message
+EOF
+}
+
+if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
+    usage
+    exit 0
+fi
+
 # Activate project environment
 if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
     set +u

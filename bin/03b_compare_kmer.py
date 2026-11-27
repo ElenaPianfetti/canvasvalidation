@@ -44,7 +44,7 @@ def selected(name, args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compare Canvas kmer.fa sequences and case annotations")
+    parser = argparse.ArgumentParser(description="Compare Canvas kmer.fa sequences and case annotations (primary contigs by default)")
 
     parser.add_argument("reference", metavar="kmer1", type=Path, help="Downloaded kmer.fa")
     parser.add_argument("generated", metavar="kmer2", type=Path, help="Generated kmer.fa")

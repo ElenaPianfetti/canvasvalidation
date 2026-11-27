@@ -12,12 +12,19 @@ VERSION="1.40"
 IMAGE="canvas:1.40.0.1613"
 
 usage() {
-    cat <<EOF
-Usage:
-  bash bin/03a_create_kmer.sh <reference.fa> <output_name>
+    cat <<'EOF'
+Usage: bash bin/03a_create_kmer.sh <reference.fa> <output_name>
 
-Output:
-  results/kmer_creation/${VERSION}/<output_name>/kmer.fa
+Generate a k-mer uniqueness mask using Canvas 1.40.
+
+Arguments:
+    reference.fa   Reference genome FASTA
+    output_name    Output directory name
+
+Options:
+    -h, --help     Show this help message
+
+Output: results/kmer_creation/1.40/<output_name>/kmer.fa
 EOF
 }
 

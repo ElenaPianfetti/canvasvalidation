@@ -3,16 +3,18 @@
 set -euo pipefail
 
 usage() {
-    cat >&2 <<EOF
-Usage:
-  bash bin/03d_inspect_kmer.sh <kmer1.fa> <kmer2.fa> <region> [region ...]
+    cat <<'EOF'
+Usage: bash bin/03d_inspect_kmer.sh <kmer1.fa> <kmer2.fa> <region> [region ...]
 
-Example:
-  bash bin/03d_inspect_kmer.sh \\
-    references/illumina_GRCh38/kmer.fa \\
-    results/kmer_creation/1.40/illumina_GRCh38/kmer.fa \\
-    chr13:70441854-70441854 \\
-    chrX:34774759-34774759
+Inspect nucleotide and case differences in selected mask regions.
+
+Arguments:
+    kmer1.fa       First k-mer FASTA
+    kmer2.fa       Second k-mer FASTA
+    region         SAMtools region (e.g. chr13:70441854-70441854)
+
+Options:
+    -h, --help     Show this help message
 EOF
 }
 
@@ -22,7 +24,7 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
 fi
 
 if [[ $# -lt 3 ]]; then
-    usage
+    usage >&2
     exit 2
 fi
 

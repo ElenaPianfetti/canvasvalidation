@@ -10,16 +10,28 @@ cd "${ROOT_DIR}"
 REF_DIR="references"
 GENOME_SIZE_DIR="results/genome_size"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/experiments/reproduce_genome_size.sh [--force]
+
+Generate, annotate and compare GenomeSize XML files for the seven references.
+
+Options:
+    --force        Regenerate existing outputs
+    -h, --help     Show this help message
+EOF
+}
+
 FORCE=0
 FORCE_ARGS=()
 
 case "${1:-}" in
     --force) FORCE=1; FORCE_ARGS=(--force); shift ;;
-    -h|--help) echo "Usage: bash ${BASH_SOURCE[0]} [--force]"; exit 0 ;;
+    -h|--help) usage; exit 0 ;;
 esac
 
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]} [--force]" >&2
+    usage >&2
     exit 2
 fi
 

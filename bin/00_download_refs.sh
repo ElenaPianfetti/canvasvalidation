@@ -9,8 +9,24 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REF_DIR="${ROOT_DIR}/references"
 RELEASE_DIR="${ROOT_DIR}/releases"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/00_download_refs.sh
+
+Download reference genomes, assembly annotations, Canvas source and historical releases.
+
+Options:
+    -h, --help     Show this help message
+EOF
+}
+
+if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
+    usage
+    exit 0
+fi
+
 if (( $# > 0 )); then
-    echo "Usage: bash bin/00_download_refs.sh" >&2
+    usage >&2
     exit 2
 fi
 

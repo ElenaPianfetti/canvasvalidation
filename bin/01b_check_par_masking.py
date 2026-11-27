@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import subprocess
 from pathlib import Path
@@ -12,6 +13,9 @@ def get_sequence(fasta):
 
 
 def main():
+    parser = argparse.ArgumentParser(description='Verify chromosome Y PAR masking against Illumina hg19 without modifying the FASTAs.')
+    parser.parse_args()
+
     reference_sequence = get_sequence(REF_DIR / "illumina_hg19/WholeGenomeFasta/genome.fa")
     generated_sequence = get_sequence(REF_DIR / "igenomes_hg19/genome.fa")
     masked_sequence = bytearray(generated_sequence)

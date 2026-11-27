@@ -11,12 +11,23 @@ REF_DIR="references"
 KMER_DIR="results/kmer_creation"
 ILLUMINA_DIR="${REF_DIR}/illumina_GRCh38"
 
+usage() {
+    cat <<'EOF'
+Usage: bash bin/experiments/check_kmer_overflow.sh
+
+Calculate the integer overflow boundary and verify the first discrepant k-mer.
+
+Options:
+    -h, --help     Show this help message
+EOF
+}
+
 if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
-    echo "Usage: bash ${BASH_SOURCE[0]}"
+    usage
     exit 0
 fi
 if (( $# )); then
-    echo "Usage: bash ${BASH_SOURCE[0]}" >&2
+    usage >&2
     exit 2
 fi
 

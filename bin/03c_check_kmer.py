@@ -11,7 +11,7 @@ def main():
     parser.add_argument("--chr", dest="chromosome", required=True, help="Chromosome name")
     parser.add_argument("--pos", dest="position", required=True, type=int, help="1-based start position")
     parser.add_argument("--k", dest="kmer_length", type=int, default=35, help="K-mer length")
-    parser.add_argument("--max-hits", type=int, default=20)
+    parser.add_argument("--max-hits", type=int, default=20, help="Maximum number of hits to print (default: 20)")
     args = parser.parse_args()
 
     if args.position < 1 or args.kmer_length < 1:
