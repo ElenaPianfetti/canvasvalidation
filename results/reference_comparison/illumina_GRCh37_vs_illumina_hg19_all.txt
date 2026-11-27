@@ -1,4 +1,3 @@
-Fasta dict is missing, running samtools dict
 Reference: illumina_GRCh37
 Baseline:  illumina_hg19
 Normalize contig names: 1
