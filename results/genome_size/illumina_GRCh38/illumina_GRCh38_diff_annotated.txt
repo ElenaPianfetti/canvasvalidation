@@ -1,5 +1,5 @@
 Reference XML: references/illumina_GRCh38/WholeGenomeFasta/GenomeSize.xml
-Generated XML: results/genome_size/illumina_GRCh38/GenomeSize.annotated.xml
+Generated XML: results/genome_size/illumina_GRCh38/GenomeSize_annotated.xml
 
 === SUMMARY ===
 Reference contigs:      195

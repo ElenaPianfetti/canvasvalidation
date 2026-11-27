@@ -13,7 +13,7 @@ source "${ROOT_DIR}/bin/lib/reference_checks.sh"
 
 usage() {
     cat <<EOF
-Usage: bash bin/01_check.sh <reference> <test> [--baseline <illumina_GRCh38|illumina_hg19|illumina_GRCh37>] [--normalize-contig-names]
+Usage: bash bin/01a_check_reference.sh <reference> <test> [--baseline <illumina_GRCh38|illumina_hg19|illumina_GRCh37>] [--normalize-contig-names]
 
 References: igenomes_hg38, 1000genomes_GRCh38, ncbi_GRCh38, igenomes_hg19,
             illumina_hg19, illumina_GRCh37, illumina_GRCh38
@@ -30,10 +30,10 @@ Tests:
   all          Run every test
 
 Examples:
-  bash bin/01_check.sh igenomes_hg38 fai
-  bash bin/01_check.sh igenomes_hg38 normalized
-  bash bin/01_check.sh igenomes_hg38 all
-  bash bin/01_check.sh ncbi_GRCh38 shared
+  bash bin/01a_check_reference.sh igenomes_hg38 fai
+  bash bin/01a_check_reference.sh igenomes_hg38 normalized
+  bash bin/01a_check_reference.sh igenomes_hg38 all
+  bash bin/01a_check_reference.sh ncbi_GRCh38 shared
 EOF
 }
 

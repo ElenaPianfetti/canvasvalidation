@@ -60,11 +60,11 @@ docker build -t canvas:1.40.0.1613 containers/canvas-1.40/
 bash bin/02a_create_genome_size.sh "$REF" illumina_GRCh38 GRCh38
 python3 bin/02c_annotate_genome_size.py \
     --input results/genome_size/illumina_GRCh38/GenomeSize.xml \
-    --output results/genome_size/illumina_GRCh38/GenomeSize.annotated.xml \
+    --output results/genome_size/illumina_GRCh38/GenomeSize_annotated.xml \
     --build GRCh38
 
 bash bin/03a_create_kmer.sh "$REF" illumina_GRCh38
-bash bin/04_create_filter13.sh
+bash bin/04a_create_filter13.sh
 ```
 
 For ploidy generation, first prepare the PAR annotation TSV as described in [ploidy documentation](docs/05_ploidy.md); the download script does not create it.

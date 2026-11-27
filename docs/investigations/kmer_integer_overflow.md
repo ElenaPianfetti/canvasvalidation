@@ -410,14 +410,14 @@ To isolate the effects of integer overflow, two deterministic synthetic referenc
 
 | Reference | Generator | Purpose |
 |---|---|---|
-| `TwoChromOverflowTest` | [`multichromref.py`](../../bin/test_references/multichromref.py) | Investigation of duplicate k-mer handling after integer overflow |
-| `MultipassOverflowTest` | [`multipasstest.py`](../../bin/test_references/multipasstest.py) | Investigation of multipass processing after integer overflow |
+| `TwoChromOverflowTest` | [`create_multichrom_ref.py`](../../bin/test_references/create_multichrom_ref.py) | Investigation of duplicate k-mer handling after integer overflow |
+| `MultipassOverflowTest` | [`create_multipass_ref.py`](../../bin/test_references/create_multipass_ref.py) | Investigation of multipass processing after integer overflow |
 
 The references can be generated using:
 
 ```bash
-python3 bin/test_references/multichromref.py
-python3 bin/test_references/multipasstest.py
+python3 bin/test_references/create_multichrom_ref.py
+python3 bin/test_references/create_multipass_ref.py
 ```
 
 Both references contain 40 initial `N` bases, allowing the genomic position counter to overflow before encountering the first valid 35-mer when initialised sufficiently close to the signed 32-bit integer limit.

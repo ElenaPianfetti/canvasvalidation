@@ -18,10 +18,10 @@ Bash, awk and standard Linux utilities for generation; Python 3 for comparisons.
 
 The GRC annotation is downloaded using `00_download_refs.sh`.
 
-The script [`04_create_filter13.sh`](../bin/04_create_filter13.sh) generates the filter BED by selecting the centromeric regions, adding the `chr` prefix and labelling each interval as `centromere`.
+The script [`04a_create_filter13.sh`](../bin/04a_create_filter13.sh) generates the filter BED by selecting the centromeric regions, adding the `chr` prefix and labelling each interval as `centromere`.
 
 ```bash
-bash bin/04_create_filter13.sh
+bash bin/04a_create_filter13.sh
 ```
 
 ### Validate reproduction
@@ -45,7 +45,7 @@ The GRC annotation also contains an additional modeled heterochromatic region on
 Given the [repetitive nature of heterochromatic sequences](https://pmc.ncbi.nlm.nih.gov/articles/PMC9549924/) and their potential impact on read mapping and copy number estimation, the generation script provides an optional argument to include this region:
 
 ```bash
-bash bin/04_create_filter13.sh --all-regions
+bash bin/04a_create_filter13.sh --all-regions
 ```
 
 This generates  [`filter13_extended.bed`](../results/filter_creation/GRC_GRCh38/filter13_extended.bed), containing the original 24 centromeric intervals and the additional heterochromatic interval:

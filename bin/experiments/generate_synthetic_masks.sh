@@ -28,8 +28,8 @@ source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
 original=/opt/FlagUniqueKmers/FlagUniqueKmers.exe
-python3 bin/test_references/multichromref.py
-python3 bin/test_references/multipasstest.py
+python3 bin/test_references/create_multichrom_ref.py
+python3 bin/test_references/create_multipass_ref.py
 
 bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/control" "" "${FORCE_ARGS[@]}"
 bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/overflow" "${PATCH_DIR}/overflow_test/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"

@@ -63,7 +63,7 @@ Although all four references are based on GRCh38, they may differ in contig comp
 
 ### Usage
 
-The script `bin/01_check.sh` performs a series of comparisons between the Illumina reference and a selected alternative reference.
+The script `bin/01a_check_reference.sh` performs a series of comparisons between the Illumina reference and a selected alternative reference.
 
 Requirements:
 
@@ -71,7 +71,7 @@ Requirements:
 - Standard Linux command-line utilities
 
 ```bash
-bash bin/01_check.sh <reference> <test>
+bash bin/01a_check_reference.sh <reference> <test>
 ```
 
 Available references:
@@ -97,15 +97,15 @@ Missing or outdated FASTA indexes and sequence dictionaries are generated automa
 For example, to compare the contig structure of the three alternative references:
 
 ```bash
-bash bin/01_check.sh igenomes_hg38 fai
-bash bin/01_check.sh 1000genomes_GRCh38 fai
-bash bin/01_check.sh ncbi_GRCh38 fai
+bash bin/01a_check_reference.sh igenomes_hg38 fai
+bash bin/01a_check_reference.sh 1000genomes_GRCh38 fai
+bash bin/01a_check_reference.sh ncbi_GRCh38 fai
 ```
 
 To perform all comparisons for the iGenomes reference:
 
 ```bash
-bash bin/01_check.sh igenomes_hg38 all
+bash bin/01a_check_reference.sh igenomes_hg38 all
 ```
 
 ### Shared-contig comparisons
@@ -124,8 +124,8 @@ Unlike the strict reference comparison, the presence of additional or missing co
 For example, to compare shared contigs in the NCBI and 1000 Genomes GRCh38 references:
 
 ```bash
-bash bin/01_check.sh ncbi_GRCh38 shared
-bash bin/01_check.sh 1000genomes_GRCh38 shared
+bash bin/01a_check_reference.sh ncbi_GRCh38 shared
+bash bin/01a_check_reference.sh 1000genomes_GRCh38 shared
 ```
 
 ## Results
@@ -134,6 +134,6 @@ All three alternative GRCh38 references contain the 195 Illumina contigs with id
 
 ## Limitations
 
-The reference comparison script [`01_check.sh`](../bin/01_check.sh) currently uses a hardcoded Illumina GRCh38 baseline. Support for hg19 and GRCh37 comparisons has not yet been implemented.
+The reference comparison script [`01a_check_reference.sh`](../bin/01a_check_reference.sh) currently uses a hardcoded Illumina GRCh38 baseline. Support for hg19 and GRCh37 comparisons has not yet been implemented.
 
 Custom download destinations specified using [`00_download_refs.sh`](../bin/00_download_refs.sh) are not automatically used by the other scripts.

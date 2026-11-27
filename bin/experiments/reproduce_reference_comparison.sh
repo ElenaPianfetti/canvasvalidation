@@ -22,10 +22,10 @@ source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
 mkdir -p "${COMPARISON_DIR}"
-compare "${COMPARISON_DIR}/igenomes_hg38_all.txt" bash bin/01_check.sh igenomes_hg38 all
+compare "${COMPARISON_DIR}/igenomes_hg38_all.txt" bash bin/01a_check_reference.sh igenomes_hg38 all
 for name in ncbi_GRCh38 1000genomes_GRCh38; do
-    compare "${COMPARISON_DIR}/${name}_fai.txt" bash bin/01_check.sh "$name" fai
-    compare "${COMPARISON_DIR}/${name}_shared.txt" bash bin/01_check.sh "$name" shared
+    compare "${COMPARISON_DIR}/${name}_fai.txt" bash bin/01a_check_reference.sh "$name" fai
+    compare "${COMPARISON_DIR}/${name}_shared.txt" bash bin/01a_check_reference.sh "$name" shared
 done
 
 # Verify chromosome Y PAR masking independently, without modifying either FASTA.

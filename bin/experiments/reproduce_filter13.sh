@@ -25,8 +25,8 @@ source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
 mkdir -p "${FILTER_DIR}/UCSC_hg19" "${FILTER_DIR}/UCSC_hg38"
-generate "${FILTER_DIR}/GRC_GRCh38/filter13.bed" bash bin/04_create_filter13.sh
-generate "${FILTER_DIR}/GRC_GRCh38/filter13_extended.bed" bash bin/04_create_filter13.sh --all-regions
+generate "${FILTER_DIR}/GRC_GRCh38/filter13.bed" bash bin/04a_create_filter13.sh
+generate "${FILTER_DIR}/GRC_GRCh38/filter13_extended.bed" bash bin/04a_create_filter13.sh --all-regions
 {
     echo 'Illumina GRCh38 vs generated filter'
     if diff -u "${ILLUMINA_DIR}/filter13.bed" "${FILTER_DIR}/GRC_GRCh38/filter13.bed"; then

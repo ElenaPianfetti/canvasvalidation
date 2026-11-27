@@ -1,4 +1,4 @@
-# Reference comparison functions (sourced by 01_check.sh).
+# Reference comparison functions (sourced by 01a_check_reference.sh).
 
 canonical_name() {
     local name="$1" bare
