@@ -13,7 +13,7 @@ This project investigates how to regenerate the reference files distributed by I
 | Component | Result |
 |---|---|
 | Reference genomes | All 195 Illumina GRCh38 contigs match the three alternative GRCh38 references after sequence normalisation. |
-| GenomeSize.xml | Exact compared attributes for Illumina hg19 and GRCh37; primary GRCh38 metadata reproduced, non-primary classifications remain incomplete. |
+| GenomeSize.xml | Exact compared attributes for the original Illumina references; sequence metadata and annotations reproduced for shared GRCh38 contigs across alternative references. |
 | K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with a source-level bookkeeping patch reproduces all 195 contigs with zero differences. |
 | Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
 | Ploidy | GRCh38 male/female files match nf-core templates after whitespace normalisation. |

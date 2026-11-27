@@ -65,7 +65,8 @@ for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumin
 
     if [[ "${build}" == GRCh38 ]]; then
         python3 bin/02c_annotate_genome_size.py \
-            --input "${out}/GenomeSize.xml" --output "${annotated}" --build GRCh38 "${FORCE_ARGS[@]}"
+            --input "${out}/GenomeSize.xml" --output "${annotated}" --build GRCh38 \
+            --reference "${REF_DIR}/illumina_GRCh38/WholeGenomeFasta/GenomeSize.xml" "${FORCE_ARGS[@]}"
 
         baselines=(illumina_GRCh38)
     else

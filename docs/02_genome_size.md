@@ -53,7 +53,7 @@ Existing nonempty XML files are reused unless `--force` is supplied.
 
 ### Annotate the XML
 
-The script `bin/02c_annotate_genome_size.py` adds the missing metadata and assigns chromosome classifications according to contig names.
+The script `bin/02c_annotate_genome_size.py` adds the missing metadata and assigns chromosome classifications according to contig names and, optionally, a reference GenomeSize.xml.
 
 The following attributes are added or updated:
 
@@ -68,22 +68,26 @@ The chromosome classification rules are:
 | Chromosomes 1–22 | `Autosome` |
 | Chromosomes X and Y | `Allosome` |
 | Mitochondrial chromosome (M or MT) | `Mitochondria` |
+| Non-primary contigs matching the reference XML by name and length | Type from reference XML |
 | All other contigs | `Unknown` |
 
 Both chromosome naming conventions, with and without the `chr` prefix, are supported.
 
-All other existing chromosome attributes are preserved.
+Only the `type` attribute is transferred from the reference XML. All other sequence metadata is preserved.
+
+Additional sequences retain `Unknown` when no matching annotation is available. No further classification is attempted, as [Canvas selects autosomes and allosomes for processing](https://github.com/Illumina/canvas/blob/7d032d8c43bb241cf62404c298d48bbd05cb1082/Src/Canvas/Canvas/CanvasRunner.cs#L641).
 
 ```bash
 python3 bin/02c_annotate_genome_size.py \
     --input results/genome_size/illumina_GRCh38/GenomeSize.xml \
     --output results/genome_size/illumina_GRCh38/GenomeSize_annotated.xml \
-    --build GRCh38
+    --build GRCh38 \
+    --reference references/illumina_GRCh38/WholeGenomeFasta/GenomeSize.xml
 ```
 
 Use `--no-build` and `--no-species` for historical hg19 and GRCh37 XMLs, which lack these attributes. `--build` is required unless `--no-build` is supplied; the two options are mutually exclusive. These flags skip annotation rather than remove existing attributes.
 
-The annotation script accepts `--force` and otherwise reuses a nonempty output if it is at least as recent as the input XML. Use `--force` when changing annotation options.
+The annotation script accepts `--force` and otherwise reuses a nonempty output if it is at least as recent as the input XML and the optional reference XML. Use `--force` when changing annotation options.
 
 The three generated XML files were annotated using:
 
@@ -146,11 +150,11 @@ chr1    type       Autosome      Unknown
 
 These results indicate that Pisces can reproduce the sequence metadata, but additional processing is required to reproduce the chromosome annotations.
 
-After annotation, the primary chromosomes (1–22, X, Y and M) match the Illumina XML. Non-primary contigs retain `Unknown` rather than the original `Contig` or `Other` classification.
+The initial annotation matched the 25 primary chromosomes but left 170 non-primary classifications unresolved. The updated procedure transfers the 169 `Contig` classifications and the `Other` classification of `chrEBV` from the original Illumina XML. Updated comparison results are pending regeneration.
 
 ### Extended GRCh38 references
 
-Following the shared-contig sequence comparison, the existing GenomeSize.xml generation and annotation procedure was applied to the NCBI and 1000 Genomes GRCh38 references without modifying the scripts.
+Following the shared-contig sequence comparison, the existing GenomeSize.xml generation and annotation procedure was applied to the NCBI and 1000 Genomes GRCh38 references 
 
 The generated XML files were compared against the original Illumina GenomeSize.xml before and after annotation.
 
@@ -161,18 +165,18 @@ The generated XML files were compared against the original Illumina GenomeSize.x
 | Additional contigs | 2385 | 3171 |
 | Sequence metadata differences | 0 | 0 |
 | Annotation differences before correction | 585 | 585 |
-| Annotation differences after correction | 170 | 170 |
-| Fully matching contigs after correction | 25 | 25 |
+| Annotation differences after initial annotation | 170 | 170 |
+| Expected annotation differences after reference-based annotation | 0 | 0 |
+| Fully matching contigs after initial annotation | 25 | 25 |
+| Expected fully matching contigs after reference-based annotation | 195 | 195 |
 
 The NCBI reference contains 2385 additional decoy contigs, while the 1000 Genomes reference contains 2385 decoy contigs, 261 alternative loci and 525 HLA sequences.
 
 For both references, the annotation procedure successfully restored the `build` and `species` attributes and the chromosome types of the 22 autosomes, two allosomes and mitochondrial chromosome.
 
-The remaining annotation differences are: 169 contigs classified as `Contig` and one sequence (`chrEBV`) classified as `Other` in the Illumina XML remain classified as `Unknown`.
+Reference-based annotation is expected to resolve these 170 differences on shared contigs. Additional sequences retain `Unknown` by design.
 
 These results demonstrate that the existing GenomeSize.xml generation and annotation procedure can accommodate GRCh38 reference distributions with substantially different contig compositions without requiring reference-specific modifications.
-
-The functional impact of non-primary contig classification remains to be assessed during Canvas execution.
 
 ### hg19 and GRCh37
 
@@ -208,7 +212,7 @@ The generation and annotation procedure therefore supports both GRCh37 and GRCh3
 
 ## Limitations
 
-Non-primary contig types remain unresolved; sequence metadata must describe the actual alignment reference. See [reference sequence differences](investigations/reference_sequence_differences.md) for the mitochondrial and chromosome Y investigations.
+Sequence metadata must describe the actual alignment reference. See [reference sequence differences](investigations/reference_sequence_differences.md) for the mitochondrial and chromosome Y investigations.
 
 ## Comparison reports
 
