@@ -52,7 +52,7 @@ conda activate canvas-input-files
 
 The Bash entry points activate the project environment automatically. Activate it explicitly before running Python scripts directly. Dedicated Docker images isolate the legacy Pisces and Canvas runtimes; the reproduction scripts build these images when missing. Docker must be running for the container-based experiments.
 
-A general-purpose Dockerfile is also provided for non-container-launching operations. Its `COPY` instruction currently expects `env.yaml`, whereas the repository contains `env.yml`; use `COPY env.yml /tmp/env.yaml` before building it. Run the full reproduction workflow on the host rather than inside this image.
+A general-purpose Dockerfile is also provided for non-container-launching operations. Build it using `docker build -t canvas-input-files:latest .`. Run the full reproduction workflow on the host rather than inside this image.
 
 ### Reproduce the experiments
 
