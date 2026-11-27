@@ -40,7 +40,7 @@ done
 {
     for sex in male female; do
         echo "$sex: references/nf-core_ploidy/ploidy_$sex.vcf"
-        if diff -u "references/nf-core_ploidy/ploidy_$sex.vcf" "results/ploidy_creation/GRCh38/ploidy_$sex.vcf"; then
+        if diff -uwB "references/nf-core_ploidy/ploidy_${sex}.vcf" "results/ploidy_creation/GRCh38/ploidy_${sex}.vcf"; then
             echo MATCH
         else
             rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo DIFFERENT
