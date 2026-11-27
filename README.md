@@ -16,7 +16,7 @@ This project investigates how to regenerate the reference files distributed by I
 | GenomeSize.xml | Exact compared attributes for the original Illumina references; sequence metadata and annotations reproduced for shared GRCh38 contigs across alternative references. |
 | K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with a source-level bookkeeping patch reproduces all 195 contigs with zero differences. |
 | Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
-| Ploidy | GRCh38 male/female files match nf-core templates after whitespace normalisation. |
+| Ploidy | GRCh38 male/female files match the supplied nf-core templates byte-for-byte. |
 
 ## Technical investigations
 
@@ -52,11 +52,9 @@ conda activate canvas-input-files
 
 The Bash entry points activate the project environment automatically. Activate it explicitly before running Python scripts directly. Dedicated Docker images isolate the legacy Pisces and Canvas runtimes; the reproduction scripts build these images when missing. Docker must be running for the container-based experiments.
 
-A general-purpose Dockerfile is also provided for non-container-launching operations. Run the full reproduction workflow on the host rather than inside this image.
+A general-purpose Dockerfile is also provided for non-container-launching operations. Its `COPY` instruction currently expects `env.yaml`, whereas the repository contains `env.yml`; use `COPY env.yml /tmp/env.yaml` before building it. Run the full reproduction workflow on the host rather than inside this image.
 
 ### Reproduce the experiments
-
-Before running the ploidy comparison, place the original nf-core templates in `references/nf-core_ploidy/ploidy_male.vcf` and `references/nf-core_ploidy/ploidy_female.vcf`. They are not downloaded automatically. See [ploidy documentation](docs/05_ploidy.md).
 
 ```bash
 bash reproduce_project.sh

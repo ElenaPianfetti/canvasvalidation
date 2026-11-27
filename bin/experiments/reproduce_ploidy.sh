@@ -14,7 +14,7 @@ usage() {
     cat <<'EOF'
 Usage: bash bin/experiments/reproduce_ploidy.sh [--force]
 
-Generate ploidy VCFs and compare them with the local nf-core templates.
+Generate ploidy VCFs and compare them with the committed nf-core templates.
 
 Options:
     --force        Regenerate existing outputs
@@ -42,12 +42,12 @@ fi
 ensure_index "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa"
 python3 bin/05_create_ploidy.py "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa.fai" "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv" GRCh38 "${FORCE_ARGS[@]}"
 for sex in male female; do
-    [[ -s "references/nf-core_ploidy/ploidy_$sex.vcf" ]] || { echo "Missing references/nf-core_ploidy/ploidy_$sex.vcf" >&2; exit 2; }
+    [[ -s "bin/data/nf-core_ploidy/$sex.vcf" ]] || { echo "Missing bin/data/nf-core_ploidy/$sex.vcf" >&2; exit 2; }
 done
 {
     for sex in male female; do
-        echo "$sex: references/nf-core_ploidy/ploidy_$sex.vcf"
-        if diff -uwB "references/nf-core_ploidy/ploidy_${sex}.vcf" "results/ploidy_creation/GRCh38/ploidy_${sex}.vcf"; then
+        echo "$sex: bin/data/nf-core_ploidy/$sex.vcf"
+        if diff -u "bin/data/nf-core_ploidy/${sex}.vcf" "results/ploidy_creation/GRCh38/ploidy_${sex}.vcf"; then
             echo MATCH
         else
             rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo DIFFERENT

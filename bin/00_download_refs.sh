@@ -158,8 +158,5 @@ if [[ ! -s "${RELEASE_DIR}/Canvas-1.29/Tools/FlagUniqueKmers/FlagUniqueKmers.dll
     rm "${RELEASE_DIR}/Canvas-1.29_x64.tar.gz"
 fi
 
-# Original nf-core templates: retain in this fixed directory until their source revision is established.
-mkdir -p "${REF_DIR}/nf-core_ploidy"
-
 echo "Reference downloads completed."
 echo "Reference directory: ${REF_DIR}"
