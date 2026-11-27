@@ -20,7 +20,7 @@ compare() {
     "$@" > "$report.part" || rc=$?
     if (( rc > 1 )); then
         echo "Comparison failed (${rc}): ${report}.part (previous report retained)" >&2
-        exit "${rc}"
+        exit 2
     fi
     mv "$report.part" "$report"
     if (( rc == 1 )); then
@@ -32,7 +32,7 @@ compare() {
 check_masks() {
     local fasta missing=0
     for fasta in "$@"; do
-        if [[ ! -s "$fasta" ]]; then
+        if [[ ! -f "$fasta" || ! -s "$fasta" ]]; then
             if ((!missing)); then
                 printf '\n=================================\nMissing or empty FASTA\n=================================\n' >&2
             fi
@@ -52,7 +52,11 @@ ensure_image() {
 }
 
 ensure_index() {
-    [[ -s "$1.fai" && ! "$1" -nt "$1.fai" ]] || samtools faidx "$1"
+    if [[ ! -f "$1" || ! -s "$1" ]]; then
+        echo "ERROR: Missing or empty FASTA: $1" >&2
+        return 2
+    fi
+    [[ -s "$1.fai" && ! "$1" -nt "$1.fai" ]] || samtools faidx "$1" || return 2
 }
 
 # Reuse nonempty generated files unless forced. Remove only named outputs.

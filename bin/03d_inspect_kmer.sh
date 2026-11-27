@@ -42,13 +42,13 @@ if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
 fi
 
 for fasta in "${REFERENCE}" "${GENERATED}"; do
-    if [[ ! -f "${fasta}" ]]; then
-        echo "ERROR: FASTA not found: ${fasta}" >&2
-        exit 1
+    if [[ ! -f "${fasta}" || ! -s "${fasta}" ]]; then
+        echo "ERROR: Missing or empty FASTA: ${fasta}" >&2
+        exit 2
     fi
 
-    if [[ ! -f "${fasta}.fai" || "${fasta}" -nt "${fasta}.fai" ]]; then
-        samtools faidx "${fasta}"
+    if [[ ! -s "${fasta}.fai" || "${fasta}" -nt "${fasta}.fai" ]]; then
+        samtools faidx "${fasta}" || exit 2
     fi
 done
 
@@ -59,12 +59,12 @@ echo
 for region in "$@"; do
     echo "=== ${region} ==="
 
-    reference_sequence=$(samtools faidx "${REFERENCE}" "${region}" | tail -n +2 | tr -d '\n\r')
-    generated_sequence=$(samtools faidx "${GENERATED}" "${region}" | tail -n +2 | tr -d '\n\r')
+    reference_sequence=$(samtools faidx "${REFERENCE}" "${region}" | tail -n +2 | tr -d '\n\r') || exit 2
+    generated_sequence=$(samtools faidx "${GENERATED}" "${region}" | tail -n +2 | tr -d '\n\r') || exit 2
 
     if [[ -z "${reference_sequence}" || -z "${generated_sequence}" ]]; then
         echo "ERROR: Empty sequence for ${region}" >&2
-        exit 1
+        exit 2
     fi
 
     printf "FASTA 1: %s\n" "${reference_sequence}"

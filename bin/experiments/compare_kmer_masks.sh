@@ -40,7 +40,7 @@ mkdir -p "${KMER_DIR}/investigation"
 modern="${KMER_DIR}/1.40/illumina_GRCh38/kmer.fa"
 if check_masks "${ILLUMINA_DIR}/kmer.fa" "$modern"; then
     compare "${KMER_DIR}/1.40/illumina_GRCh38/comparison.txt" python3 -u bin/03b_compare_kmer.py "${ILLUMINA_DIR}/kmer.fa" "$modern" --all-contigs
-    bash bin/03d_inspect_kmer.sh "${ILLUMINA_DIR}/kmer.fa" "$modern" chr13:70441854-70441854 chrX:34774759-34774759 > "${KMER_DIR}/investigation/first_discrepancy_annotations.txt"
+    compare "${KMER_DIR}/investigation/first_discrepancy_annotations.txt" bash bin/03d_inspect_kmer.sh "${ILLUMINA_DIR}/kmer.fa" "$modern" chr13:70441854-70441854 chrX:34774759-34774759
 fi
 source_out="${KMER_DIR}/1.11/dict60M_source_bookkeeping/illumina_GRCh38"
 if check_masks "${ILLUMINA_DIR}/kmer.fa" "$source_out/kmer.fa"; then

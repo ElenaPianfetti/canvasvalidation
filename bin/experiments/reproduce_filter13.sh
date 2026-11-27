@@ -59,7 +59,7 @@ generate "${FILTER_DIR}/GRC_GRCh38/filter13_extended.bed" bash bin/04a_create_fi
         echo "DIFFERENT"
     fi
 } > "${FILTER_DIR}/UCSC_hg19/GRCh37_filter_comparison.txt"
-python3 bin/04b_compare_filter.py "${REF_DIR}/UCSC_hg19/gap.txt" "${REF_DIR}/illumina_hg19/filter13.bed" --category centromere > "${FILTER_DIR}/UCSC_hg19/centromere_comparison.txt"
-python3 bin/04b_compare_filter.py "${REF_DIR}/UCSC_hg19/gap.txt" "${REF_DIR}/illumina_hg19/filter13.bed" > "${FILTER_DIR}/UCSC_hg19/full_comparison.txt"
-python3 bin/04b_compare_filter.py "${REF_DIR}/UCSC_hg38/centromeres.txt" "${ILLUMINA_DIR}/filter13.bed" --format centromeres --category centromere > "${FILTER_DIR}/UCSC_hg38/centromere_comparison.txt"
-python3 bin/04b_compare_filter.py "${REF_DIR}/UCSC_hg38/gap.txt" "${ILLUMINA_DIR}/filter13.bed" > "${FILTER_DIR}/UCSC_hg38/full_comparison.txt"
+compare "${FILTER_DIR}/UCSC_hg19/centromere_comparison.txt" python3 bin/04b_compare_filter.py "${REF_DIR}/UCSC_hg19/gap.txt" "${REF_DIR}/illumina_hg19/filter13.bed" --category centromere
+compare "${FILTER_DIR}/UCSC_hg19/full_comparison.txt" python3 bin/04b_compare_filter.py "${REF_DIR}/UCSC_hg19/gap.txt" "${REF_DIR}/illumina_hg19/filter13.bed"
+compare "${FILTER_DIR}/UCSC_hg38/centromere_comparison.txt" python3 bin/04b_compare_filter.py "${REF_DIR}/UCSC_hg38/centromeres.txt" "${ILLUMINA_DIR}/filter13.bed" --format centromeres --category centromere
+compare "${FILTER_DIR}/UCSC_hg38/full_comparison.txt" python3 bin/04b_compare_filter.py "${REF_DIR}/UCSC_hg38/gap.txt" "${ILLUMINA_DIR}/filter13.bed"

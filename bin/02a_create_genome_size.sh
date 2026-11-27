@@ -59,9 +59,9 @@ if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
 fi
 
 # Validate reference
-if [[ ! -f "${REF}" ]]; then
-    echo "ERROR: Reference FASTA not found: ${REF}" >&2
-    exit 1
+if [[ ! -f "${REF}" || ! -s "${REF}" ]]; then
+    echo "ERROR: Missing or empty reference FASTA: ${REF}" >&2
+    exit 2
 fi
 
 if [[ "${BUILD}" != "GRCh37" && "${BUILD}" != "GRCh38" ]]; then
@@ -102,11 +102,11 @@ docker run --rm \
     "${IMAGE}" \
     -s "Homo sapiens (NCBI ${BUILD})" \
     -g /reference \
-    -out /output
+    -out /output || { echo "ERROR: GenomeSize generation failed" >&2; exit 2; }
 
 if [[ ! -s "${XML}" ]]; then
     echo "ERROR: GenomeSize.xml was not generated or is empty" >&2
-    exit 1
+    exit 2
 fi
 
 echo "Generated: ${XML}"

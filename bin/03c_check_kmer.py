@@ -1,4 +1,5 @@
 import argparse
+import sys
 import subprocess
 from pathlib import Path
 
@@ -19,6 +20,9 @@ def main():
     if args.max_hits < 0:
         parser.error("--max-hits must be >= 0")
 
+    if not args.fasta.is_file() or not args.fasta.stat().st_size:
+        parser.error(f"Missing or empty FASTA: {args.fasta}")
+
     # Extract the k-mer using samtools faidx
     region = f"{args.chromosome}:{args.position}-{args.position + args.kmer_length - 1}"
 
@@ -27,10 +31,10 @@ def main():
     kmer = "".join(result.stdout.splitlines()[1:]).upper()
 
     if len(kmer) != args.kmer_length:
-        raise SystemExit("ERROR: Extracted sequence has incorrect length")
+        raise ValueError("Extracted sequence has incorrect length")
 
     if any(base not in "ACGT" for base in kmer):
-        raise SystemExit("ERROR: K-mer contains ambiguous bases")
+        raise ValueError("K-mer contains ambiguous bases")
 
     # Reverse complement
     complement = str.maketrans("ACGT", "TGCA")
@@ -123,8 +127,12 @@ def main():
     elif total_hits > 1:
         print(f"RESULT: Non-unique {args.kmer_length}-mer")
     else:
-        print("RESULT: No occurrences found (unexpected)")
+        raise ValueError("No occurrences found (unexpected)")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)

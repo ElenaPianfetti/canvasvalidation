@@ -46,4 +46,4 @@ awk -v limit=2147483647 '
     }
     { cumulative += $2 }
 ' "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa.fai" > "${KMER_DIR}/investigation/overflow_boundary.txt"
-python3 -u bin/03c_check_kmer.py --fasta "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa" --chr chr13 --pos 70441854 > "${KMER_DIR}/investigation/first_discrepancy_uniqueness.txt"
+compare "${KMER_DIR}/investigation/first_discrepancy_uniqueness.txt" python3 -u bin/03c_check_kmer.py --fasta "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa" --chr chr13 --pos 70441854

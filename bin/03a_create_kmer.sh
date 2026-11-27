@@ -57,9 +57,9 @@ if [[ ! "${OUTPUT_NAME}" =~ ^[A-Za-z0-9_-]+$ ]]; then
 fi
 
 # Validate reference
-if [[ ! -f "${REF}" ]]; then
-    echo "ERROR: Reference FASTA not found: ${REF}" >&2
-    exit 1
+if [[ ! -f "${REF}" || ! -s "${REF}" ]]; then
+    echo "ERROR: Missing or empty reference FASTA: ${REF}" >&2
+    exit 2
 fi
 
 REF="$(realpath "${REF}")"
@@ -67,7 +67,7 @@ REF="$(realpath "${REF}")"
 # Check required Docker image
 docker image inspect "${IMAGE}" >/dev/null 2>&1 || {
     echo "ERROR: Docker image not found: ${IMAGE}" >&2
-    exit 1
+    exit 2
 }
 
 # Resolve output directory
@@ -76,7 +76,7 @@ OUT_DIR="${RESULTS_DIR}/${VERSION}/${OUTPUT_NAME}"
 # Avoid overwriting previous results
 if [[ -e "${OUT_DIR}/kmer.fa" ]]; then
     echo "ERROR: Output already exists: ${OUT_DIR}/kmer.fa" >&2
-    exit 1
+    exit 2
 fi
 
 mkdir -p "${OUT_DIR}"
@@ -95,11 +95,11 @@ docker run --rm \
     -v "${OUT_DIR}:/output" \
     "${IMAGE}" \
     "/reference/$(basename "${REF}")" \
-    /output/kmer.fa
+    /output/kmer.fa || { echo "ERROR: K-mer generation failed" >&2; exit 2; }
 
 if [[ ! -s "${OUT_DIR}/kmer.fa" ]]; then
     echo "ERROR: kmer.fa was not generated or is empty" >&2
-    exit 1
+    exit 2
 fi
 
 echo

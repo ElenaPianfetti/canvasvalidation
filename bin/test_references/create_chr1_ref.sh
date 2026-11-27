@@ -27,6 +27,11 @@ if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
     exit 0
 fi
 
+if (( $# )); then
+    usage >&2
+    exit 2
+fi
+
 # Activate project environment
 if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
     set +u
@@ -36,12 +41,22 @@ if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
     set -u
 fi
 
-mkdir -p "$(dirname "${OUTPUT}")"
-
-if [[ ! -f "${REFERENCE}.fai" ]]; then
-    samtools faidx "${REFERENCE}"
+if [[ ! -f "${REFERENCE}" || ! -s "${REFERENCE}" ]]; then
+    echo "ERROR: Missing or empty FASTA: ${REFERENCE}" >&2
+    exit 2
 fi
 
-samtools faidx "${REFERENCE}" chr1 > "${OUTPUT}"
+mkdir -p "$(dirname "${OUTPUT}")"
+
+if [[ ! -s "${REFERENCE}.fai" || "${REFERENCE}" -nt "${REFERENCE}.fai" ]]; then
+    samtools faidx "${REFERENCE}" || exit 2
+fi
+
+samtools faidx "${REFERENCE}" chr1 > "${OUTPUT}.part" || exit 2
+if [[ ! -s "${OUTPUT}.part" ]]; then
+    echo "ERROR: No chromosome 1 sequence generated" >&2
+    exit 2
+fi
+mv "${OUTPUT}.part" "${OUTPUT}"
 
 echo "Created: ${OUTPUT}"

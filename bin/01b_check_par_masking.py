@@ -1,4 +1,5 @@
 import argparse
+import sys
 import hashlib
 import subprocess
 from pathlib import Path
@@ -9,6 +10,8 @@ PAR_INTERVALS = [("PAR1", 10001, 2649520), ("PAR2", 59034050, 59363566)]
 
 
 def get_sequence(fasta):
+    if not fasta.is_file() or not fasta.stat().st_size:
+        raise ValueError(f"Missing or empty FASTA: {fasta}")
     return b"".join(subprocess.check_output(["samtools", "faidx", str(fasta), "chrY"]).splitlines()[1:]).upper()
 
 
@@ -18,6 +21,8 @@ def main():
 
     reference_sequence = get_sequence(REF_DIR / "illumina_hg19/WholeGenomeFasta/genome.fa")
     generated_sequence = get_sequence(REF_DIR / "igenomes_hg19/genome.fa")
+    if min(len(reference_sequence), len(generated_sequence)) < max(end for _, _, end in PAR_INTERVALS):
+        raise ValueError("Chromosome Y sequence does not cover the expected PAR intervals")
     masked_sequence = bytearray(generated_sequence)
 
     for name, start, end in PAR_INTERVALS:
@@ -35,4 +40,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)

@@ -1,4 +1,5 @@
 import argparse
+import sys
 import os
 import tempfile
 import xml.etree.ElementTree as ET
@@ -30,6 +31,9 @@ def main():
     if args.input.resolve() == args.output.resolve():
         parser.error("Input and output must be different files")
 
+    if not args.input.is_file() or not args.input.stat().st_size:
+        parser.error(f"Missing or empty XML file: {args.input}")
+
     tree = ET.parse(args.input)
     root = tree.getroot()
 
@@ -37,6 +41,8 @@ def main():
 
     for chromosome in root.iter("chromosome"):
         name = chromosome.get("contigName", "")
+        if not name:
+            raise ValueError(f"Chromosome without contigName in {args.input}")
 
         # Normalize names: chr1 -> 1, chrX -> X, chrMT -> MT
         canonical = name[3:] if name.startswith("chr") else name
@@ -59,6 +65,9 @@ def main():
 
         counts[chromosome_type] = counts.get(chromosome_type, 0) + 1
 
+    if not counts:
+        raise ValueError(f"No chromosome entries found in {args.input}")
+
     # Write atomically to avoid leaving a partially written XML
     output_dir = args.output.resolve().parent
 
@@ -78,4 +87,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, ET.ParseError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)

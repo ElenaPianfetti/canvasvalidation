@@ -49,7 +49,7 @@ case "${1:-}" in
         ;;
     *)
         usage >&2
-        exit 1
+        exit 2
         ;;
 esac
 
@@ -62,10 +62,22 @@ if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
     set -u
 fi
 
+if [[ ! -f "${INPUT}" || ! -s "${INPUT}" ]]; then
+    echo "ERROR: Missing or empty TSV: ${INPUT}" >&2
+    exit 2
+fi
+
 mkdir -p "${OUT_DIR}"
 
 awk -F '\t' -v all_regions="${ALL_REGIONS}" '
 BEGIN { OFS = "\t" }
+
+$1 ~ /^CEN/ || ($1 ~ /^HET/ && all_regions) {
+    if (NF < 4 || $2 == "" || $3 !~ /^[0-9]+$/ || $4 !~ /^[0-9]+$/ || $3 >= $4) {
+        print "ERROR: Invalid modelled region: " $0 > "/dev/stderr"
+        exit 2
+    }
+}
 
 $1 ~ /^CEN/ {
     print "chr" $2, $3, $4, "centromere"
@@ -74,7 +86,14 @@ $1 ~ /^CEN/ {
 $1 ~ /^HET/ && all_regions {
     print "chr" $2, $3, $4, "heterochromatin"
 }
-' "${INPUT}" > "${OUTPUT}"
+' "${INPUT}" > "${OUTPUT}.part" || exit 2
+
+if [[ ! -s "${OUTPUT}.part" ]]; then
+    echo "ERROR: No filter intervals generated from ${INPUT}" >&2
+    rm -f -- "${OUTPUT}.part"
+    exit 2
+fi
+mv "${OUTPUT}.part" "${OUTPUT}"
 
 echo "Output written to ${OUTPUT}"
 echo "Intervals generated: $(wc -l < "${OUTPUT}")"

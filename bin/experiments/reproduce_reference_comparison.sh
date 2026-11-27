@@ -40,4 +40,4 @@ for name in ncbi_GRCh38 1000genomes_GRCh38; do
 done
 
 # Verify chromosome Y PAR masking independently, without modifying either FASTA.
-python3 bin/01b_check_par_masking.py > "${COMPARISON_DIR}/igenomes_hg19_PAR_masking.txt"
+compare "${COMPARISON_DIR}/igenomes_hg19_PAR_masking.txt" python3 bin/01b_check_par_masking.py

@@ -116,7 +116,15 @@ check_fai() {
 normalized_dictionary() {
     local name checksum entries
     entries=$(extract_md5 "$1") || return 2
+    if [[ -z "${entries}" ]]; then
+        echo "ERROR: No sequence entries in $1" >&2
+        return 2
+    fi
     while IFS=$'\t' read -r name checksum; do
+        if [[ -z "${name}" || ! "${checksum}" =~ ^[[:xdigit:]]{32}$ ]]; then
+            echo "ERROR: Invalid dictionary entry in $1: ${name}" >&2
+            return 2
+        fi
         printf '%s\t%s\n' "$(canonical_name "${name}")" "${checksum}"
     done <<< "${entries}"
 }

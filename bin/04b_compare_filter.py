@@ -1,4 +1,5 @@
 import argparse
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -24,17 +25,25 @@ def main():
     parser.add_argument('--category', action='append', help='Gap category (repeatable; default: all)')
     parser.add_argument("--format", choices=["gap", "centromeres"], default="gap", help="UCSC annotation table format (default: gap)")
     args = parser.parse_args()
+    for path in (args.gap, args.filter):
+        if not path.is_file() or not path.stat().st_size:
+            parser.error(f"Missing or empty input file: {path}")
     primary = {str(i) for i in range(1, 23)} | {'X', 'Y'}
     filter_intervals = defaultdict(list)
     with open(args.filter) as handle:
         for line in handle:
             if not line.strip() or line.startswith(('#', 'track ', 'browser ')):
                 continue
-            chromosome, start, end = line.split()[:3]
+            fields = line.split()
+            if len(fields) < 3:
+                parser.error(f"Invalid BED interval: {line.strip()}")
+            chromosome, start, end = fields[:3]
             start, end = int(start), int(end)
             if not 0 <= start < end:
                 parser.error(f'Invalid BED interval: {line.strip()}')
             filter_intervals[normalize_contig_name(chromosome)].append((start, end))
+    if not filter_intervals:
+        parser.error(f"No BED intervals found in {args.filter}")
     merged_intervals = {chromosome: merge(intervals) for chromosome, intervals in filter_intervals.items()}
     counts = defaultdict(Counter)
     statuses = ('EXACT', 'COVERED', 'PARTIAL', 'NOT_COVERED')
@@ -46,6 +55,8 @@ def main():
             if not line.strip() or line.startswith('#'):
                 continue
             fields = line.split()
+            if len(fields) < (8 if args.format == "gap" else 4):
+                parser.error(f"Invalid annotation row: {line.strip()}")
             chromosome, start, end = normalize_contig_name(fields[1]), int(fields[2]), int(fields[3])
             category = fields[7] if args.format == "gap" else "centromere"
             if chromosome not in primary or (args.category and category not in args.category):
@@ -80,5 +91,9 @@ def main():
     print(f"{'TOTAL':<16}{sum(total.values()):>8}{''.join(f'{total[status]:>14}' for status in statuses)}")
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)

@@ -28,8 +28,8 @@ def normalize_contig_name(name):
 
 
 def load_chromosomes(path, normalize_names=False):
-    if not path.is_file():
-        raise FileNotFoundError(f"XML file not found: {path}")
+    if not path.is_file() or not path.stat().st_size:
+        raise FileNotFoundError(f"Missing or empty XML file: {path}")
 
     root = ET.parse(path).getroot()
     chromosomes = {}

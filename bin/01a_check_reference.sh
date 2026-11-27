@@ -63,7 +63,7 @@ NORMALIZE_NAMES=0
 while (( $# > 0 )); do
     case "$1" in
         --baseline)
-            if [[ $# -lt 2 ]]; then
+            if [[ $# -lt 2 || -z "${2:-}" || "${2:-}" == -* ]]; then
                 usage >&2
                 exit 2
             fi
@@ -132,7 +132,7 @@ fi
 
 # Generate missing or outdated metadata from the downloaded FASTAs.
 for fasta in "${ILLUMINA_REF}" "${REF}"; do
-    if [[ ! -s "${fasta}" ]]; then
+    if [[ ! -f "${fasta}" || ! -s "${fasta}" ]]; then
         echo "ERROR: Missing or empty FASTA: ${fasta}" >&2
         exit 2
     fi

@@ -63,12 +63,16 @@ source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
 mounts=()
-if [[ ! -s "${REF_DIR}/genome.fa" ]]; then
+if [[ -z "${REF_DIR}" || -z "${OUT_DIR}" ]]; then
+    echo "ERROR: Reference and output directories must not be empty" >&2
+    exit 2
+fi
+if [[ ! -f "${REF_DIR}/genome.fa" || ! -s "${REF_DIR}/genome.fa" ]]; then
     echo "ERROR: Missing or empty FASTA: $(realpath -m "${REF_DIR}/genome.fa")" >&2
     exit 2
 fi
-if [[ -n "${PATCH_EXE}" && ! -s "${PATCH_EXE}" ]]; then
-    echo "ERROR: Missing patch: $(realpath -m "${PATCH_EXE}")" >&2
+if [[ -n "${PATCH_EXE}" && ( ! -f "${PATCH_EXE}" || ! -s "${PATCH_EXE}" ) ]]; then
+    echo "ERROR: Missing or empty patch: $(realpath -m "${PATCH_EXE}")" >&2
     exit 2
 fi
 mkdir -p "${OUT_DIR}"

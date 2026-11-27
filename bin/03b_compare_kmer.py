@@ -10,16 +10,20 @@ def get_contigs(fasta):
 
     path = Path(fasta)
     index = Path(f"{fasta}.fai")
-    if not path.is_file():
-        raise FileNotFoundError(f"FASTA not found: {fasta}")
-    if not index.exists() or index.stat().st_mtime < path.stat().st_mtime:
+    if not path.is_file() or not path.stat().st_size:
+        raise FileNotFoundError(f"Missing or empty FASTA: {fasta}")
+    if not index.is_file() or not index.stat().st_size or index.stat().st_mtime < path.stat().st_mtime:
         print("Fasta index missing, running samtools faidx", file=sys.stderr)
         subprocess.run(["samtools", "faidx", fasta], check=True)
     with index.open() as handle:
         for line in handle:
             fields = line.rstrip("\n").split("\t")
+            if len(fields) < 2 or not fields[0] or fields[0] in contigs or not fields[1].isdigit():
+                raise ValueError(f"Invalid or duplicate FASTA index entry in {index}: {line.strip()}")
             contigs[fields[0]] = int(fields[1])
 
+    if not contigs:
+        raise ValueError(f"No contigs found in {index}")
     return contigs
 
 
