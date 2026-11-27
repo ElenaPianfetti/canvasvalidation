@@ -13,7 +13,7 @@ def get_contigs(fasta):
     if not path.is_file():
         raise FileNotFoundError(f"FASTA not found: {fasta}")
     if not index.exists() or index.stat().st_mtime < path.stat().st_mtime:
-        print("Fasta index missing, running samtools faidx")
+        print("Fasta index missing, running samtools faidx", file=sys.stderr)
         subprocess.run(["samtools", "faidx", fasta], check=True)
     with index.open() as handle:
         for line in handle:

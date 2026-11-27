@@ -66,3 +66,7 @@ generate() {
     "$@"
     [[ -s "$output" ]] || { echo "Missing or empty output: $output" >&2; exit 2; }
 }
+
+sanitize_output() {
+    sed -E 's@^[0-9]{2}/[0-9]{2}/[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} @@'
+}

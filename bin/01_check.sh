@@ -129,7 +129,7 @@ for fasta in "${ILLUMINA_REF}" "${REF}"; do
         exit 2
     fi
     if [[ ! -s "${fasta}.fai" || "${fasta}" -nt "${fasta}.fai" ]]; then
-        echo "Fasta index is missing, running samtools faidx"
+        echo "Fasta index is missing, running samtools faidx" >&2
         samtools faidx "${fasta}" || exit 2
     fi
     if [[ "${TEST}" == dict || "${TEST}" == all ]]; then

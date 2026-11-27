@@ -51,10 +51,22 @@ if [[ -n "${PATCH_EXE}" ]]; then
 fi
 stage="$(mktemp -d "${OUT_DIR}/.run.XXXXXX")"
 echo "Generating mask: ${OUT_DIR}"
-if docker run --rm --user "$(id -u):$(id -g)" "${mounts[@]}" -v "${REF_DIR}:/reference:ro" -v "$stage:/output" canvas:1.11.0 /reference/genome.fa /output/kmer.fa > "${OUT_DIR}/run.log" 2>&1 && [[ -s "$stage/kmer.fa" ]]; then
-    mv "$stage/kmer.fa" "${OUT_DIR}/kmer.fa"
-    rmdir "$stage"
+status=0
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    "${mounts[@]}" \
+    -v "${REF_DIR}:/reference:ro" \
+    -v "${stage}:/output" \
+    canvas:1.11.0 \
+    /reference/genome.fa /output/kmer.fa \
+    > "${OUT_DIR}/run.log" 2>&1 || status=$?
+
+if [[ "${status}" -eq 0 && -s "${stage}/kmer.fa" ]]; then
+    mv "${stage}/kmer.fa" "${OUT_DIR}/kmer.fa"
+    rmdir "${stage}"
+    sanitize_output < "${OUT_DIR}/run.log" > "${OUT_DIR}/run_sanitized.log"
 else
-    echo "Mask generation failed; see ${OUT_DIR}/run.log and $stage" >&2
+    echo "Mask generation failed; see ${OUT_DIR}/run.log and ${stage}" >&2
     exit 2
 fi
