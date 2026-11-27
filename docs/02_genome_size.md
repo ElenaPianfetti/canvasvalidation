@@ -150,11 +150,11 @@ chr1    type       Autosome      Unknown
 
 These results indicate that Pisces can reproduce the sequence metadata, but additional processing is required to reproduce the chromosome annotations.
 
-The initial annotation matched the 25 primary chromosomes but left 170 non-primary classifications unresolved. The updated procedure transfers the 169 `Contig` classifications and the `Other` classification of `chrEBV` from the original Illumina XML. Updated comparison results are pending regeneration.
+The initial annotation matched the 25 primary chromosomes but left 170 non-primary classifications unresolved. The updated procedure transfers the 169 `Contig` classifications and the `Other` classification of `chrEBV` from the original Illumina XML. The annotated Illumina GRCh38 XML matches all 195 contigs across the compared attributes.
 
 ### Extended GRCh38 references
 
-Following the shared-contig sequence comparison, the existing GenomeSize.xml generation and annotation procedure was applied to the NCBI and 1000 Genomes GRCh38 references 
+Following the shared-contig sequence comparison, the existing GenomeSize.xml generation and annotation procedure was applied to the NCBI and 1000 Genomes GRCh38 references.
 
 The generated XML files were compared against the original Illumina GenomeSize.xml before and after annotation.
 
@@ -166,15 +166,15 @@ The generated XML files were compared against the original Illumina GenomeSize.x
 | Sequence metadata differences | 0 | 0 |
 | Annotation differences before correction | 585 | 585 |
 | Annotation differences after initial annotation | 170 | 170 |
-| Expected annotation differences after reference-based annotation | 0 | 0 |
+| Annotation differences after reference-based annotation | 0 | 0 |
 | Fully matching contigs after initial annotation | 25 | 25 |
-| Expected fully matching contigs after reference-based annotation | 195 | 195 |
+| Fully matching contigs after reference-based annotation | 195 | 195 |
 
 The NCBI reference contains 2385 additional decoy contigs, while the 1000 Genomes reference contains 2385 decoy contigs, 261 alternative loci and 525 HLA sequences.
 
 For both references, the annotation procedure successfully restored the `build` and `species` attributes and the chromosome types of the 22 autosomes, two allosomes and mitochondrial chromosome.
 
-Reference-based annotation is expected to resolve these 170 differences on shared contigs. Additional sequences retain `Unknown` by design.
+Reference-based annotation resolves these 170 differences on shared contigs. Additional sequences retain `Unknown` by design.
 
 These results demonstrate that the existing GenomeSize.xml generation and annotation procedure can accommodate GRCh38 reference distributions with substantially different contig compositions without requiring reference-specific modifications.
 

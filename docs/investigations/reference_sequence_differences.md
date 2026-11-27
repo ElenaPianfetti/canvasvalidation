@@ -134,6 +134,9 @@ Reference documentation: [Illumina – Reference Genomes](https://support.illumi
 - [1000 Genomes GRCh38 contig structure](../../results/reference_comparison/1000genomes_GRCh38_fai.txt)
 - [NCBI GRCh38 shared-contig comparison](../../results/reference_comparison/ncbi_GRCh38_shared.txt)
 - [1000 Genomes GRCh38 shared-contig comparison](../../results/reference_comparison/1000genomes_GRCh38_shared.txt)
+- [iGenomes hg19 versus Illumina hg19](../../results/reference_comparison/igenomes_hg19_vs_illumina_hg19_all.txt)
+- [Illumina GRCh37 versus Illumina hg19](../../results/reference_comparison/illumina_GRCh37_vs_illumina_hg19_all.txt)
+- [iGenomes hg19 versus Illumina GRCh37](../../results/reference_comparison/igenomes_hg19_vs_illumina_GRCh37_all.txt)
 - [Chromosome Y PAR masking verification](../../results/reference_comparison/igenomes_hg19_PAR_masking.txt)
 
 See the [GenomeSize comparison reports](../02_genome_size.md#comparison-reports) for the underlying XML metadata comparisons, and the [reference genome guide](../01_reference_genomes.md) for usage.

@@ -141,10 +141,6 @@ bash bin/experiments/reproduce_reference_comparison.sh
 
 This runs the documented GRCh38 compatibility checks, all three hg19/GRCh37 pairwise comparisons with chromosome name normalisation, and the independent hg19 chromosome Y PAR masking experiment.
 
-The additional comparison reports are saved in `results/reference_comparison/`:
-
-- `igenomes_hg19_vs_illumina_hg19_all.txt`
-- `illumina_GRCh37_vs_illumina_hg19_all.txt`
-- `igenomes_hg19_vs_illumina_GRCh37_all.txt`
+See the [reference sequence investigation](investigations/reference_sequence_differences.md#evidence) for the comparison reports.
 
 Expected sequence differences are retained in the reports; the reproduction workflow continues when a comparison returns status 1.
