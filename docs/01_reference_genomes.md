@@ -29,7 +29,7 @@ All reference bundles, alternative FASTAs and downloadable annotations can be re
 bash bin/00_download_refs.sh
 ```
 
-Files are stored in the`references/` directory. Historical Canvas releases are downloaded to `releases/` and the Canvas source history to `references/canvas_source/`. See the [setup instructions](../README.md#setup-and-reproduction).
+Files are stored in the `references/` directory. Historical Canvas releases are downloaded to `releases/` and the Canvas source history to `references/canvas_source/`. See the [setup instructions](../README.md#setup-and-reproduction).
 
 All reference FASTAs are stored as `genome.fa`, without modifying their sequence content. The original directory structure of the Illumina Canvas reference bundle is preserved.
 
@@ -49,7 +49,7 @@ The download script also retrieves the GRC GRCh38 modeled regions table, the UCS
 
 Before attempting to regenerate the reference-specific input files required by Canvas, the alternative reference genomes are compared against the corresponding reference provided by Illumina.
 
-Although all four references are based on GRCh38, they may differ in contig composition, contig order, nucleotide sequence and representation of ambiguous bases.
+References based on the same assembly may differ in contig composition, contig order, nucleotide sequence and representation of ambiguous bases.
 
 ### Usage
 
@@ -72,7 +72,8 @@ Available references:
 The default baseline is `illumina_GRCh38` for GRCh38 references and `illumina_hg19` for hg19/GRCh37 references. Use `--baseline` to select another Illumina reference in the same assembly family. Use `--normalize-contig-names` to compare canonical chromosome aliases (including mitochondrial M/MT), without changing the FASTAs.
 
 ```bash
-bash bin/01a_check_reference.sh igenomes_hg19 all
+bash bin/01a_check_reference.sh igenomes_hg19 all --baseline illumina_hg19 --normalize-contig-names
+bash bin/01a_check_reference.sh illumina_GRCh37 all --baseline illumina_hg19 --normalize-contig-names
 bash bin/01a_check_reference.sh igenomes_hg19 all --baseline illumina_GRCh37 --normalize-contig-names
 ```
 
@@ -136,4 +137,12 @@ All three alternative GRCh38 references contain the 195 Illumina contigs with id
 bash bin/experiments/reproduce_reference_comparison.sh
 ```
 
-This runs the documented GRCh38 compatibility checks and the independent hg19 chromosome Y PAR masking experiment. The hg19/GRCh37 compatibility commands above can be run separately; they are not included in this wrapper.
+This runs the documented GRCh38 compatibility checks, all three hg19/GRCh37 pairwise comparisons with chromosome name normalisation, and the independent hg19 chromosome Y PAR masking experiment.
+
+The additional comparison reports are saved in `results/reference_comparison/`:
+
+- `igenomes_hg19_vs_illumina_hg19_all.txt`
+- `illumina_GRCh37_vs_illumina_hg19_all.txt`
+- `igenomes_hg19_vs_illumina_GRCh37_all.txt`
+
+Expected sequence differences are retained in the reports; the reproduction workflow continues when a comparison returns status 1.
