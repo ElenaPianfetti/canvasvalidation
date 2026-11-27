@@ -4,7 +4,7 @@
 
 Canvas uses reference ploidy VCFs to specify genomic regions where the expected copy number differs from the default diploid state (`CN=2`).
 
-The male and female ploidy VCF examples in the [nf-core `canvas/germline` module metadata](https://github.com/nf-core/modules/blob/master/modules/nf-core/canvas/germline/meta.yml#L72) are included as reference templates: [male.vcf](../bin/data/nf-core_ploidy/male.vcf) and [female.vcf](../bin/data/nf-core_ploidy/female.vcf). The examples are stored with tab-separated columns and a final newline.
+The male and female ploidy VCF examples in the [nf-core `canvas/germline` module metadata](https://github.com/nf-core/modules/blob/ea78fd31bf13ad817a5b1e3ae95c6946dc79986b/modules/nf-core/canvas/germline/meta.yml#L72) are included as reference templates: [male.vcf](../bin/data/nf-core_ploidy/male.vcf) and [female.vcf](../bin/data/nf-core_ploidy/female.vcf). The examples are stored with tab-separated columns and a final newline.
 
 ## Annotation source
 
