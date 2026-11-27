@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Repository root
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${ROOT_DIR}"
+
+# Usage: fixed historical Canvas image; optional patched binary.
+if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
+    echo "Usage: bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [patch.exe] [--force]"
+    exit 0
+fi
+FORCE=0
+if (( $# )) && [[ "${!#}" == --force ]]; then
+    FORCE=1
+    set -- "${@:1:$#-1}"
+fi
+if (( $# < 2 || $# > 3 )); then
+    echo "Usage: bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [patch.exe] [--force]" >&2
+    exit 2
+fi
+
+source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
+activate_environment
+
+# Resolve paths relative to the repository root.
+REF_DIR="$1"
+OUT_DIR="$2"
+PATCH_EXE="${3:-}"
+mounts=()
+if [[ ! -s "${REF_DIR}/genome.fa" ]]; then
+    echo "ERROR: Missing or empty FASTA: $(realpath -m "${REF_DIR}/genome.fa")" >&2
+    exit 2
+fi
+if [[ -n "${PATCH_EXE}" && ! -s "${PATCH_EXE}" ]]; then
+    echo "ERROR: Missing patch: $(realpath -m "${PATCH_EXE}")" >&2
+    exit 2
+fi
+mkdir -p "${OUT_DIR}"
+if (( !FORCE )) && [[ -s "${OUT_DIR}/kmer.fa" ]]; then
+    echo "Reusing ${OUT_DIR}/kmer.fa"
+    exit 0
+fi
+ensure_image canvas:1.11.0 containers/canvas-1.11
+REF_DIR="$(realpath "${REF_DIR}")"
+OUT_DIR="$(realpath "${OUT_DIR}")"
+
+if [[ -n "${PATCH_EXE}" ]]; then
+    mounts=(-v "$(realpath "${PATCH_EXE}"):/opt/FlagUniqueKmers/FlagUniqueKmers.exe:ro")
+fi
+stage="$(mktemp -d "${OUT_DIR}/.run.XXXXXX")"
+echo "Generating mask: ${OUT_DIR}"
+if docker run --rm --user "$(id -u):$(id -g)" "${mounts[@]}" -v "${REF_DIR}:/reference:ro" -v "$stage:/output" canvas:1.11.0 /reference/genome.fa /output/kmer.fa > "${OUT_DIR}/run.log" 2>&1 && [[ -s "$stage/kmer.fa" ]]; then
+    mv "$stage/kmer.fa" "${OUT_DIR}/kmer.fa"
+    rmdir "$stage"
+else
+    echo "Mask generation failed; see ${OUT_DIR}/run.log and $stage" >&2
+    exit 2
+fi

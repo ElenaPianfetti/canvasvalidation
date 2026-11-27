@@ -1,330 +1,88 @@
 #!/usr/bin/env bash
-# Place in the repository root. Reproduce documented experiments and save reports.
+
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")"
-ROOT="$PWD"
-SKIP_KMER=0
-SKIP_KMER_FULLGENOME=0
-SKIP_KMER_CREATION=0
-SKIP_DOWNLOAD=0
-SKIP_REFERENCE_COMPARISON=0
-SKIP_GENOME_SIZE=0
-SKIP_FILTER13=0
-SKIP_PLOIDY=0
-FORCE=0
-while (($#)); do
+
+# Repository root
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${ROOT_DIR}"
+
+SKIP=()
+FORCE_ARGS=()
+
+while (( $# )); do
     case "$1" in
         --skip)
             case "${2:-}" in
-                kmer) SKIP_KMER=1 ;;
-                kmer-fullgenome) SKIP_KMER_FULLGENOME=1 ;;
-                kmer-creation) SKIP_KMER_CREATION=1 ;;
-                downloads) SKIP_DOWNLOAD=1 ;;
-                reference_comparison) SKIP_REFERENCE_COMPARISON=1 ;;
-                genome_size) SKIP_GENOME_SIZE=1 ;;
-                filter13) SKIP_FILTER13=1 ;;
-                ploidy) SKIP_PLOIDY=1 ;;
-                *) echo 'Unknown skip target' >&2; exit 2 ;;
+                downloads|reference_comparison|genome_size|kmer|kmer-fullgenome|kmer-creation|filter13|ploidy) SKIP+=("$2") ;;
+                *) echo "ERROR: Unknown or missing skip target: ${2:-}" >&2; exit 2 ;;
             esac
-            shift 2 ;;
-        --force) FORCE=1; shift ;;
+            shift 2
+            ;;
+        --force) FORCE_ARGS=(--force); shift ;;
         -h|--help)
             cat <<'HELP'
-Usage: bash reproduce_project.sh [--skip TARGET]  [--force]
-  --skip kmer           Skip the entire k-mer section.
-  --skip kmer-fullgenome Skip full-genome mask generation only; run smaller experiments.
-  --skip kmer-creation  Skip all mask generation; analyse existing masks when available.
-  --skip downloads      Use already downloaded references and any existing Canvas source checkout.
-  --skip reference_comparison  Skip reference compatibility (01) and PAR masking analysis.
-  --skip genome_size    Skip all GenomeSize generation, annotation and comparison (02).
-  --skip filter13       Skip all exclusion filter generation and comparison (04).
-  --skip ploidy         Skip all ploidy VCF generation and comparison (05).
-  --force               Regenerate outputs even if they exist; --skip takes precedence.
+Usage: bash reproduce_project.sh [--skip TARGET] [--force]
+  --skip downloads             Skip reference downloads.
+  --skip reference_comparison  Skip reference comparisons and PAR masking.
+  --skip genome_size           Skip GenomeSize generation and comparison.
+  --skip kmer                  Skip the entire k-mer investigation.
+  --skip kmer-fullgenome       Skip full-genome mask generation only.
+  --skip kmer-creation         Skip all mask generation; analyse existing masks.
+  --skip filter13              Skip exclusion filter generation and comparison.
+  --skip ploidy                Skip ploidy generation and comparison.
+  --force                      Regenerate outputs; skip options take precedence.
 HELP
-            exit 0 ;;
-        *) echo "Unknown argument: $1" >&2; exit 2 ;;
+            exit 0
+            ;;
+        *) echo "ERROR: Unknown argument: $1" >&2; exit 2 ;;
     esac
 done
-for cmd in python3 samtools awk diff git realpath; do command -v "$cmd" >/dev/null || { echo "Missing dependency: $cmd" >&2; exit 2; }; done
-if ((!SKIP_GENOME_SIZE || !SKIP_KMER)); then
-    command -v docker >/dev/null || { echo "Missing dependency: docker" >&2; exit 2; }
-fi
-[[ -f bin/01_check.sh ]] || { echo 'Place this script in the repository root' >&2; exit 2; }
-R=references
-G=results/genome_size
-K=results/kmer_creation
-F=results/filter_creation
-C=results/reference_comparison
-I="$R/illumina_GRCh38"
-mkdir -p "$C"
-# Comparison tools return 1 for differences, not execution errors.
-compare() {
-    local report="$1" rc=0; shift
-    echo "Comparison: $report"
-    "$@" > "$report.part" || rc=$?
-    if ((rc > 1)); then echo "Comparison failed ($rc): $report.part (previous report retained)" >&2; exit "$rc"; fi
-    mv "$report.part" "$report"
-    if ((rc == 1)); then echo "Differences reported: $report"; fi
+
+skipped() {
+    local target
+    for target in "${SKIP[@]}"; do
+        [[ "${target}" != "$1" ]] || return 0
+    done
+    return 1
 }
-# Report every missing or empty input without overwriting existing reports.
-check_masks() {
-    local fasta missing=0
-    for fasta in "$@"; do
-        if [[ ! -s "$fasta" ]]; then
-            if ((!missing)); then
-                printf '\n=================================\nMissing or empty FASTA\n=================================\n' >&2
-            fi
-            printf '%s\n' "$(realpath -m -- "$fasta")" >&2
-            missing=1
+
+# 00 — Reference downloads
+if ! skipped downloads; then
+    bash bin/00_download_refs.sh
+fi
+
+# 01 — Reference comparisons
+if ! skipped reference_comparison; then
+    bash bin/experiments/reproduce_reference_comparison.sh
+fi
+
+# 02 — GenomeSize
+if ! skipped genome_size; then
+    bash bin/experiments/reproduce_genome_size.sh "${FORCE_ARGS[@]}"
+fi
+
+# 03 — K-mer investigation
+if ! skipped kmer; then
+    bash bin/patches/create_patches.sh
+    bash bin/experiments/check_kmer_overflow.sh
+    if ! skipped kmer-creation; then
+        bash bin/experiments/generate_synthetic_masks.sh "${FORCE_ARGS[@]}"
+        if ! skipped kmer-fullgenome; then
+            bash bin/experiments/generate_fullgenome_masks.sh "${FORCE_ARGS[@]}"
         fi
-    done
-    if ((missing)); then
-        printf 'Comparison skipped; existing report retained.\n=================================\n\n' >&2
-        return 1
     fi
-    return 0
-}
-image() { docker image inspect "$1" >/dev/null 2>&1 || docker build -t "$1" "$2"; }
-index() { [[ -s "$1.fai" && ! "$1" -nt "$1.fai" ]] || samtools faidx "$1"; }
-# Reuse nonempty generated files unless forced. Remove only named outputs.
-generate() {
-    local output="$1"; shift
-    if ((!FORCE)) && [[ -s "$output" ]]; then
-        echo "Reusing $output"
-        return 0
-    fi
-    rm -f -- "$output"
-    "$@"
-    [[ -s "$output" ]] || { echo "Missing or empty output: $output" >&2; exit 2; }
-}
-# Preserve existing k-mer FASTAs unless forced.
-legacy_run() {
-    local ref="$1" out="$2" patch="${3:-}" fresh="${4:-0}" stage
-    local -a mounts=()
-    mkdir -p "$out"
-    if (( !FORCE && !fresh )) && [[ -s "$out/kmer.fa" ]]; then echo "Reusing $out/kmer.fa"; return; fi
-
-    if [[ -n "$patch" ]]; then mounts=(-v "$(realpath "$patch"):/opt/FlagUniqueKmers/FlagUniqueKmers.exe:ro"); fi
-    stage=$(mktemp -d "$ROOT/$out/.run.XXXXXX")
-    echo "Generating mask: $out"
-    if docker run --rm --user "$(id -u):$(id -g)" "${mounts[@]}" -v "$ROOT/$ref:/reference:ro" -v "$stage:/output" canvas:1.11.0 /reference/genome.fa /output/kmer.fa > "$out/run.log" 2>&1 && [[ -s "$stage/kmer.fa" ]]; then
-        mv "$stage/kmer.fa" "$out/kmer.fa"
-        rmdir "$stage"
-    else
-        echo "Mask generation failed; see $out/run.log and $stage" >&2
-        exit 2
-    fi
-}
-patch() {
-    local tool="$1" input="$2" output="$3" value="$4"
-    mkdir -p "$(dirname "$output")"
-    docker run --rm --user "$(id -u):$(id -g)" -v "$PATCH_TOOLS:/patching:ro" -v "$ROOT/patches:/patches" --entrypoint mono canvas:1.11.0 "/patching/$tool.exe" "$input" "/$output" "$value"
-}
-
-# 00 — Reference downloads and manually transcribed GRC PAR coordinates.
-if ((!SKIP_DOWNLOAD)); then bash bin/00_download_refs.sh; fi
-mkdir -p "$R/GRC_GRCh38"
-if [[ ! -s "$R/GRC_GRCh38/PAR_GRCh38.tsv" ]]; then
-    printf 'Name\tChromosome\tStart\tStop\nPAR1\tX\t10001\t2781479\nPAR2\tX\t155701383\t156030895\nPAR1\tY\t10001\t2781479\nPAR2\tY\t56887903\t57217415\n' > "$R/GRC_GRCh38/PAR_GRCh38.tsv"
+    bash bin/experiments/compare_kmer_masks.sh
+    bash bin/experiments/inspect_canvas_versions.sh
 fi
 
-# 01 — Reference compatibility.
-if ((!SKIP_REFERENCE_COMPARISON)); then
-    compare "$C/igenomes_hg38_all.txt" bash bin/01_check.sh igenomes_hg38 all
-    for name in ncbi_GRCh38 1000genomes_GRCh38; do
-        compare "$C/${name}_fai.txt" bash bin/01_check.sh "$name" fai
-        compare "$C/${name}_shared.txt" bash bin/01_check.sh "$name" shared
-    done
-
-    # Verify chromosome Y PAR masking independently, without modifying either FASTA.
-    python3 bin/01b_check_par_masking.py > "$C/igenomes_hg19_PAR_masking.txt"
-else
-    echo "Skipping reference comparison section (01) and PAR masking analysis"
+# 04 — Exclusion filters
+if ! skipped filter13; then
+    bash bin/experiments/reproduce_filter13.sh "${FORCE_ARGS[@]}"
 fi
 
-# 02 — Generate, annotate and compare XML for all seven references.
-if ((!SKIP_GENOME_SIZE)); then
-    image create-genome-size:5.2.10.49 containers/create-genome-size
-    for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumina_hg19 illumina_GRCh37 igenomes_hg19; do
-        ref="$R/$name/genome.fa"
-        [[ "$name" != illumina_* ]] || ref="$R/$name/WholeGenomeFasta/genome.fa"
-        build=GRCh38; [[ "$name" != *hg19 && "$name" != *GRCh37 ]] || build=GRCh37
-        out="$G/$name"
-        regenerate_xml=0
-        if ((FORCE)) || [[ ! -s "$out/GenomeSize.xml" ]]; then regenerate_xml=1; fi
-        generate "$out/GenomeSize.xml" bash bin/02a_create_genome_size.sh "$ref" "$name" "$build"
-        index "$ref"
-        cp "$ref.fai" "$out/genome.fa.fai"
-        samtools dict "$ref" > "$out/genome.dict"
-        annotated="$out/GenomeSize_annotated.xml"
-        [[ "$name" != illumina_GRCh38 ]] || annotated="$out/GenomeSize.annotated.xml"
-        if ((regenerate_xml)); then rm -f -- "$annotated"; fi
-        if [[ "$build" == GRCh38 ]]; then
-            generate "$annotated" python3 bin/02c_annotate_genome_size.py --input "$out/GenomeSize.xml" --output "$annotated" --build GRCh38
-            baselines=(illumina_GRCh38)
-        else
-            generate "$annotated" python3 bin/02c_annotate_genome_size.py --input "$out/GenomeSize.xml" --output "$annotated" --no-build --no-species
-            if [[ "$name" == igenomes_hg19 ]]; then baselines=(illumina_hg19 illumina_GRCh37); else baselines=("$name"); fi
-        fi
-        for baseline in "${baselines[@]}"; do
-            prefix=illumina; opts=()
-            if [[ "$build" == GRCh37 ]]; then prefix="$baseline"; opts=(--normalize-contig-names); fi
-            compare "$out/${prefix}_diff.txt" python3 bin/02b_compare_genome_size.py --reference "$R/$baseline/WholeGenomeFasta/GenomeSize.xml" --generated "$out/GenomeSize.xml" "${opts[@]}"
-            compare "$out/${prefix}_diff_annotated.txt" python3 bin/02b_compare_genome_size.py --reference "$R/$baseline/WholeGenomeFasta/GenomeSize.xml" --generated "$annotated" "${opts[@]}"
-        done
-    done
-else
-    echo "Skipping GenomeSize section (02)"
+# 05 — Ploidy
+if ! skipped ploidy; then
+    bash bin/experiments/reproduce_ploidy.sh "${FORCE_ARGS[@]}"
 fi
 
-
-
-# 03 — K-mer comparisons and historical experiments.
-if ((!SKIP_KMER)); then
-    mkdir -p "$K/investigation"
-    # Prepare all historical patches before any mask generation or analysis.
-    image canvas:1.11.0 containers/canvas-1.11
-    P=patches/Canvas-1.11
-    mkdir -p "$P"
-    PATCH_TOOLS=$(mktemp -d "$ROOT/patches/.tools.XXXXXX")
-    trap 'rm -rf -- "$PATCH_TOOLS"' EXIT
-    original=/opt/FlagUniqueKmers/FlagUniqueKmers.exe
-    for tool in patchKmerLimit patchGenomePosition patchBookkeeping; do
-        docker run --rm --user "$(id -u):$(id -g)" -v "$ROOT/bin/patches:/source:ro" -v "$PATCH_TOOLS:/patching" --entrypoint mcs canvas:1.11.0 -r:/usr/lib/mono/gac/Mono.Cecil/0.11.1.0__0738eb9f132ed756/Mono.Cecil.dll "-out:/patching/$tool.exe" "/source/$tool.cs"
-    done
-    patch patchKmerLimit "$original" "$P/dict80M/FlagUniqueKmers.exe" 80000000
-    patch patchBookkeeping "/$P/dict80M/FlagUniqueKmers.exe" "$P/dict80M_bookkeeping/FlagUniqueKmers.exe" 0
-    patch patchGenomePosition "$original" "$P/overflow_test/FlagUniqueKmers.exe" 2147483627
-    patch patchKmerLimit "$original" "$P/dict2/FlagUniqueKmers.exe" 2
-    patch patchGenomePosition "/$P/dict2/FlagUniqueKmers.exe" "$P/dict2_overflow/FlagUniqueKmers.exe" 2147483627
-    patch patchBookkeeping "/$P/dict2_overflow/FlagUniqueKmers.exe" "$P/dict2_overflow_bookkeeping/FlagUniqueKmers.exe" 2147483627
-    patch patchBookkeeping "/$P/overflow_test/FlagUniqueKmers.exe" "$P/overflow_bookkeeping/FlagUniqueKmers.exe" 2147483627
-
-    index "$I/WholeGenomeFasta/genome.fa"
-    awk -v limit=2147483647 '{if(cumulative+$2>limit){printf "Contig: %s\nCumulative offset: %.0f\nLocal position at INT32_MAX (0-based): %.0f\nFirst overflowing position (1-based): %.0f\n",$1,cumulative,limit-cumulative,limit-cumulative+2;exit} cumulative+=$2}' "$I/WholeGenomeFasta/genome.fa.fai" > "$K/investigation/overflow_boundary.txt"
-    python3 -u bin/03c_check_kmer.py --fasta "$I/WholeGenomeFasta/genome.fa" --chr chr13 --pos 70441854 > "$K/investigation/first_discrepancy_uniqueness.txt"
-    if ((!SKIP_KMER_FULLGENOME && !SKIP_KMER_CREATION)); then
-        image canvas:1.40.0.1613 containers/canvas-1.40
-        generate "$K/1.40/illumina_GRCh38/kmer.fa" bash bin/03a_create_kmer.sh "$I/WholeGenomeFasta/genome.fa" illumina_GRCh38
-    fi
-    modern="$K/1.40/illumina_GRCh38/kmer.fa"
-    if check_masks "$I/kmer.fa" "$modern"; then
-        compare "$K/1.40/illumina_GRCh38/comparison.txt" python3 -u bin/03b_compare_kmer.py "$I/kmer.fa" "$modern" --all-contigs
-        bash bin/03d_inspect_kmer.sh "$I/kmer.fa" "$modern" chr13:70441854-70441854 chrX:34774759-34774759 > "$K/investigation/first_discrepancy_annotations.txt"
-    fi
-    source_out="$K/1.11/dict60M_source_bookkeeping/illumina_GRCh38"
-    if check_masks "$I/kmer.fa" "$source_out/kmer.fa"; then
-        compare "$source_out/comparison.txt" python3 -u bin/03b_compare_kmer.py "$I/kmer.fa" "$source_out/kmer.fa" --all-contigs
-    fi
-
-    # Controlled experiments run unless all mask generation is skipped.
-    if ((!SKIP_KMER_CREATION)); then
-        python3 bin/test_references/multichromref.py
-        python3 bin/test_references/multipasstest.py
-    fi
-    T="$K/1.11/TwoChromOverflowTest"
-    M="$K/1.11/MultipassOverflowTest"
-    if ((!SKIP_KMER_CREATION)); then
-    legacy_run "$R/TwoChromOverflowTest" "$T/control" ""
-    legacy_run "$R/TwoChromOverflowTest" "$T/overflow" "$P/overflow_test/FlagUniqueKmers.exe"
-    legacy_run "$R/TwoChromOverflowTest" "$T/bookkeeping" "$P/overflow_bookkeeping/FlagUniqueKmers.exe"
-    legacy_run "$R/MultipassOverflowTest" "$M/control" "$P/dict2/FlagUniqueKmers.exe"
-    legacy_run "$R/MultipassOverflowTest" "$M/bookkeeping" "$P/dict2_overflow_bookkeeping/FlagUniqueKmers.exe"
-    mkdir -p "$M/overflow"
-    rc=0
-    docker run --rm --user "$(id -u):$(id -g)" -v "$ROOT/$P/dict2_overflow/FlagUniqueKmers.exe:$original:ro" -v "$ROOT/$R/MultipassOverflowTest:/reference:ro" -v "$ROOT/$M/overflow:/output" --entrypoint timeout canvas:1.11.0 2s mono "$original" /reference/genome.fa /output/kmer.fa > "$M/overflow/run.log" 2>&1 || rc=$?
-    { echo "Exit status: $rc"; head -n 15 "$M/overflow/run.log"; echo '...'; tail -n 10 "$M/overflow/run.log"; } > "$M/overflow_summary.txt"
-    [[ "$rc" == 124 ]] || { echo "Unexpected overflow experiment exit: $rc" >&2; exit 2; }
-    fi
-    # Compare only when both masks exist; retain previous reports otherwise.
-    compare_masks() {
-        local report="$1" first="$2" second="$3"; shift 3
-        if check_masks "$first" "$second"; then
-            compare "$report" python3 bin/03b_compare_kmer.py "$first" "$second" "$@"
-        fi
-    }
-    compare_masks "$T/comparison.txt" "$T/control/kmer.fa" "$T/overflow/kmer.fa" --all-contigs
-    compare_masks "$T/comparison_control_bookkeeping.txt" "$T/control/kmer.fa" "$T/bookkeeping/kmer.fa" --all-contigs
-    compare_masks "$T/comparison_overflow_bookkeeping.txt" "$T/overflow/kmer.fa" "$T/bookkeeping/kmer.fa" --all-contigs
-    compare_masks "$M/comparison_bookkeeping.txt" "$M/control/kmer.fa" "$M/bookkeeping/kmer.fa" --all-contigs
-    # Inspect original binaries with Mono from the historical container.
-    for binary in releases/Canvas-1.11/1.11.0/Tools/FlagUniqueKmers/FlagUniqueKmers.exe releases/Canvas-1.29/Tools/FlagUniqueKmers/FlagUniqueKmers.dll; do
-        [[ -s "$binary" ]] || { echo "Missing release binary: $binary" >&2; exit 2; }
-        { echo "$binary"; docker run --rm -v "$ROOT/releases:/releases:ro" --entrypoint monodis canvas:1.11.0 --fields "/$binary" | grep GenomePosition; docker run --rm -v "$ROOT/releases:/releases:ro" --entrypoint monodis canvas:1.11.0 --assembly "/$binary"; } 
-    done > "$K/investigation/genome_position_binary_versions.txt"
-
-    # Inspect the same field declaration across source tags (not equivalent to binary inspection).
-    [[ -d references/canvas_source/.git ]] || { echo "Missing Canvas source: run bin/00_download_refs.sh" >&2; exit 2; }
-    {
-        echo 'Source checkout: references/canvas_source'
-        git -C references/canvas_source rev-parse HEAD
-        while IFS= read -r tag; do
-            declaration=$(git -C references/canvas_source grep -h -E 'private (int|long) GenomePosition;' "$tag" -- '*KmerChecker.cs' 2>/dev/null || true)
-            printf '%-30s %s\n' "$tag" "$declaration"
-        done < <(git -C references/canvas_source tag | sort -V)
-    } > "$K/investigation/genome_position_source_versions.txt"
-
-    # Targeted IL verification (avoid committing complete disassembly dumps).
-    {
-        echo 'Dictionary limit patch (80M):'
-        docker run --rm -e MONO_PATH=/opt/FlagUniqueKmers -v "$ROOT/patches:/patches:ro" --entrypoint monodis canvas:1.11.0 "/$P/dict80M/FlagUniqueKmers.exe" | grep -B 2 'stsfld.*MaxDictEntries'
-        echo 'GenomePosition initialization patch:'
-        docker run --rm -e MONO_PATH=/opt/FlagUniqueKmers -v "$ROOT/patches:/patches:ro" --entrypoint monodis canvas:1.11.0 "/$P/overflow_test/FlagUniqueKmers.exe" | grep -B 3 'stfld.*GenomePosition'
-    } > "$K/investigation/patch_verification.txt"
-
-    if ((!SKIP_KMER_FULLGENOME && !SKIP_KMER_CREATION)); then
-        # Full-genome experiment with the historical 80M dictionary limit.
-        out="$K/1.11/dict80M_bookkeeping/illumina_GRCh38"
-        legacy_run "$I/WholeGenomeFasta" "$out" "$P/dict80M_bookkeeping/FlagUniqueKmers.exe"
-    fi
-    out="$K/1.11/dict80M_bookkeeping/illumina_GRCh38"
-    if check_masks "$I/kmer.fa" "$out/kmer.fa"; then
-        compare "$out/comparison.txt" python3 -u bin/03b_compare_kmer.py "$I/kmer.fa" "$out/kmer.fa" --all-contigs
-    fi
-
-else
-    echo "Skipping entire k-mer investigation"
-fi
-
-# 04 — Exclusion filters and comparison with UCSC annotations.
-if ((!SKIP_FILTER13)); then
-    mkdir -p "$F/UCSC_hg19" "$F/UCSC_hg38"
-    generate "$F/GRC_GRCh38/filter13.bed" bash bin/04_create_filter13.sh
-    generate "$F/GRC_GRCh38/filter13_extended.bed" bash bin/04_create_filter13.sh --all-regions
-    { echo 'Illumina GRCh38 vs generated filter'; if diff -u "$I/filter13.bed" "$F/GRC_GRCh38/filter13.bed"; then echo 'MATCH'; else rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo 'DIFFERENT'; fi; } > "$F/GRC_GRCh38/comparison.txt"
-    { echo 'Illumina hg19 vs GRCh37 (normalised chromosome names)'; if diff -u <(sed 's/^chr//' "$R/illumina_hg19/filter13.bed") "$R/illumina_GRCh37/filter13.bed"; then echo 'MATCH'; else rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo 'DIFFERENT'; fi; } > "$F/UCSC_hg19/GRCh37_filter_comparison.txt"
-    python3 bin/04b_compare_filter.py "$R/UCSC_hg19/gap.txt" "$R/illumina_hg19/filter13.bed" --category centromere > "$F/UCSC_hg19/centromere_comparison.txt"
-    python3 bin/04b_compare_filter.py "$R/UCSC_hg19/gap.txt" "$R/illumina_hg19/filter13.bed" > "$F/UCSC_hg19/full_comparison.txt"
-    python3 bin/04b_compare_filter.py "$R/UCSC_hg38/centromeres.txt" "$I/filter13.bed" --format centromeres --category centromere > "$F/UCSC_hg38/centromere_comparison.txt"
-    python3 bin/04b_compare_filter.py "$R/UCSC_hg38/gap.txt" "$I/filter13.bed" > "$F/UCSC_hg38/full_comparison.txt"
-else
-    echo "Skipping exclusion filter section (04)"
-fi
-
-# 05 — Ploidy VCFs and comparison with the original nf-core templates.
-if ((!SKIP_PLOIDY)); then
-    index "$I/WholeGenomeFasta/genome.fa"
-    if ((FORCE)) || [[ ! -s results/ploidy_creation/GRCh38/ploidy_male.vcf || ! -s results/ploidy_creation/GRCh38/ploidy_female.vcf ]]; then
-        rm -f -- results/ploidy_creation/GRCh38/ploidy_{male,female}.vcf
-        python3 bin/05_create_ploidy.py "$I/WholeGenomeFasta/genome.fa.fai" "$R/GRC_GRCh38/PAR_GRCh38.tsv" GRCh38
-    else
-        echo 'Reusing existing ploidy VCFs'
-    fi
-    for sex in male female; do
-        [[ -s "references/nf-core_ploidy/ploidy_$sex.vcf" ]] || { echo "Missing references/nf-core_ploidy/ploidy_$sex.vcf" >&2; exit 2; }
-    done
-    {
-        for sex in male female; do
-            echo "$sex: references/nf-core_ploidy/ploidy_$sex.vcf"
-            if diff -u "references/nf-core_ploidy/ploidy_$sex.vcf" "results/ploidy_creation/GRCh38/ploidy_$sex.vcf"; then
-                echo MATCH
-            else
-                rc=$?; [[ "$rc" == 1 ]] || exit "$rc"; echo DIFFERENT
-            fi
-        done
-    } > results/ploidy_creation/GRCh38/comparison.txt
-else
-    echo "Skipping ploidy section (05)"
-fi
-
-echo 'Reproduction commands completed. Review reports for differences.'
+echo "Reproduction commands completed. Review reports for differences."

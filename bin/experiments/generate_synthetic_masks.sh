@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Repository root
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "${ROOT_DIR}"
+
+# Project directories
+REF_DIR="references"
+KMER_DIR="results/kmer_creation"
+PATCH_DIR="patches/Canvas-1.11"
+TWO_CHROM_DIR="${KMER_DIR}/1.11/TwoChromOverflowTest"
+MULTIPASS_DIR="${KMER_DIR}/1.11/MultipassOverflowTest"
+
+FORCE=0
+FORCE_ARGS=()
+case "${1:-}" in
+    --force) FORCE=1; FORCE_ARGS=(--force); shift ;;
+    -h|--help) echo "Usage: bash ${BASH_SOURCE[0]} [--force]"; exit 0 ;;
+esac
+if (( $# )); then
+    echo "Usage: bash ${BASH_SOURCE[0]} [--force]" >&2
+    exit 2
+fi
+
+source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
+activate_environment
+
+original=/opt/FlagUniqueKmers/FlagUniqueKmers.exe
+python3 bin/test_references/multichromref.py
+python3 bin/test_references/multipasstest.py
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/control" "" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/overflow" "${PATCH_DIR}/overflow_test/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/TwoChromOverflowTest" "${TWO_CHROM_DIR}/bookkeeping" "${PATCH_DIR}/overflow_bookkeeping/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/MultipassOverflowTest" "${MULTIPASS_DIR}/control" "${PATCH_DIR}/dict2/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+bash bin/03e_create_legacy_kmer.sh "${REF_DIR}/MultipassOverflowTest" "${MULTIPASS_DIR}/bookkeeping" "${PATCH_DIR}/dict2_overflow_bookkeeping/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+mkdir -p "${MULTIPASS_DIR}/overflow"
+rc=0
+docker run --rm --user "$(id -u):$(id -g)" -v "${ROOT_DIR}/${PATCH_DIR}/dict2_overflow/FlagUniqueKmers.exe:$original:ro" -v "${ROOT_DIR}/${REF_DIR}/MultipassOverflowTest:/reference:ro" -v "${ROOT_DIR}/${MULTIPASS_DIR}/overflow:/output" --entrypoint timeout canvas:1.11.0 2s mono "$original" /reference/genome.fa /output/kmer.fa > "${MULTIPASS_DIR}/overflow/run.log" 2>&1 || rc=$?
+{ echo "Exit status: $rc"; head -n 15 "${MULTIPASS_DIR}/overflow/run.log"; echo '...'; tail -n 10 "${MULTIPASS_DIR}/overflow/run.log"; } > "${MULTIPASS_DIR}/overflow_summary.txt"
+[[ "$rc" == 124 ]] || { echo "Unexpected overflow experiment exit: $rc" >&2; exit 2; }
