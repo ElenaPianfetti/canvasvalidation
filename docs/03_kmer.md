@@ -172,7 +172,7 @@ The independent legacy generator uses Canvas 1.11:
 bash bin/03e_create_legacy_kmer.sh <reference_directory> <output_directory> [--patch PATCH] [--force]
 ```
 
-The reference directory must contain `genome.fa`. Omit `--patch` for the unmodified executable. See the [integer overflow investigation](investigations/kmer_integer_overflow.md#reproducibility-and-evidence) for the automated historical experiments.
+The reference directory must contain `genome.fa`. Omit `--patch` for the unmodified executable. To reproduce the published Illumina GRCh38 mask, use the 85M bookkeeping patch prepared by `bin/patches/create_patches.sh`. See the [integer overflow investigation](investigations/kmer_integer_overflow.md#reproducibility-and-evidence) for the automated historical experiments.
 
 ## Limitations
 

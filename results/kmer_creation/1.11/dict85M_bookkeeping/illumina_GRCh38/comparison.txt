@@ -1,4 +1,3 @@
-Fasta index missing, running samtools faidx
 Comparing 195 contigs
 
 PASS: chr1 matches

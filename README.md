@@ -14,7 +14,7 @@ This project investigates how to regenerate the reference files distributed by I
 |---|---|
 | Reference genomes | All 195 Illumina GRCh38 contigs match the three alternative GRCh38 references after sequence normalisation. |
 | GenomeSize.xml | Exact compared attributes for the original Illumina references; sequence metadata and annotations reproduced for shared GRCh38 contigs across alternative references. |
-| K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with a source-level bookkeeping patch reproduces all 195 contigs with zero differences. |
+| K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with an 85M binary-level bookkeeping patch reproduces all 195 contigs with zero differences. |
 | Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
 | Ploidy | GRCh38 male/female files match the supplied nf-core templates byte-for-byte. |
 
@@ -81,7 +81,7 @@ Repeat `--skip` for multiple targets. Both k-mer generation skip modes retain pa
 
 Generation scripts reuse nonempty outputs by default. Use `--force` to regenerate them; skip options take precedence. Comparisons are rerun, and patch preparation and the synthetic timeout experiment run whenever their respective sections are enabled. Use `--help` to see the supported arguments of individual scripts.
 
-The historical 60M source-patched mask is comparison-only; its original generation procedure is not automated. The workflow generates the separate 80M assembly-patched mask when full-genome generation is enabled.
+The historical full-genome workflow uses the Canvas 1.11 binary with an 85-million-entry dictionary limit and corrected multipass bookkeeping, preserving the original duplicate-handling behaviour.
 
 ### Reports
 
@@ -111,7 +111,7 @@ patches/       Local patched executables (experimental)
 
 ## Current status and limitations
 
-The historical source-level k-mer reproduction is complete, the assembly-level Mono.Cecil patch is validated on synthetic references, with the 80M full-genome experiment implemented but its result not established here.
+The historical k-mer mask has been reproduced exactly using the Mono.Cecil binary-level patch, which preserves the original integer overflow behaviour during duplicate handling.
 
 Extended references require their own uniqueness masks.
 

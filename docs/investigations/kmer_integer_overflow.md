@@ -2,7 +2,7 @@
 
 ## Summary
 
-Regenerating the published Illumina GRCh38 k-mer mask with Canvas 1.40 revealed 19,043,054 case differences, despite identical nucleotide sequences. Investigation of the first discrepancy, historical binaries and controlled synthetic references identified a signed 32-bit genomic position overflow affecting duplicate annotation and multipass termination. A source-level bookkeeping correction preserving the historical duplicate-handling defect reproduced the published mask across all 195 contigs with zero nucleotide or case differences. The equivalent assembly-level correction passed synthetic validation; its full-genome validation is pending.
+Regenerating the published Illumina GRCh38 k-mer mask with Canvas 1.40 revealed 19,043,054 case differences, despite identical nucleotide sequences. Investigation of the first discrepancy, historical binaries and controlled synthetic references identified a signed 32-bit genomic position overflow affecting duplicate annotation and multipass termination. A binary-level bookkeeping correction preserving the historical duplicate-handling defect, combined with an 85-million-entry dictionary limit, reproduced the published mask across all 195 contigs with zero nucleotide or case differences.
 
 This case study documents the investigation, not a recommended method for new reference masks. For ordinary generation and comparison see [k-mer usage](../03_kmer.md). All commands are run from the repository root unless a command explicitly changes directory.
 
@@ -308,7 +308,7 @@ The historical runtime is isolated in a Docker image using Ubuntu 26.04 and Mono
 docker build -t canvas:1.11.0 containers/canvas-1.11/
 ```
 
-The modern Canvas 1.40 run used the 400-million-entry configuration. The successful historical source-level run used 60 million entries; the planned assembly-level run will use 85 million.
+The modern Canvas 1.40 run used the 400-million-entry configuration. The historical full-genome reproduction uses 85 million entries.
 
 > For convenience, the original FlagUniqueKmers assemblies are included in this repository, allowing direct inspection without downloading the complete Canvas distributions.
 
@@ -355,40 +355,20 @@ docker run --rm \
 
 ### Application of the patch
 
-For example, to reduce the maximum dictionary capacity to 80 million entries:
+The automated patch preparation applies a dictionary limit of 85 million entries before applying the bookkeeping correction. The dictionary-only intermediate is temporary; only the final full-genome patched executable is retained.
 
 ```bash
-mkdir -p patches/Canvas-1.11/dict80M
-
-docker run --rm \
-    --user "$(id -u):$(id -g)" \
-    -v "$PWD/bin/patches:/patching:ro" \
-    -v "$PWD/patches:/patches" \
-    --entrypoint mono \
-    canvas:1.11.0 \
-    /patching/patchKmerLimit.exe \
-    /opt/FlagUniqueKmers/FlagUniqueKmers.exe \
-    /patches/Canvas-1.11/dict80M/FlagUniqueKmers.exe \
-    80000000
+bash bin/patches/create_patches.sh
 ```
 
-Expected output:
-
-```text
-Patched MaxDictEntries: 400000000 -> 80000000
-```
-
-The modification can be verified by inspecting the IL instructions of the patched executable:
+The dictionary limit in the final patched executable can be verified using:
 
 ```bash
-monodis patches/Canvas-1.11/dict80M/FlagUniqueKmers.exe \
+monodis patches/Canvas-1.11/dict85M_bookkeeping/FlagUniqueKmers.exe \
     | grep -B 2 'stsfld.*MaxDictEntries'
 ```
 
-```text
-IL_0007:  ldc.i4 80000000
-IL_000c:  stsfld int32 FlagUniqueKmers.KmerChecker::MaxDictEntries
-```
+The expected operand is `85000000`. The automated inspection script records the actual IL instructions.
 
 The dictionary capacity can therefore be adjusted according to the memory available on the execution system, while retaining the historical integer overflow behaviour required for this investigation.
 
@@ -798,19 +778,19 @@ For full-genome processing, the artificial genomic position offset must be set t
 
 Following the identification of the integer overflow bug and the correction of the multipass bookkeeping, the full Illumina GRCh38 reference was processed using the historical Canvas 1.11 implementation.
 
-The following configuration was used for the initial successful reproduction:
+The following configuration was used for the successful reproduction:
 
 | Parameter | Value |
 |---|---|
 | Canvas version | 1.11.0 |
 | K-mer length | 35 |
-| Maximum dictionary capacity | 60,000,000 |
+| Maximum dictionary capacity | 85,000,000 |
 | GenomePosition type | Int32 |
 | Initial GenomePosition | 0 |
 | Multipass bookkeeping | Corrected |
 | Historical duplicate-handling behaviour | Preserved |
 
-The initial successful reproduction was performed using a Python source-level bookkeeping patch followed by recompilation of the historical implementation. This is distinct from the C# Mono.Cecil assembly-level patch used in the synthetic validation.
+The original release executable was modified directly using `patchKmerLimit.cs` and `patchBookkeeping.cs` with an initial genomic position of zero. No source recompilation was required.
 
 The generated k-mer mask was compared against the original Illumina mask using `03b_compare_kmer.py`, including all reference contigs.
 
@@ -847,13 +827,9 @@ These results strongly support the hypothesis that the discrepancies observed wh
 
 By preserving the historical duplicate-handling behaviour while correcting the multipass bookkeeping, it was possible to reproduce the original uniqueness annotations using a reduced dictionary capacity.
 
-To eliminate potential discrepancies between the publicly available source code and the distributed Canvas executables, an equivalent bookkeeping patch was subsequently implemented directly at the assembly level using `Mono.Cecil`.
-
-The assembly-level implementation was successfully validated using both synthetic overflow references. Independent full-genome validation of this implementation remains pending. The automated full-genome experiment uses a dictionary capacity of 80 million entries; no full-genome result is claimed for that configuration here.
-
 ## Reproducibility and evidence
 
-The manual commands above document the original investigation. The current independent experiment scripts automate the same controlled experiments and prepare the 80M assembly-level full-genome run. With the shared environment and reference downloads prepared as described in the [README](../../README.md#setup-and-reproduction), run:
+The manual commands above document the original investigation. The current independent experiment scripts automate the same controlled experiments and reproduce the 85M binary-level full-genome run. With the shared environment and reference downloads prepared as described in the [README](../../README.md#setup-and-reproduction), run:
 
 ```bash
 bash bin/patches/create_patches.sh
@@ -864,7 +840,7 @@ bash bin/experiments/compare_kmer_masks.sh
 bash bin/experiments/inspect_canvas_versions.sh
 ```
 
-Omit the full-genome generation command to analyse existing masks. The two generation wrappers accept `--force`. Patch creation prepares all seven patched executables together. Historical generation retains raw logs locally and writes timestamp-sanitised logs; the timeout summary retains the actual pass counts and can differ between runs.
+Omit the full-genome generation command to analyse existing masks. The two generation wrappers accept `--force`. Patch creation prepares the five synthetic experiment patches and the final full-genome patched executable together. Historical generation retains raw logs locally and writes timestamp-sanitised logs; the timeout summary retains the actual pass counts and can differ between runs.
 
 
 - [Modern mask comparison](../../results/kmer_creation/1.40/illumina_GRCh38/comparison.txt)
@@ -879,6 +855,7 @@ Omit the full-genome generation command to analyse existing masks. The two gener
 - [Multipass bookkeeping comparison](../../results/kmer_creation/1.11/MultipassOverflowTest/comparison_bookkeeping.txt)
 - [Overflow versus bookkeeping](../../results/kmer_creation/1.11/TwoChromOverflowTest/comparison_overflow_bookkeeping.txt)
 - [Control versus bookkeeping](../../results/kmer_creation/1.11/TwoChromOverflowTest/comparison_control_bookkeeping.txt)
-- [Successful full-genome source-level comparison](../../results/kmer_creation/1.11/dict60M_source_bookkeeping/illumina_GRCh38/comparison.txt)
+- [Successful full-genome comparison](../../results/kmer_creation/1.11/dict85M_bookkeeping/illumina_GRCh38/comparison.txt)
+- [Full-genome sanitised execution log](../../results/kmer_creation/1.11/dict85M_bookkeeping/illumina_GRCh38/run_sanitized.log)
 
-The source-level Python patch and its exact compilation procedure are not currently included in the reproduction workflow. The report records the successful result, but the repository does not yet provide a complete standalone reproduction recipe for that run. The tracked C# assembly patch is a separate implementation. Full-genome agreement does not prove which exact historical executable originally generated the published file, nor establish functional equivalence in CNV calling.
+Full-genome agreement does not prove which exact historical executable originally generated the published file, nor establish functional equivalence in CNV calling.

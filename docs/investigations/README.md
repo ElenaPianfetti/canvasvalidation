@@ -4,11 +4,11 @@ The investigations below document the reasoning, experiments and validation behi
 
 ## [Historical integer overflow in FlagUniqueKmers](kmer_integer_overflow.md)
 
-**Main technical case study.** A comparison of published and regenerated GRCh38 uniqueness masks revealed 19,043,054 case differences. The investigation combines independent sequence checks, historical binary inspection, controlled synthetic references and targeted bookkeeping patches. The source-level historical reproduction matches all 195 contigs with zero differences; the assembly-level patch has passed synthetic validation but awaits full-genome testing.
+**Main technical case study.** A comparison of published and regenerated GRCh38 uniqueness masks revealed 19,043,054 case differences. The investigation combines independent sequence checks, historical binary inspection, controlled synthetic references and targeted bookkeeping patches. The binary-level bookkeeping patch with an 85-million-entry dictionary limit reproduces all 195 contigs with zero differences.
 
 ## [Reference-specific sequence differences](reference_sequence_differences.md)
 
-Normalized sequence comparisons, additional decoy/ALT/HLA contigs, mitochondrial reference differences and experimental verification of chromosome Y PAR masking.
+Normalised sequence comparisons, additional decoy/ALT/HLA contigs, mitochondrial reference differences and experimental verification of chromosome Y PAR masking.
 
 ## [Historical Illumina exclusion filters](historical_exclusion_filters.md)
 

@@ -1,6 +1,6 @@
-Dictionary limit patch (80M):
+Dictionary limit patch (85M bookkeeping):
 	IL_0002:  stsfld int32 FlagUniqueKmers.KmerChecker::KmerLength
-	IL_0007:  ldc.i4 80000000
+	IL_0007:  ldc.i4 85000000
 	IL_000c:  stsfld int32 FlagUniqueKmers.KmerChecker::MaxDictEntries
 GenomePosition initialization patch:
 	IL_0273:  ldfld int32 FlagUniqueKmers.KmerChecker::GenomePosition

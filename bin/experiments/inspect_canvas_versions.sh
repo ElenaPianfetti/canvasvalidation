@@ -56,8 +56,8 @@ done > "${KMER_DIR}/investigation/genome_position_binary_versions.txt"
 
 # Targeted IL verification (avoid committing complete disassembly dumps).
 {
-    echo 'Dictionary limit patch (80M):'
-    docker run --rm -e MONO_PATH=/opt/FlagUniqueKmers -v "${ROOT_DIR}/patches:/patches:ro" --entrypoint monodis canvas:1.11.0 "/${PATCH_DIR}/dict80M/FlagUniqueKmers.exe" | grep -B 2 'stsfld.*MaxDictEntries'
+    echo 'Dictionary limit patch (85M bookkeeping):'
+    docker run --rm -e MONO_PATH=/opt/FlagUniqueKmers -v "${ROOT_DIR}/patches:/patches:ro" --entrypoint monodis canvas:1.11.0 "/${PATCH_DIR}/dict85M_bookkeeping/FlagUniqueKmers.exe" | grep -B 2 'stsfld.*MaxDictEntries'
     echo 'GenomePosition initialization patch:'
     docker run --rm -e MONO_PATH=/opt/FlagUniqueKmers -v "${ROOT_DIR}/patches:/patches:ro" --entrypoint monodis canvas:1.11.0 "/${PATCH_DIR}/overflow_test/FlagUniqueKmers.exe" | grep -B 3 'stfld.*GenomePosition'
 } > "${KMER_DIR}/investigation/patch_verification.txt"
