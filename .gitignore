@@ -19,3 +19,9 @@ patches/*/*/*.exe
 
 # raw execution logs
 run.log
+
+# GIAB data for validation
+GIAB/
+
+# FastQC archives
+results/GIAB_validation/**/*_fastqc.zip
