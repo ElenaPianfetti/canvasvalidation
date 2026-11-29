@@ -87,6 +87,10 @@ The historical full-genome workflow uses the Canvas 1.11 binary with an 85-milli
 
 Comparison reports are saved under `results/`. Comparison exit status 1 indicates differences, not an execution error; handled errors use status 2. Raw historical execution logs (`run.log`) are local, while `run_sanitized.log` and `overflow_summary.txt` omit timestamps. The timeout summary still contains execution-dependent pass counts.
 
+### GIAB functional validation
+
+Sample preparation is performed separately from the reference reproduction workflow. See [GIAB functional validation](docs/06_GIAB_validation.md) for downloads, FASTQ statistics and downsampling.
+
 ## Documentation
 
 | Component | Documentation |
@@ -96,6 +100,7 @@ Comparison reports are saved under `results/`. Comparison exit status 1 indicate
 | Uniqueness masks | [03 — K-mer masks](docs/03_kmer.md) |
 | Exclusion intervals | [04 — Filters](docs/04_filter.md) |
 | Ploidy templates | [05 — Ploidy](docs/05_ploidy.md) |
+| GIAB sample preparation | [06 — GIAB functional validation](docs/06_GIAB_validation.md) |
 
 ## Repository structure
 
