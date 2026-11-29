@@ -42,11 +42,6 @@ if check_masks "${ILLUMINA_DIR}/kmer.fa" "$modern"; then
     compare "${KMER_DIR}/1.40/illumina_GRCh38/comparison.txt" python3 -u bin/03b_compare_kmer.py "${ILLUMINA_DIR}/kmer.fa" "$modern" --all-contigs
     compare "${KMER_DIR}/investigation/first_discrepancy_annotations.txt" bash bin/03d_inspect_kmer.sh "${ILLUMINA_DIR}/kmer.fa" "$modern" chr13:70441854-70441854 chrX:34774759-34774759
 fi
-source_out="${KMER_DIR}/1.11/dict60M_source_bookkeeping/illumina_GRCh38"
-if check_masks "${ILLUMINA_DIR}/kmer.fa" "$source_out/kmer.fa"; then
-    compare "$source_out/comparison.txt" python3 -u bin/03b_compare_kmer.py "${ILLUMINA_DIR}/kmer.fa" "$source_out/kmer.fa" --all-contigs
-fi
-
 # Compare only when both masks exist; retain previous reports otherwise.
 compare_masks() {
     local report="$1" first="$2" second="$3"; shift 3
@@ -59,7 +54,7 @@ compare_masks "${TWO_CHROM_DIR}/comparison_control_bookkeeping.txt" "${TWO_CHROM
 compare_masks "${TWO_CHROM_DIR}/comparison_overflow_bookkeeping.txt" "${TWO_CHROM_DIR}/overflow/kmer.fa" "${TWO_CHROM_DIR}/bookkeeping/kmer.fa" --all-contigs
 compare_masks "${MULTIPASS_DIR}/comparison_bookkeeping.txt" "${MULTIPASS_DIR}/control/kmer.fa" "${MULTIPASS_DIR}/bookkeeping/kmer.fa" --all-contigs
 
-out="${KMER_DIR}/1.11/dict80M_bookkeeping/illumina_GRCh38"
+out="${KMER_DIR}/1.11/dict85M_bookkeeping/illumina_GRCh38"
 if check_masks "${ILLUMINA_DIR}/kmer.fa" "$out/kmer.fa"; then
     compare "$out/comparison.txt" python3 -u bin/03b_compare_kmer.py "${ILLUMINA_DIR}/kmer.fa" "$out/kmer.fa" --all-contigs
 fi

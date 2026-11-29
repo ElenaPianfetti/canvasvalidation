@@ -24,10 +24,9 @@ Options:
 EOF
 }
 
-FORCE=0
 FORCE_ARGS=()
 case "${1:-}" in
-    --force) FORCE=1; FORCE_ARGS=(--force); shift ;;
+    --force) FORCE_ARGS=(--force); shift ;;
     -h|--help) usage; exit 0 ;;
 esac
 if (( $# )); then
@@ -41,5 +40,5 @@ activate_environment
 ensure_image canvas:1.40.0.1613 containers/canvas-1.40
 bash bin/03a_create_kmer.sh "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa" illumina_GRCh38 "${FORCE_ARGS[@]}"
 
-out="${KMER_DIR}/1.11/dict80M_bookkeeping/illumina_GRCh38"
-bash bin/03e_create_legacy_kmer.sh "${ILLUMINA_DIR}/WholeGenomeFasta" "$out" --patch "${PATCH_DIR}/dict80M_bookkeeping/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"
+out="${KMER_DIR}/1.11/dict85M_bookkeeping/illumina_GRCh38"
+bash bin/03e_create_legacy_kmer.sh "${ILLUMINA_DIR}/WholeGenomeFasta" "${out}" --patch "${PATCH_DIR}/dict85M_bookkeeping/FlagUniqueKmers.exe" "${FORCE_ARGS[@]}"

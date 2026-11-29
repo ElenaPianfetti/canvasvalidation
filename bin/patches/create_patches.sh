@@ -13,7 +13,7 @@ usage() {
     cat <<'EOF'
 Usage: bash bin/patches/create_patches.sh
 
-Compile patch tools and create the seven historical Canvas patches.
+Compile patch tools and create the six historical Canvas patches.
 
 Options:
     -h, --help     Show this help message
@@ -50,8 +50,10 @@ original=/opt/FlagUniqueKmers/FlagUniqueKmers.exe
 for tool in patchKmerLimit patchGenomePosition patchBookkeeping; do
     docker run --rm --user "$(id -u):$(id -g)" -v "${ROOT_DIR}/bin/patches:/source:ro" -v "$PATCH_TOOLS:/patching" --entrypoint mcs canvas:1.11.0 -r:/usr/lib/mono/gac/Mono.Cecil/0.11.1.0__0738eb9f132ed756/Mono.Cecil.dll "-out:/patching/$tool.exe" "/source/$tool.cs"
 done
-patch patchKmerLimit "$original" "${PATCH_DIR}/dict80M/FlagUniqueKmers.exe" 80000000
-patch patchBookkeeping "/${PATCH_DIR}/dict80M/FlagUniqueKmers.exe" "${PATCH_DIR}/dict80M_bookkeeping/FlagUniqueKmers.exe" 0
+# Keep the dictionary-only intermediate in the temporary directory.
+limit_patch="patches/$(basename "${PATCH_TOOLS}")/FlagUniqueKmers.exe"
+patch patchKmerLimit "${original}" "${limit_patch}" 85000000
+patch patchBookkeeping "/${limit_patch}" "${PATCH_DIR}/dict85M_bookkeeping/FlagUniqueKmers.exe" 0
 patch patchGenomePosition "$original" "${PATCH_DIR}/overflow_test/FlagUniqueKmers.exe" 2147483627
 patch patchKmerLimit "$original" "${PATCH_DIR}/dict2/FlagUniqueKmers.exe" 2
 patch patchGenomePosition "/${PATCH_DIR}/dict2/FlagUniqueKmers.exe" "${PATCH_DIR}/dict2_overflow/FlagUniqueKmers.exe" 2147483627
