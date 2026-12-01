@@ -51,3 +51,18 @@ The target depths describe estimated raw sequencing coverage, not measured align
 FastQC was run on the 10× and 30× downsampled HG002 FASTQs to assess sequencing quality before alignment.
 
 The HTML reports are available in [results/GIAB_validation/](../results/GIAB_validation/).
+
+
+### Alignment and variant compatibility
+
+Compatibility between the eight BAM files, their corresponding reference FASTAs and the HG002 GIAB benchmark VCF was verified using:
+
+```bash
+bash bin/GIAB_validation/check_hg002_compatibility.sh
+```
+
+All BAM contig names and lengths match their corresponding reference FASTAs. All chromosomes containing variant records are present in each reference, and no reference allele mismatches were detected.
+
+The same benchmark VCF can therefore be used across all four GRCh38 reference distributions and both sequencing depths without reference-specific modifications.
+
+See the [compatibility report](../results/GIAB_validation/HG002_compatibility.txt).
