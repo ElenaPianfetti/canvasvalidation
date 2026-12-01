@@ -66,3 +66,18 @@ All BAM contig names and lengths match their corresponding reference FASTAs. All
 The same benchmark VCF can therefore be used across all four GRCh38 reference distributions and both sequencing depths without reference-specific modifications.
 
 See the [compatibility report](../results/GIAB_validation/HG002_compatibility.txt).
+
+### Alignment statistics
+
+The eight coordinate-sorted, duplicate-marked BAM files were indexed and assessed using samtools.
+
+```bash
+bash bin/GIAB_validation/calculate_hg002_alignment_stats.sh
+python bin/GIAB_validation/summarise_hg002_alignment_stats.py
+```
+
+Individual alignment reports are available in [results/GIAB_validation/alignment_stats/](../results/GIAB_validation/alignment_stats/), alongside the [consolidated summary](../results/GIAB_validation/HG002_alignment_stats.tsv).
+
+Alignment percentages are calculated relative to primary read counts. Mean sequencing depth and coverage breadth are calculated across chromosomes 1–22, weighted by chromosome length to ensure comparability across reference distributions.
+
+Effective autosomal sequencing depth ranges from 9.757× to 9.927× for the 10× datasets and from 29.012× to 29.505× for the 30× datasets.
