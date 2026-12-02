@@ -2,11 +2,12 @@
 
 set -euo pipefail
 
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BASE_URL="s3://giab/data/AshkenazimTrio/HG002_NA24385_son/NIST_Illumina_2x250bps/reads"
 
 usage() {
     cat <<'EOF'
-Usage: bash bin/GIAB_validation/download_hg002_fastqs.sh --fastqs DIRECTORY
+Usage: bash bin/GIAB_validation/download_hg002.sh --fastqs DIRECTORY
 
 Download original GIAB HG002 paired FASTQs and published checksum files.
 
@@ -37,14 +38,8 @@ if [[ -z "${FASTQS}" ]]; then
     exit 2
 fi
 
-# Activate project environment
-if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
-    set +u
-    CONDA_BASE="$(conda info --base)" || exit 2
-    source "${CONDA_BASE}/etc/profile.d/conda.sh" || exit 2
-    conda activate canvas-input-files || exit 2
-    set -u
-fi
+source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
+activate_environment
 
 mkdir -p "${FASTQS}"
 

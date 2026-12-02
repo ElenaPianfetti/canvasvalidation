@@ -2,11 +2,31 @@
 
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-OUTPUT_DIR="${ROOT}/GIAB/benchmark/v5.0q"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+OUTPUT_DIR="${ROOT_DIR}/GIAB/benchmark/v5.0q"
 
 BASE_URL="https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/release/AshkenazimTrio/HG002_NA24385_son/v5.0q"
 PREFIX="HG002_GRCh38_v5.0q_stvar"
+
+usage() {
+    cat <<'USAGE'
+Usage: bash bin/GIAB_validation/download_hg002_sv_benchmark.sh
+
+Download the HG002 GRCh38 v5.0q structural variant benchmark and benchmark regions.
+
+Options:
+    -h, --help    Show this help message
+USAGE
+}
+
+if [[ $# -eq 1 && ( "$1" == --help || "$1" == -h ) ]]; then
+    usage
+    exit 0
+fi
+if (( $# )); then
+    usage >&2
+    exit 2
+fi
 
 mkdir -p "${OUTPUT_DIR}"
 
