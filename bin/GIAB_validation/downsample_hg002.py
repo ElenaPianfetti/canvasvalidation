@@ -38,11 +38,11 @@ def read_id(header):
 
 
 def sync_directory(path):
-    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    directory_fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
     try:
-        os.fsync(fd)
+        os.fsync(directory_fd)
     finally:
-        os.close(fd)
+        os.close(directory_fd)
 
 
 def sample_chunk(lane, chunk, seed, inputs, checkpoint, fractions, force):
@@ -73,29 +73,30 @@ def sample_chunk(lane, chunk, seed, inputs, checkpoint, fractions, force):
         shutil.rmtree(stage)
     stage.mkdir()
     print(f"Sampling {lane} chunk {chunk:03d} (seed {seed})", flush=True)
-    rng = random.Random(seed)
+    random_generator = random.Random(seed)
     counts = {str(depth): [0, 0, 0] for depth in DEPTHS}
     total_pairs = total_bases = 0
     with ExitStack() as stack:
         writers = {key: stack.enter_context(gzip.open(stage / name, "wb", compresslevel=1)) for key, name in names.items()}
-        r1, r2 = (stack.enter_context(gzip.open(files[mate], "rb")) for mate in (1, 2))
+        first_mate_handle, second_mate_handle = (stack.enter_context(gzip.open(files[mate], "rb")) for mate in (1, 2))
         while True:
-            first, second = read_record(r1), read_record(r2)
-            if first is None and second is None:
+            first_record, second_record = read_record(first_mate_handle), read_record(second_mate_handle)
+            if first_record is None and second_record is None:
                 break
-            if first is None or second is None or read_id(first[0]) != read_id(second[0]):
+            if first_record is None or second_record is None or read_id(first_record[0]) != read_id(second_record[0]):
                 raise ValueError(f"Unsynchronised read pairs in {lane} chunk {chunk:03d}")
-            bases1, bases2 = len(first[1].rstrip(b"\r\n")), len(second[1].rstrip(b"\r\n"))
+            first_mate_bases = len(first_record[1].rstrip(b"\r\n"))
+            second_mate_bases = len(second_record[1].rstrip(b"\r\n"))
             total_pairs += 1
-            total_bases += bases1 + bases2
-            draw = rng.random()
+            total_bases += first_mate_bases + second_mate_bases
+            random_value = random_generator.random()
             for depth in DEPTHS:
-                if draw < fractions[str(depth)]:
-                    writers[depth, 1].write(b"".join(first))
-                    writers[depth, 2].write(b"".join(second))
+                if random_value < fractions[str(depth)]:
+                    writers[depth, 1].write(b"".join(first_record))
+                    writers[depth, 2].write(b"".join(second_record))
                     counts[str(depth)][0] += 1
-                    counts[str(depth)][1] += bases1
-                    counts[str(depth)][2] += bases2
+                    counts[str(depth)][1] += first_mate_bases
+                    counts[str(depth)][2] += second_mate_bases
     saved = {"metadata": metadata, "counts": counts, "total_pairs": total_pairs, "total_bases": total_bases,
              "sizes": {name: (stage / name).stat().st_size for name in names.values()}}
     (stage / "stats.json").write_text(json.dumps(saved) + "\n")
@@ -135,8 +136,8 @@ def main():
             total_pairs += saved["total_pairs"]
             total_bases += saved["total_bases"]
             for depth in DEPTHS:
-                for i, count in enumerate(saved["counts"][str(depth)]):
-                    counts[depth, lane][i] += count
+                for count_index, count in enumerate(saved["counts"][str(depth)]):
+                    counts[depth, lane][count_index] += count
     expected = len(LANES) * len(CHUNKS)
     if completed != expected:
         print(f"Completed chunks: {completed}/{expected}. Final statistics will be written when all chunks are complete.")
@@ -150,10 +151,10 @@ def main():
         handle.write("target_depth\tlane\tsampling_fraction\tread_pairs\tR1_bases\tR2_bases\traw_coverage\n")
         for depth in DEPTHS:
             for lane in (*LANES, "ALL"):
-                pairs, bases1, bases2 = (counts[depth, lane] if lane != "ALL" else
-                                        [sum(counts[depth, item][i] for item in LANES) for i in range(3)])
-                coverage = (bases1 + bases2) / GENOME_SIZE
-                handle.write(f"{depth}\t{lane}\t{fractions[str(depth)]:.12f}\t{pairs}\t{bases1}\t{bases2}\t{coverage:.6f}\n")
+                pairs, first_mate_bases, second_mate_bases = (counts[depth, lane] if lane != "ALL" else
+                                        [sum(counts[depth, other_lane][count_index] for other_lane in LANES) for count_index in range(3)])
+                coverage = (first_mate_bases + second_mate_bases) / GENOME_SIZE
+                handle.write(f"{depth}\t{lane}\t{fractions[str(depth)]:.12f}\t{pairs}\t{first_mate_bases}\t{second_mate_bases}\t{coverage:.6f}\n")
                 if lane == "ALL":
                     print(f"{depth}x: {pairs} read pairs, estimated raw coverage {coverage:.4f}x")
         handle.flush()

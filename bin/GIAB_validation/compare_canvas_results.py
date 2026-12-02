@@ -61,7 +61,7 @@ def read_vcf(path):
                 records[tuple(fields)] += 1
     if sample is None or not records:
         raise ValueError(f'{path}: missing sample header or empty callset')
-    segments.sort(key=lambda s: (s.chrom, s.start, s.end))
+    segments.sort(key=lambda segment: (segment.chrom, segment.start, segment.end))
     for previous_segment, next_segment in zip(segments, segments[1:]):
         if previous_segment.chrom == next_segment.chrom and previous_segment.end > next_segment.start:
             raise ValueError(f'Overlapping segments within {path}: {previous_segment.id}, {next_segment.id}')
@@ -95,8 +95,13 @@ def matching(edges, threshold, require_same_copy_number):
     """Maximum-cardinality one-to-one matching; prefer greater overlap locally."""
     candidate_matches = defaultdict(list)
     for first_segment, second_segment, overlap_bp in edges:
-        if first_segment.kind == second_segment.kind and (not require_same_copy_number or first_segment.cn == second_segment.cn) and overlap_bp >= threshold * max(first_segment.length, second_segment.length):
-            candidate_matches[first_segment].append((second_segment, overlap_bp / max(first_segment.length, second_segment.length)))
+        if first_segment.kind != second_segment.kind:
+            continue
+        if require_same_copy_number and first_segment.cn != second_segment.cn:
+            continue
+        maximum_length = max(first_segment.length, second_segment.length)
+        if overlap_bp >= threshold * maximum_length:
+            candidate_matches[first_segment].append((second_segment, overlap_bp / maximum_length))
     for first_segment in candidate_matches:
         candidate_matches[first_segment].sort(key=lambda candidate: (-candidate[1], candidate[0].id))
     matched_first_by_second = {}
@@ -113,7 +118,8 @@ def matching(edges, threshold, require_same_copy_number):
 
     for first_segment in candidate_matches:
         augment(first_segment, set())
-    return sorted(((first_segment, second_segment) for second_segment, first_segment in matched_first_by_second.items()), key=lambda pair: (pair[0].chrom, pair[0].start))
+    matched_pairs = [(first_segment, second_segment) for second_segment, first_segment in matched_first_by_second.items()]
+    return sorted(matched_pairs, key=lambda pair: (pair[0].chrom, pair[0].start))
 
 
 def report(first_segments, second_segments, label, details):
@@ -126,45 +132,64 @@ def report(first_segments, second_segments, label, details):
             second_count = sum(segment.kind == kind and segment.passed == passed for segment in second_segments)
 
             print(f'{metric:<16} {first_count:>10} {second_count:>10}')
-    first_segments, second_segments = [segment for segment in first_segments if segment.passed], [segment for segment in second_segments if segment.passed]
+    first_segments = [segment for segment in first_segments if segment.passed]
+    second_segments = [segment for segment in second_segments if segment.passed]
     edges = list(intersections(first_segments, second_segments))
     jointly_called_bp = sum(overlap_bp for _, _, overlap_bp in edges)
     equal_copy_number_bp = sum(overlap_bp for first_segment, second_segment, overlap_bp in edges if first_segment.cn == second_segment.cn)
-    joint_variant_bp = sum(overlap_bp for first_segment, second_segment, overlap_bp in edges if first_segment.kind != 'REF' or second_segment.kind != 'REF')
-    equal_variant_copy_number_bp = sum(overlap_bp for first_segment, second_segment, overlap_bp in edges if first_segment.cn == second_segment.cn and (first_segment.kind != 'REF' or second_segment.kind != 'REF'))
+    variant_edges = [(first_segment, second_segment, overlap_bp) for first_segment, second_segment, overlap_bp in edges
+                     if first_segment.kind != 'REF' or second_segment.kind != 'REF']
+    joint_variant_bp = sum(overlap_bp for _, _, overlap_bp in variant_edges)
+    equal_variant_copy_number_bp = sum(overlap_bp for first_segment, second_segment, overlap_bp in variant_edges
+                                       if first_segment.cn == second_segment.cn)
+    first_called_bp = sum(segment.length for segment in first_segments)
+    second_called_bp = sum(segment.length for segment in second_segments)
     print('\nBase-level PASS profile (only jointly called bases in concordance denominator)')
-    print(f'First called bp: {sum(segment.length for segment in first_segments)}\nSecond called bp: {sum(segment.length for segment in second_segments)}')
-    print(f'Jointly called bp: {jointly_called_bp}\nFirst only called bp: {sum(segment.length for segment in first_segments) - jointly_called_bp}\nSecond only called bp: {sum(segment.length for segment in second_segments) - jointly_called_bp}')
-    print(f'Equal CN bp: {equal_copy_number_bp} ({percent(equal_copy_number_bp, jointly_called_bp)})\nDifferent CN bp: {jointly_called_bp - equal_copy_number_bp}')
-    print(f'Jointly called bp variant in either: {joint_variant_bp}\nEqual CN at those bp: {equal_variant_copy_number_bp} ({percent(equal_variant_copy_number_bp, joint_variant_bp)})')
+    print(f'First called bp: {first_called_bp}\nSecond called bp: {second_called_bp}')
+    print(f'Jointly called bp: {jointly_called_bp}')
+    print(f'First only called bp: {first_called_bp - jointly_called_bp}\nSecond only called bp: {second_called_bp - jointly_called_bp}')
+    print(f'Equal CN bp: {equal_copy_number_bp} ({percent(equal_copy_number_bp, jointly_called_bp)})')
+    print(f'Different CN bp: {jointly_called_bp - equal_copy_number_bp}')
+    print(f'Jointly called bp variant in either: {joint_variant_bp}')
+    print(f'Equal CN at those bp: {equal_variant_copy_number_bp} ({percent(equal_variant_copy_number_bp, joint_variant_bp)})')
     for kind in ('LOSS', 'GAIN'):
-        first_variant_segments, second_variant_segments = [segment for segment in first_segments if segment.kind == kind], [segment for segment in second_segments if segment.kind == kind]
-        first_variant_bp, second_variant_bp = sum(segment.length for segment in first_variant_segments), sum(segment.length for segment in second_variant_segments)
-        shared_variant_bp = sum(overlap_bp for first_segment, second_segment, overlap_bp in edges if first_segment.kind == second_segment.kind == kind)
-        print(f'{kind} bp: {first_variant_bp} / {second_variant_bp}; shared: {shared_variant_bp}; Jaccard: {percent(shared_variant_bp, first_variant_bp+second_variant_bp-shared_variant_bp)}')
-    first_segments, second_segments = [segment for segment in first_segments if segment.kind != 'REF'], [segment for segment in second_segments if segment.kind != 'REF']
+        first_variant_segments = [segment for segment in first_segments if segment.kind == kind]
+        second_variant_segments = [segment for segment in second_segments if segment.kind == kind]
+        first_variant_bp = sum(segment.length for segment in first_variant_segments)
+        second_variant_bp = sum(segment.length for segment in second_variant_segments)
+        shared_variant_bp = sum(overlap_bp for first_segment, second_segment, overlap_bp in edges
+                                if first_segment.kind == second_segment.kind == kind)
+        jaccard = percent(shared_variant_bp, first_variant_bp + second_variant_bp - shared_variant_bp)
+        print(f'{kind} bp: {first_variant_bp} / {second_variant_bp}; shared: {shared_variant_bp}; Jaccard: {jaccard}')
+    first_segments = [segment for segment in first_segments if segment.kind != 'REF']
+    second_segments = [segment for segment in second_segments if segment.kind != 'REF']
     edges = list(intersections(first_segments, second_segments))
     print('\nPASS event matching (maximum one-to-one; same direction)')
-    print(f'{"Threshold":<10} {"Require same CN":<16} {"Matched":>8} {"First unmatched":>16} {"Second unmatched":>17} {"First matched %":>16} {"Second matched %":>17}')
+    print(f'{"Threshold":<10} {"Require same CN":<16} {"Matched":>8} {"First unmatched":>16} '
+          f'{"Second unmatched":>17} {"First matched %":>16} {"Second matched %":>17}')
     for threshold in (.5, .8, .9, 1.):
         for require_same_copy_number in (False, True):
             pairs = matching(edges, threshold, require_same_copy_number)
             matched_count = len(pairs)
             print(
                 f'{threshold:<10.0%} {str(require_same_copy_number):<16} {matched_count:>8} '
-                f'{len(first_segments)-matched_count:>16} {len(second_segments)-matched_count:>17} '
+                f'{len(first_segments) - matched_count:>16} {len(second_segments) - matched_count:>17} '
                 f'{percent(matched_count, len(first_segments)):>16} {percent(matched_count, len(second_segments)):>17}'
             )
             if threshold == .5 and not require_same_copy_number:
-                for first_segment,second_segment in pairs:
-                    overlap_bp = min(first_segment.end,second_segment.end)-max(first_segment.start,second_segment.start)
-                    details.append((label,'matched',first_segment.id,second_segment.id,first_segment.cn,second_segment.cn,overlap_bp, f'{overlap_bp/first_segment.length:.6f}',f'{overlap_bp/second_segment.length:.6f}',second_segment.start-first_segment.start,second_segment.end-first_segment.end))
+                matched_first_segments = {first_segment for first_segment, _ in pairs}
+                matched_second_segments = {second_segment for _, second_segment in pairs}
+                for first_segment, second_segment in pairs:
+                    overlap_bp = min(first_segment.end, second_segment.end) - max(first_segment.start, second_segment.start)
+                    details.append((label, 'matched', first_segment.id, second_segment.id, first_segment.cn, second_segment.cn, overlap_bp,
+                                    f'{overlap_bp / first_segment.length:.6f}', f'{overlap_bp / second_segment.length:.6f}',
+                                    second_segment.start - first_segment.start, second_segment.end - first_segment.end))
                 for segment in first_segments:
-                    if segment not in {first_segment for first_segment,second_segment in pairs}:
-                        details.append((label,'first_only',segment.id,'',segment.cn,'','','','','',''))
+                    if segment not in matched_first_segments:
+                        details.append((label, 'first_only', segment.id, '', segment.cn, '', '', '', '', '', ''))
                 for segment in second_segments:
-                    if segment not in {second_segment for first_segment,second_segment in pairs}:
-                        details.append((label,'second_only','',segment.id,'',segment.cn,'','','','',''))
+                    if segment not in matched_second_segments:
+                        details.append((label, 'second_only', '', segment.id, '', segment.cn, '', '', '', '', ''))
     print('\nBreakdown at 50% reciprocal overlap:')
     pairs = matching(edges, .5, False)
 
@@ -172,7 +197,6 @@ def report(first_segments, second_segments, label, details):
         matched_segments = [(first_segment, second_segment) for first_segment, second_segment in pairs if first_segment.kind == kind]
         equal_copy_number = sum(first_segment.cn == second_segment.cn for first_segment, second_segment in matched_segments)
         print(f'  {kind}: {len(matched_segments)} matched; {equal_copy_number} with equal CN')
-    return
 
 
 def main():
@@ -184,24 +208,29 @@ def main():
     try:
         first_records, first_segments, first_contigs = read_vcf(args.first)
         second_records, second_segments, second_contigs = read_vcf(args.second)
-        for chrom in {segment.chrom for segment in first_segments+second_segments}:
+        for chrom in {segment.chrom for segment in first_segments + second_segments}:
             if first_contigs.get(chrom) != second_contigs.get(chrom):
                 raise ValueError(f'Contig length mismatch: {chrom}')
         print(f'First: {args.first}\nSecond: {args.second}')
-        print(f'\nExact VCF data records (header excluded): {sum(first_records.values())} / {sum(second_records.values())}; identical: {sum((first_records & second_records).values())}')
+        identical_records = sum((first_records & second_records).values())
+        print(f'\nExact VCF data records (header excluded): {sum(first_records.values())} / {sum(second_records.values())}; '
+              f'identical: {identical_records}')
         print(f'Exact data equality: {first_records == second_records}')
         details = []
-        autosomes = {f'chr{chromosome_number}' for chromosome_number in range(1,23)}
-        for label, chromosomes in [('Autosomes',autosomes),('Sex chromosomes',{'chrX','chrY'})]:
-            report([segment for segment in first_segments if segment.chrom in chromosomes], [segment for segment in second_segments if segment.chrom in chromosomes], label, details)
+        autosomes = {f'chr{chromosome_number}' for chromosome_number in range(1, 23)}
+        for label, chromosomes in [('Autosomes', autosomes), ('Sex chromosomes', {'chrX', 'chrY'})]:
+            first_scope = [segment for segment in first_segments if segment.chrom in chromosomes]
+            second_scope = [segment for segment in second_segments if segment.chrom in chromosomes]
+            report(first_scope, second_scope, label, details)
         if args.details:
             with args.details.open('w', newline='') as handle:
                 writer = csv.writer(handle, delimiter='\t', lineterminator='\n')
-                writer.writerow(('scope','status','first_id','second_id','first_cn','second_cn','overlap_bp','first_fraction','second_fraction','start_delta_bp','end_delta_bp'))
+                writer.writerow(('scope', 'status', 'first_id', 'second_id', 'first_cn', 'second_cn', 'overlap_bp',
+                                 'first_fraction', 'second_fraction', 'start_delta_bp', 'end_delta_bp'))
                 writer.writerows(details)
         return 0 if first_records == second_records else 1
-    except (OSError, ValueError, KeyError) as exc:
-        print(f'Error: {exc}', file=sys.stderr)
+    except (OSError, ValueError, KeyError, EOFError) as error:
+        print(f'ERROR: {error}', file=sys.stderr)
         return 2
 
 

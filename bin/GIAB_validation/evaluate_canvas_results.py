@@ -2,6 +2,7 @@
 """Evaluate Canvas autosomal deletion recall against the prepared HG002 benchmark."""
 
 import argparse
+import sys
 import csv
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def evaluate(truth_segments, canvas_segments, minimum_size, details):
             pairs = matching(edges, threshold, require_same_copy_number)
             matched_count = len(pairs)
             print(f'{threshold:<10.0%} {str(require_same_copy_number):<10} {matched_count:>10} '
-                  f'{len(eligible_truth)-matched_count:>10} {percent(matched_count, len(eligible_truth)):>12}')
+                  f'{len(eligible_truth) - matched_count:>10} {percent(matched_count, len(eligible_truth)):>12}')
             if threshold == 0.5 and not require_same_copy_number:
                 matched_by_truth = dict(pairs)
                 for truth in eligible_truth:
@@ -60,9 +61,9 @@ def evaluate(truth_segments, canvas_segments, minimum_size, details):
                                     'same_CN' if call and call.cn == truth.cn else 'different_CN' if call else 'unmatched'))
     profile_edges = list(intersections(eligible_truth, passing_segments))
     truth_bp = sum(segment.length for segment in eligible_truth)
-    called_bp = sum(overlap for _, _, overlap in profile_edges)
-    loss_bp = sum(overlap for _, call, overlap in profile_edges if call.kind == 'LOSS')
-    equal_cn_bp = sum(overlap for truth, call, overlap in profile_edges if truth.cn == call.cn)
+    called_bp = sum(overlap_bp for _, _, overlap_bp in profile_edges)
+    loss_bp = sum(overlap_bp for _, call, overlap_bp in profile_edges if call.kind == 'LOSS')
+    equal_cn_bp = sum(overlap_bp for truth, call, overlap_bp in profile_edges if truth.cn == call.cn)
     print(f'\n{"Truth base-level metric":<34} {"Bases":>14} {"% of truth":>12}')
     for label, count in [('Truth deletion bases', truth_bp), ('PASS loss bases', loss_bp),
                          ('PASS equal CN bases', equal_cn_bp), ('PASS different CN bases', called_bp - equal_cn_bp),
@@ -99,4 +100,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, EOFError) as error:
+        print(f'ERROR: {error}', file=sys.stderr)
+        sys.exit(2)

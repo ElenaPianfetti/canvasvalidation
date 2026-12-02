@@ -2,6 +2,7 @@
 """Extract simple autosomal deletions from the HG002 v5.0q benchmark."""
 
 import argparse
+import sys
 import gzip
 from bisect import bisect_right
 from collections import Counter, defaultdict
@@ -178,4 +179,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, EOFError) as error:
+        print(f'ERROR: {error}', file=sys.stderr)
+        sys.exit(2)
