@@ -4,6 +4,44 @@
 
 The Genome in a Bottle (GIAB) HG002 Illumina 2×250 bp WGS dataset is used to prepare nested 10× and 30× read subsets for functional validation of Canvas. The original [paired FASTQs](https://42basepairs.com/browse/s3/giab/data/AshkenazimTrio/HG002_NA24385_son/NIST_Illumina_2x250bps/reads) comprise 34 paired chunks across two sequencing lanes.
 
+## Standalone reproduction
+
+The GIAB workflow is independent of `reproduce_project.sh`. Complete the reference input reproduction separately and use the shared project environment and Docker as described in the [README](../README.md#setup-and-reproduction).
+
+### Starting from original FASTQs
+
+```bash
+bash bin/GIAB_validation/reproduce_GIAB_validation.sh --fastqs /path/to/fastqs
+```
+
+The script checks storage capacity before downloading, downloads the original reads and checksum files, calculates FASTQ statistics and produces the nested 10× and 30× subsets. It stops before external preprocessing and alignment. The original FASTQs are retained.
+
+### Disk-space preflight
+
+For a fresh preparation, the original compressed FASTQs occupy approximately 163 GiB. The storage utility budgets approximately 110 GiB for downsampled reads and adds a reserve of about 13% of remaining requirements. A fresh preparation on a single filesystem therefore requires approximately 310 GiB of free space. These figures are estimates, not guaranteed maximum output sizes.
+
+The original reads are stored in the directory supplied through `--fastqs`; downsampled reads are stored in `GIAB/samples/HG002/downsampling_chunks/`. The utility groups destinations by filesystem and checks their combined requirements when they share a filesystem. Otherwise, each filesystem is checked separately. Existing complete downloads and reusable checkpoints reduce the remaining requirement. Existing nonempty downloads are checked against S3 object sizes, not against their published checksums. Insufficient capacity causes an error before data preparation begins. The individual download and downsampling scripts also perform stage-specific checks.
+
+To inspect the estimate without downloading reads or generating downsampled files, activate the project Conda environment and run:
+
+```bash
+python3 bin/GIAB_validation/check_hg002_space.py --fastqs /path/to/fastqs
+```
+
+Use `--stage download` to check only the original reads, or `--stage downsample` to check only the downsampling of locally available pairs. The combined and download checks query S3 object metadata; the downsampling-only check does not require network access. The `--force` option budgets for regeneration of available downsampling chunks.
+
+The estimate excludes subsequent merging, preprocessing, alignment and Canvas outputs. A fresh end-to-end download and downsampling run with these preflight checks remains to be validated.
+
+### Starting from prepared BAMs
+
+```bash
+bash bin/GIAB_validation/reproduce_GIAB_validation.sh
+```
+
+This mode requires the eight marked BAMs described below and the reproduced reference resources. It checks the BAMs, downloads the HG002 v4.2.1 small-variant VCF and index if missing, prepares the sample-specific ploidy VCF if missing, checks compatibility and calculates and summarises alignment statistics. It then downloads and prepares the v5.0q deletion benchmark, runs the two Canvas baseline configurations if absent, compares the callsets and evaluates deletion sensitivity at both depths.
+
+Existing completed Canvas runs are reused after checking their output VCF, error file and final checkpoint log. Incomplete runs are not overwritten. Comparison and evaluation reports are regenerated. The FASTQ storage preflight does not run in this mode. The individual commands below remain available for independent execution and inspection.
+
 ## Read preparation
 
 Use the [shared project environment](../README.md#setup-and-reproduction), which includes SeqKit 2.14.0. Run the following commands from the repository root. The original FASTQs may be stored outside the repository.
@@ -14,7 +52,7 @@ Use the [shared project environment](../README.md#setup-and-reproduction), which
 bash bin/GIAB_validation/download_hg002.sh --fastqs /path/to/fastqs
 ```
 
-The script downloads all 68 FASTQs and both published checksum files, reusing existing nonempty files. Checksum verification is a separate step; the script does not verify them automatically.
+The script downloads all 68 FASTQs and both published checksum files, reusing existing nonempty files after the storage utility checks their sizes against S3. Checksum verification is a separate step; the script does not verify them automatically.
 
 ### Calculate FASTQ statistics
 

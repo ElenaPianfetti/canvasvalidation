@@ -90,7 +90,21 @@ Comparison reports are saved under `results/`. Comparison exit status 1 indicate
 
 ### GIAB functional validation
 
-GIAB validation is performed separately from the reference reproduction workflow. See [GIAB functional validation](docs/06_GIAB_validation.md) for read preparation, alignment compatibility, Canvas baseline execution, callset comparisons and deletion benchmark evaluation. The original-input baseline is complete at both depths; functional comparison of regenerated inputs is pending.
+GIAB validation is performed separately from the reference reproduction workflow. Run the standalone script from the repository root after preparing the reference inputs:
+
+```bash
+bash bin/GIAB_validation/reproduce_GIAB_validation.sh --fastqs /path/to/fastqs
+```
+
+This mode checks available disk space, downloads the original FASTQs, calculates statistics and downsamples the reads. Allow approximately 310 GiB of free space for a fresh preparation on a single filesystem; actual requirements depend on existing files and compression. Preprocessing and alignment remain external steps.
+
+Once the eight marked BAMs are available, run:
+
+```bash
+bash bin/GIAB_validation/reproduce_GIAB_validation.sh
+```
+
+This mode prepares variant and benchmark inputs, checks compatibility, calculates alignment statistics, runs or reuses the Canvas baseline and generates comparison and evaluation reports. See [GIAB functional validation](docs/06_GIAB_validation.md) for prerequisites, storage checks and individual commands. The original-input baseline is complete at both depths; functional comparison of regenerated inputs is pending. A fresh end-to-end FASTQ preparation with the new storage checks has not yet been validated.
 
 ## Documentation
 
