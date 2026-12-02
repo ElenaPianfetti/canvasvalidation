@@ -8,6 +8,8 @@ import sys
 from contextlib import ExitStack
 from pathlib import Path
 
+from check_hg002_space import check_space, load_checkpoint
+
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 SAMPLE_DIR = ROOT_DIR / "GIAB/samples/HG002"
@@ -51,18 +53,10 @@ def sample_chunk(lane, chunk, seed, inputs, checkpoint, fractions, force):
                  for mate, path in files.items() if path.is_file() and path.stat().st_size}
     metadata = {"seed": seed, "fractions": fractions, "inputs": available}
     names = {(depth, mate): f"{depth}x_R{mate}.fastq.gz" for depth in DEPTHS for mate in (1, 2)}
-    if checkpoint.is_dir():
-        try:
-            saved = json.loads((checkpoint / "stats.json").read_text())
-            previous = saved["metadata"]
-            if (previous["seed"] == seed and previous["fractions"] == fractions
-                    and all(previous["inputs"][mate] == value for mate, value in available.items())
-                    and all((checkpoint / name).stat().st_size == saved["sizes"][name] for name in names.values())
-                    and (not force or len(available) != 2)):
-                print(f"Reusing {lane} chunk {chunk:03d}", flush=True)
-                return saved
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
+    saved = load_checkpoint(checkpoint, seed, fractions, available, names, force)
+    if saved is not None:
+        print(f"Reusing {lane} chunk {chunk:03d}", flush=True)
+        return saved
 
     if len(available) != 2:
         print(f"Skipping {lane} chunk {chunk:03d}: missing or empty input FASTQ", file=sys.stderr, flush=True)
@@ -119,6 +113,7 @@ def main():
     args = parser.parse_args()
     if not args.fastqs.is_dir():
         parser.error(f"FASTQ directory does not exist: {args.fastqs}")
+    check_space(args.fastqs, "downsample", args.force)
     inputs = {(lane, chunk, mate): args.fastqs / f"D1_S1_{lane}_R{mate}_{chunk:03d}.fastq.gz"
               for lane in LANES for chunk in CHUNKS for mate in (1, 2)}
     fractions = {str(depth): depth * GENOME_SIZE / TOTAL_BASES for depth in DEPTHS}

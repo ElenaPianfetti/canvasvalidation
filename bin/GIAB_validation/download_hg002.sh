@@ -41,6 +41,7 @@ fi
 source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
+python3 "${ROOT_DIR}/bin/GIAB_validation/check_hg002_space.py" --fastqs "${FASTQS}" --stage download
 mkdir -p "${FASTQS}"
 
 # Download to a temporary file before replacing the final path.
