@@ -1,6 +1,6 @@
 Canvas: GIAB/canvas/baseline/10x
-Truth: /home/elena/Projects/Canvas-input-files/GIAB/benchmark/v5.0q/HG002_GRCh38_v5.0q_deletions.bed
-Regions: /home/elena/Projects/Canvas-input-files/GIAB/benchmark/v5.0q/HG002_GRCh38_v5.0q_stvar.benchmark.bed
+Truth: GIAB/benchmark/v5.0q/HG002_GRCh38_v5.0q_deletions.bed
+Regions: GIAB/benchmark/v5.0q/HG002_GRCh38_v5.0q_stvar.benchmark.bed
 Autosomal PASS losses: 75
 PASS losses fully contained in benchmark regions: 31
 Recall only: unmatched Canvas calls are not classified as false positives.
