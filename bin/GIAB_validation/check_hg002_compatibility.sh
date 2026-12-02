@@ -13,10 +13,10 @@ BAM_DIR="${ROOT_DIR}/GIAB/bam"
 VCF="${ROOT_DIR}/GIAB/vcf/HG002_GRCh38_1_22_v4.2.1_benchmark.vcf.gz"
 
 declare -A FASTAS=(
-    [hg38]="${REF_DIR}/igenomes_hg38/genome.fa"
-    [hg38_full]="${REF_DIR}/1000genomes_GRCh38/genome.fa"
-    [hg38_hs38d1]="${REF_DIR}/ncbi_GRCh38/genome.fa"
-    [hg38_kmer]="${REF_DIR}/illumina_GRCh38/WholeGenomeFasta/genome.fa"
+    [hg38]="${REF_DIR}/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa"
+    [hg38_full]="${REF_DIR}/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.fa"
+    [hg38_hs38d1]="${REF_DIR}/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa"
+    [hg38_kmer]="${REF_DIR}/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa"
 )
 
 usage() {

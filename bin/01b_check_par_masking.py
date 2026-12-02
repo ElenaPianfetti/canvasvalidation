@@ -19,8 +19,8 @@ def main():
     parser = argparse.ArgumentParser(description='Verify chromosome Y PAR masking against Illumina hg19 without modifying the FASTAs.')
     parser.parse_args()
 
-    reference_sequence = get_sequence(REF_DIR / "illumina_hg19/WholeGenomeFasta/genome.fa")
-    generated_sequence = get_sequence(REF_DIR / "igenomes_hg19/genome.fa")
+    reference_sequence = get_sequence(REF_DIR / "illumina_hg19/Sequence/WholeGenomeFasta/genome.fa")
+    generated_sequence = get_sequence(REF_DIR / "igenomes_hg19/Sequence/WholeGenomeFasta/genome.fa")
     if min(len(reference_sequence), len(generated_sequence)) < max(end for _, _, end in PAR_INTERVALS):
         raise ValueError("Chromosome Y sequence does not cover the expected PAR intervals")
     masked_sequence = bytearray(generated_sequence)

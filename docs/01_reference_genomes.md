@@ -33,7 +33,7 @@ Files are stored in the `references/` directory. Historical Canvas releases are 
 
 The Canvas source checkout is pinned to [commit `7d032d8c43bb241cf62404c298d48bbd05cb1082`](https://github.com/Illumina/canvas/commit/7d032d8c43bb241cf62404c298d48bbd05cb1082). The full source history and tags are retained for the historical k-mer investigation. Existing checkouts with local changes must be cleaned or saved manually before the download script can proceed.
 
-All reference FASTAs are stored as `genome.fa`, without modifying their sequence content. The original directory structure of the Illumina Canvas reference bundle is preserved.
+All reference FASTAs are stored as `genome.fa`, without modifying their sequence content. All seven downloaded genome references use `references/<reference>/Sequence/WholeGenomeFasta/genome.fa`, with their FASTA indexes, dictionaries and GenomeSize XML files (where available) in the same directory. The Illumina `kmer.fa`, `filter13.bed` and `dbsnp.vcf` remain at the reference root. Synthetic references and annotation downloads retain their existing layouts.
 
 ## Reference sources
 

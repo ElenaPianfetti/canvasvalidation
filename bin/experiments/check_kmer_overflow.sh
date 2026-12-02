@@ -35,7 +35,7 @@ source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
 mkdir -p "${KMER_DIR}/investigation"
-ensure_index "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa"
+ensure_index "${ILLUMINA_DIR}/Sequence/WholeGenomeFasta/genome.fa"
 awk -v limit=2147483647 '
     cumulative + $2 > limit {
         printf "Contig: %s\n", $1
@@ -45,5 +45,5 @@ awk -v limit=2147483647 '
         exit
     }
     { cumulative += $2 }
-' "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa.fai" > "${KMER_DIR}/investigation/overflow_boundary.txt"
-compare "${KMER_DIR}/investigation/first_discrepancy_uniqueness.txt" python3 -u bin/03c_check_kmer.py --fasta "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa" --chr chr13 --pos 70441854
+' "${ILLUMINA_DIR}/Sequence/WholeGenomeFasta/genome.fa.fai" > "${KMER_DIR}/investigation/overflow_boundary.txt"
+compare "${KMER_DIR}/investigation/first_discrepancy_uniqueness.txt" python3 -u bin/03c_check_kmer.py --fasta "${ILLUMINA_DIR}/Sequence/WholeGenomeFasta/genome.fa" --chr chr13 --pos 70441854

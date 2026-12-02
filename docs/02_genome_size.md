@@ -36,7 +36,7 @@ To reproduce the Illumina GRCh38 file:
 
 ```bash
 bash bin/02a_create_genome_size.sh \
-    references/illumina_GRCh38/WholeGenomeFasta/genome.fa \
+    references/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa \
     illumina_GRCh38 \
     GRCh38
 ```
@@ -82,7 +82,7 @@ python3 bin/02c_annotate_genome_size.py \
     --input results/genome_size/illumina_GRCh38/GenomeSize.xml \
     --output results/genome_size/illumina_GRCh38/GenomeSize_annotated.xml \
     --build GRCh38 \
-    --reference references/illumina_GRCh38/WholeGenomeFasta/GenomeSize.xml
+    --reference references/illumina_GRCh38/Sequence/WholeGenomeFasta/GenomeSize.xml
 ```
 
 Use `--no-build` and `--no-species` for historical hg19 and GRCh37 XMLs, which lack these attributes. `--build` is required unless `--no-build` is supplied; the two options are mutually exclusive. These flags skip annotation rather than remove existing attributes.
@@ -107,7 +107,7 @@ done
 
 ```bash
 python3 bin/02b_compare_genome_size.py \
-    --reference references/illumina_GRCh38/WholeGenomeFasta/GenomeSize.xml \
+    --reference references/illumina_GRCh38/Sequence/WholeGenomeFasta/GenomeSize.xml \
     --generated results/genome_size/illumina_GRCh38/GenomeSize_annotated.xml
 ```
 
