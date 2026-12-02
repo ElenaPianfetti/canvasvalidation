@@ -17,6 +17,7 @@ This project investigates how to regenerate the reference files distributed by I
 | K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with an 85M binary-level bookkeeping patch reproduces all 195 contigs with zero differences. |
 | Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
 | Ploidy | GRCh38 male/female files match the supplied nf-core templates byte-for-byte. |
+| HG002 baseline validation | Canvas completed at 10× and 30× using original Illumina inputs. Deletion recall increased from 49.02% to 72.55% for the 51 eligible benchmark deletions of at least 10 kb (50% reciprocal overlap, equal CN). |
 
 ## Technical investigations
 
@@ -43,7 +44,7 @@ The [investigations directory](docs/investigations/README.md) contains the main 
 
 ## Setup and reproduction
 
-Run commands from the repository root on a Linux host with Conda, Docker and standard command-line utilities (including Git, wget, gzip, unzip and tar). The shared environment defines Python, SAMtools and AWS CLI versions and dependencies.
+Run commands from the repository root on a Linux host with Conda, Docker and standard command-line utilities (including Git, wget, gzip, unzip and tar). The shared environment defines Python, SAMtools, bcftools, SeqKit and AWS CLI dependencies.
 
 ```bash
 conda env create -f env.yml
@@ -89,7 +90,7 @@ Comparison reports are saved under `results/`. Comparison exit status 1 indicate
 
 ### GIAB functional validation
 
-Sample preparation is performed separately from the reference reproduction workflow. See [GIAB functional validation](docs/06_GIAB_validation.md) for downloads, FASTQ statistics and downsampling.
+GIAB validation is performed separately from the reference reproduction workflow. See [GIAB functional validation](docs/06_GIAB_validation.md) for read preparation, alignment compatibility, Canvas baseline execution, callset comparisons and deletion benchmark evaluation. The original-input baseline is complete at both depths; functional comparison of regenerated inputs is pending.
 
 ## Documentation
 
@@ -100,7 +101,7 @@ Sample preparation is performed separately from the reference reproduction workf
 | Uniqueness masks | [03 — K-mer masks](docs/03_kmer.md) |
 | Exclusion intervals | [04 — Filters](docs/04_filter.md) |
 | Ploidy templates | [05 — Ploidy](docs/05_ploidy.md) |
-| GIAB sample preparation | [06 — GIAB functional validation](docs/06_GIAB_validation.md) |
+| GIAB functional validation | [06 — GIAB functional validation](docs/06_GIAB_validation.md) |
 
 ## Repository structure
 
@@ -110,6 +111,7 @@ containers/    Reproducible software environments
 docs/          Usage, validation and technical investigations
 releases/      Historical executables for inspection
 references/    Downloaded and prepared input references
+GIAB/          Local sample data, benchmark inputs and Canvas outputs
 results/       Generated files and comparison reports
 patches/       Local patched executables (experimental)
 ```
@@ -122,7 +124,7 @@ Extended references require their own uniqueness masks.
 
 Historical GRCh37 exclusion filter reconstruction and GRCh37 ploidy generation remain incomplete.
 
-End-to-end Canvas CNV validation is still required; matching reference files alone does not establish equivalent CNV calls.
+Baseline Canvas CNV calling and deletion sensitivity evaluation are complete. End-to-end equivalence of regenerated inputs and evaluation of alternative references remain pending; matching reference files alone does not establish equivalent CNV calls. The GIAB evaluation is restricted to eligible autosomal deletions and does not establish duplication accuracy or precision. The external read preprocessing and alignment workflow is not yet fully documented in this repository.
 
 ## References
 
