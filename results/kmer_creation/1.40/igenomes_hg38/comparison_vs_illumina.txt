@@ -1,0 +1,564 @@
+Comparing 195 contigs
+
+Position                          Downloaded  Generated   Difference
+chr1:248752514                        m           n       BASE DIFFERENCE
+chr1:248755122                        r           n       BASE DIFFERENCE
+
+Chromosome: chr1
+Length:                                         248,956,422
+Nucleotide differences:                         2
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+Position                          Downloaded  Generated   Difference
+chr2:20953875                         y           n       BASE DIFFERENCE
+chr2:109493618                        r           n       BASE DIFFERENCE
+chr2:233142970                        y           n       BASE DIFFERENCE
+chr2:233143703                        w           n       BASE DIFFERENCE
+chr2:233143709                        y           n       BASE DIFFERENCE
+
+Chromosome: chr2
+Length:                                         242,193,529
+Nucleotide differences:                         9
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+Position                          Downloaded  Generated   Difference
+chr3:16814155                         r           n       BASE DIFFERENCE
+chr3:16816464                         y           n       BASE DIFFERENCE
+chr3:16894811                         w           n       BASE DIFFERENCE
+chr3:16902883                         b           n       BASE DIFFERENCE
+chr3:66186453                         y           n       BASE DIFFERENCE
+
+Chromosome: chr3
+Length:                                         198,295,559
+Nucleotide differences:                         7
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+PASS: chr4 matches
+
+PASS: chr5 matches
+
+Position                          Downloaded  Generated   Difference
+chr6:61366327                         y           n       BASE DIFFERENCE
+
+Chromosome: chr6
+Length:                                         170,805,979
+Nucleotide differences:                         1
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+Position                          Downloaded  Generated   Difference
+chr7:154575459                        r           n       BASE DIFFERENCE
+chr7:154578614                        y           n       BASE DIFFERENCE
+chr7:154578615                        s           n       BASE DIFFERENCE
+chr7:154578679                        y           n       BASE DIFFERENCE
+
+Chromosome: chr7
+Length:                                         159,345,973
+Nucleotide differences:                         4
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+PASS: chr8 matches
+
+Position                          Downloaded  Generated   Difference
+chr9:89883952                         r           n       BASE DIFFERENCE
+chr9:89884096                         y           n       BASE DIFFERENCE
+chr9:89884247                         y           n       BASE DIFFERENCE
+
+Chromosome: chr9
+Length:                                         138,394,717
+Nucleotide differences:                         3
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+Position                          Downloaded  Generated   Difference
+chr10:39239443                        r           n       BASE DIFFERENCE
+chr10:39240085                        r           n       BASE DIFFERENCE
+chr10:39240482                        r           n       BASE DIFFERENCE
+chr10:39242508                        y           n       BASE DIFFERENCE
+chr10:39244444                        w           n       BASE DIFFERENCE
+
+Chromosome: chr10
+Length:                                         133,797,422
+Nucleotide differences:                         36
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+PASS: chr11 matches
+
+Position                          Downloaded  Generated   Difference
+chr12:122093260                       y           n       BASE DIFFERENCE
+chr12:132222634                       y           n       BASE DIFFERENCE
+chr12:132225197                       m           n       BASE DIFFERENCE
+
+Chromosome: chr12
+Length:                                         133,275,309
+Nucleotide differences:                         3
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+Position                          Downloaded  Generated   Difference
+chr13:100972571                       y           n       BASE DIFFERENCE
+chr13:100973393                       k           n       BASE DIFFERENCE
+chr13:100973395                       y           n       BASE DIFFERENCE
+
+Chromosome: chr13
+Length:                                         114,364,328
+Nucleotide differences:                         3
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+PASS: chr14 matches
+
+PASS: chr15 matches
+
+Position                          Downloaded  Generated   Difference
+chr16:88366825                        r           n       BASE DIFFERENCE
+
+Chromosome: chr16
+Length:                                         90,338,345
+Nucleotide differences:                         1
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+Position                          Downloaded  Generated   Difference
+chr17:489374                          r           n       BASE DIFFERENCE
+chr17:83126310                        s           n       BASE DIFFERENCE
+chr17:83128871                        k           n       BASE DIFFERENCE
+chr17:83128888                        y           n       BASE DIFFERENCE
+chr17:83129591                        w           n       BASE DIFFERENCE
+
+Chromosome: chr17
+Length:                                         83,257,441
+Nucleotide differences:                         12
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+PASS: chr18 matches
+
+PASS: chr19 matches
+
+PASS: chr20 matches
+
+Position                          Downloaded  Generated   Difference
+chr21:41829696                        m           n       BASE DIFFERENCE
+chr21:41830239                        m           n       BASE DIFFERENCE
+chr21:41830508                        r           n       BASE DIFFERENCE
+
+Chromosome: chr21
+Length:                                         46,709,983
+Nucleotide differences:                         3
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+Position                          Downloaded  Generated   Difference
+chr22:16309656                        r           n       BASE DIFFERENCE
+chr22:16320469                        w           n       BASE DIFFERENCE
+chr22:16325090                        y           n       BASE DIFFERENCE
+chr22:16326810                        r           n       BASE DIFFERENCE
+chr22:16327066                        y           n       BASE DIFFERENCE
+
+Chromosome: chr22
+Length:                                         50,818,468
+Nucleotide differences:                         5
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+Position                          Downloaded  Generated   Difference
+chrX:222582                           y           n       BASE DIFFERENCE
+chrX:222863                           y           n       BASE DIFFERENCE
+chrX:222976                           r           n       BASE DIFFERENCE
+chrX:222980                           s           n       BASE DIFFERENCE
+chrX:222990                           w           n       BASE DIFFERENCE
+
+Chromosome: chrX
+Length:                                         156,040,895
+Nucleotide differences:                         5
+Downloaded unique, generated non-unique:        0
+Downloaded non-unique, generated unique:        0
+Total case differences:                         0
+Case disagreement: 0.0000%
+
+PASS: chrY matches
+
+PASS: chrM matches
+
+PASS: chr1_KI270706v1_random matches
+
+PASS: chr1_KI270707v1_random matches
+
+PASS: chr1_KI270708v1_random matches
+
+PASS: chr1_KI270709v1_random matches
+
+PASS: chr1_KI270710v1_random matches
+
+PASS: chr1_KI270711v1_random matches
+
+PASS: chr1_KI270712v1_random matches
+
+PASS: chr1_KI270713v1_random matches
+
+PASS: chr1_KI270714v1_random matches
+
+PASS: chr2_KI270715v1_random matches
+
+PASS: chr2_KI270716v1_random matches
+
+PASS: chr3_GL000221v1_random matches
+
+PASS: chr4_GL000008v2_random matches
+
+PASS: chr5_GL000208v1_random matches
+
+PASS: chr9_KI270717v1_random matches
+
+PASS: chr9_KI270718v1_random matches
+
+PASS: chr9_KI270719v1_random matches
+
+PASS: chr9_KI270720v1_random matches
+
+PASS: chr11_KI270721v1_random matches
+
+PASS: chr14_GL000009v2_random matches
+
+PASS: chr14_GL000225v1_random matches
+
+PASS: chr14_KI270722v1_random matches
+
+PASS: chr14_GL000194v1_random matches
+
+PASS: chr14_KI270723v1_random matches
+
+PASS: chr14_KI270724v1_random matches
+
+PASS: chr14_KI270725v1_random matches
+
+PASS: chr14_KI270726v1_random matches
+
+PASS: chr15_KI270727v1_random matches
+
+PASS: chr16_KI270728v1_random matches
+
+PASS: chr17_GL000205v2_random matches
+
+PASS: chr17_KI270729v1_random matches
+
+PASS: chr17_KI270730v1_random matches
+
+PASS: chr22_KI270731v1_random matches
+
+PASS: chr22_KI270732v1_random matches
+
+PASS: chr22_KI270733v1_random matches
+
+PASS: chr22_KI270734v1_random matches
+
+PASS: chr22_KI270735v1_random matches
+
+PASS: chr22_KI270736v1_random matches
+
+PASS: chr22_KI270737v1_random matches
+
+PASS: chr22_KI270738v1_random matches
+
+PASS: chr22_KI270739v1_random matches
+
+PASS: chrY_KI270740v1_random matches
+
+PASS: chrUn_KI270302v1 matches
+
+PASS: chrUn_KI270304v1 matches
+
+PASS: chrUn_KI270303v1 matches
+
+PASS: chrUn_KI270305v1 matches
+
+PASS: chrUn_KI270322v1 matches
+
+PASS: chrUn_KI270320v1 matches
+
+PASS: chrUn_KI270310v1 matches
+
+PASS: chrUn_KI270316v1 matches
+
+PASS: chrUn_KI270315v1 matches
+
+PASS: chrUn_KI270312v1 matches
+
+PASS: chrUn_KI270311v1 matches
+
+PASS: chrUn_KI270317v1 matches
+
+PASS: chrUn_KI270412v1 matches
+
+PASS: chrUn_KI270411v1 matches
+
+PASS: chrUn_KI270414v1 matches
+
+PASS: chrUn_KI270419v1 matches
+
+PASS: chrUn_KI270418v1 matches
+
+PASS: chrUn_KI270420v1 matches
+
+PASS: chrUn_KI270424v1 matches
+
+PASS: chrUn_KI270417v1 matches
+
+PASS: chrUn_KI270422v1 matches
+
+PASS: chrUn_KI270423v1 matches
+
+PASS: chrUn_KI270425v1 matches
+
+PASS: chrUn_KI270429v1 matches
+
+PASS: chrUn_KI270442v1 matches
+
+PASS: chrUn_KI270466v1 matches
+
+PASS: chrUn_KI270465v1 matches
+
+PASS: chrUn_KI270467v1 matches
+
+PASS: chrUn_KI270435v1 matches
+
+PASS: chrUn_KI270438v1 matches
+
+PASS: chrUn_KI270468v1 matches
+
+PASS: chrUn_KI270510v1 matches
+
+PASS: chrUn_KI270509v1 matches
+
+PASS: chrUn_KI270518v1 matches
+
+PASS: chrUn_KI270508v1 matches
+
+PASS: chrUn_KI270516v1 matches
+
+PASS: chrUn_KI270512v1 matches
+
+PASS: chrUn_KI270519v1 matches
+
+PASS: chrUn_KI270522v1 matches
+
+PASS: chrUn_KI270511v1 matches
+
+PASS: chrUn_KI270515v1 matches
+
+PASS: chrUn_KI270507v1 matches
+
+PASS: chrUn_KI270517v1 matches
+
+PASS: chrUn_KI270529v1 matches
+
+PASS: chrUn_KI270528v1 matches
+
+PASS: chrUn_KI270530v1 matches
+
+PASS: chrUn_KI270539v1 matches
+
+PASS: chrUn_KI270538v1 matches
+
+PASS: chrUn_KI270544v1 matches
+
+PASS: chrUn_KI270548v1 matches
+
+PASS: chrUn_KI270583v1 matches
+
+PASS: chrUn_KI270587v1 matches
+
+PASS: chrUn_KI270580v1 matches
+
+PASS: chrUn_KI270581v1 matches
+
+PASS: chrUn_KI270579v1 matches
+
+PASS: chrUn_KI270589v1 matches
+
+PASS: chrUn_KI270590v1 matches
+
+PASS: chrUn_KI270584v1 matches
+
+PASS: chrUn_KI270582v1 matches
+
+PASS: chrUn_KI270588v1 matches
+
+PASS: chrUn_KI270593v1 matches
+
+PASS: chrUn_KI270591v1 matches
+
+PASS: chrUn_KI270330v1 matches
+
+PASS: chrUn_KI270329v1 matches
+
+PASS: chrUn_KI270334v1 matches
+
+PASS: chrUn_KI270333v1 matches
+
+PASS: chrUn_KI270335v1 matches
+
+PASS: chrUn_KI270338v1 matches
+
+PASS: chrUn_KI270340v1 matches
+
+PASS: chrUn_KI270336v1 matches
+
+PASS: chrUn_KI270337v1 matches
+
+PASS: chrUn_KI270363v1 matches
+
+PASS: chrUn_KI270364v1 matches
+
+PASS: chrUn_KI270362v1 matches
+
+PASS: chrUn_KI270366v1 matches
+
+PASS: chrUn_KI270378v1 matches
+
+PASS: chrUn_KI270379v1 matches
+
+PASS: chrUn_KI270389v1 matches
+
+PASS: chrUn_KI270390v1 matches
+
+PASS: chrUn_KI270387v1 matches
+
+PASS: chrUn_KI270395v1 matches
+
+PASS: chrUn_KI270396v1 matches
+
+PASS: chrUn_KI270388v1 matches
+
+PASS: chrUn_KI270394v1 matches
+
+PASS: chrUn_KI270386v1 matches
+
+PASS: chrUn_KI270391v1 matches
+
+PASS: chrUn_KI270383v1 matches
+
+PASS: chrUn_KI270393v1 matches
+
+PASS: chrUn_KI270384v1 matches
+
+PASS: chrUn_KI270392v1 matches
+
+PASS: chrUn_KI270381v1 matches
+
+PASS: chrUn_KI270385v1 matches
+
+PASS: chrUn_KI270382v1 matches
+
+PASS: chrUn_KI270376v1 matches
+
+PASS: chrUn_KI270374v1 matches
+
+PASS: chrUn_KI270372v1 matches
+
+PASS: chrUn_KI270373v1 matches
+
+PASS: chrUn_KI270375v1 matches
+
+PASS: chrUn_KI270371v1 matches
+
+PASS: chrUn_KI270448v1 matches
+
+PASS: chrUn_KI270521v1 matches
+
+PASS: chrUn_GL000195v1 matches
+
+PASS: chrUn_GL000219v1 matches
+
+PASS: chrUn_GL000220v1 matches
+
+PASS: chrUn_GL000224v1 matches
+
+PASS: chrUn_KI270741v1 matches
+
+PASS: chrUn_GL000226v1 matches
+
+PASS: chrUn_GL000213v1 matches
+
+PASS: chrUn_KI270743v1 matches
+
+PASS: chrUn_KI270744v1 matches
+
+PASS: chrUn_KI270745v1 matches
+
+PASS: chrUn_KI270746v1 matches
+
+PASS: chrUn_KI270747v1 matches
+
+PASS: chrUn_KI270748v1 matches
+
+PASS: chrUn_KI270749v1 matches
+
+PASS: chrUn_KI270750v1 matches
+
+PASS: chrUn_KI270751v1 matches
+
+PASS: chrUn_KI270752v1 matches
+
+PASS: chrUn_KI270753v1 matches
+
+PASS: chrUn_KI270754v1 matches
+
+PASS: chrUn_KI270755v1 matches
+
+PASS: chrUn_KI270756v1 matches
+
+PASS: chrUn_KI270757v1 matches
+
+PASS: chrUn_GL000214v1 matches
+
+PASS: chrUn_KI270742v1 matches
+
+PASS: chrUn_GL000216v2 matches
+
+PASS: chrUn_GL000218v1 matches
+
+PASS: chrEBV matches
+
+============================================================
+FINAL SUMMARY
+============================================================
+Contigs compared:                               195
+Matching contigs:                               181
+Contigs with differences:                       14
+Total nucleotide differences:                   94
+Total downloaded unique, generated non-unique:  0
+Total downloaded non-unique, generated unique:  0
+Total case differences:                         0
