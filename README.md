@@ -17,7 +17,7 @@ This project investigates how to regenerate the reference files distributed by I
 | K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with an 85M binary-level bookkeeping patch reproduces all 195 contigs with zero differences. |
 | Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
 | Ploidy | GRCh38 male/female files match the supplied nf-core templates byte-for-byte. |
-| HG002 baseline validation | Canvas completed at 10× and 30× using original Illumina inputs. Deletion recall increased from 49.02% to 72.55% for the 51 eligible benchmark deletions of at least 10 kb (50% reciprocal overlap, equal CN). |
+| HG002 functional validation | All twelve configurations completed at 10× and 30×. Historical reproduction yields identical VCF data records and intermediate outputs; matched modern Illumina and iGenomes configurations yield identical VCF data records. Crossed masks demonstrate reference-context-dependent coverage and CNV effects. See [validation results](docs/06_GIAB_validation.md#functional-experiments). |
 
 ## Technical investigations
 
@@ -104,7 +104,7 @@ Once the eight marked BAMs are available, run:
 bash bin/GIAB_validation/reproduce_GIAB_validation.sh
 ```
 
-This mode prepares variant and benchmark inputs, checks compatibility, calculates alignment statistics, runs or reuses the Canvas baseline and generates comparison and evaluation reports. See [GIAB functional validation](docs/06_GIAB_validation.md) for prerequisites, storage checks and individual commands. The original-input baseline is complete at both depths; functional comparison of regenerated inputs is pending. A fresh end-to-end FASTQ preparation with the new storage checks has not yet been validated. Canvas reports are grouped by scientific comparison, sequencing depth and benchmark under [`results/GIAB_validation/canvas/`](results/GIAB_validation/canvas/).
+This mode prepares variant and benchmark inputs, checks compatibility, calculates alignment statistics, runs or reuses the Canvas baseline and generates comparison and evaluation reports. See [GIAB functional validation](docs/06_GIAB_validation.md) for prerequisites, storage checks and individual commands. All twelve configurations have completed at both depths, including historical reproduction, corrections, alternative references and crossed mask/alignment experiments. Run `bash bin/GIAB_validation/compare_canvas_experiments.sh` to regenerate the reports from completed outputs. A fresh end-to-end FASTQ preparation with the new storage checks has not yet been validated. Canvas reports are grouped by scientific comparison, sequencing depth and benchmark under [`results/GIAB_validation/canvas/`](results/GIAB_validation/canvas/).
 
 ## Documentation
 
@@ -138,7 +138,7 @@ Extended references require their own uniqueness masks.
 
 Historical GRCh37 exclusion filter reconstruction and GRCh37 ploidy generation remain incomplete.
 
-Baseline Canvas CNV calling and deletion sensitivity evaluation are complete. End-to-end equivalence of regenerated inputs and evaluation of alternative references remain pending; matching reference files alone does not establish equivalent CNV calls. The GIAB evaluation is restricted to eligible autosomal deletions and does not establish duplication accuracy or precision. The external read preprocessing and alignment workflow is not yet fully documented in this repository.
+Historical regenerated inputs reproduce the baseline VCF data records and intermediate outputs at both depths. Alternative-reference and crossed mask/alignment experiments are complete. The 1000 Genomes alignment combined with Illumina primary uniqueness annotations exhibits increased coverage dispersion and fragmentation; the precise read-level mechanism remains unverified. An upstream partition visualization defect was identified and worked around by comparing `HG002.partitioned` directly; patching Canvas remains future work. The GIAB evaluation is restricted to eligible autosomal deletions and does not establish duplication accuracy or precision. The external read preprocessing and alignment workflow is not yet fully documented in this repository.
 
 ## References
 

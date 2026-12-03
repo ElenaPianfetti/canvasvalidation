@@ -309,11 +309,11 @@ bash bin/GIAB_validation/run_canvas_experiments.sh combined_corrections ncbi 100
     ncbi_illumina_kmer 1000genomes_illumina_kmer illumina_ncbi_kmer illumina_1000genomes_kmer
 ```
 
-Group C crosses alignment/reference context and primary chromosome uniqueness annotations for NCBI and 1000 Genomes. For each alternative, the four edges of the two-factor design are compared at both depths, while the existing group B diagonal comparison is retained. The alignment reference, BAM and GenomeSize XML remain paired. Hybrid masks retain the recipient's contig names, lengths, order and non-primary sequences (including case), and copy donor case annotations only on chr1–22, chrX, chrY and chrM after exact case-insensitive sequence validation. They are experimental masks, not valid independent genome-wide uniqueness estimates. The pinned [CanvasRunner source](https://github.com/Illumina/canvas/blob/7d032d8c43bb241cf62404c298d48bbd05cb1082/Src/Canvas/Canvas/CanvasRunner.cs#L343-L350) restricts per-chromosome binning jobs to autosomes and allosomes; [SNV jobs](https://github.com/Illumina/canvas/blob/7d032d8c43bb241cf62404c298d48bbd05cb1082/Src/Canvas/Canvas/CanvasRunner.cs#L640-L652) use the same selection and take BAM and SNV VCF inputs. This does not independently establish that every downstream operation ignores non-primary contigs. Alignment comparisons therefore measure changes in alignment/reference context at fixed primary annotations; they are not strictly BAM-only comparisons. Within-reference mask comparisons hold BAM and reference context constant. Group C runs have been executed; the revised intermediate comparisons and verification of unchanged SNV counts within each reference context remain pending.
+Group C crosses alignment/reference context and primary chromosome uniqueness annotations for NCBI and 1000 Genomes. For each alternative, the four edges of the two-factor design are compared at both depths, while the existing group B diagonal comparison is retained. The alignment reference, BAM and GenomeSize XML remain paired. Hybrid masks retain the recipient's contig names, lengths, order and non-primary sequences (including case), and copy donor case annotations only on chr1–22, chrX, chrY and chrM after exact case-insensitive sequence validation. They are experimental masks, not valid independent genome-wide uniqueness estimates. The pinned [CanvasRunner source](https://github.com/Illumina/canvas/blob/7d032d8c43bb241cf62404c298d48bbd05cb1082/Src/Canvas/Canvas/CanvasRunner.cs#L343-L350) restricts per-chromosome binning jobs to autosomes and allosomes; [SNV jobs](https://github.com/Illumina/canvas/blob/7d032d8c43bb241cf62404c298d48bbd05cb1082/Src/Canvas/Canvas/CanvasRunner.cs#L640-L652) use the same selection and take BAM and SNV VCF inputs. This does not independently establish that every downstream operation ignores non-primary contigs. Alignment comparisons therefore measure changes in alignment/reference context at fixed primary annotations; they are not strictly BAM-only comparisons. Within-reference mask comparisons hold BAM and reference context constant. All group C runs and revised intermediate comparisons are complete; SNV counts and BAF remain identical within each alignment/reference context.
 
 Hybrid FASTAs and metadata are generated under `GIAB/canvas/resources/hybrid_kmers/<configuration>/` and reused across depths. Stale or incomplete hybrid resources are rejected rather than overwritten. Approximately 13–14 GB of additional disk space is needed for the four uncompressed masks, excluding Canvas outputs. Completed runs retain the existing completion-based reuse behaviour; move affected run directories and hybrid resources explicitly if inputs change.
 
-Without arguments, the batch runner processes all twelve configurations. Completed runs are reused, incomplete outputs are retained, and reports are regenerated. Output directories are `GIAB/canvas/<configuration>/<depth>/`. Final callset comparisons, depth comparisons and benchmark evaluations are written under [`results/GIAB_validation/canvas/`](../results/GIAB_validation/canvas/). The standalone comparison runner accepts the same configuration names when only analysis is required. Intermediate comparisons report overlap-weighted value differences over jointly covered interval spans at equal depths. All groups must be regenerated with the revised partition methodology below.
+Without arguments, the batch runner processes all twelve configurations. Completed runs are reused, incomplete outputs are retained, and reports are regenerated. Output directories are `GIAB/canvas/<configuration>/<depth>/`. Final callset comparisons, depth comparisons and benchmark evaluations are written under [`results/GIAB_validation/canvas/`](../results/GIAB_validation/canvas/). The standalone comparison runner accepts the same configuration names when only analysis is required. Intermediate comparisons report overlap-weighted value differences over jointly covered interval spans at equal depths. All groups have been regenerated with the revised partition methodology below.
 
 Reports are organised as follows (paths relative to `results/GIAB_validation/canvas/`):
 
@@ -349,6 +349,10 @@ For all groups A–C, segment comparisons now reconstruct intervals from `HG002.
 | `igenomes` | 217 | 50 | 27 | 509 | 74 | 50 |
 | `ncbi` | 219 | 55 | 28 | 502 | 70 | 42 |
 | `1000genomes` | 193 | 44 | 17 | 438 | 62 | 28 |
+| `ncbi_illumina_kmer` | 217 | 51 | 27 | 499 | 74 | 49 |
+| `1000genomes_illumina_kmer` | 576 | 263 | 18 | 918 | 347 | 36 |
+| `illumina_ncbi_kmer` | 222 | 54 | 30 | 511 | 70 | 42 |
+| `illumina_1000genomes_kmer` | 189 | 38 | 20 | 444 | 60 | 28 |
 
 VCF record counts include reference segments, filtered records and sex chromosome records; PASS loss and gain counts are autosomal only.
 
@@ -366,7 +370,7 @@ Correcting the mask alone (A1 vs A2) reduces autosomal PASS CNV counts from 135 
 
 At 10× no complete raw bin intervals have identical start and end coordinates after correction. At 30×, 1,061,349 historical raw intervals retain identical coordinates and values; all raw bins on chr1–chr12 match, approximately 53.53% of chr13 bins match, and few match on subsequent chromosomes. This distribution is consistent with the previously identified overflow on chr13 at 30×. The genome-wide changes at 10× motivate checking whether Canvas's global target bin size differs; that mechanism is not established by the reports alone. Zero exact interval matches does not imply zero genomic overlap.
 
-SNV counts, BAF and B-allele bedGraph content remain identical at both depths. The effect therefore arises in read-depth processing or its interaction with the unchanged allele information. Previous bedGraph-derived segment counts and lengths are superseded; revised segment statistics must be obtained from the regenerated reports. The analysis does not independently establish the mechanism of each changed CNV call. See the [10×](../results/GIAB_validation/canvas/A_reproduction_and_corrections/reproduction_vs_corrected_kmer/10x/intermediates.txt) and [30×](../results/GIAB_validation/canvas/A_reproduction_and_corrections/reproduction_vs_corrected_kmer/30x/intermediates.txt) reports.
+SNV counts, BAF and B-allele bedGraph content remain identical at both depths. The effect therefore arises in read-depth processing or its interaction with the unchanged allele information. Reconstructed segment counts decrease from 307 to 214 at 10× and from 684 to 503 at 30×; median segment spans increase from 155,812 to 789,253.5 bp and from 54,847 to 112,834 bp respectively. The overlap-weighted segment coverage MAE is 0.394397 and 0.264728 in original bin coverage units. The analysis does not independently establish the mechanism of each changed CNV call. See the [10×](../results/GIAB_validation/canvas/A_reproduction_and_corrections/reproduction_vs_corrected_kmer/10x/intermediates.txt) and [30×](../results/GIAB_validation/canvas/A_reproduction_and_corrections/reproduction_vs_corrected_kmer/30x/intermediates.txt) reports.
 
 ### Alternative reference distributions
 
@@ -380,6 +384,46 @@ SNV counts, BAF and B-allele bedGraph content remain identical at both depths. T
 | `1000genomes` | 30x | 0 | 77 | 99.97% | 91.78% |
 
 Comparisons are against `combined_corrections` at the same depth. Matching requires 50% reciprocal overlap, equal CN and the same direction. iGenomes yields identical VCF data records at both depths, establishing functional equivalence for the tested configuration, not independently proving that the masks or BAMs are identical. NCBI and 1000 Genomes produce non-identical callsets, with 1000 Genomes yielding fewer PASS gains and losses at both depths. Reference composition, mask uniqueness and alignment effects are confounded in these experiments.
+
+### Alignment/reference and primary k-mer effects (group C)
+
+The eight crossed comparisons separate primary chromosome mask changes at fixed alignment/reference context from alignment/reference changes at fixed primary annotations. The table reports base-pair-weighted absolute differences in reconstructed segment median coverage (MAE, original bin coverage units) and autosomal PASS copy-number concordance over jointly called bases variant in either run. MAE includes all reported chromosomes and segment spans, including internal gaps. Concordance is not a truth-based accuracy measure.
+
+| Alternative reference | Changed factor | MAE 10× | MAE 30× | Variant CN concordance 10× | Variant CN concordance 30× |
+|---|---|---:|---:|---:|---:|
+| ncbi | K-mer, Illumina alignment | 0.1640 | 0.3669 | 92.83% | 94.10% |
+| ncbi | K-mer, alternative alignment | 0.1720 | 0.4005 | 90.64% | 93.42% |
+| ncbi | Alignment/reference, Illumina mask | 0.0250 | 0.0558 | 97.99% | 99.44% |
+| ncbi | Alignment/reference, alternative mask | 0.0542 | 0.0374 | 96.23% | 99.76% |
+| 1000genomes | K-mer, Illumina alignment | 0.2583 | 0.4682 | 89.42% | 93.28% |
+| 1000genomes | K-mer, alternative alignment | 1.3030 | 2.1225 | 14.05% | 21.53% |
+| 1000genomes | Alignment/reference, Illumina mask | 1.8157 | 2.6171 | 10.02% | 14.71% |
+| 1000genomes | Alignment/reference, alternative mask | 0.1812 | 0.0359 | 87.24% | 98.04% |
+
+SNV allele counts and BAF are identical for every mask-only comparison at both depths, and differ for all alignment/reference comparisons. For NCBI, changing the mask has a larger segment coverage effect than changing the alignment/reference context in this design. For 1000 Genomes the effect is asymmetric: the hybrid using the Illumina mask with the 1000 Genomes alignment produces much lower variant-region concordance and greater segmentation fragmentation than the reciprocal hybrid. Reconstructed segment counts for native 1000 Genomes versus this hybrid are 193 versus 576 at 10× and 438 versus 920 at 30× (see [10× intermediates](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_illumina_kmer_vs_1000genomes/10x/intermediates.txt) and [30× intermediates](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_illumina_kmer_vs_1000genomes/30x/intermediates.txt)).
+
+#### Investigation of the 1000 Genomes/Illumina hybrid
+
+The outlier was investigated before interpretation. Regenerate the supporting diagnostics from completed runs and local masks using [`diagnose_1000genomes_hybrid.py`](../bin/GIAB_validation/diagnose_1000genomes_hybrid.py):
+
+```bash
+python3 bin/GIAB_validation/diagnose_1000genomes_hybrid.py
+```
+
+The script does not rerun Canvas. It produces [runtime input logs](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_hybrid_diagnostic/runtime_inputs.txt), [per-contig mask checksums and uppercase counts](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_hybrid_diagnostic/hybrid_mask.tsv), and [per-stage coverage statistics](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_hybrid_diagnostic/coverage.tsv). The checksum report includes chrM in the donor set, matching the hybrid generator; a nonzero exit indicates a mask mismatch. The coverage report uses column 4, unweighted across bins, at both depths for all four configurations. The numerical results below were obtained with the original interactive diagnostics; the repository script reproduces their coverage methodology and extends the mask check to chrM and the log extraction to the reciprocal hybrid.
+
+[Runtime logs](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_hybrid_diagnostic/runtime_inputs.txt) for the two native controls and the outlier at both depths show the intended BAM, mask, exclusion filter, bin target and partition reference paths. Case-sensitive per-contig SHA-256 checks of the current hybrid FASTA, ignoring line wrapping, confirm identity with the Illumina mask for all 25 primary contigs, including chrM, and with the 1000 Genomes mask for the remaining 3,341 contigs. All 3,366 contig comparisons passed. These checks do not establish historical file hashes at execution time.
+
+| Configuration | Cleaned autosomal mean 10× | CV 10× | Cleaned autosomal mean 30× | CV 30× |
+|---|---:|---:|---:|---:|
+| `combined_corrections` | 100.3388 | 0.1185 | 102.1001 | 0.1294 |
+| `1000genomes` | 100.2565 | 0.1178 | 102.1563 | 0.1259 |
+| `1000genomes_illumina_kmer` | 99.5416 | 0.1406 | 102.4274 | 0.1483 |
+| `illumina_1000genomes_kmer` | 100.2104 | 0.1180 | 102.1652 | 0.1260 |
+
+Raw bin coverage is already more variable on several chromosomes in the outlier, including chr6, chr15, chr17 and chr19. Cleaning reduces overall dispersion but leaves excess variability: autosomal CV (population standard deviation divided by mean, unweighted across bins) is 19.35% and 17.79% higher than native 1000 Genomes at 10× and 30× respectively. At 30×, CV is higher on all 22 autosomes, with the largest relative increases on chr6 (+60.9%), chr17 (+55.4%) and chr15 (+42.2%). Cleaned and partitioned bin summary statistics agree; the discrepancy precedes segmentation. See [coverage statistics](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_hybrid_diagnostic/coverage.tsv) for the raw, cleaned and partitioned values by chromosome and depth.
+
+The [per-contig mask comparison](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_hybrid_diagnostic/hybrid_mask.tsv) shows that the Illumina mask contains more uppercase A/C/G/T positions on every autosome and allosome than the 1000 Genomes mask. One plausible explanation is that transferring annotations from the smaller Illumina reference admits positions whose read coverage is less reliable in the larger alignment context, whereas the reciprocal transfer excludes positions. The observed asymmetry supports context-dependent mask effects, but the mechanism has not been demonstrated by position-specific mask comparisons or read-level tracking. No additional Canvas runs or upstream patches were performed for this investigation.
 
 ### Deletion benchmark across configurations
 
@@ -403,11 +447,21 @@ Recall for the 51 eligible autosomal truth deletions of at least 10 kb, requirin
 | `ncbi` | 30x | 64.71% | 52.94% | 33.33% | 58.63% |
 | `1000genomes` | 10x | 45.10% | 29.41% | 17.65% | 44.06% |
 | `1000genomes` | 30x | 66.67% | 49.02% | 43.14% | 56.97% |
+| `ncbi_illumina_kmer` | 10x | 45.10% | 35.29% | 9.80% | 47.51% |
+| `ncbi_illumina_kmer` | 30x | 66.67% | 52.94% | 43.14% | 60.83% |
+| `1000genomes_illumina_kmer` | 10x | 41.18% | 31.37% | 13.73% | 51.84% |
+| `1000genomes_illumina_kmer` | 30x | 64.71% | 52.94% | 35.29% | 62.60% |
+| `illumina_ncbi_kmer` | 10x | 47.06% | 31.37% | 17.65% | 45.73% |
+| `illumina_ncbi_kmer` | 30x | 64.71% | 50.98% | 33.33% | 58.18% |
+| `illumina_1000genomes_kmer` | 10x | 43.14% | 31.37% | 15.69% | 41.55% |
+| `illumina_1000genomes_kmer` | 30x | 66.67% | 47.06% | 43.14% | 56.51% |
 
 The corrected Illumina mask reduces measured deletion recall at both depths at the 50% threshold (25 to 22 matches at 10× and 37 to 34 at 30×). NCBI recovers the original Illumina 10× recall at this threshold and exceeds its 90% recall. At 30×, 1000 Genomes matches corrected Illumina's 50% recall despite fewer total PASS CNVs. These observations concern sensitivity on a restricted deletion truth set, not overall CNV accuracy or precision.
 
+The 1000 Genomes/Illumina hybrid produces 263 and 347 autosomal PASS losses at 10× and 30×, compared with 44 and 62 for native 1000 Genomes. Its deletion recall at 50% reciprocal overlap with equal CN is 41.18% and 64.71%, compared with 45.10% and 66.67% for native 1000 Genomes. See the native-versus-hybrid callset comparisons ([10×](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_illumina_kmer_vs_1000genomes/10x/comparison.txt), [30×](../results/GIAB_validation/canvas/C_alignment_and_kmer_effects/1000genomes_illumina_kmer_vs_1000genomes/30x/comparison.txt)) and benchmark evaluations ([native](../results/GIAB_validation/canvas/benchmark/1000genomes/), [hybrid](../results/GIAB_validation/canvas/benchmark/1000genomes_illumina_kmer/)). The additional calls cannot be classified as false positives using this restricted benchmark.
+
 ## Current status and limitations
 
-Groups A and B have completed final-output comparisons and deletion benchmark evaluation at both depths. Historical bin-level intermediate equivalence is established at both depths. Direct modern mask comparisons have been generated. Group C runs have completed; all groups require regenerated intermediate comparisons using the revised partition methodology before final interpretation. Comparisons hold sequencing depth and sample-specific inputs constant, but group B does not isolate individual reference-related effects.
+All 12 configurations have completed at both depths. All 36 equal-depth intermediate reports use the revised partition methodology, including the four previously failed comparisons. Comparing the regenerated report archive with the earlier repository snapshot, all 144 existing final-callset, depth and benchmark report files (including matching TSVs) are byte-identical; 32 intermediate reports were updated and four recovered. All 32 previous successful intermediate reports retain the same raw, cleaned and partitioned bin metrics and supplementary results, apart from descriptive heading changes. Historical intermediate equivalence is established at both depths. Group C isolates primary mask changes within a fixed alignment/reference context; group B does not isolate individual reference-related effects. The precise read-level mechanism of the 1000 Genomes hybrid outlier remains unverified.
 
 The prepared benchmark is deletion-only, restricted to eligible autosomal events in benchmark regions. It does not support a comprehensive assessment of CNV accuracy or duplication sensitivity. Precision and F1 are deliberately not reported because unmatched Canvas calls may represent excluded or ambiguous truth events. The 10× reads are nested within the 30× dataset, so the two experiments are not independent replicates. The external preprocessing and alignment workflow still needs full provenance for end-to-end reproduction.
