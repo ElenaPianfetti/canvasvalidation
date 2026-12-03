@@ -62,22 +62,42 @@ mkdir -p "${OUT_DIR}"
 
 source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 
-# Refresh the sanitised log only after the logging pipeline has finished.
+# Publish only the latest complete successful generation, not wrapper reuse attempts.
 sanitize_log() {
     local status=$? root_pattern
-    root_pattern="$(printf '%s' "${ROOT_DIR}/" | sed 's/[][\.^$*|\\]/\\&/g')"
-    if sanitize_output < "${OUT_DIR}/run.log" | sed -E \
+    root_pattern="$(printf '%s' "${ROOT_DIR}/" | sed 's/[][\\.^$*|]/\\&/g')"
+    if [[ ! -s "${OUT_DIR}/run.log" ]]; then
+        exit "${status}"
+    fi
+    if ! awk '
+        /^=== Canvas k-mer generation ===$/ { block = ""; generated = 0; active = 1 }
+        active { block = block $0 ORS }
+        /^SUCCESS: Generated kmer.fa$/ { generated = 1 }
+        /^Finished: .*\(exit 0\)$/ && active && generated { successful = block }
+        /^Finished:/ { active = 0 }
+        END { printf "%s", successful }
+    ' "${OUT_DIR}/run.log" | sanitize_output | sed -E \
         -e '/^Started:/d' \
+        -e '/^Force:/d' \
         -e 's/^Finished: .* \(exit ([0-9]+)\)$/Finished: (exit \1)/' \
         -e "s|${root_pattern}||g" \
         -e 's|^Reference: /(.*/)?([^/]+)$|Reference: <external>/\2|' \
         -e 's|/\.run\.[[:alnum:]]{6}|/.run.<temporary>|g' \
-        -e '/^-rw/d' > "${OUT_DIR}/run_sanitized.log.part" && \
-        mv "${OUT_DIR}/run_sanitized.log.part" "${OUT_DIR}/run_sanitized.log"; then
-        exit "${status}"
+        -e '/^-rw/d' > "${OUT_DIR}/run_sanitized.log.part"; then
+        echo "ERROR: Could not sanitise ${OUT_DIR}/run.log" >&2
+        exit 2
     fi
-    echo "ERROR: Could not sanitise ${OUT_DIR}/run.log" >&2
-    exit 2
+    if [[ -s "${OUT_DIR}/run_sanitized.log.part" ]]; then
+        if cmp -s "${OUT_DIR}/run_sanitized.log.part" "${OUT_DIR}/run_sanitized.log"; then
+            rm "${OUT_DIR}/run_sanitized.log.part"
+        else
+            mv "${OUT_DIR}/run_sanitized.log.part" "${OUT_DIR}/run_sanitized.log"
+        fi
+    else
+        rm "${OUT_DIR}/run_sanitized.log.part"
+        echo "WARNING: No successful generation recorded in ${OUT_DIR}/run.log; existing sanitised log retained." >&2
+    fi
+    exit "${status}"
 }
 trap sanitize_log EXIT
 
