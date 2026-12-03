@@ -10,18 +10,26 @@ canvas_complete() {
 
 # Use the full matrix by default; validate and deduplicate explicit selections.
 select_canvas_experiments() {
-    local experiment
-    local -a allowed_experiments=(baseline reproduction corrected_kmer extended_filter combined_corrections igenomes ncbi 1000genomes)
+    local experiment valid allowed_experiment
+    local -a allowed_experiments=(baseline reproduction corrected_kmer extended_filter combined_corrections igenomes ncbi 1000genomes
+        ncbi_illumina_kmer 1000genomes_illumina_kmer illumina_ncbi_kmer illumina_1000genomes_kmer)
     EXPERIMENTS=()
     if (( $# == 0 )); then
         EXPERIMENTS=("${allowed_experiments[@]}")
         return 0
     fi
     for experiment in "$@"; do
-        case "${experiment}" in
-            baseline|reproduction|corrected_kmer|extended_filter|combined_corrections|igenomes|ncbi|1000genomes) ;;
-            *) echo "ERROR: Unknown experiment: ${experiment}" >&2; return 2 ;;
-        esac
+        valid=0
+        for allowed_experiment in "${allowed_experiments[@]}"; do
+            if [[ "${experiment}" == "${allowed_experiment}" ]]; then
+                valid=1
+                break
+            fi
+        done
+        if (( !valid )); then
+            echo "ERROR: Unknown experiment: ${experiment}" >&2
+            return 2
+        fi
         if ! canvas_experiment_selected "${experiment}"; then
             EXPERIMENTS+=("${experiment}")
         fi

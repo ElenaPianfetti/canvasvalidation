@@ -17,6 +17,7 @@ exit code 2 if any requested analysis cannot be completed.
 Experiments (default: all):
     baseline reproduction corrected_kmer extended_filter combined_corrections
     igenomes ncbi 1000genomes
+    ncbi_illumina_kmer 1000genomes_illumina_kmer illumina_ncbi_kmer illumina_1000genomes_kmer
 
 Options:
     -h, --help    Show this help message
@@ -49,6 +50,14 @@ COMPARISONS=(
     'B_reference_comparison combined_corrections igenomes'
     'B_reference_comparison combined_corrections ncbi'
     'B_reference_comparison combined_corrections 1000genomes'
+    'C_alignment_and_kmer_effects combined_corrections ncbi_illumina_kmer'
+    'C_alignment_and_kmer_effects illumina_ncbi_kmer ncbi'
+    'C_alignment_and_kmer_effects combined_corrections illumina_ncbi_kmer'
+    'C_alignment_and_kmer_effects ncbi_illumina_kmer ncbi'
+    'C_alignment_and_kmer_effects combined_corrections 1000genomes_illumina_kmer'
+    'C_alignment_and_kmer_effects illumina_1000genomes_kmer 1000genomes'
+    'C_alignment_and_kmer_effects combined_corrections illumina_1000genomes_kmer'
+    'C_alignment_and_kmer_effects 1000genomes_illumina_kmer 1000genomes'
 )
 
 mkdir -p "${OUTPUT_DIR}"

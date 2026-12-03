@@ -273,6 +273,10 @@ All configurations use Canvas 1.40.0.1613 in `SmallPedigree-WGS` mode, the same 
 | B1 | `igenomes` | `hg38` | Regenerated | Modern iGenomes | Extended |
 | B2 | `ncbi` | `hg38_hs38d1` | Regenerated | Modern NCBI | Extended |
 | B3 | `1000genomes` | `hg38_full` | Regenerated | Modern 1000 Genomes | Extended |
+| C1 | `ncbi_illumina_kmer` | `hg38_hs38d1` | Regenerated NCBI | Hybrid: Illumina primary | Extended |
+| C2 | `1000genomes_illumina_kmer` | `hg38_full` | Regenerated 1000 Genomes | Hybrid: Illumina primary | Extended |
+| C3 | `illumina_ncbi_kmer` | `hg38_kmer` | Regenerated Illumina | Hybrid: NCBI primary | Extended |
+| C4 | `illumina_1000genomes_kmer` | `hg38_kmer` | Regenerated Illumina | Hybrid: 1000 Genomes primary | Extended |
 
 The historical mask is the 1.11 `dict85M_bookkeeping` reproduction, which retains the original uniqueness-annotation defect. Modern masks use the unmodified Canvas 1.40 generator. The extended filter additionally includes the chr7 heterochromatic interval. Each non-baseline configuration uses its reference-specific annotated GenomeSize XML. Generated resources are staged separately from the original Illumina resources.
 
@@ -298,7 +302,18 @@ Run group B, including the corrected Illumina control:
 bash bin/GIAB_validation/run_canvas_experiments.sh combined_corrections igenomes ncbi 1000genomes
 ```
 
-Without arguments, the batch runner processes all eight configurations. Completed runs are reused, incomplete outputs are retained, and reports are regenerated. Output directories are `GIAB/canvas/<configuration>/<depth>/`. Final callset comparisons, depth comparisons and benchmark evaluations are written under [`results/GIAB_validation/canvas/`](../results/GIAB_validation/canvas/). The standalone comparison runner accepts the same configuration names when only analysis is required. The revised intermediate comparison additionally reports overlap-weighted column-4 differences over jointly covered bases at equal depths; these revised full-genome reports remain to be generated and checked.
+Run group C with both original control configurations and the corrected Illumina control:
+
+```bash
+bash bin/GIAB_validation/run_canvas_experiments.sh combined_corrections ncbi 1000genomes \
+    ncbi_illumina_kmer 1000genomes_illumina_kmer illumina_ncbi_kmer illumina_1000genomes_kmer
+```
+
+Group C crosses alignment/reference context and primary chromosome uniqueness annotations for NCBI and 1000 Genomes. For each alternative, the four edges of the two-factor design are compared at both depths, while the existing group B diagonal comparison is retained. The alignment reference, BAM and GenomeSize XML remain paired. Hybrid masks retain the recipient's contig names, lengths, order and non-primary sequences (including case), and copy donor case annotations only on chr1–22, chrX, chrY and chrM after exact case-insensitive sequence validation. They are experimental masks, not valid independent genome-wide uniqueness estimates. The pinned [CanvasRunner source](https://github.com/Illumina/canvas/blob/7d032d8c43bb241cf62404c298d48bbd05cb1082/Src/Canvas/Canvas/CanvasRunner.cs#L343-L350) restricts per-chromosome binning jobs to autosomes and allosomes; [SNV jobs](https://github.com/Illumina/canvas/blob/7d032d8c43bb241cf62404c298d48bbd05cb1082/Src/Canvas/Canvas/CanvasRunner.cs#L640-L652) use the same selection and take BAM and SNV VCF inputs. This does not independently establish that every downstream operation ignores non-primary contigs. Alignment comparisons therefore measure changes in alignment/reference context at fixed primary annotations; they are not strictly BAM-only comparisons. Within-reference mask comparisons hold BAM and reference context constant. Group C is pending real-data execution and validation, including verification of unchanged SNV counts within each reference context.
+
+Hybrid FASTAs and metadata are generated under `GIAB/canvas/resources/hybrid_kmers/<configuration>/` and reused across depths. Stale or incomplete hybrid resources are rejected rather than overwritten. Approximately 13–14 GB of additional disk space is needed for the four uncompressed masks, excluding Canvas outputs. Completed runs retain the existing completion-based reuse behaviour; move affected run directories and hybrid resources explicitly if inputs change.
+
+Without arguments, the batch runner processes all twelve configurations. Completed runs are reused, incomplete outputs are retained, and reports are regenerated. Output directories are `GIAB/canvas/<configuration>/<depth>/`. Final callset comparisons, depth comparisons and benchmark evaluations are written under [`results/GIAB_validation/canvas/`](../results/GIAB_validation/canvas/). The standalone comparison runner accepts the same configuration names when only analysis is required. The revised intermediate comparison additionally reports overlap-weighted column-4 differences over jointly covered bases at equal depths; the group B revised full-genome reports have been generated.
 
 Reports are organised as follows (paths relative to `results/GIAB_validation/canvas/`):
 
@@ -306,6 +321,7 @@ Reports are organised as follows (paths relative to `results/GIAB_validation/can
 |---|---|
 | `A_reproduction_and_corrections/<comparison>/<depth>/` | `comparison.txt`, `matches.tsv`, `intermediates.txt` |
 | `B_reference_comparison/<comparison>/<depth>/` | `comparison.txt`, `matches.tsv`, `intermediates.txt` |
+| `C_alignment_and_kmer_effects/<comparison>/<depth>/` | `comparison.txt`, `matches.tsv`, `intermediates.txt` |
 | `depth_comparison/<configuration>/` | `comparison.txt`, `matches.tsv` |
 | `benchmark/<configuration>/<depth>/` | `evaluation.txt`, `matches.tsv` |
 
@@ -384,6 +400,6 @@ The corrected Illumina mask reduces measured deletion recall at both depths at t
 
 ## Current status and limitations
 
-Groups A and B have completed final-output comparisons and deletion benchmark evaluation at both depths. Historical intermediate equivalence is established at both depths, and the original intermediate comparisons quantify the effects of the k-mer correction. Direct modern mask comparisons, revised overlap-based intermediate reports, broader intermediate comparisons and any experiment isolating alignment effects remain pending. Comparisons hold sequencing depth and sample-specific inputs constant, but group B does not isolate individual reference-related effects.
+Groups A and B have completed final-output comparisons and deletion benchmark evaluation at both depths. Historical intermediate equivalence is established at both depths, and the original intermediate comparisons quantify the effects of the k-mer correction. Direct modern mask comparisons and group B intermediate comparisons have been generated; group C execution and the associated controlled comparisons remain pending. Comparisons hold sequencing depth and sample-specific inputs constant, but group B does not isolate individual reference-related effects.
 
 The prepared benchmark is deletion-only, restricted to eligible autosomal events in benchmark regions. It does not support a comprehensive assessment of CNV accuracy or duplication sensitivity. Precision and F1 are deliberately not reported because unmatched Canvas calls may represent excluded or ambiguous truth events. The 10× reads are nested within the 30× dataset, so the two experiments are not independent replicates. The external preprocessing and alignment workflow still needs full provenance for end-to-end reproduction.

@@ -16,6 +16,7 @@ Return a non-zero status if any run is incomplete or fails.
 Experiments (default: all):
     baseline reproduction corrected_kmer extended_filter combined_corrections
     igenomes ncbi 1000genomes
+    ncbi_illumina_kmer 1000genomes_illumina_kmer illumina_ncbi_kmer illumina_1000genomes_kmer
 
 Options:
     -h, --help    Show this help message

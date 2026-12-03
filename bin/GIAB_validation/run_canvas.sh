@@ -21,6 +21,10 @@ Experiments:
     igenomes              iGenomes GRCh38 alignment and modern resources
     ncbi                  NCBI GRCh38 alignment and modern resources
     1000genomes           1000 Genomes GRCh38 alignment and modern resources
+    ncbi_illumina_kmer    NCBI alignment, Illumina primary mask
+    1000genomes_illumina_kmer  1000 Genomes alignment, Illumina primary mask
+    illumina_ncbi_kmer    Illumina alignment, NCBI primary mask
+    illumina_1000genomes_kmer  Illumina alignment, 1000 Genomes primary mask
 
 Options:
     -h, --help    Show this help message
@@ -46,6 +50,7 @@ BUILD="hg38_kmer"
 FILTER="results/filter_creation/GRC_GRCh38/filter13.bed"
 KMER="results/kmer_creation/1.11/dict85M_bookkeeping/illumina_GRCh38/kmer.fa"
 MODERN=0
+DONOR_REFERENCE=""
 
 case "${EXPERIMENT}" in
     baseline)
@@ -55,13 +60,17 @@ case "${EXPERIMENT}" in
     reproduction) ;;
     corrected_kmer) MODERN=1 ;;
     extended_filter) FILTER="results/filter_creation/GRC_GRCh38/filter13_extended.bed" ;;
-    combined_corrections|igenomes|ncbi|1000genomes)
+    combined_corrections|igenomes|ncbi|1000genomes|ncbi_illumina_kmer|1000genomes_illumina_kmer|illumina_ncbi_kmer|illumina_1000genomes_kmer)
         MODERN=1
         FILTER="results/filter_creation/GRC_GRCh38/filter13_extended.bed"
         case "${EXPERIMENT}" in
             igenomes) REFERENCE_NAME="igenomes_hg38"; BUILD="hg38" ;;
             ncbi) REFERENCE_NAME="ncbi_GRCh38"; BUILD="hg38_hs38d1" ;;
             1000genomes) REFERENCE_NAME="1000genomes_GRCh38"; BUILD="hg38_full" ;;
+            ncbi_illumina_kmer) REFERENCE_NAME="ncbi_GRCh38"; BUILD="hg38_hs38d1"; DONOR_REFERENCE="illumina_GRCh38" ;;
+            1000genomes_illumina_kmer) REFERENCE_NAME="1000genomes_GRCh38"; BUILD="hg38_full"; DONOR_REFERENCE="illumina_GRCh38" ;;
+            illumina_ncbi_kmer) DONOR_REFERENCE="ncbi_GRCh38" ;;
+            illumina_1000genomes_kmer) DONOR_REFERENCE="1000genomes_GRCh38" ;;
         esac
         ;;
     *) usage >&2; exit 2 ;;
@@ -113,6 +122,16 @@ if (( MODERN )); then
     bash bin/03a_create_kmer.sh "${REFERENCE}/genome.fa" "${REFERENCE_NAME}"
 fi
 ensure_index "${KMER}"
+
+if [[ -n "${DONOR_REFERENCE}" ]]; then
+    DONOR_KMER="results/kmer_creation/1.40/${DONOR_REFERENCE}/kmer.fa"
+    bash bin/03a_create_kmer.sh "references/${DONOR_REFERENCE}/Sequence/WholeGenomeFasta/genome.fa" "${DONOR_REFERENCE}"
+    ensure_index "${DONOR_KMER}"
+    HYBRID_KMER="GIAB/canvas/resources/hybrid_kmers/${EXPERIMENT}/kmer.fa"
+    python3 bin/GIAB_validation/create_hybrid_kmer.py "${KMER}" "${DONOR_KMER}" "${HYBRID_KMER}"
+    KMER="${HYBRID_KMER}"
+    ensure_index "${KMER}"
+fi
 
 # Require the mask and reference to describe the same contigs in the same order.
 if ! diff -q <(cut -f1,2 "${REFERENCE}/genome.fa.fai") <(cut -f1,2 "${KMER}.fai") >/dev/null; then
