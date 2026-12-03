@@ -256,8 +256,122 @@ Recall improves at 30× for the primary size threshold. The only retained deleti
 
 Reports: [10× summary](../results/GIAB_validation/canvas/baseline_10x_benchmark.txt), [10× matches](../results/GIAB_validation/canvas/baseline_10x_benchmark_matches.tsv), [30× summary](../results/GIAB_validation/canvas/baseline_30x_benchmark.txt), [30× matches](../results/GIAB_validation/canvas/baseline_30x_benchmark_matches.tsv).
 
+## Functional experiments
+
+All configurations use Canvas 1.40.0.1613 in `SmallPedigree-WGS` mode, the same HG002 SNV and ploidy inputs, and both nested sequencing depths. Group A holds the Illumina alignment and reference sequence constant while varying the reference resources. Group B uses the corrected Illumina configuration as its control and varies the reference distribution, alignment and corresponding modern k-mer mask together.
+
+### Experimental matrix
+
+| Group | Configuration | BAM build | GenomeSize XML | K-mer mask | Exclusion filter |
+|---|---|---|---|---|---|
+| A0 | `baseline` | `hg38_kmer` | Original | Original Illumina | Original |
+| A1 | `reproduction` | `hg38_kmer` | Regenerated | Historical 1.11 | Regenerated |
+| A2 | `corrected_kmer` | `hg38_kmer` | Regenerated | Modern Illumina | Regenerated |
+| A3 | `extended_filter` | `hg38_kmer` | Regenerated | Historical 1.11 | Extended |
+| A4 / B0 | `combined_corrections` | `hg38_kmer` | Regenerated | Modern Illumina | Extended |
+| B1 | `igenomes` | `hg38` | Regenerated | Modern iGenomes | Extended |
+| B2 | `ncbi` | `hg38_hs38d1` | Regenerated | Modern NCBI | Extended |
+| B3 | `1000genomes` | `hg38_full` | Regenerated | Modern 1000 Genomes | Extended |
+
+The historical mask is the 1.11 `dict85M_bookkeeping` reproduction, which retains the original uniqueness-annotation defect. Modern masks use the unmodified Canvas 1.40 generator. The extended filter additionally includes the chr7 heterochromatic interval. Each non-baseline configuration uses its reference-specific annotated GenomeSize XML. Generated resources are staged separately from the original Illumina resources.
+
+### Execution and comparisons
+
+Prepare the required modern masks if absent. For alternative references:
+
+```bash
+for reference in igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38; do
+    bash bin/03a_create_kmer.sh "references/${reference}/Sequence/WholeGenomeFasta/genome.fa" "${reference}" || break
+done
+```
+
+Run group A independently:
+
+```bash
+bash bin/GIAB_validation/run_canvas_experiments.sh baseline reproduction corrected_kmer extended_filter combined_corrections
+```
+
+Run group B, including the corrected Illumina control:
+
+```bash
+bash bin/GIAB_validation/run_canvas_experiments.sh combined_corrections igenomes ncbi 1000genomes
+```
+
+Without arguments, the batch runner processes all eight configurations. Completed runs are reused, incomplete outputs are retained, and reports are regenerated. Output directories are `GIAB/canvas/<configuration>/<depth>/`. Final callset comparisons, depth comparisons and benchmark evaluations are written under [`results/GIAB_validation/canvas/`](../results/GIAB_validation/canvas/). The standalone comparison runner accepts the same configuration names when only analysis is required. The revised intermediate comparison additionally reports overlap-weighted column-4 differences over jointly covered bases at equal depths; these revised full-genome reports remain to be generated and checked.
+
+### Final callsets
+
+| Configuration | 10× VCF records | 10× PASS losses | 10× PASS gains | 30× VCF records | 30× PASS losses | 30× PASS gains |
+|---|---:|---:|---:|---:|---:|---:|
+| `baseline` | 307 | 75 | 60 | 684 | 107 | 86 |
+| `reproduction` | 307 | 75 | 60 | 684 | 107 | 86 |
+| `corrected_kmer` | 214 | 50 | 26 | 503 | 74 | 49 |
+| `extended_filter` | 308 | 75 | 61 | 690 | 107 | 87 |
+| `combined_corrections` | 217 | 50 | 27 | 509 | 74 | 50 |
+| `igenomes` | 217 | 50 | 27 | 509 | 74 | 50 |
+| `ncbi` | 219 | 55 | 28 | 502 | 70 | 42 |
+| `1000genomes` | 193 | 44 | 17 | 438 | 62 | 28 |
+
+VCF record counts include reference segments, filtered records and sex chromosome records; PASS loss and gain counts are autosomal only.
+
+Historical reproduction (A0 vs A1) yields exactly equal VCF data records, excluding headers, at both depths (307/307 and 684/684). The raw, cleaned and partitioned bins, partition bedGraph, SNV counts, BAF, B-allele bedGraph and local SD metric also match exactly at both depths. These results establish functional equivalence of the tested regenerated historical resources for HG002.
+
+Correcting the mask alone (A1 vs A2) reduces autosomal PASS CNV counts from 135 to 76 at 10× and from 193 to 123 at 30×. Extending the filter alone (A1 vs A3) adds one PASS gain at each depth; all existing PASS autosomal events retain matches at 50% reciprocal overlap with equal CN. The same pattern is observed with the corrected mask (A2 vs A4). This does not establish an improvement in specificity.
+
+### Intermediate effects of the k-mer correction
+
+| Metric | Historical 10× | Corrected 10× | Historical 30× | Corrected 30× |
+|---|---:|---:|---:|---:|
+| Raw bins | 505,718 | 501,793 | 1,471,342 | 1,460,811 |
+| Cleaned bins | 493,875 | 490,149 | 1,433,376 | 1,423,548 |
+| Median raw bin length (bp) | 5,276 | 5,285 | 1,770 | 1,771 |
+| Partition bedGraph intervals | 307 | 214 | 684 | 503 |
+| Median partition interval length (bp) | 155,812 | 789,253.5 | 54,847 | 112,834 |
+
+At 10× no complete raw bin intervals have identical start and end coordinates after correction. At 30×, 1,061,349 historical raw intervals retain identical coordinates and values; all raw bins on chr1–chr12 match, approximately 53.53% of chr13 bins match, and few match on subsequent chromosomes. This distribution is consistent with the previously identified overflow on chr13 at 30×. The genome-wide changes at 10× motivate checking whether Canvas's global target bin size differs; that mechanism is not established by the reports alone. Zero exact interval matches does not imply zero genomic overlap.
+
+SNV counts, BAF and B-allele bedGraph content remain identical at both depths. The effect therefore arises in read-depth processing or its interaction with the unchanged allele information. The correction yields fewer and longer partition intervals, but the analysis does not independently establish the mechanism of each changed CNV call. See the [10×](../results/GIAB_validation/canvas/reproduction_vs_corrected_kmer_10x_intermediates.txt) and [30×](../results/GIAB_validation/canvas/reproduction_vs_corrected_kmer_30x_intermediates.txt) reports.
+
+### Alternative reference distributions
+
+| Alternative reference | Depth | Exact VCF records shared | Matched PASS autosomal CNVs | Joint PASS CN concordance | Joint PASS variant-region CN concordance |
+|---|---|---:|---:|---:|---:|
+| `igenomes` | 10x | 217 | 77 | 100.00% | 100.00% |
+| `igenomes` | 30x | 509 | 124 | 100.00% | 100.00% |
+| `ncbi` | 10x | 0 | 69 | 99.97% | 90.05% |
+| `ncbi` | 30x | 1 | 101 | 99.98% | 93.73% |
+| `1000genomes` | 10x | 0 | 46 | 99.97% | 83.49% |
+| `1000genomes` | 30x | 0 | 77 | 99.97% | 91.78% |
+
+Comparisons are against `combined_corrections` at the same depth. Matching requires 50% reciprocal overlap, equal CN and the same direction. iGenomes yields identical VCF data records at both depths, establishing functional equivalence for the tested configuration, not independently proving that the masks or BAMs are identical. NCBI and 1000 Genomes produce non-identical callsets, with 1000 Genomes yielding fewer PASS gains and losses at both depths. Reference composition, mask uniqueness and alignment effects are confounded in these experiments.
+
+### Deletion benchmark across configurations
+
+Recall for the 51 eligible autosomal truth deletions of at least 10 kb, requiring equal CN. The last column is the percentage of all truth deletion bases assigned the correct PASS copy number.
+
+| Configuration | Depth | 50% overlap | 80% overlap | 90% overlap | Correct CN bases |
+|---|---|---:|---:|---:|---:|
+| `baseline` | 10x | 49.02% | 37.25% | 15.69% | 54.24% |
+| `baseline` | 30x | 72.55% | 56.86% | 43.14% | 62.67% |
+| `reproduction` | 10x | 49.02% | 37.25% | 15.69% | 54.24% |
+| `reproduction` | 30x | 72.55% | 56.86% | 43.14% | 62.67% |
+| `corrected_kmer` | 10x | 43.14% | 31.37% | 7.84% | 44.53% |
+| `corrected_kmer` | 30x | 66.67% | 52.94% | 41.18% | 60.24% |
+| `extended_filter` | 10x | 49.02% | 37.25% | 15.69% | 54.19% |
+| `extended_filter` | 30x | 72.55% | 56.86% | 43.14% | 62.67% |
+| `combined_corrections` | 10x | 43.14% | 33.33% | 7.84% | 44.28% |
+| `combined_corrections` | 30x | 66.67% | 52.94% | 41.18% | 60.24% |
+| `igenomes` | 10x | 43.14% | 33.33% | 7.84% | 44.28% |
+| `igenomes` | 30x | 66.67% | 52.94% | 41.18% | 60.24% |
+| `ncbi` | 10x | 49.02% | 33.33% | 19.61% | 48.98% |
+| `ncbi` | 30x | 64.71% | 52.94% | 33.33% | 58.63% |
+| `1000genomes` | 10x | 45.10% | 29.41% | 17.65% | 44.06% |
+| `1000genomes` | 30x | 66.67% | 49.02% | 43.14% | 56.97% |
+
+The corrected Illumina mask reduces measured deletion recall at both depths at the 50% threshold (25 to 22 matches at 10× and 37 to 34 at 30×). NCBI recovers the original Illumina 10× recall at this threshold and exceeds its 90% recall. At 30×, 1000 Genomes matches corrected Illumina's 50% recall despite fewer total PASS CNVs. These observations concern sensitivity on a restricted deletion truth set, not overall CNV accuracy or precision.
+
 ## Current status and limitations
 
-The original-input baseline and its deletion evaluation are complete. Functional equivalence of regenerated historical inputs, effects of the corrected k-mer mask and extended exclusion filter, and evaluation of alternative reference distributions remain pending. Comparisons should hold sequencing depth, sample-specific inputs and Canvas version constant when isolating reference-resource changes.
+Groups A and B have completed final-output comparisons and deletion benchmark evaluation at both depths. Historical intermediate equivalence is established at both depths, and the original intermediate comparisons quantify the effects of the k-mer correction. Direct modern mask comparisons, revised overlap-based intermediate reports, broader intermediate comparisons and any experiment isolating alignment effects remain pending. Comparisons hold sequencing depth and sample-specific inputs constant, but group B does not isolate individual reference-related effects.
 
 The prepared benchmark is deletion-only, restricted to eligible autosomal events in benchmark regions. It does not support a comprehensive assessment of CNV accuracy or duplication sensitivity. Precision and F1 are deliberately not reported because unmatched Canvas calls may represent excluded or ambiguous truth events. The 10× reads are nested within the 30× dataset, so the two experiments are not independent replicates. The external preprocessing and alignment workflow still needs full provenance for end-to-end reproduction.
