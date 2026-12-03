@@ -6,7 +6,7 @@ Column 5 is compared literally; annotation identifier changes do not establish c
 Weighted MAE = sum of absolute column-4 differences times overlap length, divided by jointly covered bases.
 Column-4 values are treated as constant within each interval; raw bin counts are not converted to read density.
 Raw bin value differences across unequal lengths are descriptive, not coverage-density estimates.
-Segment boundaries are assessed separately using the partition bedGraph.
+Segment boundaries and median bin coverage are reconstructed from HG002.partitioned, not partition.bedgraph.gz.
 
 Raw bins
 
@@ -38,7 +38,7 @@ chrY                   6843       6839           48           48       1880.0   
 TOTAL               1460805    1460680         2082         2082       1771.0       1772.0       0.000000
 First-only boundaries: 1,458,723; second-only boundaries: 1,458,598
 
-Overlap-based column-4 comparison (jointly covered bases)
+Overlap-based value comparison (jointly covered interval spans)
 Chromosome             First bp      Second bp      Shared bp Equal value bp   Weighted MAE
 chr1                248,931,773    248,936,134    248,931,773     16,617,638      10.177296
 chr2                242,159,850    242,161,498    242,159,850     15,661,993       8.122582
@@ -98,7 +98,7 @@ chrY                   5809       5795           47           46       1834.0   
 TOTAL               1423554    1423568         1972         1818       1765.0       1765.0       0.077003
 First-only boundaries: 1,421,582; second-only boundaries: 1,421,596
 
-Overlap-based column-4 comparison (jointly covered bases)
+Overlap-based value comparison (jointly covered interval spans)
 Chromosome             First bp      Second bp      Shared bp Equal value bp   Weighted MAE
 chr1                208,831,566    208,806,877    206,667,088      8,689,074       6.568378
 chr2                222,555,343    222,627,631    220,104,666      8,436,600       6.935448
@@ -158,7 +158,7 @@ chrY                   5809       5795           47            0       1834.0   
 TOTAL               1423554    1423568         1972          260       1765.0       1765.0       0.077003
 First-only boundaries: 1,421,582; second-only boundaries: 1,421,596
 
-Overlap-based column-4 comparison (jointly covered bases)
+Overlap-based value comparison (jointly covered interval spans)
 Chromosome             First bp      Second bp      Shared bp Equal value bp   Weighted MAE
 chr1                208,831,566    208,806,877    206,667,088      8,689,074       6.568378
 chr2                222,555,343    222,627,631    220,104,666      8,436,600       6.935448
@@ -188,8 +188,10 @@ TOTAL             2,657,586,722  2,657,827,273  2,627,000,554    114,991,162    
 First-only covered bp: 30,586,168; second-only covered bp: 30,826,719
 Decompressed content identical: NO
 
-Partition bedGraph
+Reconstructed partition segments (HG002.partitioned)
 
+Values = median column-4 bin coverage per segment, without caller normalization.
+Segment IDs are used only for grouping; spans include internal gaps.
 Chromosome            First     Second  Same bounds  Same values  Median bp 1  Median bp 2  Mean abs diff
 chr1                     26         28            0            0    1288453.5     890984.0             NA
 chr2                     32         33            0            0     119846.0     108715.0             NA
@@ -218,35 +220,35 @@ chrY                      7         12            0            0     345762.0   
 TOTAL                   509        511            1            1     112834.0     109467.0       0.000000
 First-only boundaries: 508; second-only boundaries: 510
 
-Overlap-based column-4 comparison (jointly covered bases)
+Overlap-based value comparison (jointly covered interval spans)
 Chromosome             First bp      Second bp      Shared bp Equal value bp   Weighted MAE
-chr1                226,012,967    226,000,247    225,974,594    155,375,259       0.004042
-chr2                237,231,895    236,936,231    236,920,505     82,986,875       0.009935
-chr3                194,989,071    194,970,128    194,952,516    139,720,968       0.002075
-chr4                187,471,466    187,016,611    187,002,352     34,742,014       0.010070
-chr5                175,829,222    175,839,488    175,815,826     49,124,300       0.004126
-chr6                168,638,013    168,636,856    168,612,961      6,737,423       0.001829
-chr7                155,698,765    155,716,670    155,682,220     32,801,423       0.005046
-chr8                142,552,369    141,669,275    141,398,948     91,442,686       0.008745
-chr9                110,977,902    111,433,481    110,815,859     61,033,132       0.014334
-chr10               130,414,855    130,411,347    130,404,579     72,721,609       0.009256
-chr11               131,133,376    131,129,076    131,120,751     15,795,511       0.005803
-chr12               130,484,903    130,549,418    130,475,034      9,932,284       0.021519
-chr13                96,113,123     96,112,757     96,111,034              0       0.019279
-chr14                87,127,510     87,122,791     87,110,485     33,522,194       0.003374
-chr15                80,697,242     80,645,777     80,635,375      6,072,680       0.002505
-chr16                76,976,839     76,420,731     76,405,643     50,457,893       0.001267
-chr17                77,753,309     78,082,029     77,628,031     52,758,235       0.005675
-chr18                74,447,665     74,642,858     74,442,163     15,384,861       0.000342
-chr19                55,438,390     55,412,663     55,384,639      6,835,627       0.005430
-chr20                60,265,820     60,117,311     60,101,700     47,662,683       0.003875
-chr21                35,220,207     35,214,253     35,178,848              0       0.002541
-chr22                36,687,235     36,691,591     36,680,929      5,462,605       0.043032
-chrX                151,743,642    151,744,190    151,734,530    146,295,199       0.000082
-chrY                 19,923,171     18,442,965     18,401,586      7,905,931       0.017532
-TOTAL             2,843,828,957  2,840,958,744  2,838,991,108  1,124,771,392       0.007194
+chr1                226,012,967    226,000,247    225,974,594    155,375,259       0.206571
+chr2                237,231,895    236,936,231    236,920,505     82,986,875       0.506894
+chr3                194,989,071    194,970,128    194,952,516    139,720,968       0.105780
+chr4                187,471,466    187,016,611    187,002,352     33,742,795       0.513946
+chr5                175,829,222    175,839,488    175,815,826     49,124,300       0.210223
+chr6                168,638,013    168,636,856    168,612,961      6,737,423       0.093691
+chr7                155,698,765    155,716,670    155,682,220     32,801,423       0.257304
+chr8                142,552,369    141,669,275    141,398,948     91,442,686       0.446346
+chr9                110,977,902    111,433,481    110,815,859     61,033,132       0.730781
+chr10               130,414,855    130,411,347    130,404,579     72,721,609       0.471953
+chr11               131,133,376    131,129,076    131,120,751     15,795,511       0.296239
+chr12               130,484,903    130,549,418    130,475,034      9,932,284       1.098294
+chr13                96,113,123     96,112,757     96,111,034              0       0.982129
+chr14                87,127,510     87,122,791     87,110,485     33,522,194       0.171871
+chr15                80,697,242     80,645,777     80,635,375      6,072,680       0.127056
+chr16                76,976,839     76,420,731     76,405,643     50,457,893       0.064597
+chr17                77,753,309     78,082,029     77,628,031     52,758,235       0.289092
+chr18                74,447,665     74,642,858     74,442,163     15,384,861       0.017117
+chr19                55,438,390     55,412,663     55,384,639      6,835,627       0.276685
+chr20                60,265,820     60,117,311     60,101,700     47,662,683       0.197528
+chr21                35,220,207     35,214,253     35,178,848              0       0.129286
+chr22                36,687,235     36,691,591     36,680,929      5,462,605       2.195283
+chrX                151,743,642    151,744,190    151,734,530    146,295,199       0.004226
+chrY                 19,923,171     18,442,965     18,401,586      7,905,931       0.893973
+TOTAL             2,843,828,957  2,840,958,744  2,838,991,108  1,123,772,173       0.366935
 First-only covered bp: 4,837,849; second-only covered bp: 1,967,636
-Decompressed content identical: NO
+Reconstructed intervals and median values identical: NO
 
 Allele counts and supplementary metrics (uncompressed content where applicable)
 

@@ -6,7 +6,7 @@ Column 5 is compared literally; annotation identifier changes do not establish c
 Weighted MAE = sum of absolute column-4 differences times overlap length, divided by jointly covered bases.
 Column-4 values are treated as constant within each interval; raw bin counts are not converted to read density.
 Raw bin value differences across unequal lengths are descriptive, not coverage-density estimates.
-Segment boundaries are assessed separately using the partition bedGraph.
+Segment boundaries and median bin coverage are reconstructed from HG002.partitioned, not partition.bedgraph.gz.
 
 Raw bins
 
@@ -38,7 +38,7 @@ chrY                   8318       8318         8318         8318       1844.0   
 TOTAL               1471342    1471342      1471342      1471342       1770.0       1770.0       0.000000
 First-only boundaries: 0; second-only boundaries: 0
 
-Overlap-based column-4 comparison (jointly covered bases)
+Overlap-based value comparison (jointly covered interval spans)
 Chromosome             First bp      Second bp      Shared bp Equal value bp   Weighted MAE
 chr1                248,931,773    248,931,773    248,931,773    248,931,773       0.000000
 chr2                242,159,850    242,159,850    242,159,850    242,159,850       0.000000
@@ -98,7 +98,7 @@ chrY                   7150       7150         7150         7150       1808.0   
 TOTAL               1433376    1433376      1433376      1433376       1763.0       1763.0       0.000000
 First-only boundaries: 0; second-only boundaries: 0
 
-Overlap-based column-4 comparison (jointly covered bases)
+Overlap-based value comparison (jointly covered interval spans)
 Chromosome             First bp      Second bp      Shared bp Equal value bp   Weighted MAE
 chr1                208,488,143    208,488,143    208,488,143    208,488,143       0.000000
 chr2                222,227,496    222,227,496    222,227,496    222,227,496       0.000000
@@ -158,7 +158,7 @@ chrY                   7150       7150         7150         7150       1808.0   
 TOTAL               1433376    1433376      1433376      1433376       1763.0       1763.0       0.000000
 First-only boundaries: 0; second-only boundaries: 0
 
-Overlap-based column-4 comparison (jointly covered bases)
+Overlap-based value comparison (jointly covered interval spans)
 Chromosome             First bp      Second bp      Shared bp Equal value bp   Weighted MAE
 chr1                208,488,143    208,488,143    208,488,143    208,488,143       0.000000
 chr2                222,227,496    222,227,496    222,227,496    222,227,496       0.000000
@@ -188,8 +188,10 @@ TOTAL             2,670,796,467  2,670,796,467  2,670,796,467  2,670,796,467    
 First-only covered bp: 0; second-only covered bp: 0
 Decompressed content identical: YES
 
-Partition bedGraph
+Reconstructed partition segments (HG002.partitioned)
 
+Values = median column-4 bin coverage per segment, without caller normalization.
+Segment IDs are used only for grouping; spans include internal gaps.
 Chromosome            First     Second  Same bounds  Same values  Median bp 1  Median bp 2  Mean abs diff
 chr1                     26         26           26           26    1288453.5    1288453.5       0.000000
 chr2                     31         31           31           31     171911.0     171911.0       0.000000
@@ -218,7 +220,7 @@ chrY                     13         13           13           13      43348.0   
 TOTAL                   684        684          684          684      54847.0      54847.0       0.000000
 First-only boundaries: 0; second-only boundaries: 0
 
-Overlap-based column-4 comparison (jointly covered bases)
+Overlap-based value comparison (jointly covered interval spans)
 Chromosome             First bp      Second bp      Shared bp Equal value bp   Weighted MAE
 chr1                226,009,575    226,009,575    226,009,575    226,009,575       0.000000
 chr2                237,083,710    237,083,710    237,083,710    237,083,710       0.000000
@@ -246,7 +248,7 @@ chrX                151,768,781    151,768,781    151,768,781    151,768,781    
 chrY                 21,541,969     21,541,969     21,541,969     21,541,969       0.000000
 TOTAL             2,851,522,272  2,851,522,272  2,851,522,272  2,851,522,272       0.000000
 First-only covered bp: 0; second-only covered bp: 0
-Decompressed content identical: YES
+Reconstructed intervals and median values identical: YES
 
 Allele counts and supplementary metrics (uncompressed content where applicable)
 
