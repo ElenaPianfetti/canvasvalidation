@@ -1,4 +1,4 @@
-Reference XML: references/illumina_GRCh38/WholeGenomeFasta/GenomeSize.xml
+Reference XML: references/illumina_GRCh38/Sequence/WholeGenomeFasta/GenomeSize.xml
 Generated XML: results/genome_size/ncbi_GRCh38/GenomeSize_annotated.xml
 
 === SUMMARY ===
