@@ -28,6 +28,7 @@ Options:
 Output:
     results/kmer_creation/1.40/<output_name>/kmer.fa
     results/kmer_creation/1.40/<output_name>/run.log
+    results/kmer_creation/1.40/<output_name>/run_sanitized.log
 EOF
 }
 
@@ -59,6 +60,27 @@ fi
 OUT_DIR="${RESULTS_DIR}/${VERSION}/${OUTPUT_NAME}"
 mkdir -p "${OUT_DIR}"
 
+source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
+
+# Refresh the sanitised log only after the logging pipeline has finished.
+sanitize_log() {
+    local status=$? root_pattern
+    root_pattern="$(printf '%s' "${ROOT_DIR}/" | sed 's/[][\.^$*|\\]/\\&/g')"
+    if sanitize_output < "${OUT_DIR}/run.log" | sed -E \
+        -e '/^Started:/d' \
+        -e 's/^Finished: .* \(exit ([0-9]+)\)$/Finished: (exit \1)/' \
+        -e "s|${root_pattern}||g" \
+        -e 's|^Reference: /(.*/)?([^/]+)$|Reference: <external>/\2|' \
+        -e 's|/\.run\.[[:alnum:]]{6}|/.run.<temporary>|g' \
+        -e '/^-rw/d' > "${OUT_DIR}/run_sanitized.log.part" && \
+        mv "${OUT_DIR}/run_sanitized.log.part" "${OUT_DIR}/run_sanitized.log"; then
+        exit "${status}"
+    fi
+    echo "ERROR: Could not sanitise ${OUT_DIR}/run.log" >&2
+    exit 2
+}
+trap sanitize_log EXIT
+
 # Append each invocation to preserve generation provenance and failed attempts.
 # pipefail propagates failures from generation or logging.
 (
@@ -73,14 +95,7 @@ mkdir -p "${OUT_DIR}"
     echo "Force:     ${FORCE}"
     echo
 
-    # Activate project environment
-    if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
-        set +u
-        CONDA_BASE="$(conda info --base)" || exit 2
-        source "${CONDA_BASE}/etc/profile.d/conda.sh" || exit 2
-        conda activate canvas-input-files || exit 2
-        set -u
-    fi
+    activate_environment
 
     # Validate reference
     if [[ ! -f "${REF}" || ! -s "${REF}" ]]; then
@@ -102,7 +117,6 @@ mkdir -p "${OUT_DIR}"
     }
 
     stage="$(mktemp -d "${OUT_DIR}/.run.XXXXXX")"
-
 
     # Generate kmer.fa
     docker run --rm \
