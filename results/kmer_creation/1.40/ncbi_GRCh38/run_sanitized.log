@@ -30364,3 +30364,23 @@ Output written to /output/kmer.fa
 
 SUCCESS: Generated kmer.fa
 Finished: (exit 0)
+
+=== Canvas k-mer generation ===
+Version:   1.40
+Reference: references/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa
+Image:     canvas:1.40.0.1613
+Output:    results/kmer_creation/1.40/ncbi_GRCh38/kmer.fa
+Force:     0
+
+Reusing existing: results/kmer_creation/1.40/ncbi_GRCh38/kmer.fa
+Finished: (exit 0)
+
+=== Canvas k-mer generation ===
+Version:   1.40
+Reference: references/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa
+Image:     canvas:1.40.0.1613
+Output:    results/kmer_creation/1.40/ncbi_GRCh38/kmer.fa
+Force:     0
+
+Reusing existing: results/kmer_creation/1.40/ncbi_GRCh38/kmer.fa
+Finished: (exit 0)
