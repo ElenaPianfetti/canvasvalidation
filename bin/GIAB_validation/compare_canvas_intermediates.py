@@ -5,6 +5,7 @@ import argparse
 import gzip
 import hashlib
 import math
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -56,6 +57,57 @@ def read_intervals(path, columns):
     return intervals
 
 
+def chromosome_key(chrom):
+    canonical = chrom.removeprefix('chr')
+    if re.fullmatch(r'[0-9]+', canonical):
+        return (0, int(canonical), chrom)
+    if canonical in ('X', 'Y', 'M', 'MT'):
+        return (1, ('X', 'Y', 'M', 'MT').index(canonical), chrom)
+    return (2, 0, chrom)
+
+
+def sorted_intervals(bins):
+    intervals = sorted(bins)
+    previous_end = 0
+    for start, end in intervals:
+        if start < previous_end:
+            raise ValueError(f'Overlapping intervals within one input at {start}-{end}')
+        previous_end = end
+    return intervals
+
+
+def overlap_statistics(first_bins, second_bins):
+    first_intervals = sorted_intervals(first_bins)
+    second_intervals = sorted_intervals(second_bins)
+    first_bp = sum(end - start for start, end in first_intervals)
+    second_bp = sum(end - start for start, end in second_intervals)
+    shared_bp = equal_bp = 0
+    weighted_difference = 0.0
+    first_index = second_index = 0
+    while first_index < len(first_intervals) and second_index < len(second_intervals):
+        first_start, first_end = first_intervals[first_index]
+        second_start, second_end = second_intervals[second_index]
+        overlap_bp = min(first_end, second_end) - max(first_start, second_start)
+        if overlap_bp > 0:
+            first_value = first_bins[first_start, first_end][0]
+            second_value = second_bins[second_start, second_end][0]
+            difference = abs(first_value - second_value)
+            shared_bp += overlap_bp
+            weighted_difference += difference * overlap_bp
+            if difference == 0:
+                equal_bp += overlap_bp
+        if first_end <= second_end:
+            first_index += 1
+        if second_end <= first_end:
+            second_index += 1
+    return first_bp, second_bp, shared_bp, equal_bp, weighted_difference
+
+
+def print_overlap_row(chrom, first_bp, second_bp, shared_bp, equal_bp, weighted_difference):
+    mean_difference = f'{weighted_difference / shared_bp:.6f}' if shared_bp else 'NA'
+    print(f'{chrom:<16} {first_bp:>14,} {second_bp:>14,} {shared_bp:>14,} {equal_bp:>14,} {mean_difference:>14}')
+
+
 def compare_intervals(first_path, second_path, columns):
     first = read_intervals(first_path, columns)
     second = read_intervals(second_path, columns)
@@ -64,7 +116,8 @@ def compare_intervals(first_path, second_path, columns):
     total_first = total_second = total_shared = total_equal = 0
     total_difference = 0.0
     first_lengths, second_lengths = [], []
-    for chrom in sorted(first.keys() | second.keys()):
+    chromosomes = sorted(first.keys() | second.keys(), key=chromosome_key)
+    for chrom in chromosomes:
         first_bins, second_bins = first.get(chrom, {}), second.get(chrom, {})
         shared = first_bins.keys() & second_bins.keys()
         equal = sum(first_bins[key] == second_bins[key] for key in shared)
@@ -81,6 +134,20 @@ def compare_intervals(first_path, second_path, columns):
         second_lengths.extend(lengths_second)
     print_row('TOTAL', total_first, total_second, total_shared, total_equal, first_lengths, second_lengths, total_difference)
     print(f'First-only boundaries: {total_first - total_shared:,}; second-only boundaries: {total_second - total_shared:,}')
+    print('\nOverlap-based column-4 comparison (jointly covered bases)')
+    print(f'{"Chromosome":<16} {"First bp":>14} {"Second bp":>14} {"Shared bp":>14} {"Equal value bp":>14} {"Weighted MAE":>14}')
+    total_first_bp = total_second_bp = total_shared_bp = total_equal_bp = 0
+    total_weighted_difference = 0.0
+    for chrom in chromosomes:
+        first_bp, second_bp, shared_bp, equal_bp, weighted_difference = overlap_statistics(first.get(chrom, {}), second.get(chrom, {}))
+        print_overlap_row(chrom, first_bp, second_bp, shared_bp, equal_bp, weighted_difference)
+        total_first_bp += first_bp
+        total_second_bp += second_bp
+        total_shared_bp += shared_bp
+        total_equal_bp += equal_bp
+        total_weighted_difference += weighted_difference
+    print_overlap_row('TOTAL', total_first_bp, total_second_bp, total_shared_bp, total_equal_bp, total_weighted_difference)
+    print(f'First-only covered bp: {total_first_bp - total_shared_bp:,}; second-only covered bp: {total_second_bp - total_shared_bp:,}')
     identical = content_digest(first_path, True) == content_digest(second_path, True)
     print(f'Decompressed content identical: {"YES" if identical else "NO"}')
     return identical
@@ -108,7 +175,11 @@ def main():
         print(f'First:  {args.first}\nSecond: {args.second}')
         print('Same values = all fields after coordinates equal (coverage compared numerically).')
         print('Mean abs diff = absolute column-4 difference over exactly matching boundaries only.')
-        print('Column 5 is compared literally; no biological interpretation is assumed.')
+        print('Column 5 is compared literally; annotation identifier changes do not establish changed segmentation.')
+        print('Weighted MAE = sum of absolute column-4 differences times overlap length, divided by jointly covered bases.')
+        print('Column-4 values are treated as constant within each interval; raw bin counts are not converted to read density.')
+        print('Raw bin value differences across unequal lengths are descriptive, not coverage-density estimates.')
+        print('Segment boundaries are assessed separately using the partition bedGraph.')
         identical = True
         for label, relative_path, columns in INTERVAL_FILES:
             print(f'\n{label}\n')

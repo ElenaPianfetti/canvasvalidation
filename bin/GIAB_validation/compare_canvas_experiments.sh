@@ -9,7 +9,7 @@ usage() {
     cat <<'USAGE'
 Usage: bash bin/GIAB_validation/compare_canvas_experiments.sh [experiment ...]
 
-Compare selected completed Canvas configurations at equal depths, compare 10x against
+Compare selected completed Canvas configurations and their intermediate files at equal depths, compare 10x against
 30x within each configuration, and evaluate against the HG002 deletion benchmark.
 Regenerate reports without rerunning Canvas. Skip incomplete inputs and return
 exit code 2 if any requested analysis cannot be completed.
@@ -94,6 +94,26 @@ compare_runs() {
     write_reports "${OUTPUT_DIR}/${report_name}" 1 python3 "${SCRIPT_DIR}/compare_canvas_results.py" "${first_output}" "${second_output}"
 }
 
+# Intermediate reports have no detailed TSV; compare only at equal sequencing depths.
+compare_intermediates() {
+    local first_output="$1" second_output="$2" report_name="$3" status=0
+    local report="${OUTPUT_DIR}/${report_name}_intermediates.txt"
+    if [[ ${complete_runs["${first_output}"]:-0} != 1 || ${complete_runs["${second_output}"]:-0} != 1 ]]; then
+        echo "Skipping intermediate comparison (incomplete inputs): ${report_name}" >&2
+        ((skipped += 1))
+        return 0
+    fi
+    echo "Analysis: ${report}"
+    python3 "${SCRIPT_DIR}/compare_canvas_intermediates.py" "${first_output}" "${second_output}" > "${report}.part" || status=$?
+    if (( status > 1 )) || [[ ! -s "${report}.part" ]]; then
+        echo "ERROR: Intermediate comparison failed: ${report} (status ${status}); previous report retained." >&2
+        ((failed += 1))
+        return 0
+    fi
+    mv "${report}.part" "${report}"
+    ((completed += 1))
+}
+
 for comparison in "${COMPARISONS[@]}"; do
     read -r first_experiment second_experiment <<< "${comparison}"
     if ! canvas_experiment_selected "${first_experiment}" || ! canvas_experiment_selected "${second_experiment}"; then
@@ -101,6 +121,8 @@ for comparison in "${COMPARISONS[@]}"; do
     fi
     for depth in 10x 30x; do
         compare_runs "GIAB/canvas/${first_experiment}/${depth}" "GIAB/canvas/${second_experiment}/${depth}" \
+            "${first_experiment}_vs_${second_experiment}_${depth}"
+        compare_intermediates "GIAB/canvas/${first_experiment}/${depth}" "GIAB/canvas/${second_experiment}/${depth}" \
             "${first_experiment}_vs_${second_experiment}_${depth}"
     done
 done
