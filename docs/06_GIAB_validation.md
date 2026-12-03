@@ -175,10 +175,10 @@ Execution times are descriptive observations, not controlled performance benchma
 ## Callset comparison
 
 ```bash
-mkdir -p results/GIAB_validation/canvas
+mkdir -p results/GIAB_validation/canvas/depth_comparison/baseline
 python bin/GIAB_validation/compare_canvas_results.py GIAB/canvas/baseline/10x GIAB/canvas/baseline/30x \
-    --details results/GIAB_validation/canvas/baseline_10x_vs_30x_matches.tsv \
-    > results/GIAB_validation/canvas/baseline_10x_vs_30x.txt
+    --details results/GIAB_validation/canvas/depth_comparison/baseline/matches.tsv \
+    > results/GIAB_validation/canvas/depth_comparison/baseline/comparison.txt
 ```
 
 The comparison accepts two output directories or compressed VCFs. It compares exact VCF data records (excluding headers), counts reference segments and gains/losses separately, and uses Canvas record classifications and total `FORMAT/CN` values. Event matching uses maximum one-to-one matching of PASS calls of the same direction at 50%, 80%, 90% and 100% reciprocal overlap, with and without an equal CN requirement. Autosomes and sex chromosomes are assessed separately. The detailed TSV records the 50% same-direction matches and unmatched events.
@@ -198,7 +198,7 @@ Base-level concordance uses only jointly called PASS bases; the variant-region d
 
 No VCF data records are exactly identical across depths. Nevertheless, 99.93% of jointly called autosomal PASS bases have equal copy number, and concordance within jointly called variant regions is 84.43%. These values measure agreement, not biological accuracy; neither depth is treated as truth.
 
-See the [comparison summary](../results/GIAB_validation/canvas/baseline_10x_vs_30x.txt) and [detailed matches](../results/GIAB_validation/canvas/baseline_10x_vs_30x_matches.tsv).
+See the [comparison summary](../results/GIAB_validation/canvas/depth_comparison/baseline/comparison.txt) and [detailed matches](../results/GIAB_validation/canvas/depth_comparison/baseline/matches.tsv).
 
 ## Independent deletion benchmark
 
@@ -228,9 +228,10 @@ Size ranges are lower-inclusive and upper-exclusive. Of 39,081 SV deletion recor
 
 ```bash
 for depth in 10x 30x; do
+    mkdir -p "results/GIAB_validation/canvas/benchmark/baseline/${depth}"
     python bin/GIAB_validation/evaluate_canvas_results.py "GIAB/canvas/baseline/${depth}" \
-        --details "results/GIAB_validation/canvas/baseline_${depth}_benchmark_matches.tsv" \
-        > "results/GIAB_validation/canvas/baseline_${depth}_benchmark.txt"
+        --details "results/GIAB_validation/canvas/benchmark/baseline/${depth}/matches.tsv" \
+        > "results/GIAB_validation/canvas/benchmark/baseline/${depth}/evaluation.txt"
 done
 ```
 
@@ -254,7 +255,7 @@ For the 51 eligible truth deletions of at least 10 kb, requiring equal CN:
 
 Recall improves at 30× for the primary size threshold. The only retained deletion of at least 100 kb matches at 10× at 50% overlap but not at 30×; a single event cannot support general conclusions about large-CNV sensitivity. No PASS call combines filtered and uncalled regions.
 
-Reports: [10× summary](../results/GIAB_validation/canvas/baseline_10x_benchmark.txt), [10× matches](../results/GIAB_validation/canvas/baseline_10x_benchmark_matches.tsv), [30× summary](../results/GIAB_validation/canvas/baseline_30x_benchmark.txt), [30× matches](../results/GIAB_validation/canvas/baseline_30x_benchmark_matches.tsv).
+Reports: [10× summary](../results/GIAB_validation/canvas/benchmark/baseline/10x/evaluation.txt), [10× matches](../results/GIAB_validation/canvas/benchmark/baseline/10x/matches.tsv), [30× summary](../results/GIAB_validation/canvas/benchmark/baseline/30x/evaluation.txt), [30× matches](../results/GIAB_validation/canvas/benchmark/baseline/30x/matches.tsv).
 
 ## Functional experiments
 
@@ -299,6 +300,17 @@ bash bin/GIAB_validation/run_canvas_experiments.sh combined_corrections igenomes
 
 Without arguments, the batch runner processes all eight configurations. Completed runs are reused, incomplete outputs are retained, and reports are regenerated. Output directories are `GIAB/canvas/<configuration>/<depth>/`. Final callset comparisons, depth comparisons and benchmark evaluations are written under [`results/GIAB_validation/canvas/`](../results/GIAB_validation/canvas/). The standalone comparison runner accepts the same configuration names when only analysis is required. The revised intermediate comparison additionally reports overlap-weighted column-4 differences over jointly covered bases at equal depths; these revised full-genome reports remain to be generated and checked.
 
+Reports are organised as follows (paths relative to `results/GIAB_validation/canvas/`):
+
+| Directory | Reports |
+|---|---|
+| `A_reproduction_and_corrections/<comparison>/<depth>/` | `comparison.txt`, `matches.tsv`, `intermediates.txt` |
+| `B_reference_comparison/<comparison>/<depth>/` | `comparison.txt`, `matches.tsv`, `intermediates.txt` |
+| `depth_comparison/<configuration>/` | `comparison.txt`, `matches.tsv` |
+| `benchmark/<configuration>/<depth>/` | `evaluation.txt`, `matches.tsv` |
+
+Each comparison is named `<first>_vs_<second>`. Benchmark and depth reports are stored once per configuration, including the shared corrected Illumina control. The local Canvas execution directories are unchanged.
+
 ### Final callsets
 
 | Configuration | 10× VCF records | 10× PASS losses | 10× PASS gains | 30× VCF records | 30× PASS losses | 30× PASS gains |
@@ -330,7 +342,7 @@ Correcting the mask alone (A1 vs A2) reduces autosomal PASS CNV counts from 135 
 
 At 10× no complete raw bin intervals have identical start and end coordinates after correction. At 30×, 1,061,349 historical raw intervals retain identical coordinates and values; all raw bins on chr1–chr12 match, approximately 53.53% of chr13 bins match, and few match on subsequent chromosomes. This distribution is consistent with the previously identified overflow on chr13 at 30×. The genome-wide changes at 10× motivate checking whether Canvas's global target bin size differs; that mechanism is not established by the reports alone. Zero exact interval matches does not imply zero genomic overlap.
 
-SNV counts, BAF and B-allele bedGraph content remain identical at both depths. The effect therefore arises in read-depth processing or its interaction with the unchanged allele information. The correction yields fewer and longer partition intervals, but the analysis does not independently establish the mechanism of each changed CNV call. See the [10×](../results/GIAB_validation/canvas/reproduction_vs_corrected_kmer_10x_intermediates.txt) and [30×](../results/GIAB_validation/canvas/reproduction_vs_corrected_kmer_30x_intermediates.txt) reports.
+SNV counts, BAF and B-allele bedGraph content remain identical at both depths. The effect therefore arises in read-depth processing or its interaction with the unchanged allele information. The correction yields fewer and longer partition intervals, but the analysis does not independently establish the mechanism of each changed CNV call. See the [10×](../results/GIAB_validation/canvas/A_reproduction_and_corrections/reproduction_vs_corrected_kmer/10x/intermediates.txt) and [30×](../results/GIAB_validation/canvas/A_reproduction_and_corrections/reproduction_vs_corrected_kmer/30x/intermediates.txt) reports.
 
 ### Alternative reference distributions
 

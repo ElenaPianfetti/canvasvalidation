@@ -104,7 +104,7 @@ Once the eight marked BAMs are available, run:
 bash bin/GIAB_validation/reproduce_GIAB_validation.sh
 ```
 
-This mode prepares variant and benchmark inputs, checks compatibility, calculates alignment statistics, runs or reuses the Canvas baseline and generates comparison and evaluation reports. See [GIAB functional validation](docs/06_GIAB_validation.md) for prerequisites, storage checks and individual commands. The original-input baseline is complete at both depths; functional comparison of regenerated inputs is pending. A fresh end-to-end FASTQ preparation with the new storage checks has not yet been validated.
+This mode prepares variant and benchmark inputs, checks compatibility, calculates alignment statistics, runs or reuses the Canvas baseline and generates comparison and evaluation reports. See [GIAB functional validation](docs/06_GIAB_validation.md) for prerequisites, storage checks and individual commands. The original-input baseline is complete at both depths; functional comparison of regenerated inputs is pending. A fresh end-to-end FASTQ preparation with the new storage checks has not yet been validated. Canvas reports are grouped by scientific comparison, sequencing depth and benchmark under [`results/GIAB_validation/canvas/`](results/GIAB_validation/canvas/).
 
 ## Documentation
 

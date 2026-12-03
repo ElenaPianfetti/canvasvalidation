@@ -125,18 +125,20 @@ for depth in 10x 30x; do
     gzip -t "${output}/CNV.vcf.gz"
 done
 
-REPORT_PREFIX="${RESULTS}/canvas/baseline_10x_vs_30x"
-compare "${REPORT_PREFIX}.txt" python3 "${SCRIPT_DIR}/compare_canvas_results.py" GIAB/canvas/baseline/10x GIAB/canvas/baseline/30x \
-    --details "${REPORT_PREFIX}_matches.tsv.part"
-mv "${REPORT_PREFIX}_matches.tsv.part" "${REPORT_PREFIX}_matches.tsv"
+DEPTH_REPORT_DIR="${RESULTS}/canvas/depth_comparison/baseline"
+mkdir -p "${DEPTH_REPORT_DIR}"
+compare "${DEPTH_REPORT_DIR}/comparison.txt" python3 "${SCRIPT_DIR}/compare_canvas_results.py" GIAB/canvas/baseline/10x GIAB/canvas/baseline/30x \
+    --details "${DEPTH_REPORT_DIR}/matches.tsv.part"
+mv "${DEPTH_REPORT_DIR}/matches.tsv.part" "${DEPTH_REPORT_DIR}/matches.tsv"
 
 for depth in 10x 30x; do
-    report_prefix="${RESULTS}/canvas/baseline_${depth}_benchmark"
+    report_dir="${RESULTS}/canvas/benchmark/baseline/${depth}"
+    mkdir -p "${report_dir}"
     python3 "${SCRIPT_DIR}/evaluate_canvas_results.py" "GIAB/canvas/baseline/${depth}" \
         --truth "${TRUTH}" --regions "${BENCHMARK_DIR}/${BENCHMARK_PREFIX}.benchmark.bed" \
-        --details "${report_prefix}_matches.tsv.part" > "${report_prefix}.txt.part"
-    mv "${report_prefix}_matches.tsv.part" "${report_prefix}_matches.tsv"
-    mv "${report_prefix}.txt.part" "${report_prefix}.txt"
+        --details "${report_dir}/matches.tsv.part" > "${report_dir}/evaluation.txt.part"
+    mv "${report_dir}/matches.tsv.part" "${report_dir}/matches.tsv"
+    mv "${report_dir}/evaluation.txt.part" "${report_dir}/evaluation.txt"
 done
 
 echo "HG002 baseline validation complete: ${RESULTS}"
