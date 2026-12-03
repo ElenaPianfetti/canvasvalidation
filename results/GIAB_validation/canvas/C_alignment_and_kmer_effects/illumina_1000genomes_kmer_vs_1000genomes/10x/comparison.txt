@@ -1,0 +1,79 @@
+First: GIAB/canvas/illumina_1000genomes_kmer/10x
+Second: GIAB/canvas/1000genomes/10x
+
+Exact VCF data records (header excluded): 189 / 193; identical: 0
+Exact data equality: False
+
+Autosomes
+Metric                First     Second
+REF PASS                110        113
+REF filtered              2          2
+LOSS PASS                38         44
+LOSS filtered             3          1
+GAIN PASS                20         17
+GAIN filtered             5          4
+
+Base-level PASS profile (only jointly called bases in concordance denominator)
+First called bp: 2637569529
+Second called bp: 2635650639
+Jointly called bp: 2634735569
+First only called bp: 2833960
+Second only called bp: 915070
+Equal CN bp: 2634072200 (99.97%)
+Different CN bp: 663369
+Jointly called bp variant in either: 5200854
+Equal CN at those bp: 4537485 (87.24%)
+LOSS bp: 1888617 / 1957973; shared: 1739048; Jaccard: 82.52%
+GAIN bp: 3613229 / 3027121; shared: 2864731; Jaccard: 75.87%
+
+PASS event matching (maximum one-to-one; same direction)
+Threshold  Require same CN   Matched  First unmatched  Second unmatched  First matched %  Second matched %
+50%        False                  47               11                14           81.03%            77.05%
+50%        True                   47               11                14           81.03%            77.05%
+80%        False                  38               20                23           65.52%            62.30%
+80%        True                   38               20                23           65.52%            62.30%
+90%        False                  29               29                32           50.00%            47.54%
+90%        True                   29               29                32           50.00%            47.54%
+100%       False                   0               58                61            0.00%             0.00%
+100%       True                    0               58                61            0.00%             0.00%
+
+Breakdown at 50% reciprocal overlap:
+  LOSS: 33 matched; 33 with equal CN
+  GAIN: 14 matched; 14 with equal CN
+
+Sex chromosomes
+Metric                First     Second
+REF PASS                 10         10
+REF filtered              0          0
+LOSS PASS                 0          0
+LOSS filtered             0          0
+GAIN PASS                 1          2
+GAIN filtered             0          0
+
+Base-level PASS profile (only jointly called bases in concordance denominator)
+First called bp: 167513603
+Second called bp: 167517220
+Jointly called bp: 167455848
+First only called bp: 57755
+Second only called bp: 61372
+Equal CN bp: 167426698 (99.98%)
+Different CN bp: 29150
+Jointly called bp variant in either: 28141
+Equal CN at those bp: 0 (0.00%)
+LOSS bp: 0 / 0; shared: 0; Jaccard: NA
+GAIN bp: 17122 / 79816; shared: 17122; Jaccard: 21.45%
+
+PASS event matching (maximum one-to-one; same direction)
+Threshold  Require same CN   Matched  First unmatched  Second unmatched  First matched %  Second matched %
+50%        False                   0                1                 2            0.00%             0.00%
+50%        True                    0                1                 2            0.00%             0.00%
+80%        False                   0                1                 2            0.00%             0.00%
+80%        True                    0                1                 2            0.00%             0.00%
+90%        False                   0                1                 2            0.00%             0.00%
+90%        True                    0                1                 2            0.00%             0.00%
+100%       False                   0                1                 2            0.00%             0.00%
+100%       True                    0                1                 2            0.00%             0.00%
+
+Breakdown at 50% reciprocal overlap:
+  LOSS: 0 matched; 0 with equal CN
+  GAIN: 0 matched; 0 with equal CN

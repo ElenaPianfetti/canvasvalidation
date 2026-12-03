@@ -1,0 +1,79 @@
+First: GIAB/canvas/1000genomes_illumina_kmer/10x
+Second: GIAB/canvas/1000genomes_illumina_kmer/30x
+
+Exact VCF data records (header excluded): 576 / 918; identical: 0
+Exact data equality: False
+
+Autosomes
+Metric                First     Second
+REF PASS                268        387
+REF filtered              2          8
+LOSS PASS               263        347
+LOSS filtered             4        102
+GAIN PASS                18         36
+GAIN filtered             4         14
+
+Base-level PASS profile (only jointly called bases in concordance denominator)
+First called bp: 2660043363
+Second called bp: 2667967311
+Jointly called bp: 2655408305
+First only called bp: 4635058
+Second only called bp: 12559006
+Equal CN bp: 2652269963 (99.88%)
+Different CN bp: 3138342
+Jointly called bp variant in either: 58952285
+Equal CN at those bp: 55813943 (94.68%)
+LOSS bp: 54279806 / 56993999; shared: 53172568; Jaccard: 91.52%
+GAIN bp: 3417638 / 6862556; shared: 3155200; Jaccard: 44.28%
+
+PASS event matching (maximum one-to-one; same direction)
+Threshold  Require same CN   Matched  First unmatched  Second unmatched  First matched %  Second matched %
+50%        False                 261               20               122           92.88%            68.15%
+50%        True                  261               20               122           92.88%            68.15%
+80%        False                 223               58               160           79.36%            58.22%
+80%        True                  223               58               160           79.36%            58.22%
+90%        False                 193               88               190           68.68%            50.39%
+90%        True                  193               88               190           68.68%            50.39%
+100%       False                   0              281               383            0.00%             0.00%
+100%       True                    0              281               383            0.00%             0.00%
+
+Breakdown at 50% reciprocal overlap:
+  LOSS: 247 matched; 247 with equal CN
+  GAIN: 14 matched; 14 with equal CN
+
+Sex chromosomes
+Metric                First     Second
+REF PASS                 12         15
+REF filtered              0          0
+LOSS PASS                 2          2
+LOSS filtered             0          5
+GAIN PASS                 3          2
+GAIN filtered             0          0
+
+Base-level PASS profile (only jointly called bases in concordance denominator)
+First called bp: 167541865
+Second called bp: 171672296
+Jointly called bp: 167461858
+First only called bp: 80007
+Second only called bp: 4210438
+Equal CN bp: 167381324 (99.95%)
+Different CN bp: 80534
+Jointly called bp variant in either: 419234
+Equal CN at those bp: 339124 (80.89%)
+LOSS bp: 327832 / 310405; shared: 310405; Jaccard: 94.68%
+GAIN bp: 48588 / 144805; shared: 28719; Jaccard: 17.44%
+
+PASS event matching (maximum one-to-one; same direction)
+Threshold  Require same CN   Matched  First unmatched  Second unmatched  First matched %  Second matched %
+50%        False                   2                3                 2           40.00%            50.00%
+50%        True                    2                3                 2           40.00%            50.00%
+80%        False                   2                3                 2           40.00%            50.00%
+80%        True                    2                3                 2           40.00%            50.00%
+90%        False                   1                4                 3           20.00%            25.00%
+90%        True                    1                4                 3           20.00%            25.00%
+100%       False                   0                5                 4            0.00%             0.00%
+100%       True                    0                5                 4            0.00%             0.00%
+
+Breakdown at 50% reciprocal overlap:
+  LOSS: 2 matched; 2 with equal CN
+  GAIN: 0 matched; 0 with equal CN

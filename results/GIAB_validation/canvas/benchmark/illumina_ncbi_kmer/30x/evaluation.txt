@@ -1,0 +1,54 @@
+Canvas: GIAB/canvas/illumina_ncbi_kmer/30x
+Truth: GIAB/benchmark/v5.0q/HG002_GRCh38_v5.0q_deletions.bed
+Regions: GIAB/benchmark/v5.0q/HG002_GRCh38_v5.0q_stvar.benchmark.bed
+Autosomal PASS losses: 70
+PASS losses fully contained in benchmark regions: 41
+Recall only: unmatched Canvas calls are not classified as false positives.
+
+Truth deletions >= 1,000 bp: 673
+Overlap    Same CN       Matched     Missed       Recall
+50%        False              36        637        5.35%
+50%        True               36        637        5.35%
+80%        False              28        645        4.16%
+80%        True               28        645        4.16%
+90%        False              17        656        2.53%
+90%        True               17        656        2.53%
+
+Truth base-level metric                     Bases   % of truth
+Truth deletion bases                    3,181,799      100.00%
+PASS loss bases                           793,581       24.94%
+PASS equal CN bases                       791,921       24.89%
+PASS different CN bases                 1,913,502       60.14%
+No PASS call bases                        476,376       14.97%
+
+Truth deletions >= 10,000 bp: 51
+Overlap    Same CN       Matched     Missed       Recall
+50%        False              33         18       64.71%
+50%        True               33         18       64.71%
+80%        False              26         25       50.98%
+80%        True               26         25       50.98%
+90%        False              17         34       33.33%
+90%        True               17         34       33.33%
+
+Truth base-level metric                     Bases   % of truth
+Truth deletion bases                    1,310,135      100.00%
+PASS loss bases                           762,262       58.18%
+PASS equal CN bases                       762,262       58.18%
+PASS different CN bases                   400,860       30.60%
+No PASS call bases                        147,013       11.22%
+
+Truth deletions >= 100,000 bp: 1
+Overlap    Same CN       Matched     Missed       Recall
+50%        False               0          1        0.00%
+50%        True                0          1        0.00%
+80%        False               0          1        0.00%
+80%        True                0          1        0.00%
+90%        False               0          1        0.00%
+90%        True                0          1        0.00%
+
+Truth base-level metric                     Bases   % of truth
+Truth deletion bases                      113,868      100.00%
+PASS loss bases                                 0        0.00%
+PASS equal CN bases                             0        0.00%
+PASS different CN bases                   113,868      100.00%
+No PASS call bases                              0        0.00%
