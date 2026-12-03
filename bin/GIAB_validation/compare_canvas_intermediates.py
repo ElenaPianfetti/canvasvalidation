@@ -16,7 +16,6 @@ INTERVAL_FILES = (
     ('Raw bins', 'TempCNV/HG002_0.binned', 5),
     ('Cleaned bins', 'TempCNV_HG002/HG002.cleaned', 4),
     ('Partitioned bins', 'TempCNV_HG002/HG002.partitioned', 5),
-    ('Partition bedGraph', 'TempCNV_HG002/partition.bedgraph.gz', 4),
 )
 OTHER_FILES = (
     ('SNV allele counts', 'TempCNV_HG002/VFResultsHG002.txt.gz', True),
@@ -108,9 +107,49 @@ def print_overlap_row(chrom, first_bp, second_bp, shared_bp, equal_bp, weighted_
     print(f'{chrom:<16} {first_bp:>14,} {second_bp:>14,} {shared_bp:>14,} {equal_bp:>14,} {mean_difference:>14}')
 
 
+def reconstruct_segments(bins_by_chromosome):
+    """Collapse successive bins with the same segment ID, retaining internal gaps."""
+    segments = defaultdict(dict)
+    for chrom, bins in bins_by_chromosome.items():
+        previous_id = None
+        seen = set()
+        counts = []
+        for start, end in sorted_intervals(bins):
+            coverage, segment_id = bins[start, end]
+            if segment_id != previous_id:
+                if counts:
+                    segments[chrom][segment_start, segment_end] = (median(counts),)
+                if segment_id in seen:
+                    raise ValueError(f'{chrom}: non-contiguous segment ID {segment_id}')
+                seen.add(segment_id)
+                previous_id = segment_id
+                segment_start = start
+                counts = []
+            segment_end = end
+            counts.append(coverage)
+        if counts:
+            segments[chrom][segment_start, segment_end] = (median(counts),)
+    return segments
+
+
 def compare_intervals(first_path, second_path, columns):
     first = read_intervals(first_path, columns)
     second = read_intervals(second_path, columns)
+    compare_interval_maps(first, second)
+    identical = content_digest(first_path, True) == content_digest(second_path, True)
+    print(f'Decompressed content identical: {"YES" if identical else "NO"}')
+    if columns == 5 and first_path.name == 'HG002.partitioned':
+        print('\nReconstructed partition segments (HG002.partitioned)\n')
+        print('Values = median column-4 bin coverage per segment, without caller normalization.')
+        print('Segment IDs are used only for grouping; spans include internal gaps.')
+        first_segments = reconstruct_segments(first)
+        second_segments = reconstruct_segments(second)
+        compare_interval_maps(first_segments, second_segments)
+        print(f'Reconstructed intervals and median values identical: {"YES" if first_segments == second_segments else "NO"}')
+    return identical
+
+
+def compare_interval_maps(first, second):
     print(f'{"Chromosome":<16} {"First":>10} {"Second":>10} {"Same bounds":>12} {"Same values":>12} '
           f'{"Median bp 1":>12} {"Median bp 2":>12} {"Mean abs diff":>14}')
     total_first = total_second = total_shared = total_equal = 0
@@ -134,7 +173,7 @@ def compare_intervals(first_path, second_path, columns):
         second_lengths.extend(lengths_second)
     print_row('TOTAL', total_first, total_second, total_shared, total_equal, first_lengths, second_lengths, total_difference)
     print(f'First-only boundaries: {total_first - total_shared:,}; second-only boundaries: {total_second - total_shared:,}')
-    print('\nOverlap-based column-4 comparison (jointly covered bases)')
+    print('\nOverlap-based value comparison (jointly covered interval spans)')
     print(f'{"Chromosome":<16} {"First bp":>14} {"Second bp":>14} {"Shared bp":>14} {"Equal value bp":>14} {"Weighted MAE":>14}')
     total_first_bp = total_second_bp = total_shared_bp = total_equal_bp = 0
     total_weighted_difference = 0.0
@@ -148,9 +187,6 @@ def compare_intervals(first_path, second_path, columns):
         total_weighted_difference += weighted_difference
     print_overlap_row('TOTAL', total_first_bp, total_second_bp, total_shared_bp, total_equal_bp, total_weighted_difference)
     print(f'First-only covered bp: {total_first_bp - total_shared_bp:,}; second-only covered bp: {total_second_bp - total_shared_bp:,}')
-    identical = content_digest(first_path, True) == content_digest(second_path, True)
-    print(f'Decompressed content identical: {"YES" if identical else "NO"}')
-    return identical
 
 
 def print_row(chrom, first_count, second_count, shared_count, equal_count, first_lengths, second_lengths, difference):
@@ -179,7 +215,7 @@ def main():
         print('Weighted MAE = sum of absolute column-4 differences times overlap length, divided by jointly covered bases.')
         print('Column-4 values are treated as constant within each interval; raw bin counts are not converted to read density.')
         print('Raw bin value differences across unequal lengths are descriptive, not coverage-density estimates.')
-        print('Segment boundaries are assessed separately using the partition bedGraph.')
+        print('Segment boundaries and median bin coverage are reconstructed from HG002.partitioned, not partition.bedgraph.gz.')
         identical = True
         for label, relative_path, columns in INTERVAL_FILES:
             print(f'\n{label}\n')
