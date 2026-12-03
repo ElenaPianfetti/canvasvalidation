@@ -17,6 +17,7 @@ This project investigates how to regenerate the reference files distributed by I
 | K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with an 85M binary-level bookkeeping patch reproduces all 195 contigs with zero differences. |
 | Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
 | Ploidy | GRCh38 male/female files match the supplied nf-core templates byte-for-byte. |
+| HG002 functional validation | All twelve configurations completed at 10× and 30×. Historical reproduction yields identical VCF data records and intermediate outputs; matched modern Illumina and iGenomes configurations yield identical VCF data records. Crossed masks demonstrate reference-context-dependent coverage and CNV effects. See [validation results](docs/06_GIAB_validation.md#functional-experiments). |
 
 ## Technical investigations
 
@@ -43,7 +44,7 @@ The [investigations directory](docs/investigations/README.md) contains the main 
 
 ## Setup and reproduction
 
-Run commands from the repository root on a Linux host with Conda, Docker and standard command-line utilities (including Git, wget, gzip, unzip and tar). The shared environment defines Python, SAMtools and AWS CLI versions and dependencies.
+Run commands from the repository root on a Linux host with Conda, Docker and standard command-line utilities (including Git, wget, gzip, unzip and tar). The shared environment defines Python, SAMtools, bcftools, SeqKit and AWS CLI dependencies.
 
 ```bash
 conda env create -f env.yml
@@ -87,6 +88,24 @@ The historical full-genome workflow uses the Canvas 1.11 binary with an 85-milli
 
 Comparison reports are saved under `results/`. Comparison exit status 1 indicates differences, not an execution error; handled errors use status 2. Raw historical execution logs (`run.log`) are local, while `run_sanitized.log` and `overflow_summary.txt` omit timestamps. The timeout summary still contains execution-dependent pass counts.
 
+### GIAB functional validation
+
+GIAB validation is performed separately from the reference reproduction workflow. Run the standalone script from the repository root after preparing the reference inputs:
+
+```bash
+bash bin/GIAB_validation/reproduce_GIAB_validation.sh --fastqs /path/to/fastqs
+```
+
+This mode checks available disk space, downloads the original FASTQs, calculates statistics and downsamples the reads. Allow approximately 310 GiB of free space for a fresh preparation on a single filesystem; actual requirements depend on existing files and compression. Preprocessing and alignment remain external steps.
+
+Once the eight marked BAMs are available, run:
+
+```bash
+bash bin/GIAB_validation/reproduce_GIAB_validation.sh
+```
+
+This mode prepares variant and benchmark inputs, checks compatibility, calculates alignment statistics, runs or reuses the Canvas baseline and generates comparison and evaluation reports. See [GIAB functional validation](docs/06_GIAB_validation.md) for prerequisites, storage checks and individual commands. All twelve configurations have completed at both depths, including historical reproduction, corrections, alternative references and crossed mask/alignment experiments. Run `bash bin/GIAB_validation/compare_canvas_experiments.sh` to regenerate the reports from completed outputs. A fresh end-to-end FASTQ preparation with the new storage checks has not yet been validated. Canvas reports are grouped by scientific comparison, sequencing depth and benchmark under [`results/GIAB_validation/canvas/`](results/GIAB_validation/canvas/).
+
 ## Documentation
 
 | Component | Documentation |
@@ -96,6 +115,7 @@ Comparison reports are saved under `results/`. Comparison exit status 1 indicate
 | Uniqueness masks | [03 — K-mer masks](docs/03_kmer.md) |
 | Exclusion intervals | [04 — Filters](docs/04_filter.md) |
 | Ploidy templates | [05 — Ploidy](docs/05_ploidy.md) |
+| GIAB functional validation | [06 — GIAB functional validation](docs/06_GIAB_validation.md) |
 
 ## Repository structure
 
@@ -105,6 +125,7 @@ containers/    Reproducible software environments
 docs/          Usage, validation and technical investigations
 releases/      Historical executables for inspection
 references/    Downloaded and prepared input references
+GIAB/          Local sample data, benchmark inputs and Canvas outputs
 results/       Generated files and comparison reports
 patches/       Local patched executables (experimental)
 ```
@@ -117,7 +138,7 @@ Extended references require their own uniqueness masks.
 
 Historical GRCh37 exclusion filter reconstruction and GRCh37 ploidy generation remain incomplete.
 
-End-to-end Canvas CNV validation is still required; matching reference files alone does not establish equivalent CNV calls.
+Historical regenerated inputs reproduce the baseline VCF data records and intermediate outputs at both depths. Alternative-reference and crossed mask/alignment experiments are complete. The 1000 Genomes alignment combined with Illumina primary uniqueness annotations exhibits increased coverage dispersion and fragmentation; the precise read-level mechanism remains unverified. An upstream partition visualization defect was identified and worked around by comparing `HG002.partitioned` directly; patching Canvas remains future work. The GIAB evaluation is restricted to eligible autosomal deletions and does not establish duplication accuracy or precision. The external read preprocessing and alignment workflow is not yet fully documented in this repository.
 
 ## References
 

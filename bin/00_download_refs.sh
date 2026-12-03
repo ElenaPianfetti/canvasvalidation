@@ -39,7 +39,7 @@ if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
     set -u
 fi
 
-mkdir -p "${REF_DIR}"/{1000genomes_GRCh38,ncbi_GRCh38}
+mkdir -p "${REF_DIR}"/{1000genomes_GRCh38,ncbi_GRCh38}/Sequence/WholeGenomeFasta
 
 # Illumina Canvas references
 ILLUMINA_BASE_URL="s3://canvas-cnv-public"
@@ -47,9 +47,11 @@ ILLUMINA_BASE_URL="s3://canvas-cnv-public"
 for BUILD in GRCh38 GRCh37 hg19; do
     echo "Downloading Illumina Canvas ${BUILD}..."
 
-    mkdir -p "${REF_DIR}/illumina_${BUILD}"
+    OUT_DIR="${REF_DIR}/illumina_${BUILD}"
+    mkdir -p "${OUT_DIR}/Sequence/WholeGenomeFasta"
 
-    aws s3 sync "${ILLUMINA_BASE_URL}/${BUILD}/" "${REF_DIR}/illumina_${BUILD}/" --no-sign-request
+    aws s3 sync "${ILLUMINA_BASE_URL}/${BUILD}/WholeGenomeFasta/" "${OUT_DIR}/Sequence/WholeGenomeFasta/" --no-sign-request
+    aws s3 sync "${ILLUMINA_BASE_URL}/${BUILD}/" "${OUT_DIR}/" --exclude 'WholeGenomeFasta/*' --no-sign-request
 done
 
 # iGenomes UCSC references
@@ -58,7 +60,7 @@ IGENOMES_BASE_URL="s3://ngi-igenomes/igenomes/Homo_sapiens/UCSC"
 for BUILD in hg38 hg19; do
     echo "Downloading iGenomes UCSC ${BUILD}..."
 
-    OUT_DIR="${REF_DIR}/igenomes_${BUILD}"
+    OUT_DIR="${REF_DIR}/igenomes_${BUILD}/Sequence/WholeGenomeFasta"
     mkdir -p "${OUT_DIR}"
 
     if [[ ! -s "${OUT_DIR}/genome.fa" ]]; then
@@ -73,29 +75,31 @@ done
 
 # 1000 Genomes GRCh38 full analysis set plus decoy and HLA
 echo "Downloading 1000 Genomes GRCh38..."
+OUT_DIR="${REF_DIR}/1000genomes_GRCh38/Sequence/WholeGenomeFasta"
 
-if [[ ! -s "${REF_DIR}/1000genomes_GRCh38/genome.fa" ]]; then
+if [[ ! -s "${OUT_DIR}/genome.fa" ]]; then
     aws s3 cp \
         s3://1000genomes/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa \
-        "${REF_DIR}/1000genomes_GRCh38/genome.fa.part" \
+        "${OUT_DIR}/genome.fa.part" \
         --no-sign-request
 
-    mv "${REF_DIR}/1000genomes_GRCh38/genome.fa.part" "${REF_DIR}/1000genomes_GRCh38/genome.fa"
+    mv "${OUT_DIR}/genome.fa.part" "${OUT_DIR}/genome.fa"
 fi
 
 # NCBI GRCh38 no ALT plus hs38d1 analysis set
 echo "Downloading NCBI GRCh38..."
+OUT_DIR="${REF_DIR}/ncbi_GRCh38/Sequence/WholeGenomeFasta"
 
 NCBI_URL="https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/seqs_for_alignment_pipelines.ucsc_ids/GCA_000001405.15_GRCh38_no_alt_plus_hs38d1_analysis_set.fna.gz"
 
-if [[ ! -s "${REF_DIR}/ncbi_GRCh38/genome.fa" ]]; then
-    wget -c "${NCBI_URL}" -O "${REF_DIR}/ncbi_GRCh38/genome.fa.gz"
+if [[ ! -s "${OUT_DIR}/genome.fa" ]]; then
+    wget -c "${NCBI_URL}" -O "${OUT_DIR}/genome.fa.gz"
 
-    gzip -dc "${REF_DIR}/ncbi_GRCh38/genome.fa.gz" > "${REF_DIR}/ncbi_GRCh38/genome.fa.part"
+    gzip -dc "${OUT_DIR}/genome.fa.gz" > "${OUT_DIR}/genome.fa.part"
 
-    mv "${REF_DIR}/ncbi_GRCh38/genome.fa.part" "${REF_DIR}/ncbi_GRCh38/genome.fa"
+    mv "${OUT_DIR}/genome.fa.part" "${OUT_DIR}/genome.fa"
 
-    rm "${REF_DIR}/ncbi_GRCh38/genome.fa.gz"
+    rm "${OUT_DIR}/genome.fa.gz"
 fi
 
 # GRC centromere and heterochromatin annotations

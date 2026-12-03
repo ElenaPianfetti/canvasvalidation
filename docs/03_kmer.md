@@ -55,7 +55,7 @@ To regenerate the k-mer uniqueness mask using the original Illumina GRCh38 refer
 
 ```bash
 bash bin/03a_create_kmer.sh \
-    references/illumina_GRCh38/WholeGenomeFasta/genome.fa \
+    references/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa \
     illumina_GRCh38
 ```
 

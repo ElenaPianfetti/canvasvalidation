@@ -25,7 +25,10 @@ Options:
     --force        Regenerate existing mask
     -h, --help     Show this help message
 
-Output: results/kmer_creation/1.40/<output_name>/kmer.fa
+Output:
+    results/kmer_creation/1.40/<output_name>/kmer.fa
+    results/kmer_creation/1.40/<output_name>/run.log
+    results/kmer_creation/1.40/<output_name>/run_sanitized.log
 EOF
 }
 
@@ -48,69 +51,111 @@ fi
 REF="$1"
 OUTPUT_NAME="$2"
 
-# Activate project environment
-if [[ "${CONDA_DEFAULT_ENV:-}" != "canvas-input-files" ]]; then
-    set +u
-    CONDA_BASE="$(conda info --base)" || exit 2
-    source "${CONDA_BASE}/etc/profile.d/conda.sh" || exit 2
-    conda activate canvas-input-files || exit 2
-    set -u
-fi
-
 # Validate output name
 if [[ ! "${OUTPUT_NAME}" =~ ^[A-Za-z0-9_-]+$ ]]; then
     echo "ERROR: Invalid output name: ${OUTPUT_NAME}" >&2
     exit 2
 fi
 
-# Validate reference
-if [[ ! -f "${REF}" || ! -s "${REF}" ]]; then
-    echo "ERROR: Missing or empty reference FASTA: ${REF}" >&2
-    exit 2
-fi
-
-REF="$(realpath "${REF}")"
-
 OUT_DIR="${RESULTS_DIR}/${VERSION}/${OUTPUT_NAME}"
-
-if (( !FORCE )) && [[ -f "${OUT_DIR}/kmer.fa" && -s "${OUT_DIR}/kmer.fa" ]]; then
-    echo "Reusing existing: ${OUT_DIR}/kmer.fa"
-    exit 0
-fi
-
-# Check required Docker image
-docker image inspect "${IMAGE}" >/dev/null 2>&1 || {
-    echo "ERROR: Docker image not found: ${IMAGE}" >&2
-    exit 2
-}
-
 mkdir -p "${OUT_DIR}"
-stage="$(mktemp -d "${OUT_DIR}/.run.XXXXXX")"
 
-echo "=== Canvas k-mer generation ==="
-echo "Version:   ${VERSION}"
-echo "Reference: ${REF}"
-echo "Image:     ${IMAGE}"
-echo "Output:    ${OUT_DIR}/kmer.fa"
-echo
+source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 
-# Generate kmer.fa
-docker run --rm \
-    --user "$(id -u):$(id -g)" \
-    -v "${REF}:/reference/$(basename "${REF}"):ro" \
-    -v "${stage}:/output" \
-    "${IMAGE}" \
-    "/reference/$(basename "${REF}")" \
-    /output/kmer.fa || { echo "ERROR: K-mer generation failed; see ${stage}" >&2; exit 2; }
+# Publish only the latest complete successful generation, not wrapper reuse attempts.
+sanitize_log() {
+    local status=$? root_pattern
+    root_pattern="$(printf '%s' "${ROOT_DIR}/" | sed 's/[][\\.^$*|]/\\&/g')"
+    if [[ ! -s "${OUT_DIR}/run.log" ]]; then
+        exit "${status}"
+    fi
+    if ! awk '
+        /^=== Canvas k-mer generation ===$/ { block = ""; generated = 0; active = 1 }
+        active { block = block $0 ORS }
+        /^SUCCESS: Generated kmer.fa$/ { generated = 1 }
+        /^Finished: .*\(exit 0\)$/ && active && generated { successful = block }
+        /^Finished:/ { active = 0 }
+        END { printf "%s", successful }
+    ' "${OUT_DIR}/run.log" | sanitize_output | sed -E \
+        -e '/^Started:/d' \
+        -e '/^Force:/d' \
+        -e 's/^Finished: .* \(exit ([0-9]+)\)$/Finished: (exit \1)/' \
+        -e "s|${root_pattern}||g" \
+        -e 's|^Reference: /(.*/)?([^/]+)$|Reference: <external>/\2|' \
+        -e 's|/\.run\.[[:alnum:]]{6}|/.run.<temporary>|g' \
+        -e '/^-rw/d' > "${OUT_DIR}/run_sanitized.log.part"; then
+        echo "ERROR: Could not sanitise ${OUT_DIR}/run.log" >&2
+        exit 2
+    fi
+    if [[ -s "${OUT_DIR}/run_sanitized.log.part" ]]; then
+        if cmp -s "${OUT_DIR}/run_sanitized.log.part" "${OUT_DIR}/run_sanitized.log"; then
+            rm "${OUT_DIR}/run_sanitized.log.part"
+        else
+            mv "${OUT_DIR}/run_sanitized.log.part" "${OUT_DIR}/run_sanitized.log"
+        fi
+    else
+        rm "${OUT_DIR}/run_sanitized.log.part"
+        echo "WARNING: No successful generation recorded in ${OUT_DIR}/run.log; existing sanitised log retained." >&2
+    fi
+    exit "${status}"
+}
+trap sanitize_log EXIT
 
-if [[ ! -s "${stage}/kmer.fa" ]]; then
-    echo "ERROR: kmer.fa was not generated or is empty" >&2
-    exit 2
-fi
+# Append each invocation to preserve generation provenance and failed attempts.
+# pipefail propagates failures from generation or logging.
+(
+    trap 'status=$?; printf "Finished: %s (exit %s)\n" "$(date -Is)" "${status}"' EXIT
+    echo
+    echo "=== Canvas k-mer generation ==="
+    echo "Started:   $(date -Is)"
+    echo "Version:   ${VERSION}"
+    echo "Reference: ${REF}"
+    echo "Image:     ${IMAGE}"
+    echo "Output:    ${OUT_DIR}/kmer.fa"
+    echo "Force:     ${FORCE}"
+    echo
 
-mv "${stage}/kmer.fa" "${OUT_DIR}/kmer.fa"
-rmdir "${stage}"
+    activate_environment
 
-echo
-echo "SUCCESS: Generated kmer.fa"
-ls -lh "${OUT_DIR}/kmer.fa"
+    # Validate reference
+    if [[ ! -f "${REF}" || ! -s "${REF}" ]]; then
+        echo "ERROR: Missing or empty reference FASTA: ${REF}" >&2
+        exit 2
+    fi
+
+    REF="$(realpath "${REF}")"
+
+    if (( !FORCE )) && [[ -f "${OUT_DIR}/kmer.fa" && -s "${OUT_DIR}/kmer.fa" ]]; then
+        echo "Reusing existing: ${OUT_DIR}/kmer.fa"
+        exit 0
+    fi
+
+    # Check required Docker image
+    docker image inspect "${IMAGE}" >/dev/null 2>&1 || {
+        echo "ERROR: Docker image not found: ${IMAGE}" >&2
+        exit 2
+    }
+
+    stage="$(mktemp -d "${OUT_DIR}/.run.XXXXXX")"
+
+    # Generate kmer.fa
+    docker run --rm \
+        --user "$(id -u):$(id -g)" \
+        -v "${REF}:/reference/$(basename "${REF}"):ro" \
+        -v "${stage}:/output" \
+        "${IMAGE}" \
+        "/reference/$(basename "${REF}")" \
+        /output/kmer.fa || { echo "ERROR: K-mer generation failed; see ${stage}" >&2; exit 2; }
+
+    if [[ ! -s "${stage}/kmer.fa" ]]; then
+        echo "ERROR: kmer.fa was not generated or is empty" >&2
+        exit 2
+    fi
+
+    mv "${stage}/kmer.fa" "${OUT_DIR}/kmer.fa"
+    rmdir "${stage}"
+
+    echo
+    echo "SUCCESS: Generated kmer.fa"
+    ls -lh "${OUT_DIR}/kmer.fa"
+) 2>&1 | tee -a "${OUT_DIR}/run.log"

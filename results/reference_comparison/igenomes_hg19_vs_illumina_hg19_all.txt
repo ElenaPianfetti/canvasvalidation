@@ -1,8 +1,8 @@
 Reference: igenomes_hg19
 Baseline:  illumina_hg19
 Normalize contig names: 1
-Input:     /home/elena/Projects/Canvas-input-files/references/igenomes_hg19/genome.fa
-Illumina:  /home/elena/Projects/Canvas-input-files/references/illumina_hg19/WholeGenomeFasta/genome.fa
+Input:     /home/elena/Projects/Canvas-input-files/references/igenomes_hg19/Sequence/WholeGenomeFasta/genome.fa
+Illumina:  /home/elena/Projects/Canvas-input-files/references/illumina_hg19/Sequence/WholeGenomeFasta/genome.fa
 
 === FASTA index comparison ===
 Illumina contigs:                      25

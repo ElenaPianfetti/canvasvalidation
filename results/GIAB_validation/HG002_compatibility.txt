@@ -1,0 +1,50 @@
+GIAB HG002 compatibility checks
+VCF sample(s):
+HG002
+VCF variant contigs: chr1,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr2,chr20,chr21,chr22,chr3,chr4,chr5,chr6,chr7,chr8,chr9
+
+============================================================
+Reference: hg38
+============================================================
+BAM 10x:
+  Contig names and lengths: PASS
+BAM 30x:
+  Contig names and lengths: PASS
+VCF:
+  Variant contigs: PASS
+  Reference alleles: PASS (0 mismatches)
+
+============================================================
+Reference: hg38_full
+============================================================
+BAM 10x:
+  Contig names and lengths: PASS
+BAM 30x:
+  Contig names and lengths: PASS
+VCF:
+  Variant contigs: PASS
+  Reference alleles: PASS (0 mismatches)
+
+============================================================
+Reference: hg38_hs38d1
+============================================================
+BAM 10x:
+  Contig names and lengths: PASS
+BAM 30x:
+  Contig names and lengths: PASS
+VCF:
+  Variant contigs: PASS
+  Reference alleles: PASS (0 mismatches)
+
+============================================================
+Reference: hg38_kmer
+============================================================
+BAM 10x:
+  Contig names and lengths: PASS
+BAM 30x:
+  Contig names and lengths: PASS
+VCF:
+  Variant contigs: PASS
+  Reference alleles: PASS (0 mismatches)
+
+Failed checks: 0

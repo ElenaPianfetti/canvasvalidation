@@ -8,7 +8,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # Project directories
 REF_DIR="${ROOT_DIR}/references"
 
-REFERENCE="${REF_DIR}/illumina_GRCh38/WholeGenomeFasta/genome.fa"
+REFERENCE="${REF_DIR}/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa"
 OUTPUT="${REF_DIR}/Chr1Reference/genome.fa"
 
 usage() {

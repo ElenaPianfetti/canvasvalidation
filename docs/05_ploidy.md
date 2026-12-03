@@ -41,7 +41,7 @@ Only regions with a reference copy number different from 2 are explicitly includ
 The PAR TSV is supplied in `bin/data/`. Create the FASTA index if needed:
 
 ```bash
-samtools faidx references/illumina_GRCh38/WholeGenomeFasta/genome.fa
+samtools faidx references/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa
 ```
 
 The script [`05_create_ploidy.py`](../bin/05_create_ploidy.py) generates both male and female ploidy VCFs using the following inputs:
@@ -52,7 +52,7 @@ The script [`05_create_ploidy.py`](../bin/05_create_ploidy.py) generates both ma
 
 ```bash
 python3 bin/05_create_ploidy.py \
-    references/illumina_GRCh38/WholeGenomeFasta/genome.fa.fai \
+    references/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai \
     bin/data/PAR_GRCh38.tsv \
     GRCh38
 ```

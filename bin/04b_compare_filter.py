@@ -63,8 +63,10 @@ def main():
                 continue
             if not 0 <= start < end:
                 parser.error(f'Invalid gap interval: {line.strip()}')
-            hits = [(a, b) for a, b in filter_intervals[chromosome] if a < end and b > start]
-            covered = sum(max(0, min(end, b) - max(start, a)) for a, b in merged_intervals.get(chromosome, []))
+            hits = [(filter_start, filter_end) for filter_start, filter_end in filter_intervals[chromosome]
+                    if filter_start < end and filter_end > start]
+            covered = sum(max(0, min(end, filter_end) - max(start, filter_start))
+                          for filter_start, filter_end in merged_intervals.get(chromosome, []))
             if (start, end) in hits:
                 status = 'EXACT'
             elif covered == end - start:
@@ -74,7 +76,7 @@ def main():
             else:
                 status = 'NOT_COVERED'
             counts[category][status] += 1
-            overlapping = ', '.join(f'{a}-{b}' for a, b in hits) or '-'
+            overlapping = ', '.join(f'{filter_start}-{filter_end}' for filter_start, filter_end in hits) or '-'
             print(f'{chromosome:<10}  {start:>12}  {end:>12}  {category:<16}  {status:<12}  {covered:>15}  {overlapping}')
     if not counts:
         parser.error('No matching gap annotations')

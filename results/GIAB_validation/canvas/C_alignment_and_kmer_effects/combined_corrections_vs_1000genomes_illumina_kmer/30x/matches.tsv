@@ -1,0 +1,430 @@
+scope	status	first_id	second_id	first_cn	second_cn	overlap_bp	first_fraction	second_fraction	start_delta_bp	end_delta_bp
+Autosomes	matched	Canvas:GAIN:chr1:16606510-16949160	Canvas:GAIN:chr1:16603821-16948320	4	4	341811	0.997549	0.992194	-2689	-840
+Autosomes	matched	Canvas:LOSS:chr1:72302809-72345941	Canvas:LOSS:chr1:72300073-72345381	1	1	42573	0.987017	0.939615	-2736	-560
+Autosomes	matched	Canvas:LOSS:chr1:109686175-109697890	Canvas:LOSS:chr1:109685806-109697604	1	1	11430	0.975589	0.968726	-369	-286
+Autosomes	matched	Canvas:LOSS:chr1:152582654-152615304	Canvas:LOSS:chr1:152582270-152614528	1	1	31875	0.976233	0.988096	-384	-776
+Autosomes	matched	Canvas:LOSS:chr1:169258079-169273279	Canvas:LOSS:chr1:169257623-169272774	1	1	14696	0.966779	0.969905	-456	-505
+Autosomes	matched	Canvas:LOSS:chr1:196768028-196832806	Canvas:LOSS:chr1:196766717-196832382	1	1	64355	0.993455	0.980035	-1311	-424
+Autosomes	matched	Canvas:LOSS:chr10:39340066-39365394	Canvas:LOSS:chr10:39340565-39363790	1	1	23226	0.916973	1.000000	499	-1604
+Autosomes	matched	Canvas:GAIN:chr10:46514408-46560734	Canvas:GAIN:chr10:46515593-46560580	4	4	44988	0.971097	1.000000	1185	-154
+Autosomes	matched	Canvas:GAIN:chr11:18923826-18942329	Canvas:GAIN:chr11:18924305-18940949	4	4	16645	0.899535	1.000000	479	-1380
+Autosomes	matched	Canvas:LOSS:chr11:24420895-24431146	Canvas:LOSS:chr11:24420905-24431246	1	1	10242	0.999025	0.990331	10	100
+Autosomes	matched	Canvas:LOSS:chr11:54756598-54777645	Canvas:LOSS:chr11:54755926-54777140	0	0	20543	0.976007	0.968324	-672	-505
+Autosomes	matched	Canvas:LOSS:chr11:55596992-55684195	Canvas:LOSS:chr11:55596378-55684673	1	1	87204	1.000000	0.987633	-614	478
+Autosomes	matched	Canvas:LOSS:chr12:8407017-8432582	Canvas:LOSS:chr12:8404927-8430436	0	0	23420	0.916060	0.918071	-2090	-2146
+Autosomes	matched	Canvas:GAIN:chr14:19726692-19956235	Canvas:GAIN:chr14:19725622-19955269	4	4	228578	0.995792	0.995341	-1070	-966
+Autosomes	matched	Canvas:LOSS:chr14:22449563-22514103	Canvas:LOSS:chr14:22448896-22513991	1	1	64429	0.998265	0.989754	-667	-112
+Autosomes	matched	Canvas:LOSS:chr14:73527065-73556532	Canvas:LOSS:chr14:73526861-73556422	1	1	29358	0.996267	0.993099	-204	-110
+Autosomes	matched	Canvas:LOSS:chr14:79638867-79649398	Canvas:LOSS:chr14:79638611-79649232	1	1	10366	0.984239	0.975899	-256	-166
+Autosomes	matched	Canvas:LOSS:chr14:105864691-105884513	Canvas:LOSS:chr14:105864937-105889810	0	0	19577	0.987590	0.787047	246	5297
+Autosomes	matched	Canvas:LOSS:chr14:105886909-106422367	Canvas:LOSS:chr14:105889811-106419905	1	1	530095	0.989982	1.000000	2902	-2462
+Autosomes	matched	Canvas:LOSS:chr14:106422368-106536262	Canvas:LOSS:chr14:106419906-106537643	0	0	113895	1.000000	0.967360	-2462	1381
+Autosomes	matched	Canvas:LOSS:chr14:106536263-106626439	Canvas:LOSS:chr14:106537644-106711785	1	1	88796	0.984686	0.509906	1381	85346
+Autosomes	matched	Canvas:GAIN:chr16:21523969-21581801	Canvas:GAIN:chr16:21521967-21580966	4	4	56998	0.985562	0.966068	-2002	-835
+Autosomes	matched	Canvas:GAIN:chr16:22614569-22697340	Canvas:GAIN:chr16:22612562-22697291	4	4	82723	0.999408	0.976313	-2007	-49
+Autosomes	matched	Canvas:LOSS:chr16:78337954-78351933	Canvas:LOSS:chr16:78337809-78351886	1	1	13933	0.996638	0.989700	-145	-47
+Autosomes	matched	Canvas:GAIN:chr17:22123718-22156404	Canvas:GAIN:chr17:22129649-22159033	4	4	26756	0.818552	0.910533	5931	2629
+Autosomes	matched	Canvas:LOSS:chr17:36182772-36222708	Canvas:LOSS:chr17:36181605-36218673	1	0	35902	0.898966	0.968518	-1167	-4035
+Autosomes	matched	Canvas:LOSS:chr18:77441374-77680775	Canvas:LOSS:chr18:77441193-77680755	1	1	239382	0.999916	0.999244	-181	-20
+Autosomes	matched	Canvas:GAIN:chr19:24331162-24390485	Canvas:GAIN:chr19:24332183-24406008	4	4	58303	0.982789	0.789735	1021	15523
+Autosomes	matched	Canvas:GAIN:chr19:27347906-27399195	Canvas:GAIN:chr19:27345416-27397400	4	4	49495	0.965003	0.952102	-2490	-1795
+Autosomes	matched	Canvas:LOSS:chr19:53012613-53051048	Canvas:LOSS:chr19:53012606-53048033	1	1	35421	0.921558	0.999802	-7	-3015
+Autosomes	matched	Canvas:LOSS:chr2:1521547-1538168	Canvas:LOSS:chr2:1521624-1538365	1	0	16545	0.995368	0.988233	77	197
+Autosomes	matched	Canvas:LOSS:chr2:4165626-4176646	Canvas:LOSS:chr2:4164721-4175777	1	1	10152	0.921151	0.918151	-905	-869
+Autosomes	matched	Canvas:LOSS:chr2:34471793-34504982	Canvas:LOSS:chr2:34469482-34506325	1	1	33190	1.000000	0.900825	-2311	1343
+Autosomes	matched	Canvas:LOSS:chr2:35752563-35768048	Canvas:LOSS:chr2:35751158-35769341	1	1	15486	1.000000	0.851628	-1405	1293
+Autosomes	matched	Canvas:LOSS:chr2:88832342-89004252	Canvas:LOSS:chr2:88833035-89004671	0	0	171218	0.995969	0.997559	693	419
+Autosomes	matched	Canvas:GAIN:chr2:89761376-89790342	Canvas:GAIN:chr2:89760315-89789973	4	4	28598	0.987261	0.964227	-1061	-369
+Autosomes	matched	Canvas:GAIN:chr2:89796445-89851128	Canvas:GAIN:chr2:89818492-89851258	4	4	32637	0.596829	0.996033	22047	130
+Autosomes	matched	Canvas:LOSS:chr2:146105306-146120810	Canvas:LOSS:chr2:146105786-146119704	1	1	13919	0.897710	1.000000	480	-1106
+Autosomes	matched	Canvas:LOSS:chr20:1581913-1603223	Canvas:LOSS:chr20:1581790-1603360	0	0	21311	1.000000	0.987947	-123	137
+Autosomes	matched	Canvas:GAIN:chr20:30814036-30831657	Canvas:GAIN:chr20:30816008-30831013	4	4	15006	0.851549	1.000000	1972	-644
+Autosomes	matched	Canvas:GAIN:chr20:30928879-30942227	Canvas:GAIN:chr20:30929056-30942463	4	4	13172	0.986741	0.982399	177	236
+Autosomes	matched	Canvas:GAIN:chr21:7917202-7967237	Canvas:GAIN:chr21:7917913-7954513	4	4	36601	0.731493	1.000000	711	-12724
+Autosomes	matched	Canvas:GAIN:chr21:8989540-10467541	Canvas:GAIN:chr21:8989072-10468121	4	4	1478002	1.000000	0.999291	-468	580
+Autosomes	matched	Canvas:GAIN:chr21:10515412-10539736	Canvas:GAIN:chr21:10515628-10543293	3	3	24109	0.991120	0.871431	216	3557
+Autosomes	matched	Canvas:GAIN:chr21:10539737-10789713	Canvas:GAIN:chr21:10543294-10811571	4	4	246420	0.985771	0.918525	3557	21858
+Autosomes	matched	Canvas:GAIN:chr21:12965894-12990765	Canvas:GAIN:chr21:12965897-12991005	4	4	24869	0.999879	0.990442	3	240
+Autosomes	matched	Canvas:GAIN:chr22:10711971-12603063	Canvas:GAIN:chr22:10712254-12608120	4	4	1890810	0.999850	0.997333	283	5057
+Autosomes	matched	Canvas:LOSS:chr22:16268609-16566444	Canvas:LOSS:chr22:16386793-16566320	1	1	179528	0.602775	1.000000	118184	-124
+Autosomes	matched	Canvas:LOSS:chr22:22758726-22906100	Canvas:LOSS:chr22:22758543-22904283	1	1	145558	0.987671	0.998744	-183	-1817
+Autosomes	matched	Canvas:LOSS:chr3:46752917-46810647	Canvas:LOSS:chr3:46754572-46810169	1	1	55598	0.963053	1.000000	1655	-478
+Autosomes	matched	Canvas:LOSS:chr3:130043530-130079835	Canvas:LOSS:chr3:130043667-130087893	1	1	36169	0.996227	0.817804	137	8058
+Autosomes	matched	Canvas:LOSS:chr3:162793654-162907813	Canvas:LOSS:chr3:162793175-162908296	1	1	114160	1.000000	0.991644	-479	483
+Autosomes	matched	Canvas:LOSS:chr3:193157650-193168620	Canvas:LOSS:chr3:193157344-193168404	1	1	10755	0.980312	0.972335	-306	-216
+Autosomes	matched	Canvas:LOSS:chr4:9160149-9210057	Canvas:LOSS:chr4:9157857-9212618	0	0	49909	1.000000	0.911380	-2292	2561
+Autosomes	matched	Canvas:LOSS:chr4:9452251-9480091	Canvas:LOSS:chr4:9458554-9479382	1	1	20829	0.748141	1.000000	6303	-709
+Autosomes	matched	Canvas:LOSS:chr4:10209851-10232159	Canvas:LOSS:chr4:10209435-10231938	0	0	22088	0.990094	0.981514	-416	-221
+Autosomes	matched	Canvas:GAIN:chr4:49217775-49654511	Canvas:GAIN:chr4:49089731-49649271	4	4	431497	0.988002	0.771162	-128044	-5240
+Autosomes	matched	Canvas:LOSS:chr4:63268908-63288292	Canvas:LOSS:chr4:63269311-63288894	1	1	18982	0.979211	0.969261	403	602
+Autosomes	matched	Canvas:LOSS:chr4:63828949-63844892	Canvas:LOSS:chr4:63828755-63844823	1	1	15875	0.995672	0.987927	-194	-69
+Autosomes	matched	Canvas:LOSS:chr4:68507049-68626592	Canvas:LOSS:chr4:68488986-68714975	1	1	119544	1.000000	0.528979	-18063	88383
+Autosomes	matched	Canvas:LOSS:chr4:69264694-69366393	Canvas:LOSS:chr4:69263859-69366430	1	1	101700	1.000000	0.991499	-835	37
+Autosomes	matched	Canvas:LOSS:chr4:107141551-107155695	Canvas:LOSS:chr4:107141465-107155729	1	1	14145	1.000000	0.991588	-86	34
+Autosomes	matched	Canvas:LOSS:chr4:158352352-158363459	Canvas:LOSS:chr4:158352282-158363464	1	1	11108	1.000000	0.993293	-70	5
+Autosomes	matched	Canvas:LOSS:chr5:58026122-58038365	Canvas:LOSS:chr5:58026570-58037204	1	1	10635	0.868589	1.000000	448	-1161
+Autosomes	matched	Canvas:LOSS:chr5:140843348-140859037	Canvas:LOSS:chr5:140841833-140858349	1	1	15002	0.956150	0.908276	-1515	-688
+Autosomes	matched	Canvas:LOSS:chr5:150823904-150843414	Canvas:LOSS:chr5:150823887-150843547	1	1	19511	1.000000	0.992371	-17	133
+Autosomes	matched	Canvas:LOSS:chr5:156047083-156060871	Canvas:LOSS:chr5:156047307-156061193	1	1	13565	0.983755	0.976813	224	322
+Autosomes	matched	Canvas:GAIN:chr6:255356-381898	Canvas:GAIN:chr6:256196-382074	3	3	125703	0.993362	0.998602	840	176
+Autosomes	matched	Canvas:GAIN:chr6:35786116-35799589	Canvas:GAIN:chr6:35786382-35800377	3	3	13208	0.980258	0.943698	266	788
+Autosomes	matched	Canvas:LOSS:chr6:73881806-73892957	Canvas:LOSS:chr6:73882156-73893429	1	1	10802	0.968615	0.958134	350	472
+Autosomes	matched	Canvas:LOSS:chr6:76729812-76743384	Canvas:LOSS:chr6:76729810-76743472	1	1	13573	1.000000	0.993413	-2	88
+Autosomes	matched	Canvas:LOSS:chr6:86697319-86708836	Canvas:LOSS:chr6:86696706-86708374	1	1	11056	0.959889	0.947468	-613	-462
+Autosomes	matched	Canvas:LOSS:chr6:103290107-103318710	Canvas:LOSS:chr6:103288818-103317413	1	1	27307	0.954657	0.954924	-1289	-1297
+Autosomes	matched	Canvas:LOSS:chr7:57994887-58008114	Canvas:LOSS:chr7:57994490-58007875	1	1	12989	0.981932	0.970342	-397	-239
+Autosomes	matched	Canvas:GAIN:chr7:100962274-100975417	Canvas:GAIN:chr7:100958581-100969602	3	3	7329	0.557593	0.664943	-3693	-5815
+Autosomes	matched	Canvas:LOSS:chr7:109801542-109813004	Canvas:LOSS:chr7:109801537-109813091	0	0	11463	1.000000	0.992038	-5	87
+Autosomes	matched	Canvas:LOSS:chr7:134098665-134114471	Canvas:LOSS:chr7:134097831-134113486	1	1	14822	0.937686	0.946730	-834	-985
+Autosomes	matched	Canvas:LOSS:chr7:143127865-143196673	Canvas:LOSS:chr7:143127152-143196605	1	1	68741	0.999012	0.989734	-713	-68
+Autosomes	matched	Canvas:LOSS:chr8:5736243-5747866	Canvas:LOSS:chr8:5736248-5747961	1	1	11619	0.999570	0.991890	5	95
+Autosomes	matched	Canvas:LOSS:chr8:25115418-25134016	Canvas:LOSS:chr8:25115072-25133820	1	1	18403	0.989462	0.981546	-346	-196
+Autosomes	matched	Canvas:GAIN:chr9:40870352-40930086	Canvas:GAIN:chr9:40869911-40930075	4	4	59724	0.999816	0.992670	-441	-11
+Autosomes	matched	Canvas:GAIN:chr9:42450505-42461105	Canvas:GAIN:chr9:42443873-42458640	3	3	8136	0.767475	0.550921	-6632	-2465
+Autosomes	matched	Canvas:LOSS:chr9:42700549-42720629	Canvas:LOSS:chr9:42698784-42722594	0	0	20081	1.000000	0.843350	-1765	1965
+Autosomes	matched	Canvas:GAIN:chr9:133063321-133079265	Canvas:GAIN:chr9:133064056-133078255	3	3	14200	0.890561	1.000000	735	-1010
+Autosomes	first_only	Canvas:GAIN:chr1:234775165-234785586		4						
+Autosomes	first_only	Canvas:GAIN:chr1:248407878-248429543		3						
+Autosomes	first_only	Canvas:GAIN:chr10:41843437-41864633		3						
+Autosomes	first_only	Canvas:GAIN:chr10:41875939-41904522		4						
+Autosomes	first_only	Canvas:GAIN:chr11:56697667-56707952		3						
+Autosomes	first_only	Canvas:LOSS:chr12:9483005-9511425		0						
+Autosomes	first_only	Canvas:LOSS:chr12:11073885-11092395		0						
+Autosomes	first_only	Canvas:LOSS:chr12:12378074-12389731		1						
+Autosomes	first_only	Canvas:GAIN:chr14:18658822-18683467		3						
+Autosomes	first_only	Canvas:GAIN:chr14:18683468-18695379		4						
+Autosomes	first_only	Canvas:LOSS:chr14:105771609-105859160		1						
+Autosomes	first_only	Canvas:LOSS:chr14:106726927-106740542		0						
+Autosomes	first_only	Canvas:GAIN:chr15:20385386-21271012		3						
+Autosomes	first_only	Canvas:GAIN:chr16:14956615-15024928		4						
+Autosomes	first_only	Canvas:GAIN:chr16:34161390-34185642		3						
+Autosomes	first_only	Canvas:GAIN:chr16:70149679-70163703		3						
+Autosomes	first_only	Canvas:GAIN:chr17:21667697-21768925		3						
+Autosomes	first_only	Canvas:GAIN:chr17:21968147-21981225		3						
+Autosomes	first_only	Canvas:GAIN:chr17:45573737-45583917		4						
+Autosomes	first_only	Canvas:GAIN:chr17:46133745-46263191		3						
+Autosomes	first_only	Canvas:GAIN:chr17:46263192-46276650		4						
+Autosomes	first_only	Canvas:LOSS:chr19:23871191-23884165		1						
+Autosomes	first_only	Canvas:LOSS:chr19:43203762-43258736		1						
+Autosomes	first_only	Canvas:GAIN:chr19:54786406-54824635		3						
+Autosomes	first_only	Canvas:LOSS:chr2:89143309-89211089		1						
+Autosomes	first_only	Canvas:GAIN:chr2:90382957-90393845		4						
+Autosomes	first_only	Canvas:GAIN:chr3:195691104-195720298		4						
+Autosomes	first_only	Canvas:GAIN:chr3:195728497-195749653		3						
+Autosomes	first_only	Canvas:LOSS:chr4:34779465-34826999		1						
+Autosomes	first_only	Canvas:LOSS:chr5:114989049-115000158		1						
+Autosomes	first_only	Canvas:LOSS:chr6:31312118-31329571		1						
+Autosomes	first_only	Canvas:LOSS:chr6:32509490-32529580		1						
+Autosomes	first_only	Canvas:LOSS:chr6:32560972-32581438		1						
+Autosomes	first_only	Canvas:LOSS:chr7:26096402-26106579		1						
+Autosomes	first_only	Canvas:LOSS:chr7:142784257-142796760		1						
+Autosomes	first_only	Canvas:GAIN:chr8:12558956-12587506		4						
+Autosomes	first_only	Canvas:LOSS:chr8:143617728-143632916		1						
+Autosomes	first_only	Canvas:GAIN:chr9:39014046-39038486		4						
+Autosomes	first_only	Canvas:GAIN:chr9:42261649-42311189		3						
+Autosomes	first_only	Canvas:GAIN:chr9:129424344-129445539		3						
+Autosomes	second_only		Canvas:LOSS:chr1:2450102-2791758		1					
+Autosomes	second_only		Canvas:LOSS:chr1:13108875-13233954		1					
+Autosomes	second_only		Canvas:LOSS:chr1:30352515-30376822		1					
+Autosomes	second_only		Canvas:LOSS:chr1:30394606-30453235		1					
+Autosomes	second_only		Canvas:LOSS:chr1:153700894-153865446		1					
+Autosomes	second_only		Canvas:LOSS:chr1:155215568-155305350		1					
+Autosomes	second_only		Canvas:LOSS:chr1:198370807-198724651		1					
+Autosomes	second_only		Canvas:LOSS:chr1:234163659-234211366		1					
+Autosomes	second_only		Canvas:LOSS:chr1:243107735-243893285		1					
+Autosomes	second_only		Canvas:LOSS:chr1:245306901-245729369		1					
+Autosomes	second_only		Canvas:LOSS:chr1:248352878-248472439		1					
+Autosomes	second_only		Canvas:LOSS:chr10:27286421-27417627		1					
+Autosomes	second_only		Canvas:GAIN:chr10:41855266-41890417		4					
+Autosomes	second_only		Canvas:LOSS:chr10:42110496-42298904		1					
+Autosomes	second_only		Canvas:LOSS:chr10:45175272-45468891		1					
+Autosomes	second_only		Canvas:LOSS:chr10:77762239-77931763		1					
+Autosomes	second_only		Canvas:LOSS:chr11:470079-676820		1					
+Autosomes	second_only		Canvas:LOSS:chr11:936829-1075259		1					
+Autosomes	second_only		Canvas:LOSS:chr11:1083047-1150256		1					
+Autosomes	second_only		Canvas:LOSS:chr11:1523498-1741778		1					
+Autosomes	second_only		Canvas:LOSS:chr11:2767157-3064571		1					
+Autosomes	second_only		Canvas:LOSS:chr11:7778883-7971362		1					
+Autosomes	second_only		Canvas:LOSS:chr11:25170667-25317876		1					
+Autosomes	second_only		Canvas:LOSS:chr11:56189895-56382762		1					
+Autosomes	second_only		Canvas:LOSS:chr11:56693947-56872374		1					
+Autosomes	second_only		Canvas:LOSS:chr11:69166278-69228391		1					
+Autosomes	second_only		Canvas:LOSS:chr11:134772038-134961266		1					
+Autosomes	second_only		Canvas:LOSS:chr12:77038-172294		1					
+Autosomes	second_only		Canvas:LOSS:chr12:9481511-9570838		0					
+Autosomes	second_only		Canvas:LOSS:chr12:10800799-11021225		1					
+Autosomes	second_only		Canvas:LOSS:chr12:11065564-11161247		0					
+Autosomes	second_only		Canvas:LOSS:chr12:11161248-11376298		1					
+Autosomes	second_only		Canvas:LOSS:chr12:27995908-28109761		1					
+Autosomes	second_only		Canvas:LOSS:chr12:31117589-31345826		1					
+Autosomes	second_only		Canvas:LOSS:chr12:33232876-33244115		1					
+Autosomes	second_only		Canvas:LOSS:chr12:57933066-58091706		1					
+Autosomes	second_only		Canvas:LOSS:chr12:58930083-59059825		1					
+Autosomes	second_only		Canvas:LOSS:chr12:101112590-101257423		1					
+Autosomes	second_only		Canvas:LOSS:chr12:123825999-123944495		1					
+Autosomes	second_only		Canvas:LOSS:chr12:126226328-126405445		1					
+Autosomes	second_only		Canvas:LOSS:chr12:130322958-130393706		1					
+Autosomes	second_only		Canvas:LOSS:chr12:131544034-131584413		1					
+Autosomes	second_only		Canvas:LOSS:chr13:18214171-18880766		1					
+Autosomes	second_only		Canvas:LOSS:chr13:25652389-25826596		1					
+Autosomes	second_only		Canvas:LOSS:chr13:70341337-70442105		1					
+Autosomes	second_only		Canvas:LOSS:chr13:89597464-89763692		1					
+Autosomes	second_only		Canvas:LOSS:chr13:112183232-112506554		1					
+Autosomes	second_only		Canvas:LOSS:chr13:113728873-113763745		1					
+Autosomes	second_only		Canvas:LOSS:chr14:91537243-91853515		1					
+Autosomes	second_only		Canvas:LOSS:chr14:92886165-94394101		1					
+Autosomes	second_only		Canvas:LOSS:chr14:104449172-104623139		1					
+Autosomes	second_only		Canvas:LOSS:chr14:105533328-105864936		1					
+Autosomes	second_only		Canvas:LOSS:chr14:106774182-106857840		1					
+Autosomes	second_only		Canvas:GAIN:chr15:20343995-20374457		3					
+Autosomes	second_only		Canvas:GAIN:chr15:20385397-20672475		3					
+Autosomes	second_only		Canvas:LOSS:chr15:22903845-23122523		1					
+Autosomes	second_only		Canvas:LOSS:chr15:27865071-27991366		1					
+Autosomes	second_only		Canvas:LOSS:chr15:28000918-28110817		1					
+Autosomes	second_only		Canvas:LOSS:chr15:28119901-28192392		1					
+Autosomes	second_only		Canvas:LOSS:chr15:28237543-28785165		1					
+Autosomes	second_only		Canvas:LOSS:chr15:28917609-29113582		1					
+Autosomes	second_only		Canvas:LOSS:chr15:29113583-29129727		0					
+Autosomes	second_only		Canvas:LOSS:chr15:29129728-29283273		1					
+Autosomes	second_only		Canvas:LOSS:chr15:29283274-29294695		0					
+Autosomes	second_only		Canvas:LOSS:chr15:29327777-32871959		1					
+Autosomes	second_only		Canvas:LOSS:chr15:32877430-32945711		1					
+Autosomes	second_only		Canvas:LOSS:chr15:44676921-44913290		1					
+Autosomes	second_only		Canvas:LOSS:chr15:65908768-66284648		1					
+Autosomes	second_only		Canvas:LOSS:chr15:76591986-76602411		0					
+Autosomes	second_only		Canvas:LOSS:chr15:82290807-82640879		1					
+Autosomes	second_only		Canvas:LOSS:chr16:400842-531833		1					
+Autosomes	second_only		Canvas:LOSS:chr16:1875506-1933296		1					
+Autosomes	second_only		Canvas:LOSS:chr16:4300772-4529987		1					
+Autosomes	second_only		Canvas:LOSS:chr16:14428082-16875172		1					
+Autosomes	second_only		Canvas:LOSS:chr16:16895699-16999235		1					
+Autosomes	second_only		Canvas:LOSS:chr16:55810271-55967497		1					
+Autosomes	second_only		Canvas:LOSS:chr16:69139802-69222676		1					
+Autosomes	second_only		Canvas:GAIN:chr16:70148058-70252620		3					
+Autosomes	second_only		Canvas:LOSS:chr17:142792-188161		1					
+Autosomes	second_only		Canvas:LOSS:chr17:188162-198412		0					
+Autosomes	second_only		Canvas:LOSS:chr17:198413-402215		1					
+Autosomes	second_only		Canvas:LOSS:chr17:961816-1051148		1					
+Autosomes	second_only		Canvas:LOSS:chr17:1051149-1061994		0					
+Autosomes	second_only		Canvas:LOSS:chr17:1067132-1194482		1					
+Autosomes	second_only		Canvas:LOSS:chr17:1296073-1449134		1					
+Autosomes	second_only		Canvas:LOSS:chr17:1566057-1767084		1					
+Autosomes	second_only		Canvas:GAIN:chr17:21667686-21711991		3					
+Autosomes	second_only		Canvas:GAIN:chr17:21814782-21824819		4					
+Autosomes	second_only		Canvas:LOSS:chr17:35766268-36005791		1					
+Autosomes	second_only		Canvas:LOSS:chr17:36022810-36157497		1					
+Autosomes	second_only		Canvas:LOSS:chr17:36456185-38841167		1					
+Autosomes	second_only		Canvas:LOSS:chr17:40850546-41077160		1					
+Autosomes	second_only		Canvas:LOSS:chr17:41077161-41094409		0					
+Autosomes	second_only		Canvas:LOSS:chr17:41094410-41127980		1					
+Autosomes	second_only		Canvas:LOSS:chr17:41207345-41433276		1					
+Autosomes	second_only		Canvas:LOSS:chr17:45310389-46904072		1					
+Autosomes	second_only		Canvas:LOSS:chr17:70306200-70522663		1					
+Autosomes	second_only		Canvas:LOSS:chr17:71584095-71818733		1					
+Autosomes	second_only		Canvas:LOSS:chr17:72834681-72936052		1					
+Autosomes	second_only		Canvas:LOSS:chr17:77219554-77298960		1					
+Autosomes	second_only		Canvas:LOSS:chr17:82923435-83019721		1					
+Autosomes	second_only		Canvas:LOSS:chr17:83053880-83104587		1					
+Autosomes	second_only		Canvas:LOSS:chr18:43667220-43731997		1					
+Autosomes	second_only		Canvas:LOSS:chr18:43748347-43773897		1					
+Autosomes	second_only		Canvas:LOSS:chr18:50292991-50572848		1					
+Autosomes	second_only		Canvas:LOSS:chr18:51663692-51820393		1					
+Autosomes	second_only		Canvas:LOSS:chr18:67422746-67551372		1					
+Autosomes	second_only		Canvas:LOSS:chr18:72933347-72947790		1					
+Autosomes	second_only		Canvas:LOSS:chr18:72962149-73026019		1					
+Autosomes	second_only		Canvas:LOSS:chr18:78492951-78662889		1					
+Autosomes	second_only		Canvas:LOSS:chr18:78935646-79088313		1					
+Autosomes	second_only		Canvas:LOSS:chr18:79562257-79725186		1					
+Autosomes	second_only		Canvas:LOSS:chr19:821248-880517		1					
+Autosomes	second_only		Canvas:LOSS:chr19:1107364-1161539		1					
+Autosomes	second_only		Canvas:LOSS:chr19:20663376-20799147		1					
+Autosomes	second_only		Canvas:LOSS:chr19:20860052-21041884		1					
+Autosomes	second_only		Canvas:LOSS:chr19:21646810-21807616		1					
+Autosomes	second_only		Canvas:LOSS:chr19:22120778-22302443		1					
+Autosomes	second_only		Canvas:LOSS:chr19:34152565-34300365		1					
+Autosomes	second_only		Canvas:LOSS:chr19:34351060-34389560		1					
+Autosomes	second_only		Canvas:LOSS:chr19:41455940-41682225		1					
+Autosomes	second_only		Canvas:LOSS:chr19:43201829-43230285		1					
+Autosomes	second_only		Canvas:LOSS:chr19:54026388-54120047		0					
+Autosomes	second_only		Canvas:LOSS:chr19:54120048-54137672		1					
+Autosomes	second_only		Canvas:LOSS:chr19:54149671-54229363		0					
+Autosomes	second_only		Canvas:LOSS:chr19:54229364-54284475		1					
+Autosomes	second_only		Canvas:LOSS:chr19:54284476-54300451		0					
+Autosomes	second_only		Canvas:LOSS:chr19:54300452-54363830		1					
+Autosomes	second_only		Canvas:LOSS:chr19:54406728-54681367		1					
+Autosomes	second_only		Canvas:LOSS:chr19:54681368-55084004		0					
+Autosomes	second_only		Canvas:LOSS:chr2:765999-861813		1					
+Autosomes	second_only		Canvas:LOSS:chr2:1205793-1274510		1					
+Autosomes	second_only		Canvas:LOSS:chr2:1315991-1354761		1					
+Autosomes	second_only		Canvas:LOSS:chr2:1354762-1366195		0					
+Autosomes	second_only		Canvas:LOSS:chr2:1366196-1521623		1					
+Autosomes	second_only		Canvas:LOSS:chr2:3390905-3510392		1					
+Autosomes	second_only		Canvas:LOSS:chr2:36228521-36362824		1					
+Autosomes	second_only		Canvas:GAIN:chr2:89796164-89814280		4					
+Autosomes	second_only		Canvas:LOSS:chr2:115908323-116035232		1					
+Autosomes	second_only		Canvas:LOSS:chr2:116873847-116984013		1					
+Autosomes	second_only		Canvas:LOSS:chr2:131697970-131760900		1					
+Autosomes	second_only		Canvas:LOSS:chr2:148935208-149023407		1					
+Autosomes	second_only		Canvas:LOSS:chr2:168830812-168936813		1					
+Autosomes	second_only		Canvas:LOSS:chr2:241787067-242105631		1					
+Autosomes	second_only		Canvas:LOSS:chr20:17770105-17892772		1					
+Autosomes	second_only		Canvas:LOSS:chr20:61886261-62007076		1					
+Autosomes	second_only		Canvas:LOSS:chr20:63418550-63473354		1					
+Autosomes	second_only		Canvas:LOSS:chr20:64094272-64273505		1					
+Autosomes	second_only		Canvas:LOSS:chr21:14428500-14474504		1					
+Autosomes	second_only		Canvas:LOSS:chr21:17147684-17311742		1					
+Autosomes	second_only		Canvas:LOSS:chr21:17602564-17745230		1					
+Autosomes	second_only		Canvas:LOSS:chr21:22102265-22297124		1					
+Autosomes	second_only		Canvas:LOSS:chr21:32769084-32836907		1					
+Autosomes	second_only		Canvas:LOSS:chr21:33406676-33512530		1					
+Autosomes	second_only		Canvas:LOSS:chr21:46140685-46220738		1					
+Autosomes	second_only		Canvas:LOSS:chr22:22374455-22620284		1					
+Autosomes	second_only		Canvas:LOSS:chr22:23354854-23501469		1					
+Autosomes	second_only		Canvas:LOSS:chr22:23501470-23513946		0					
+Autosomes	second_only		Canvas:LOSS:chr22:23763381-24012306		1					
+Autosomes	second_only		Canvas:LOSS:chr22:35685598-35941953		1					
+Autosomes	second_only		Canvas:LOSS:chr22:36779962-36875633		1					
+Autosomes	second_only		Canvas:LOSS:chr22:38884563-38960529		1					
+Autosomes	second_only		Canvas:LOSS:chr22:38993666-39009829		1					
+Autosomes	second_only		Canvas:LOSS:chr22:42078943-42118297		1					
+Autosomes	second_only		Canvas:LOSS:chr22:42118298-42135226		0					
+Autosomes	second_only		Canvas:LOSS:chr22:42144129-42253088		1					
+Autosomes	second_only		Canvas:LOSS:chr3:11814201-11985535		1					
+Autosomes	second_only		Canvas:LOSS:chr3:20279869-20380927		1					
+Autosomes	second_only		Canvas:GAIN:chr3:75662249-75705632		3					
+Autosomes	second_only		Canvas:LOSS:chr3:125666211-125884738		1					
+Autosomes	second_only		Canvas:LOSS:chr3:151589851-151758270		1					
+Autosomes	second_only		Canvas:LOSS:chr3:154111898-154281823		1					
+Autosomes	second_only		Canvas:LOSS:chr3:166300990-166543775		1					
+Autosomes	second_only		Canvas:LOSS:chr3:184423221-184532897		1					
+Autosomes	second_only		Canvas:LOSS:chr3:195613607-195711603		1					
+Autosomes	second_only		Canvas:LOSS:chr3:195711604-195794904		0					
+Autosomes	second_only		Canvas:LOSS:chr3:195794905-195827419		1					
+Autosomes	second_only		Canvas:LOSS:chr3:197396756-197558900		1					
+Autosomes	second_only		Canvas:LOSS:chr3:198048454-198118544		1					
+Autosomes	second_only		Canvas:LOSS:chr4:21518500-21576076		1					
+Autosomes	second_only		Canvas:LOSS:chr4:21595691-21734732		1					
+Autosomes	second_only		Canvas:LOSS:chr4:34517542-34679066		1					
+Autosomes	second_only		Canvas:LOSS:chr4:34701820-34883419		1					
+Autosomes	second_only		Canvas:LOSS:chr4:55677513-55784736		1					
+Autosomes	second_only		Canvas:LOSS:chr4:68305770-68382841		1					
+Autosomes	second_only		Canvas:LOSS:chr4:68390526-68477136		1					
+Autosomes	second_only		Canvas:LOSS:chr4:68477137-68488985		0					
+Autosomes	second_only		Canvas:LOSS:chr4:68775798-69009638		1					
+Autosomes	second_only		Canvas:LOSS:chr4:120164748-120316313		1					
+Autosomes	second_only		Canvas:LOSS:chr4:155834961-155987608		1					
+Autosomes	second_only		Canvas:LOSS:chr4:186921077-187046562		1					
+Autosomes	second_only		Canvas:LOSS:chr4:188342068-188479992		1					
+Autosomes	second_only		Canvas:LOSS:chr4:188498432-188540892		1					
+Autosomes	second_only		Canvas:LOSS:chr4:189363065-189812178		1					
+Autosomes	second_only		Canvas:LOSS:chr4:189828564-189849187		0					
+Autosomes	second_only		Canvas:LOSS:chr4:189849188-189865332		1					
+Autosomes	second_only		Canvas:LOSS:chr4:189865333-189905504		0					
+Autosomes	second_only		Canvas:LOSS:chr4:189908026-190021507		1					
+Autosomes	second_only		Canvas:LOSS:chr5:503071-626544		1					
+Autosomes	second_only		Canvas:LOSS:chr5:982455-1160375		1					
+Autosomes	second_only		Canvas:LOSS:chr5:1319226-1508903		1					
+Autosomes	second_only		Canvas:LOSS:chr5:12682100-12744856		1					
+Autosomes	second_only		Canvas:LOSS:chr5:29067870-29253854		1					
+Autosomes	second_only		Canvas:LOSS:chr5:33800574-33962262		1					
+Autosomes	second_only		Canvas:LOSS:chr5:69216051-69533384		1					
+Autosomes	second_only		Canvas:LOSS:chr5:71010179-71615627		1					
+Autosomes	second_only		Canvas:LOSS:chr5:95173329-95254293		1					
+Autosomes	second_only		Canvas:LOSS:chr5:125279746-125430637		1					
+Autosomes	second_only		Canvas:LOSS:chr5:162373996-162540789		1					
+Autosomes	second_only		Canvas:LOSS:chr5:177950095-177996660		1					
+Autosomes	second_only		Canvas:LOSS:chr6:28511203-28735837		1					
+Autosomes	second_only		Canvas:LOSS:chr6:28735838-28870251		0					
+Autosomes	second_only		Canvas:LOSS:chr6:28870252-28911670		1					
+Autosomes	second_only		Canvas:LOSS:chr6:28961972-28974452		1					
+Autosomes	second_only		Canvas:LOSS:chr6:28974453-29114636		0					
+Autosomes	second_only		Canvas:LOSS:chr6:29114637-29132150		1					
+Autosomes	second_only		Canvas:LOSS:chr6:29132151-29224812		0					
+Autosomes	second_only		Canvas:LOSS:chr6:29268633-29287772		0					
+Autosomes	second_only		Canvas:LOSS:chr6:29287773-29304193		1					
+Autosomes	second_only		Canvas:LOSS:chr6:29335784-29379455		1					
+Autosomes	second_only		Canvas:LOSS:chr6:29379456-29498683		0					
+Autosomes	second_only		Canvas:LOSS:chr6:29498684-29519749		1					
+Autosomes	second_only		Canvas:LOSS:chr6:29519750-29549961		0					
+Autosomes	second_only		Canvas:LOSS:chr6:29549962-29581257		1					
+Autosomes	second_only		Canvas:LOSS:chr6:29581258-30230979		0					
+Autosomes	second_only		Canvas:LOSS:chr6:30230980-30247473		1					
+Autosomes	second_only		Canvas:LOSS:chr6:30254190-30936755		0					
+Autosomes	second_only		Canvas:LOSS:chr6:30936756-30964879		1					
+Autosomes	second_only		Canvas:LOSS:chr6:30964880-31112335		0					
+Autosomes	second_only		Canvas:LOSS:chr6:31112336-31155806		1					
+Autosomes	second_only		Canvas:LOSS:chr6:31155807-31357351		0					
+Autosomes	second_only		Canvas:LOSS:chr6:31357352-31367383		1					
+Autosomes	second_only		Canvas:LOSS:chr6:31378787-31425010		0					
+Autosomes	second_only		Canvas:LOSS:chr6:31425011-31466943		1					
+Autosomes	second_only		Canvas:LOSS:chr6:31468736-31795206		0					
+Autosomes	second_only		Canvas:LOSS:chr6:31795207-31827595		1					
+Autosomes	second_only		Canvas:LOSS:chr6:31831305-32089112		0					
+Autosomes	second_only		Canvas:LOSS:chr6:32089113-32129903		1					
+Autosomes	second_only		Canvas:LOSS:chr6:32129904-32537313		0					
+Autosomes	second_only		Canvas:LOSS:chr6:32537314-32566490		1					
+Autosomes	second_only		Canvas:LOSS:chr6:32573318-32618044		0					
+Autosomes	second_only		Canvas:LOSS:chr6:32623589-32640981		0					
+Autosomes	second_only		Canvas:LOSS:chr6:32643089-32659512		1					
+Autosomes	second_only		Canvas:LOSS:chr6:32672076-32718225		0					
+Autosomes	second_only		Canvas:LOSS:chr6:32718226-32771607		1					
+Autosomes	second_only		Canvas:LOSS:chr6:32771608-32789828		0					
+Autosomes	second_only		Canvas:LOSS:chr6:32789829-32822088		1					
+Autosomes	second_only		Canvas:LOSS:chr6:32822089-33101173		0					
+Autosomes	second_only		Canvas:LOSS:chr6:33101174-33218469		1					
+Autosomes	second_only		Canvas:LOSS:chr6:33250410-33281797		1					
+Autosomes	second_only		Canvas:LOSS:chr6:33281798-33367549		0					
+Autosomes	second_only		Canvas:LOSS:chr6:33367550-33480347		1					
+Autosomes	second_only		Canvas:LOSS:chr6:65774842-65942681		1					
+Autosomes	second_only		Canvas:LOSS:chr6:68262649-68401856		1					
+Autosomes	second_only		Canvas:LOSS:chr6:79351792-79446751		1					
+Autosomes	second_only		Canvas:LOSS:chr6:127655528-128520193		1					
+Autosomes	second_only		Canvas:LOSS:chr6:166219617-166286010		1					
+Autosomes	second_only		Canvas:LOSS:chr6:168795110-168949898		1					
+Autosomes	second_only		Canvas:LOSS:chr6:169724921-169896485		1					
+Autosomes	second_only		Canvas:LOSS:chr6:169899914-169912047		1					
+Autosomes	second_only		Canvas:LOSS:chr6:170272928-170535932		1					
+Autosomes	second_only		Canvas:LOSS:chr7:42032-197133		1					
+Autosomes	second_only		Canvas:LOSS:chr7:76503710-76516148		1					
+Autosomes	second_only		Canvas:LOSS:chr7:103087425-103143370		1					
+Autosomes	second_only		Canvas:LOSS:chr7:103164276-103207689		1					
+Autosomes	second_only		Canvas:LOSS:chr7:141633968-141745592		1					
+Autosomes	second_only		Canvas:LOSS:chr7:142038593-143088740		1					
+Autosomes	second_only		Canvas:LOSS:chr7:148214762-148372349		1					
+Autosomes	second_only		Canvas:LOSS:chr7:148372350-148385333		0					
+Autosomes	second_only		Canvas:LOSS:chr7:148385334-148397251		1					
+Autosomes	second_only		Canvas:LOSS:chr7:148415451-148487581		1					
+Autosomes	second_only		Canvas:LOSS:chr7:157698517-157820526		1					
+Autosomes	second_only		Canvas:LOSS:chr7:158268204-158477173		1					
+Autosomes	second_only		Canvas:LOSS:chr8:718404-1393696		1					
+Autosomes	second_only		Canvas:LOSS:chr8:1417260-1592750		1					
+Autosomes	second_only		Canvas:LOSS:chr8:1592751-1605154		0					
+Autosomes	second_only		Canvas:LOSS:chr8:1605155-2088653		1					
+Autosomes	second_only		Canvas:LOSS:chr8:2092262-2817828		1					
+Autosomes	second_only		Canvas:LOSS:chr8:39094806-39181805		1					
+Autosomes	second_only		Canvas:LOSS:chr8:39212367-39322177		1					
+Autosomes	second_only		Canvas:LOSS:chr8:39342047-39360545		1					
+Autosomes	second_only		Canvas:LOSS:chr8:39528689-39873991		1					
+Autosomes	second_only		Canvas:LOSS:chr8:57173872-57302674		1					
+Autosomes	second_only		Canvas:LOSS:chr8:128554974-128925516		1					
+Autosomes	second_only		Canvas:LOSS:chr8:141333970-141459495		1					
+Autosomes	second_only		Canvas:LOSS:chr8:141766917-141799564		1					
+Autosomes	second_only		Canvas:LOSS:chr8:143010244-143057220		1					
+Autosomes	second_only		Canvas:LOSS:chr8:143080196-143163442		1					
+Autosomes	second_only		Canvas:LOSS:chr8:143511018-143827762		1					
+Autosomes	second_only		Canvas:LOSS:chr8:144628701-144757919		1					
+Autosomes	second_only		Canvas:LOSS:chr9:7429986-7577186		1					
+Autosomes	second_only		Canvas:GAIN:chr9:39014416-39588629		4					
+Autosomes	second_only		Canvas:GAIN:chr9:42154227-42311777		3					
+Autosomes	second_only		Canvas:LOSS:chr9:69418465-69475880		1					
+Autosomes	second_only		Canvas:LOSS:chr9:70025300-70189230		1					
+Autosomes	second_only		Canvas:LOSS:chr9:88178728-88196136		1					
+Autosomes	second_only		Canvas:LOSS:chr9:88199645-88217859		0					
+Autosomes	second_only		Canvas:LOSS:chr9:88217860-88227953		1					
+Autosomes	second_only		Canvas:LOSS:chr9:100949611-101379115		1					
+Sex chromosomes	matched	Canvas:GAIN:chrY:11334224-11419960	Canvas:GAIN:chrY:11326478-11419977	2	2	85737	1.000000	0.916973	-7746	17
+Sex chromosomes	matched	Canvas:GAIN:chrY:56823689-56874584	Canvas:GAIN:chrY:56822853-56874157	4	4	50469	0.991610	0.983705	-836	-427
+Sex chromosomes	first_only	Canvas:LOSS:chrX:58486239-58497947		0						
+Sex chromosomes	first_only	Canvas:GAIN:chrY:11308714-11332159		4						
+Sex chromosomes	second_only		Canvas:LOSS:chrX:319516-601622		1					
+Sex chromosomes	second_only		Canvas:LOSS:chrX:79978387-80006684		0					

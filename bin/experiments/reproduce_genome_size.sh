@@ -42,10 +42,7 @@ ensure_image create-genome-size:5.2.10.49 containers/create-genome-size
 
 for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumina_hg19 illumina_GRCh37 igenomes_hg19; do
 
-    ref="${REF_DIR}/${name}/genome.fa"
-    if [[ "${name}" == illumina_* ]]; then
-        ref="${REF_DIR}/${name}/WholeGenomeFasta/genome.fa"
-    fi
+    ref="${REF_DIR}/${name}/Sequence/WholeGenomeFasta/genome.fa"
 
     build=GRCh38
     if [[ "${name}" == *hg19 || "${name}" == *GRCh37 ]]; then
@@ -66,7 +63,7 @@ for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumin
     if [[ "${build}" == GRCh38 ]]; then
         python3 bin/02c_annotate_genome_size.py \
             --input "${out}/GenomeSize.xml" --output "${annotated}" --build GRCh38 \
-            --reference "${REF_DIR}/illumina_GRCh38/WholeGenomeFasta/GenomeSize.xml" "${FORCE_ARGS[@]}"
+            --reference "${REF_DIR}/illumina_GRCh38/Sequence/WholeGenomeFasta/GenomeSize.xml" "${FORCE_ARGS[@]}"
 
         baselines=(illumina_GRCh38)
     else
@@ -90,12 +87,12 @@ for name in illumina_GRCh38 igenomes_hg38 ncbi_GRCh38 1000genomes_GRCh38 illumin
 
         compare "${out}/${baseline}_diff.txt" \
             python3 bin/02b_compare_genome_size.py \
-            --reference "${REF_DIR}/${baseline}/WholeGenomeFasta/GenomeSize.xml" \
+            --reference "${REF_DIR}/${baseline}/Sequence/WholeGenomeFasta/GenomeSize.xml" \
             --generated "${out}/GenomeSize.xml" "${opts[@]}"
 
         compare "${out}/${baseline}_diff_annotated.txt" \
             python3 bin/02b_compare_genome_size.py \
-            --reference "${REF_DIR}/${baseline}/WholeGenomeFasta/GenomeSize.xml" \
+            --reference "${REF_DIR}/${baseline}/Sequence/WholeGenomeFasta/GenomeSize.xml" \
             --generated "${annotated}" "${opts[@]}"
     done
 done

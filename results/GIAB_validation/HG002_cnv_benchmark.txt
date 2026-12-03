@@ -1,0 +1,20 @@
+Minimum deletion size: 1,000 bp
+Output: /home/elena/Projects/Canvas-input-files/GIAB/benchmark/v5.0q/HG002_GRCh38_v5.0q_deletions.bed
+
+Selection metric                          Records
+SV deletion records                        39,081
+Non-autosomal deletions                     1,758
+Below minimum size                         35,334
+Filtered                                      841
+Complex or inconsistent deletion              107
+Unsupported genotype                            0
+Not fully contained                           273
+Overlapping SV deletions                       95
+Retained                                      673
+
+Deletion size                CN 0       CN 1      Total
+<1 kb                           0          0          0
+1 kb - 10 kb                  220        402        622
+10 kb - 100 kb                  9         41         50
+100 kb - 1 Mb                   0          1          1
+>=1 Mb                          0          0          0

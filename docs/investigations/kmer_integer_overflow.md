@@ -95,7 +95,7 @@ awk -v limit=2147483647 '
     }
 
     cumulative += $2
-}' references/illumina_GRCh38/WholeGenomeFasta/genome.fa.fai
+}' references/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai
 ```
 
 Results:
@@ -125,7 +125,7 @@ The first discrepant position was investigated using:
 
 ```bash
 python3 -u bin/03c_check_kmer.py \
-    --fasta references/illumina_GRCh38/WholeGenomeFasta/genome.fa \
+    --fasta references/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa \
     --chr chr13 \
     --pos 70441854
 ```

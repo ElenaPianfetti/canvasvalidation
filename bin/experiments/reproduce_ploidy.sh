@@ -39,8 +39,8 @@ mkdir -p "${REF_DIR}/GRC_GRCh38"
 if [[ ! -s "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv" ]]; then
     cp bin/data/PAR_GRCh38.tsv "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv"
 fi
-ensure_index "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa"
-python3 bin/05_create_ploidy.py "${ILLUMINA_DIR}/WholeGenomeFasta/genome.fa.fai" "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv" GRCh38 "${FORCE_ARGS[@]}"
+ensure_index "${ILLUMINA_DIR}/Sequence/WholeGenomeFasta/genome.fa"
+python3 bin/05_create_ploidy.py "${ILLUMINA_DIR}/Sequence/WholeGenomeFasta/genome.fa.fai" "${REF_DIR}/GRC_GRCh38/PAR_GRCh38.tsv" GRCh38 "${FORCE_ARGS[@]}"
 for sex in male female; do
     [[ -s "bin/data/nf-core_ploidy/$sex.vcf" ]] || { echo "Missing bin/data/nf-core_ploidy/$sex.vcf" >&2; exit 2; }
 done

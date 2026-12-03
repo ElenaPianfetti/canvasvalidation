@@ -15,13 +15,13 @@ Load FASTA file at /reference/genome.fa, write kmer-flagged output to /output/km
 
 >>>5 chrTest 0 dict 0 incomplete 0
 ...
->>>96770 chrTest 0 dict 0 incomplete 0
->>>Pass 96770: flagged 0 unique kmers
 
->>>96771 chrTest 0 dict 0 incomplete 0
->>>Pass 96771: flagged 0 unique kmers
+>>>96720 chrTest 0 dict 0 incomplete 0
+>>>Pass 96720: flagged 0 unique kmers
 
->>>96772 chrTest 0 dict 0 incomplete 0
->>>Pass 96772: flagged 0 unique kmers
+>>>96721 chrTest 0 dict 0 incomplete 0
+>>>Pass 96721: flagged 0 unique kmers
 
->>>96773 chrTest 0 dict 0 incomplete 0
+>>>96722 chrTest 0 dict 0 incomplete 0
+>>>Pass 96722: flagged 0 unique kmers
+

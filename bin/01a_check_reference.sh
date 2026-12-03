@@ -82,11 +82,8 @@ while (( $# > 0 )); do
 done
 
 case "${REFERENCE}" in
-    igenomes_hg38|1000genomes_GRCh38|ncbi_GRCh38|igenomes_hg19)
-        REF="${REF_DIR}/${REFERENCE}/genome.fa"
-        ;;
-    illumina_hg19|illumina_GRCh37|illumina_GRCh38)
-        REF="${REF_DIR}/${REFERENCE}/WholeGenomeFasta/genome.fa"
+    igenomes_hg38|1000genomes_GRCh38|ncbi_GRCh38|igenomes_hg19|illumina_hg19|illumina_GRCh37|illumina_GRCh38)
+        REF="${REF_DIR}/${REFERENCE}/Sequence/WholeGenomeFasta/genome.fa"
         ;;
     *)
         usage >&2
@@ -111,7 +108,7 @@ if [[ "${DEFAULT_BASELINE}" == illumina_GRCh38 && "${BASELINE}" != illumina_GRCh
     echo "ERROR: Reference and baseline must belong to the same assembly family" >&2
     exit 2
 fi
-ILLUMINA_REF="${REF_DIR}/${BASELINE}/WholeGenomeFasta/genome.fa"
+ILLUMINA_REF="${REF_DIR}/${BASELINE}/Sequence/WholeGenomeFasta/genome.fa"
 
 case "${TEST}" in
     fai|dict|chr1|normalized|shared|knownbases|all) ;;

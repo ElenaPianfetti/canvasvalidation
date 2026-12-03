@@ -1,5 +1,5 @@
 Chromosome name normalization enabled
-Reference XML: references/illumina_GRCh37/WholeGenomeFasta/GenomeSize.xml
+Reference XML: references/illumina_GRCh37/Sequence/WholeGenomeFasta/GenomeSize.xml
 Generated XML: results/genome_size/igenomes_hg19/GenomeSize.xml
 
 === SUMMARY ===
