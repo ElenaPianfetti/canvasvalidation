@@ -1,0 +1,4 @@
+{
+    "markdown.styles": ["public/vscode_markdown.css"],
+    "editor.formatOnSave": false
+}
