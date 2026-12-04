@@ -5,7 +5,6 @@
 .nextflow*
 .nf-test/
 .nf-test.log
-default.nf.test.snap
 work/
 data/
 nextflow_results/
