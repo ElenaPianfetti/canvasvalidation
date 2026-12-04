@@ -43,6 +43,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Check Java version
+        run: java -version
+
       - name: get number of shards
         id: set-shards
         uses: ./.github/actions/get-shards
@@ -86,6 +95,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         with:
           fetch-depth: 0
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Check Java version
+        run: java -version
 
       - name: Run nf-test
         id: run_nf_test
