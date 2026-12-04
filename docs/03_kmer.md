@@ -6,10 +6,10 @@ The `kmer.fa` file is a reference FASTA annotated with information about the uni
 
 The uniqueness information is encoded using nucleotide letter case:
 
-| Letter case | Meaning |
-|---|---|
-| Uppercase | Unique 35-mer starting at the corresponding position. |
-| Lowercase | Non-unique or invalid 35-mer starting at the corresponding position. |
+| Letter case | Meaning                                                              |
+| ----------- | -------------------------------------------------------------------- |
+| Uppercase   | Unique 35-mer starting at the corresponding position.                |
+| Lowercase   | Non-unique or invalid 35-mer starting at the corresponding position. |
 
 The uniqueness calculation also accounts for reverse-complement sequences.
 
@@ -83,10 +83,10 @@ The script `bin/03b_compare_kmer.py` compares two k-mer FASTA files, accounting 
 
 For each genomic position, the script distinguishes between:
 
-| Comparison | Interpretation |
-|---|---|
-| Identical nucleotide and case | Agreement between the two masks |
-| Different nucleotides, ignoring case | Nucleotide sequence discrepancy |
+| Comparison                                                  | Interpretation                                            |
+| ----------------------------------------------------------- | --------------------------------------------------------- |
+| Identical nucleotide and case                               | Agreement between the two masks                           |
+| Different nucleotides, ignoring case                        | Nucleotide sequence discrepancy                           |
 | Uppercase in the reference, lowercase in the generated file | Unique in the reference, non-unique in the generated mask |
 | Lowercase in the reference, uppercase in the generated file | Non-unique in the reference, unique in the generated mask |
 
@@ -102,11 +102,11 @@ python3 bin/03b_compare_kmer.py <reference.fa> <generated.fa> [options]
 
 Available options:
 
-| Option | Description |
-|---|---|
-| `--all-contigs` | Compare all contigs shared by the two FASTA files. |
-| `--other-contigs` | Compare only non-primary contigs. |
-| `--max-diffs` | Maximum number of individual differences displayed per contig (default: 5). |
+| Option            | Description                                                                 |
+| ----------------- | --------------------------------------------------------------------------- |
+| `--all-contigs`   | Compare all contigs shared by the two FASTA files.                          |
+| `--other-contigs` | Compare only non-primary contigs.                                           |
+| `--max-diffs`     | Maximum number of individual differences displayed per contig (default: 5). |
 
 By default, the comparison is restricted to primary chromosomes, including autosomes, allosomes and mitochondria.
 
@@ -149,9 +149,9 @@ python3 bin/03c_check_kmer.py \
 
 Optional arguments:
 
-| Argument | Description |
-|---|---|
-| `--k` | K-mer length (default: 35). |
+| Argument     | Description                                                       |
+| ------------ | ----------------------------------------------------------------- |
+| `--k`        | K-mer length (default: 35).                                       |
 | `--max-hits` | Maximum number of individual occurrences displayed (default: 20). |
 
 ### Inspect individual positions

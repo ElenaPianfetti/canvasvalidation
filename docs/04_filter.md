@@ -65,18 +65,18 @@ python3 bin/04b_compare_filter.py \
     references/UCSC_hg19/gap.txt references/illumina_hg19/filter13.bed --category centromere
 ```
 
-| Option | Description |
-|---|---|
-| `--format gap` | UCSC gap table (default) |
+| Option                 | Description                                                             |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `--format gap`         | UCSC gap table (default)                                                |
 | `--format centromeres` | UCSC centromere model table; all rows labelled centromere by the parser |
-| `--category` | Repeatable category selector; omit to compare all |
+| `--category`           | Repeatable category selector; omit to compare all                       |
 
-| Status | Meaning |
-|---|---|
-| EXACT | Identical interval exists |
-| COVERED | Entire annotation covered without an exact interval |
-| PARTIAL | Some but not all bases covered |
-| NOT_COVERED | No overlap |
+| Status      | Meaning                                             |
+| ----------- | --------------------------------------------------- |
+| EXACT       | Identical interval exists                           |
+| COVERED     | Entire annotation covered without an exact interval |
+| PARTIAL     | Some but not all bases covered                      |
+| NOT_COVERED | No overlap                                          |
 
 ## Automated reproduction
 

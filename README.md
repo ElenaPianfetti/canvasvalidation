@@ -10,13 +10,13 @@ This project investigates how to regenerate the reference files distributed by I
 
 ## Key findings
 
-| Component | Result |
-|---|---|
-| Reference genomes | All 195 Illumina GRCh38 contigs match the three alternative GRCh38 references after sequence normalisation. |
-| GenomeSize.xml | Exact compared attributes for the original Illumina references; sequence metadata and annotations reproduced for shared GRCh38 contigs across alternative references. |
-| K-mer mask | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with an 85M binary-level bookkeeping patch reproduces all 195 contigs with zero differences. |
-| Exclusion filter | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained. |
-| Ploidy | GRCh38 male/female files match the supplied nf-core templates byte-for-byte. |
+| Component                   | Result                                                                                                                                                                                                                                                                                                                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Reference genomes           | All 195 Illumina GRCh38 contigs match the three alternative GRCh38 references after sequence normalisation.                                                                                                                                                                                                                                                                                |
+| GenomeSize.xml              | Exact compared attributes for the original Illumina references; sequence metadata and annotations reproduced for shared GRCh38 contigs across alternative references.                                                                                                                                                                                                                      |
+| K-mer mask                  | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with an 85M binary-level bookkeeping patch reproduces all 195 contigs with zero differences.                                                                                                                                                                                                                    |
+| Exclusion filter            | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained.                                                                                                                                                                                                                                                                                 |
+| Ploidy                      | GRCh38 male/female files match the supplied nf-core templates byte-for-byte.                                                                                                                                                                                                                                                                                                               |
 | HG002 functional validation | All twelve configurations completed at 10× and 30×. Historical reproduction yields identical VCF data records and intermediate outputs; matched modern Illumina and iGenomes configurations yield identical VCF data records. Crossed masks demonstrate reference-context-dependent coverage and CNV effects. See [validation results](docs/06_GIAB_validation.md#functional-experiments). |
 
 ## Technical investigations
@@ -29,18 +29,18 @@ The [investigations directory](docs/investigations/README.md) contains the main 
 
 ## Required inputs
 
-| Sample-specific input | Purpose |
-|---|---|
-| BAM and BAI | Aligned WGS reads and index |
-| Germline SNV VCF | Allelic ratios at heterozygous sites |
+| Sample-specific input | Purpose                              |
+| --------------------- | ------------------------------------ |
+| BAM and BAI           | Aligned WGS reads and index          |
+| Germline SNV VCF      | Allelic ratios at heterozygous sites |
 
-| Reference-specific input | Purpose |
-|---|---|
-| `genome.fa` | Alignment reference |
-| `GenomeSize.xml` | Contig metadata and classifications |
-| `kmer.fa` | 35-mer uniqueness annotations |
-| `filter13.bed` | Excluded genomic regions |
-| Ploidy VCF | Expected regional copy number |
+| Reference-specific input | Purpose                             |
+| ------------------------ | ----------------------------------- |
+| `genome.fa`              | Alignment reference                 |
+| `GenomeSize.xml`         | Contig metadata and classifications |
+| `kmer.fa`                | 35-mer uniqueness annotations       |
+| `filter13.bed`           | Excluded genomic regions            |
+| Ploidy VCF               | Expected regional copy number       |
 
 ## Setup and reproduction
 
@@ -67,16 +67,16 @@ Full-genome downloads and mask generation require substantial disk space, memory
 bash reproduce_project.sh --skip downloads --skip kmer-fullgenome
 ```
 
-| Skip target | Behaviour |
-|---|---|
-| `downloads` | Skip reference, source and release downloads |
-| `reference_comparison` | Skip reference comparisons and PAR masking |
-| `genome_size` | Skip XML generation, annotation and comparison |
-| `kmer` | Skip the entire k-mer investigation |
-| `kmer-fullgenome` | Skip full-genome mask generation only |
-| `kmer-creation` | Skip synthetic and full-genome mask generation; analyse existing masks |
-| `filter13` | Skip filter generation and comparison |
-| `ploidy` | Skip ploidy generation and comparison |
+| Skip target            | Behaviour                                                              |
+| ---------------------- | ---------------------------------------------------------------------- |
+| `downloads`            | Skip reference, source and release downloads                           |
+| `reference_comparison` | Skip reference comparisons and PAR masking                             |
+| `genome_size`          | Skip XML generation, annotation and comparison                         |
+| `kmer`                 | Skip the entire k-mer investigation                                    |
+| `kmer-fullgenome`      | Skip full-genome mask generation only                                  |
+| `kmer-creation`        | Skip synthetic and full-genome mask generation; analyse existing masks |
+| `filter13`             | Skip filter generation and comparison                                  |
+| `ploidy`               | Skip ploidy generation and comparison                                  |
 
 Repeat `--skip` for multiple targets. Both k-mer generation skip modes retain patch preparation and comparisons of available masks. Missing masks are reported with absolute paths and existing reports are retained.
 
@@ -108,14 +108,14 @@ This mode prepares variant and benchmark inputs, checks compatibility, calculate
 
 ## Documentation
 
-| Component | Documentation |
-|---|---|
-| Reference downloads and compatibility | [01 — Reference genomes](docs/01_reference_genomes.md) |
-| XML generation and annotation | [02 — GenomeSize](docs/02_genome_size.md) |
-| Uniqueness masks | [03 — K-mer masks](docs/03_kmer.md) |
-| Exclusion intervals | [04 — Filters](docs/04_filter.md) |
-| Ploidy templates | [05 — Ploidy](docs/05_ploidy.md) |
-| GIAB functional validation | [06 — GIAB functional validation](docs/06_GIAB_validation.md) |
+| Component                             | Documentation                                                 |
+| ------------------------------------- | ------------------------------------------------------------- |
+| Reference downloads and compatibility | [01 — Reference genomes](docs/01_reference_genomes.md)        |
+| XML generation and annotation         | [02 — GenomeSize](docs/02_genome_size.md)                     |
+| Uniqueness masks                      | [03 — K-mer masks](docs/03_kmer.md)                           |
+| Exclusion intervals                   | [04 — Filters](docs/04_filter.md)                             |
+| Ploidy templates                      | [05 — Ploidy](docs/05_ploidy.md)                              |
+| GIAB functional validation            | [06 — GIAB functional validation](docs/06_GIAB_validation.md) |
 
 ## Repository structure
 
