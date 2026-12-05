@@ -37,7 +37,7 @@ jobs:
           echo "REPO_BRANCH=$REPO_BRANCH" >> "$GITHUB_OUTPUT"
 
   download:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: configure
     steps:
       - name: Install Nextflow
