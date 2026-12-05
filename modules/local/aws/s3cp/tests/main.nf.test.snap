@@ -1,0 +1,68 @@
+{
+    "illumina - bed": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "filter13.bed:md5,5c23fbbb9da8c92edef5f9b3bba22217"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,355b77b76a430edce5690a629e023c3a"
+                ],
+                "file": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "filter13.bed:md5,5c23fbbb9da8c92edef5f9b3bba22217"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,355b77b76a430edce5690a629e023c3a"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.4"
+        },
+        "timestamp": "2026-12-05T15:30:04.813952681"
+    },
+    "illumina - bed - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,355b77b76a430edce5690a629e023c3a"
+                ],
+                "file": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,355b77b76a430edce5690a629e023c3a"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.4"
+        },
+        "timestamp": "2026-12-05T15:30:08.977380296"
+    }
+}
