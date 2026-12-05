@@ -13,6 +13,14 @@
                     ]
                 ],
                 "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "filter13.bed:md5,5c23fbbb9da8c92edef5f9b3bba22217"
+                    ]
+                ],
+                "2": [
                     "versions.yml:md5,d31fe11b1fdde626e469082419b6a873"
                 ],
                 "directory": [
@@ -25,6 +33,14 @@
                         ]
                     ]
                 ],
+                "files": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "filter13.bed:md5,5c23fbbb9da8c92edef5f9b3bba22217"
+                    ]
+                ],
                 "versions": [
                     "versions.yml:md5,d31fe11b1fdde626e469082419b6a873"
                 ]
@@ -34,7 +50,7 @@
             "nf-test": "0.9.3",
             "nextflow": "25.10.4"
         },
-        "timestamp": "2026-12-05T15:42:59.523377712"
+        "timestamp": "2026-12-05T17:15:20.409646314"
     },
     "illumina - directory - stub": {
         "content": [
@@ -45,11 +61,19 @@
                             "id": "test"
                         },
                         [
-                            
+                            "stub.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                         ]
                     ]
                 ],
                 "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "stub.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
                     "versions.yml:md5,d31fe11b1fdde626e469082419b6a873"
                 ],
                 "directory": [
@@ -58,8 +82,16 @@
                             "id": "test"
                         },
                         [
-                            
+                            "stub.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                         ]
+                    ]
+                ],
+                "files": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "stub.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "versions": [
@@ -71,6 +103,6 @@
             "nf-test": "0.9.3",
             "nextflow": "25.10.4"
         },
-        "timestamp": "2026-12-05T15:43:03.471975232"
+        "timestamp": "2026-12-05T17:15:24.594279067"
     }
 }

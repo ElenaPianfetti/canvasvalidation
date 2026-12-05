@@ -4,7 +4,8 @@
 //               https://nf-co.re/join
 // TODO nf-core: A subworkflow SHOULD import at least two modules
 include { AWS_S3CP   } from '../../../modules/local/aws/s3cp'
-include { AWS_S3SYNC } from '../../../modules/local/aws/s3sync'
+include { AWS_S3SYNC as AWS_S3SYNC_GENOME } from '../../../modules/local/aws/s3sync'
+include { AWS_S3SYNC as AWS_S3SYNC_CANVAS } from '../../../modules/local/aws/s3sync'
 include { WGET       } from '../../../modules/nf-core/wget'
 include { GUNZIP     } from '../../../modules/nf-core/gunzip'
 
@@ -98,9 +99,18 @@ workflow PREPARE_REFERENCES {
             }
 
         //
-        // Download Illumina reference packages
+        // Download Illumina genome resources
         //
-        AWS_S3SYNC (
+        AWS_S3SYNC_GENOME (
+            ch_downloads.s3sync.map { meta, resource ->
+                [meta, "${resource.url}WholeGenomeFasta/"]
+            }
+        )
+
+        //
+        // Download Illumina Canvas resources
+        //
+        AWS_S3SYNC_CANVAS (
             ch_downloads.s3sync.map { meta, resource ->
                 [meta, resource.url]
             }
@@ -131,9 +141,9 @@ workflow PREPARE_REFERENCES {
         //
         // Collect reference FASTAs
         //
-        ch_fasta = AWS_S3SYNC.out.directory
+        ch_fasta = AWS_S3SYNC_GENOME.out.directory
             .map { meta, directory ->
-                [meta, directory.resolve('WholeGenomeFasta/genome.fa')]
+                [meta, directory.resolve('genome.fa')]
             }
             .mix(
                 AWS_S3CP.out.file,
@@ -143,14 +153,15 @@ workflow PREPARE_REFERENCES {
         //
         // Collect original Illumina input files
         //
-        ch_original_inputs = AWS_S3SYNC.out.directory
-            .filter { meta, directory -> meta.role == 'original' }
-            .map { meta, directory ->
+        ch_original_inputs = AWS_S3SYNC_GENOME.out.directory
+            .join(AWS_S3SYNC_CANVAS.out.directory)
+            .filter { meta, _genome_dir, _canvas_dir -> meta.role == 'original' }
+            .map { meta, genome_dir, canvas_dir ->
                 [
                     meta,
-                    directory.resolve('WholeGenomeFasta/GenomeSize.xml'),
-                    directory.resolve('kmer.fa'),
-                    directory.resolve('filter13.bed')
+                    genome_dir.resolve('GenomeSize.xml'),
+                    canvas_dir.resolve('kmer.fa'),
+                    canvas_dir.resolve('filter13.bed')
                 ]
             }
 
@@ -158,14 +169,15 @@ workflow PREPARE_REFERENCES {
         // Collect software versions
         //
         ch_versions = ch_versions.mix(
-            AWS_S3SYNC.out.versions,
+            AWS_S3SYNC_GENOME.out.versions,
+            AWS_S3SYNC_CANVAS.out.versions,
             AWS_S3CP.out.versions
         )
 
         //
         // Auxiliary resource downloads will be implemented next
         //
-        ch_auxiliary = Channel.empty()
+        ch_auxiliary = channel.empty()
     }
 
     emit:
