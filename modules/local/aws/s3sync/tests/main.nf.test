@@ -10,7 +10,7 @@ nextflow_process {
     tag "modules_"
     tag "aws"
     tag "aws/s3sync"
-    
+
     config "./nextflow.config"
     // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
     test("illumina - directory") {
@@ -24,7 +24,7 @@ nextflow_process {
             process {
                 """
                 // TODO nf-core: define inputs of the process here. Example:
-                
+
                 input[0] = [
                     [ id:'test' ],
                     's3://canvas-cnv-public/GRCh38/'
@@ -54,7 +54,7 @@ nextflow_process {
             process {
                 """
                 // TODO nf-core: define inputs of the process here. Example:
-                
+
                 input[0] = [
                     [ id:'test' ],
                     's3://canvas-cnv-public/GRCh38/'

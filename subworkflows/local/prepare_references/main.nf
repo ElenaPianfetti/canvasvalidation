@@ -301,6 +301,6 @@ workflow PREPARE_REFERENCES {
     references      = ch_references      // channel: [ val(meta), path(fasta), path(fai), path(dict) ]
     original_inputs = ch_original_inputs // channel: [ val(meta), path(genome_size), path(kmer), path(filter) ]
     auxiliary       = ch_auxiliary       // channel: [ val(assembly), path(grc), path(gap), path(centromeres), path(par), path(male_ploidy), path(female_ploidy) ]
-    
+
     versions = ch_versions                     // channel: [ versions.yml ]
 }

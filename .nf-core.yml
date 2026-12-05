@@ -1,8 +1,15 @@
-repository_type: pipeline
-
-nf_core_version: 3.3.2
-
 lint:
+  files_exist:
+    - conf/igenomes.config
+    - conf/igenomes_ignored.config
+    - CODE_OF_CONDUCT.md
+    - assets/nf-core-canvasvalidation_logo_light.png
+    - docs/images/nf-core-canvasvalidation_logo_light.png
+    - docs/images/nf-core-canvasvalidation_logo_dark.png
+    - .github/ISSUE_TEMPLATE/config.yml
+    - .github/workflows/awstest.yml
+    - .github/workflows/awsfulltest.yml
+    - .github/workflows/branch.yml
   files_unchanged:
     - .prettierignore
     - .prettierignore
@@ -15,6 +22,8 @@ lint:
     - .github/PULL_REQUEST_TEMPLATE.md
     - assets/email_template.txt
     - docs/README.md
+  multiqc_config:
+    - report_comment
   nextflow_config:
     - manifest.name
     - manifest.homePage
@@ -22,30 +31,18 @@ lint:
     - validation.help.afterText
     - validation.summary.beforeText
     - validation.summary.afterText
-  multiqc_config:
-    - report_comment
-  files_exist:
-    - conf/igenomes.config
-    - conf/igenomes_ignored.config
-    - CODE_OF_CONDUCT.md
-    - assets/nf-core-canvasvalidation_logo_light.png
-    - docs/images/nf-core-canvasvalidation_logo_light.png
-    - docs/images/nf-core-canvasvalidation_logo_dark.png
-    - .github/ISSUE_TEMPLATE/config.yml
-    - .github/workflows/awstest.yml
-    - .github/workflows/awsfulltest.yml
-    - .github/workflows/branch.yml
-
+nf_core_version: 4.2.2
+repository_type: pipeline
 template:
-  org: ElenaPianfetti
-  name: canvasvalidation
+  author: ElenaPianfetti
   description: Nextflow pipeline for the reproduction, validation and benchmarking
     of Canvas-based copy number variant (CNV) detection, including reference resource
     generation and assessment of reference genome and k-mer uniqueness effects using
     Genome in a Bottle (GIAB) data.
-  author: ElenaPianfetti
-  version: 1.0.0dev
-  force: true
+  force: false
+  is_nfcore: false
+  name: canvasvalidation
+  org: ElenaPianfetti
   outdir: .
   skip_features:
     - igenomes
@@ -55,4 +52,4 @@ template:
     - gitpod
     - adaptivecard
     - slackreport
-  is_nfcore: false
+  version: 1.0.0dev

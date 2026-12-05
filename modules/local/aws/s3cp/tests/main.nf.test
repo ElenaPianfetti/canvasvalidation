@@ -24,7 +24,7 @@ nextflow_process {
             process {
                 """
                 // TODO nf-core: define inputs of the process here. Example:
-                
+
                 input[0] = [
                     [ id:'test' ],
                     's3://canvas-cnv-public/GRCh38/filter13.bed',
@@ -55,7 +55,7 @@ nextflow_process {
             process {
                 """
                 // TODO nf-core: define inputs of the process here. Example:
-                
+
                 input[0] = [
                     [ id:'test' ],
                     's3://canvas-cnv-public/GRCh38/filter13.bed',
