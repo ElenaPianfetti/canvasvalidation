@@ -1,3 +1,5 @@
-sample,fastq_1,fastq_2
-SAMPLE_PAIRED_END,/path/to/fastq/files/AEG588A1_S1_L002_R1_001.fastq.gz,/path/to/fastq/files/AEG588A1_S1_L002_R2_001.fastq.gz
-SAMPLE_SINGLE_END,/path/to/fastq/files/AEG588A4_S4_L003_R1_001.fastq.gz,
+reference_id,assembly,role,source
+illumina_GRCh38,GRCh38,original,illumina
+igenomes_hg38,GRCh38,candidate,igenomes
+ncbi_GRCh38,GRCh38,candidate,ncbi
+1000genomes_GRCh38,GRCh38,candidate,1000genomes

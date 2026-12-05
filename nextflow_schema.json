@@ -19,9 +19,17 @@
                     "schema": "assets/schema_input.json",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.csv$",
-                    "description": "Path to comma-separated file containing information about the samples in the experiment.",
-                    "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
+                    "description": "Path to comma-separated file containing the references to analyse.",
+                    "help_text": "The samplesheet must contain reference_id, assembly, role and source columns.",
                     "fa_icon": "fas fa-file-csv"
+                },
+                "ref_dir": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Directory containing previously downloaded reference and auxiliary resources.",
+                    "help_text": "If provided, reference and auxiliary resource downloads are skipped.",
+                    "fa_icon": "fas fa-folder-open"
                 },
                 "outdir": {
                     "type": "string",
@@ -177,6 +185,16 @@
                     "type": "string",
                     "fa_icon": "far calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
+                    "hidden": true
+                },
+                "references": {
+                    "type": "object",
+                    "description": "Internal reference resource catalogue.",
+                    "hidden": true
+                },
+                "auxiliary_resources": {
+                    "type": "object",
+                    "description": "Internal assembly-specific auxiliary resource catalogue.",
                     "hidden": true
                 }
             }

@@ -1,33 +1,37 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/ElenaPianfetti/canvasvalidation/master/assets/schema_input.json",
+    "$id": "https://raw.githubusercontent.com/ElenaPianfetti/canvasvalidation/main/assets/schema_input.json",
     "title": "ElenaPianfetti/canvasvalidation pipeline - params.input schema",
     "description": "Schema for the file provided with params.input",
     "type": "array",
     "items": {
         "type": "object",
         "properties": {
-            "sample": {
+            "reference_id": {
                 "type": "string",
-                "pattern": "^\\S+$",
-                "errorMessage": "Sample name must be provided and cannot contain spaces",
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "errorMessage": "Reference ID must contain only letters, numbers, underscores and hyphens",
                 "meta": ["id"]
             },
-            "fastq_1": {
+            "assembly": {
                 "type": "string",
-                "format": "file-path",
-                "exists": true,
-                "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
-                "errorMessage": "FastQ file for reads 1 must be provided, cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'"
+                "enum": ["GRCh38"],
+                "errorMessage": "Only GRCh38 is currently supported",
+                "meta": ["assembly"]
             },
-            "fastq_2": {
+            "role": {
                 "type": "string",
-                "format": "file-path",
-                "exists": true,
-                "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
-                "errorMessage": "FastQ file for reads 2 cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'"
+                "enum": ["original", "candidate"],
+                "errorMessage": "Reference role must be original or candidate",
+                "meta": ["role"]
+            },
+            "source": {
+                "type": "string",
+                "enum": ["illumina", "igenomes", "ncbi", "1000genomes"],
+                "errorMessage": "Unsupported reference source",
+                "meta": ["source"]
             }
         },
-        "required": ["sample", "fastq_1"]
+        "required": ["reference_id", "assembly", "role", "source"]
     }
 }
