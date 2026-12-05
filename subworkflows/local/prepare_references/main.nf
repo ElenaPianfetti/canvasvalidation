@@ -11,6 +11,8 @@ include { WGET as WGET_GRC  } from '../../../modules/nf-core/wget'
 include { WGET as WGET_UCSC } from '../../../modules/nf-core/wget'
 include { GUNZIP     } from '../../../modules/nf-core/gunzip'
 include { GUNZIP as GUNZIP_UCSC } from '../../../modules/nf-core/gunzip'
+include { SAMTOOLS_FAIDX } from '../../../modules/nf-core/samtools/faidx'
+include { SAMTOOLS_DICT  } from '../../../modules/nf-core/samtools/dict'
 
 workflow PREPARE_REFERENCES {
 
@@ -270,11 +272,35 @@ workflow PREPARE_REFERENCES {
             }
     }
 
+    //
+    // Generate FASTA indexes
+    //
+    SAMTOOLS_FAIDX (
+        ch_fasta.map { meta, fasta -> [meta, fasta, []] },
+        false
+    )
+
+    //
+    // Generate sequence dictionaries
+    //
+    SAMTOOLS_DICT (
+        ch_fasta
+    )
+
+    //
+    // Collect reference FASTAs, indexes and dictionaries
+    //
+    ch_references = ch_fasta
+        .join(SAMTOOLS_FAIDX.out.fai)
+        .join(SAMTOOLS_DICT.out.dict)
+
+
+
     emit:
     // TODO nf-core: edit emitted channels
-    fasta           = ch_fasta           // channel: [ val(meta), path(fasta) ]
+    references      = ch_references      // channel: [ val(meta), path(fasta), path(fai), path(dict) ]
     original_inputs = ch_original_inputs // channel: [ val(meta), path(genome_size), path(kmer), path(filter) ]
     auxiliary       = ch_auxiliary       // channel: [ val(assembly), path(grc), path(gap), path(centromeres), path(par), path(male_ploidy), path(female_ploidy) ]
-
+    
     versions = ch_versions                     // channel: [ versions.yml ]
 }
