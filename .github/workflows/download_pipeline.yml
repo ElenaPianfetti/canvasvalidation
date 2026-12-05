@@ -29,12 +29,10 @@ jobs:
     steps:
       - name: Get the repository name and current branch
         id: get_repo_properties
-        env:
-          REPO_BRANCH: ${{ github.head_ref || inputs.testbranch || 'main' }}
         run: |
           echo "REPO_LOWERCASE=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
           echo "REPOTITLE_LOWERCASE=$(basename ${GITHUB_REPOSITORY,,})" >> "$GITHUB_OUTPUT"
-          echo "REPO_BRANCH=$REPO_BRANCH" >> "$GITHUB_OUTPUT"
+          echo "REPO_BRANCH=${{ github.event.inputs.testbranch || 'dev' }}" >> "$GITHUB_OUTPUT"
 
   download:
     runs-on: ubuntu-24.04
