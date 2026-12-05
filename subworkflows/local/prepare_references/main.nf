@@ -7,7 +7,10 @@ include { AWS_S3CP   } from '../../../modules/local/aws/s3cp'
 include { AWS_S3SYNC as AWS_S3SYNC_GENOME } from '../../../modules/local/aws/s3sync'
 include { AWS_S3SYNC as AWS_S3SYNC_CANVAS } from '../../../modules/local/aws/s3sync'
 include { WGET       } from '../../../modules/nf-core/wget'
+include { WGET as WGET_GRC  } from '../../../modules/nf-core/wget'
+include { WGET as WGET_UCSC } from '../../../modules/nf-core/wget'
 include { GUNZIP     } from '../../../modules/nf-core/gunzip'
+include { GUNZIP as GUNZIP_UCSC } from '../../../modules/nf-core/gunzip'
 
 workflow PREPARE_REFERENCES {
 
@@ -175,9 +178,96 @@ workflow PREPARE_REFERENCES {
         )
 
         //
-        // Auxiliary resource downloads will be implemented next
+        // Determine auxiliary resources for each assembly
         //
-        ch_auxiliary = channel.empty()
+        ch_assemblies = ch_samplesheet
+            .map { meta -> meta.assembly }
+            .unique()
+
+        ch_grc_downloads = ch_assemblies.map { assembly ->
+            def resource = params.auxiliary_resources[assembly].grc_modeled_regions
+            def meta = [
+                id: "Modeled_regions_for_${assembly}",
+                assembly: assembly
+            ]
+
+            [meta, resource.url, 'tsv']
+        }
+
+        ch_ucsc_downloads = ch_assemblies.flatMap { assembly ->
+            def resources = params.auxiliary_resources[assembly]
+
+            [
+                [
+                    [id: 'gap', assembly: assembly],
+                    resources.ucsc_gap.url,
+                    'txt.gz'
+                ],
+                [
+                    [id: 'centromeres', assembly: assembly],
+                    resources.ucsc_centromeres.url,
+                    'txt.gz'
+                ]
+            ]
+        }
+
+        //
+        // Download GRC modeled regions
+        //
+        WGET_GRC (
+            ch_grc_downloads
+        )
+
+        //
+        // Download and decompress UCSC annotations
+        //
+        WGET_UCSC (
+            ch_ucsc_downloads
+        )
+
+        GUNZIP_UCSC (
+            WGET_UCSC.out.outfile
+        )
+
+        //
+        // Collect assembly-specific auxiliary resources
+        //
+        ch_grc = WGET_GRC.out.outfile
+            .map { meta, grc ->
+                [meta.assembly, grc]
+            }
+
+        ch_gap = GUNZIP_UCSC.out.gunzip
+            .filter { meta, _annotation -> meta.id == 'gap' }
+            .map { meta, gap ->
+                [meta.assembly, gap]
+            }
+
+        ch_centromeres = GUNZIP_UCSC.out.gunzip
+            .filter { meta, _annotation -> meta.id == 'centromeres' }
+            .map { meta, centromeres ->
+                [meta.assembly, centromeres]
+            }
+
+        ch_auxiliary = ch_grc
+            .join(ch_gap)
+            .join(ch_centromeres)
+            .map { assembly, grc, gap, centromeres ->
+                def par = file(
+                    "${projectDir}/bin/data/PAR_${assembly}.tsv",
+                    checkIfExists: true
+                )
+                def male_ploidy = file(
+                    "${projectDir}/bin/data/nf-core_ploidy/male.vcf",
+                    checkIfExists: true
+                )
+                def female_ploidy = file(
+                    "${projectDir}/bin/data/nf-core_ploidy/female.vcf",
+                    checkIfExists: true
+                )
+
+                [assembly, grc, gap, centromeres, par, male_ploidy, female_ploidy]
+            }
     }
 
     emit:

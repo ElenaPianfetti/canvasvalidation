@@ -37,10 +37,6 @@ workflow CANVASVALIDATION {
 
     ch_versions = ch_versions.mix(PREPARE_REFERENCES.out.versions)
 
-    //PREPARE_REFERENCES.out.fasta.view()
-    //PREPARE_REFERENCES.out.original_inputs.view()
-    //PREPARE_REFERENCES.out.auxiliary.view()
-
 
     //
     // Collate and save software versions
