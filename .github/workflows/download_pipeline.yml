@@ -42,8 +42,6 @@ jobs:
     steps:
       - name: Install Nextflow
         uses: nf-core/setup-nextflow@v2
-        with:
-          version: "25.10.9"
 
       - name: Disk space cleanup
         if: ${{ !env.ACT }}
