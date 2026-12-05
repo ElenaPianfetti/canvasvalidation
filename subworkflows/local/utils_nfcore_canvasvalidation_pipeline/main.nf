@@ -34,7 +34,7 @@ workflow PIPELINE_INITIALISATION {
 
     main:
 
-    ch_versions = Channel.empty()
+    ch_versions = channel.empty()
 
     //
     // Print version and exit if required and dump pipeline parameters to JSON file
@@ -66,25 +66,12 @@ workflow PIPELINE_INITIALISATION {
     // Create channel from input file provided through params.input
     //
 
-    Channel
-        .fromList(samplesheetToList(params.input, "${projectDir}/assets/schema_input.json"))
-        .map {
-            meta, fastq_1, fastq_2 ->
-                if (!fastq_2) {
-                    return [ meta.id, meta + [ single_end:true ], [ fastq_1 ] ]
-                } else {
-                    return [ meta.id, meta + [ single_end:false ], [ fastq_1, fastq_2 ] ]
-                }
-        }
-        .groupTuple()
-        .map { samplesheet ->
-            validateInputSamplesheet(samplesheet)
-        }
-        .map {
-            meta, fastqs ->
-                return [ meta, fastqs.flatten() ]
-        }
-        .set { ch_samplesheet }
+    def references = samplesheetToList(input, "${projectDir}/assets/schema_input.json")
+        .collect { row -> row[0] }
+
+    validateInputSamplesheet(references)
+
+    ch_samplesheet = channel.fromList(references)
 
     emit:
     samplesheet = ch_samplesheet
@@ -144,16 +131,40 @@ workflow PIPELINE_COMPLETION {
 //
 // Validate channels from input samplesheet
 //
-def validateInputSamplesheet(input) {
-    def (metas, fastqs) = input[1..2]
+def validateInputSamplesheet(references) {
+    if (!references) {
+            error("Please check input samplesheet -> No references provided")
+        }
 
-    // Check that multiple runs of the same sample are of the same datatype i.e. single-end / paired-end
-    def endedness_ok = metas.collect{ meta -> meta.single_end }.unique().size == 1
-    if (!endedness_ok) {
-        error("Please check input samplesheet -> Multiple runs of a sample must be of the same datatype i.e. single-end or paired-end: ${metas[0].id}")
+    def ids = references.collect { meta -> meta.id }
+
+    if (ids.size() != ids.unique(false).size()) {
+        error("Please check input samplesheet -> Reference IDs must be unique")
     }
 
-    return [ metas[0], fastqs ]
+    references.groupBy { meta -> meta.assembly }.each { assembly, records ->
+
+        def originals = records.findAll { meta -> meta.role == 'original' }
+        def candidates = records.findAll { meta -> meta.role == 'candidate' }
+
+        if (originals.size() != 1) {
+            error("Please check input samplesheet -> Exactly one original reference is required for ${assembly}")
+        }
+
+        if (!candidates) {
+            error("Please check input samplesheet -> At least one candidate reference is required for ${assembly}")
+        }
+
+        if (originals[0].source != 'illumina') {
+            error("Please check input samplesheet -> Original reference must be from Illumina for ${assembly}")
+        }
+
+        records.each { meta ->
+            if (!params.references[assembly]?.containsKey(meta.source)) {
+                error("Please check input samplesheet -> Unsupported source ${meta.source} for ${assembly}")
+            }
+        }
+    }
 }
 //
 // Generate methods description for MultiQC

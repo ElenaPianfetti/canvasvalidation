@@ -186,16 +186,6 @@
                     "fa_icon": "far calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
                     "hidden": true
-                },
-                "references": {
-                    "type": "object",
-                    "description": "Internal reference resource catalogue.",
-                    "hidden": true
-                },
-                "auxiliary_resources": {
-                    "type": "object",
-                    "description": "Internal assembly-specific auxiliary resource catalogue.",
-                    "hidden": true
                 }
             }
         }
