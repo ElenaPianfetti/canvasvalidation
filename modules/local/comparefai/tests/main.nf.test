@@ -1,0 +1,407 @@
+// TODO nf-core: Once you have added the required tests, please run the following command to build this file:
+// nf-core modules test comparefai
+nextflow_process {
+
+    name "Test Process COMPAREFAI"
+    script "../main.nf"
+    process "COMPAREFAI"
+
+    tag "modules"
+    tag "modules_"
+    tag "comparefai"
+
+    config "./nextflow.config"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("Synthetic - identical contigs") {
+
+        // TODO nf-core: If you are created a test for a chained module
+        // (the module requires running more than one process to generate the required output)
+        // add the 'setup' method here.
+        // You can find more information about how to use a 'setup' method in the nf-test docs (https://www.nf-test.com/docs/testcases/setup/).
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/identical.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.original_contigs == 2 },
+                { assert results.candidate_contigs == 2 },
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.length_mismatches == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "MATCH" },
+                { assert differences.size() == 1 },
+                { assert snapshot(process.out).match() }
+                //TODO nf-core: Add all required assertions to verify the test output.
+                // See https://nf-co.re/docs/developing/testing/assertions for more information and examples.
+            )
+        }
+
+    }
+
+    test("Synthetic - additional contig") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/additional.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.original_contigs == 2 },
+                { assert results.candidate_contigs == 3 },
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 1 },
+                { assert results.length_mismatches == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 2 },
+                { assert differences[1] == "chr3\tNA\t8\tNA\tNA\tCANDIDATE_ONLY" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - missing contig") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/missing.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.original_contigs == 2 },
+                { assert results.candidate_contigs == 1 },
+                { assert results.shared_contigs == 1 },
+                { assert results.original_only == 1 },
+                { assert results.candidate_only == 0 },
+                { assert results.length_mismatches == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 2 },
+                { assert differences[1] == "chr2\t8\tNA\tNA\tNA\tORIGINAL_ONLY" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - interleaved additional contig") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/interleaved.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 1 },
+                { assert results.length_mismatches == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 2 },
+                { assert differences[1] == "chr3\tNA\t8\tNA\tNA\tCANDIDATE_ONLY" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - different contig length") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/different_length.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.length_mismatches == 1 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 2 },
+                { assert differences[1] == "chr2\t8\t10\t2\t2\tLENGTH_MISMATCH" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - different contig order") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/different_order.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.length_mismatches == 0 },
+                { assert results.shared_order_matches == "No" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 3 },
+                { assert differences[1] == "chr1\t16\t16\t1\t2\tORDER_MISMATCH" },
+                { assert differences[2] == "chr2\t8\t8\t2\t1\tORDER_MISMATCH" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - chromosome aliases") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/aliases.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 0 },
+                { assert results.original_only == 2 },
+                { assert results.candidate_only == 2 },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 5 },
+                { assert differences[1] == "chr1\t16\tNA\tNA\tNA\tORIGINAL_ONLY" },
+                { assert differences[2] == "chr2\t8\tNA\tNA\tNA\tORIGINAL_ONLY" },
+                { assert differences[3] == "1\tNA\t16\tNA\tNA\tCANDIDATE_ONLY" },
+                { assert differences[4] == "2\tNA\t8\tNA\tNA\tCANDIDATE_ONLY" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - chromosome aliases - normalized") {
+
+        when {
+            params {
+                normalize_names = true
+            }
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/aliases.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.length_mismatches == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "MATCH" },
+                { assert differences.size() == 1 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - duplicate contigs") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/duplicate.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains("Duplicate contig key chr1") }
+            )
+        }
+    }
+
+    test("Synthetic - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparefai/original.fai", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparefai/identical.fai", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.comparison.size() == 1 },
+                { assert process.out.differences.size() == 1 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}

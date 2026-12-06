@@ -10,6 +10,7 @@ include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pi
 include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_canvasvalidation_pipeline'
 
 include { PREPARE_REFERENCES } from '../subworkflows/local/prepare_references'
+include { COMPARE_REFERENCES } from '../subworkflows/local/compare_references'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -41,6 +42,17 @@ workflow CANVASVALIDATION {
     )
 
     ch_versions = ch_versions.mix(PREPARE_REFERENCES.out.versions)
+
+
+    //
+    // SUBWORKFLOW: Reference genome comparison
+    //
+    COMPARE_REFERENCES (
+        PREPARE_REFERENCES.out.references
+    )
+
+    ch_versions = ch_versions.mix(COMPARE_REFERENCES.out.versions)
+    ch_multiqc_files = ch_multiqc_files.mix(COMPARE_REFERENCES.out.multiqc_files)
 
 
     //

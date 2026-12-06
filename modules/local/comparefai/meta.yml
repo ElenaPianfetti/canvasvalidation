@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+# # TODO nf-core: Add a description of the module and list keywords
+name: "comparefai"
+description: Compare reference genome contig names, lengths and order using FASTA indexes.
+keywords:
+  - reference
+  - fasta
+  - fai
+  - contig
+  - comparison
+tools:
+  ## TODO nf-core: Add a description and other details for the software below
+  - python:
+      description: Python programming language.
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3.12/
+      licence: ["PSF-2.0"]
+
+input:
+  ### TODO nf-core: Add a description of all of the variables used as input
+  - - meta:
+        type: map
+        description: Metadata for the original reference genome.
+    - original_fai:
+        type: file
+        description: FASTA index of the original reference genome.
+        pattern: "*.fai"
+  - - meta2:
+        type: map
+        description: Metadata for the candidate reference genome.
+    - candidate_fai:
+        type: file
+        description: FASTA index of the candidate reference genome.
+        pattern: "*.fai"
+
+output:
+  ### TODO nf-core: Add a description of all of the variables used as output
+  comparison:
+    - - meta:
+          type: map
+          description: Metadata for the original reference genome.
+      - meta2:
+          type: map
+          description: Metadata for the candidate reference genome.
+      - "*.fai_mqc.json":
+          type: file
+          description: MultiQC-compatible FASTA index comparison report.
+          pattern: "*.fai_mqc.json"
+  differences:
+    - - meta:
+          type: map
+          description: Metadata for the original reference genome.
+      - meta2:
+          type: map
+          description: Metadata for the candidate reference genome.
+      - "*.fai_differences.tsv":
+          type: file
+          description: Detailed report of contig composition, length and order differences.
+          pattern: "*.fai_differences.tsv"
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions.
+        pattern: "versions.yml"
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: Process name.
+      - python:
+          type: string
+          description: Software name.
+      - python --version | sed 's/Python //':
+          type: eval
+          description: Python version.
+
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Process name.
+      - python:
+          type: string
+          description: Software name.
+      - python --version | sed 's/Python //':
+          type: eval
+          description: Python version.
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"
