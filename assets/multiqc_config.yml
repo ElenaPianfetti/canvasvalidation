@@ -12,3 +12,12 @@ report_section_order:
 export_plots: true
 
 disable_version_detection: true
+
+table_columns_visible:
+  comparedict_table:
+    original_contigs: false
+    candidate_contigs: false
+    original_only: false
+    candidate_only: false
+    shared_order_matches: false
+    status: false

@@ -1,0 +1,612 @@
+{
+    "Synthetic - chromosome aliases - normalized": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,692c48bc7a5e0cb754300b9fd5a91dfb"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,692c48bc7a5e0cb754300b9fd5a91dfb"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:05:11.393034554",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - different contig order": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,96bd12da124b28ac86e762b8f9181521"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,d7e33c8aeef9c0328a32378b30c3c0ec"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,96bd12da124b28ac86e762b8f9181521"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,d7e33c8aeef9c0328a32378b30c3c0ec"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:04:59.14402801",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - chromosome aliases": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,421f3d73590bb455256f9ba105b9dc05"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,418a7b761711f626abccc38abdd0fe65"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,421f3d73590bb455256f9ba105b9dc05"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,418a7b761711f626abccc38abdd0fe65"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:05:07.40791459",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - different MD5": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,911b3e6c52708cec91971dcb75248650"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,773f9bc0cbe9b739fa427432ca557e4d"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,911b3e6c52708cec91971dcb75248650"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,773f9bc0cbe9b739fa427432ca557e4d"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:04:55.084592069",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T21:42:24.440690036",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - additional contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,79a9bfbfe1f08b2bc50ff9cc0747c505"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,55e3a2677749ca41bea4b948402a4bf9"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,79a9bfbfe1f08b2bc50ff9cc0747c505"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,55e3a2677749ca41bea4b948402a4bf9"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:09:52.510176201",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - different reference URI": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,692c48bc7a5e0cb754300b9fd5a91dfb"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,692c48bc7a5e0cb754300b9fd5a91dfb"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:05:03.221438444",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - identical dictionaries": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,692c48bc7a5e0cb754300b9fd5a91dfb"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,692c48bc7a5e0cb754300b9fd5a91dfb"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:04:42.910509121",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - missing contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,5b4889881155d53bc5ae7b5110439f2e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,2caa0a5172b0b7909e563924977aa520"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,5b4889881155d53bc5ae7b5110439f2e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,2caa0a5172b0b7909e563924977aa520"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:04:46.980149082",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - interleaved additional contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,79a9bfbfe1f08b2bc50ff9cc0747c505"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,55e3a2677749ca41bea4b948402a4bf9"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_mqc.json:md5,79a9bfbfe1f08b2bc50ff9cc0747c505"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.dict_differences.tsv:md5,55e3a2677749ca41bea4b948402a4bf9"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7692bcf3b17cb5d329f55c789b124661"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T22:04:51.06609869",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

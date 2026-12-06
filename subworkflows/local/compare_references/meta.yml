@@ -1,49 +1,99 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "compare_references"
 ## TODO nf-core: Add a description of the subworkflow and list keywords
-description: Sort SAM/BAM/CRAM file
+description: Compare original and candidate reference genomes to identify differences in contig structure and sequence identity.
 keywords:
-  - sort
-  - bam
-  - sam
-  - cram
+  - reference
+  - fasta
+  - dictionary
+  - comparison
+  - validation
 ## TODO nf-core: Add a list of the modules and/or subworkflows used in the subworkflow
 components:
-  - samtools/sort
-  - samtools/index
+  - comparefai
+  - comparedict
 ## TODO nf-core: List all of the channels used as input with a description and their structure
 input:
-  - ch_bam:
+  - ch_references:
       type: file
-      description: |
-        The input channel containing the BAM/CRAM/SAM files
-        Structure: [ val(meta), path(bam) ]
-      pattern: "*.{bam/cram/sam}"
+      description: Channel containing reference genomes and associated indexes and sequence dictionaries.
+      structure:
+        - meta:
+            type: map
+            description: Reference metadata containing id, assembly, role and source.
+        - fasta:
+            type: file
+            description: Reference genome FASTA file.
+            pattern: "*.fa"
+        - fai:
+            type: file
+            description: Reference genome FASTA index.
+            pattern: "*.fai"
+        - dict:
+            type: file
+            description: Reference genome sequence dictionary.
+            pattern: "*.dict"
 ## TODO nf-core: List all of the channels used as output with a descriptions and their structure
 output:
-  - bam:
+  - fai_comparison:
       type: file
-      description: |
-        Channel containing BAM files
-        Structure: [ val(meta), path(bam) ]
-      pattern: "*.bam"
-  - bai:
+      description: MultiQC-compatible FASTA index comparison reports.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - report:
+            type: file
+            pattern: "*.fai_mqc.json"
+  - fai_differences:
       type: file
-      description: |
-        Channel containing indexed BAM (BAI) files
-        Structure: [ val(meta), path(bai) ]
-      pattern: "*.bai"
-  - csi:
+      description: Detailed FASTA index comparison results.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - differences:
+            type: file
+            pattern: "*.fai_differences.tsv"
+  - dict_comparison:
       type: file
-      description: |
-        Channel containing CSI files
-        Structure: [ val(meta), path(csi) ]
-      pattern: "*.csi"
+      description: MultiQC-compatible sequence dictionary comparison reports.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - report:
+            type: file
+            pattern: "*.dict_mqc.json"
+  - dict_differences:
+      type: file
+      description: Detailed sequence dictionary comparison results.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - differences:
+            type: file
+            pattern: "*.dict_differences.tsv"
+  - multiqc_files:
+      type: file
+      description: Aggregated MultiQC-compatible reference comparison reports.
+      pattern: "*_mqc.json"
   - versions:
       type: file
-      description: |
-        File containing software versions
-        Structure: [ path(versions.yml) ]
+      description: Files containing software versions.
       pattern: "versions.yml"
 authors:
   - "@ElenaPianfetti"

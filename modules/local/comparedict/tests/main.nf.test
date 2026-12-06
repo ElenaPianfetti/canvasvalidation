@@ -1,0 +1,506 @@
+// TODO nf-core: Once you have added the required tests, please run the following command to build this file:
+// nf-core modules test comparedict
+nextflow_process {
+
+    name "Test Process COMPAREDICT"
+    script "../main.nf"
+    process "COMPAREDICT"
+
+    tag "modules"
+    tag "modules_"
+    tag "comparedict"
+
+    config "./nextflow.config"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("Synthetic - identical dictionaries") {
+
+        // TODO nf-core: If you are created a test for a chained module
+        // (the module requires running more than one process to generate the required output)
+        // add the 'setup' method here.
+        // You can find more information about how to use a 'setup' method in the nf-test docs (https://www.nf-test.com/docs/testcases/setup/).
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/identical.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.original_contigs == 2 },
+                { assert results.candidate_contigs == 2 },
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.matching_md5 == 2 },
+                { assert results.different_md5 == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "MATCH" },
+                { assert differences.size() == 1 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - additional contig") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/additional.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.original_contigs == 2 },
+                { assert results.candidate_contigs == 3 },
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 1 },
+                { assert results.matching_md5 == 2 },
+                { assert results.different_md5 == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "DIFFERENT" },
+                { assert results.shared_sequences_match == "Yes" },
+                { assert differences.size() == 2 },
+                { assert differences[1] == "chr3\tNA\tcc0af3a4fedb18378b4b57b98068e69f\tNA\tNA\tCANDIDATE_ONLY" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used but keep the " - stub" suffix.
+    test("Synthetic - missing contig") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/missing.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.original_contigs == 2 },
+                { assert results.candidate_contigs == 1 },
+                { assert results.shared_contigs == 1 },
+                { assert results.original_only == 1 },
+                { assert results.candidate_only == 0 },
+                { assert results.matching_md5 == 1 },
+                { assert results.different_md5 == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 2 },
+                { assert differences[1] == "chr2\tcc0af3a4fedb18378b4b57b98068e69f\tNA\tNA\tNA\tORIGINAL_ONLY" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - interleaved additional contig") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/interleaved.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 1 },
+                { assert results.matching_md5 == 2 },
+                { assert results.different_md5 == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 2 },
+                { assert differences[1] == "chr3\tNA\tcc0af3a4fedb18378b4b57b98068e69f\tNA\tNA\tCANDIDATE_ONLY" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - different MD5") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/different_md5.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.matching_md5 == 1 },
+                { assert results.different_md5 == 1 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 2 },
+                { assert differences[1] == "chr2\tcc0af3a4fedb18378b4b57b98068e69f\t00000000000000000000000000000000\t2\t2\tMD5_MISMATCH" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - different contig order") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/different_order.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.matching_md5 == 2 },
+                { assert results.different_md5 == 0 },
+                { assert results.shared_order_matches == "No" },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 3 },
+                { assert differences[1] == "chr1\t56b74a652b3ed2f610263b8bb423167c\t56b74a652b3ed2f610263b8bb423167c\t1\t2\tORDER_MISMATCH" },
+                { assert differences[2] == "chr2\tcc0af3a4fedb18378b4b57b98068e69f\tcc0af3a4fedb18378b4b57b98068e69f\t2\t1\tORDER_MISMATCH" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - different reference URI") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/different_uri.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.matching_md5 == 2 },
+                { assert results.different_md5 == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "MATCH" },
+                { assert differences.size() == 1 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - chromosome aliases") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/aliases.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 0 },
+                { assert results.original_only == 2 },
+                { assert results.candidate_only == 2 },
+                { assert results.matching_md5 == 0 },
+                { assert results.different_md5 == 0 },
+                { assert results.status == "DIFFERENT" },
+                { assert differences.size() == 5 },
+                { assert differences[1] == "chr1\t56b74a652b3ed2f610263b8bb423167c\tNA\tNA\tNA\tORIGINAL_ONLY" },
+                { assert differences[2] == "chr2\tcc0af3a4fedb18378b4b57b98068e69f\tNA\tNA\tNA\tORIGINAL_ONLY" },
+                { assert differences[3] == "1\tNA\t56b74a652b3ed2f610263b8bb423167c\tNA\tNA\tCANDIDATE_ONLY" },
+                { assert differences[4] == "2\tNA\tcc0af3a4fedb18378b4b57b98068e69f\tNA\tNA\tCANDIDATE_ONLY" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - chromosome aliases - normalized") {
+
+        when {
+            params {
+                normalize_names = true
+            }
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/aliases.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new groovy.json.JsonSlurper().parse(
+                new File(process.out.comparison[0][2])
+            )
+            def results = report.data.original_vs_candidate
+            def differences = new File(process.out.differences[0][2]).readLines()
+
+            assertAll(
+                { assert results.shared_contigs == 2 },
+                { assert results.original_only == 0 },
+                { assert results.candidate_only == 0 },
+                { assert results.matching_md5 == 2 },
+                { assert results.different_md5 == 0 },
+                { assert results.shared_order_matches == "Yes" },
+                { assert results.status == "MATCH" },
+                { assert differences.size() == 1 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - missing MD5") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/missing_md5.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains("Missing SN or M5 field") }
+            )
+        }
+    }
+
+    test("Synthetic - invalid MD5") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/invalid_md5.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains("Invalid MD5 checksum") }
+            )
+        }
+    }
+
+    test("Synthetic - duplicate contigs") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/duplicate.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.errorReport.contains("Duplicate contig key chr1") }
+            )
+        }
+    }
+
+    test("Synthetic - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'original'],
+                    file("${projectDir}/tests/fixtures/comparedict/original.dict", checkIfExists: true)
+                ]
+                input[1] = [
+                    [id: 'candidate'],
+                    file("${projectDir}/tests/fixtures/comparedict/identical.dict", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.comparison.size() == 1 },
+                { assert process.out.differences.size() == 1 },
+                { assert process.out.versions.size() == 1 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}

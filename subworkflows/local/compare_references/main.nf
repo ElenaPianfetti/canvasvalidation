@@ -5,6 +5,7 @@
 // TODO nf-core: A subworkflow SHOULD import at least two modules
 
 include { COMPAREFAI } from '../../../modules/local/comparefai/main'
+include { COMPAREDICT } from '../../../modules/local/comparedict/main'
 
 workflow COMPARE_REFERENCES {
 
@@ -23,19 +24,17 @@ workflow COMPARE_REFERENCES {
     //
     def ch_original = ch_references
         .filter { meta, _fasta, _fai, _dict -> meta.role == 'original' }
-        .map { meta, _fasta, fai, _dict -> [meta, fai] }
         .first()
 
     def ch_candidates = ch_references
         .filter { meta, _fasta, _fai, _dict -> meta.role == 'candidate' }
-        .map { meta, _fasta, fai, _dict -> [meta, fai] }
 
     //
     // Compare FASTA indexes
     //
     COMPAREFAI (
-        ch_original,
-        ch_candidates
+        ch_original.map { meta, _fasta, fai, _dict -> [meta, fai] },
+        ch_candidates.map { meta, _fasta, fai, _dict -> [meta, fai] }
     )
 
     ch_versions = ch_versions.mix(COMPAREFAI.out.versions)
@@ -44,11 +43,26 @@ workflow COMPARE_REFERENCES {
         COMPAREFAI.out.comparison.map { _meta, _meta2, report -> report }
     )
 
+    //
+    // Compare sequence dictionaries
+    //
+    COMPAREDICT (
+        ch_original.map { meta, _fasta, _fai, dict -> [meta, dict] },
+        ch_candidates.map { meta, _fasta, _fai, dict -> [meta, dict] }
+    )
+
+    ch_versions = ch_versions.mix(COMPAREDICT.out.versions)
+    ch_multiqc_files = ch_multiqc_files.mix(
+        COMPAREDICT.out.comparison.map { _meta, _meta2, report -> report }
+    )
+
     emit:
     // TODO nf-core: edit emitted channels
-    fai_comparison  = COMPAREFAI.out.comparison  // channel: [ val(meta), val(meta2), path(json) ]
-    fai_differences = COMPAREFAI.out.differences // channel: [ val(meta), val(meta2), path(tsv) ]
-    multiqc_files   = ch_multiqc_files           // channel: [ path(json) ]
+    fai_comparison  = COMPAREFAI.out.comparison     // channel: [ val(meta), val(meta2), path(json) ]
+    fai_differences = COMPAREFAI.out.differences    // channel: [ val(meta), val(meta2), path(tsv) ]
+    dict_comparison  = COMPAREDICT.out.comparison   // channel: [ val(meta), val(meta2), path(json) ]
+    dict_differences = COMPAREDICT.out.differences  // channel: [ val(meta), val(meta2), path(tsv) ]
+    multiqc_files   = ch_multiqc_files              // channel: [ path(json) ]
 
-    versions        = ch_versions                // channel: [ path(versions.yml) ]
+    versions        = ch_versions                   // channel: [ path(versions.yml) ]
 }
