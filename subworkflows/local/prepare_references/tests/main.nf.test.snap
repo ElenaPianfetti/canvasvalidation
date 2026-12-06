@@ -175,7 +175,7 @@
                         },
                         "genome.fa:md5,1c967b77d0f429c02eb55474300dbfc6",
                         "genome.fa.fai:md5,097802322da2f5e4962d6f45d789d20b",
-                        "genome.fa.dict:md5,e82ef31fad957c7d527e93f291fb6568"
+                        "genome.fa.dict:md5,09e3fe440cb2614b27c3878a81c789b1"
                     ],
                     [
                         {
@@ -186,7 +186,7 @@
                         },
                         "genome.fa:md5,640b54582588b9c74ed19c2151c00485",
                         "genome.fa.fai:md5,0f3ac2a7a1bda37912dc69c8f2362aeb",
-                        "genome.fa.dict:md5,b9cf21f5c30de5953f06deb4d7817b8a"
+                        "genome.fa.dict:md5,5e8d82c2d0557f91013453d901b1d865"
                     ]
                 ],
                 "1": [
@@ -250,7 +250,7 @@
                         },
                         "genome.fa:md5,1c967b77d0f429c02eb55474300dbfc6",
                         "genome.fa.fai:md5,097802322da2f5e4962d6f45d789d20b",
-                        "genome.fa.dict:md5,e82ef31fad957c7d527e93f291fb6568"
+                        "genome.fa.dict:md5,09e3fe440cb2614b27c3878a81c789b1"
                     ],
                     [
                         {
@@ -261,7 +261,7 @@
                         },
                         "genome.fa:md5,640b54582588b9c74ed19c2151c00485",
                         "genome.fa.fai:md5,0f3ac2a7a1bda37912dc69c8f2362aeb",
-                        "genome.fa.dict:md5,b9cf21f5c30de5953f06deb4d7817b8a"
+                        "genome.fa.dict:md5,5e8d82c2d0557f91013453d901b1d865"
                     ]
                 ],
                 "versions": [
@@ -269,7 +269,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-05T18:48:25.45528748",
+        "timestamp": "2026-12-06T15:44:58.840612991",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
