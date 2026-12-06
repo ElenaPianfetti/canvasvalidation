@@ -1,48 +1,59 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "prepare_references"
 ## TODO nf-core: Add a description of the subworkflow and list keywords
-description: Sort SAM/BAM/CRAM file
+description: Download or load reference genomes and auxiliary resources, generate FASTA indexes and sequence dictionaries.
 keywords:
-  - sort
-  - bam
-  - sam
-  - cram
+  - reference
+  - genome
+  - fasta
+  - download
+  - index
+  - dictionary
+  - canvas
 ## TODO nf-core: Add a list of the modules and/or subworkflows used in the subworkflow
 components:
-  - samtools/sort
-  - samtools/index
+  - aws/s3cp
+  - aws/s3sync
+  - wget
+  - gunzip
+  - samtools/faidx
+  - samtools/dict
 ## TODO nf-core: List all of the channels used as input with a description and their structure
 input:
-  - ch_bam:
-      type: file
+  - ch_samplesheet:
+      type: map
       description: |
-        The input channel containing the BAM/CRAM/SAM files
-        Structure: [ val(meta), path(bam) ]
-      pattern: "*.{bam/cram/sam}"
+        Channel containing reference metadata, including ID, assembly, role and source.
+        Structure: [ val(meta) ]
+  - ref_dir:
+      type: string
+      description: |
+        Directory containing existing reference and auxiliary resources.
+        If not provided, resources are downloaded.
 ## TODO nf-core: List all of the channels used as output with a descriptions and their structure
 output:
-  - bam:
+  - references:
       type: file
       description: |
-        Channel containing BAM files
-        Structure: [ val(meta), path(bam) ]
-      pattern: "*.bam"
-  - bai:
+        Reference FASTAs, generated indexes and sequence dictionaries.
+        Structure: [ val(meta), path(fasta), path(fai), path(dict) ]
+      pattern: "*.{fa,fai,dict}"
+  - original_inputs:
       type: file
       description: |
-        Channel containing indexed BAM (BAI) files
-        Structure: [ val(meta), path(bai) ]
-      pattern: "*.bai"
-  - csi:
+        Original Illumina Canvas reference-specific input files.
+        Structure: [ val(meta), path(genome_size), path(kmer), path(filter) ]
+      pattern: "*.{xml,fa,bed}"
+  - auxiliary:
       type: file
       description: |
-        Channel containing CSI files
-        Structure: [ val(meta), path(csi) ]
-      pattern: "*.csi"
+        Assembly-specific GRC and UCSC annotations, PAR coordinates and ploidy templates.
+        Structure: [ val(assembly), path(grc), path(gap), path(centromeres), path(par), path(male_ploidy), path(female_ploidy) ]
+      pattern: "*.{tsv,txt,vcf}"
   - versions:
       type: file
       description: |
-        File containing software versions
+        Software version files emitted by local download modules.
         Structure: [ path(versions.yml) ]
       pattern: "versions.yml"
 authors:

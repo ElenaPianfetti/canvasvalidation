@@ -1,0 +1,3 @@
+reference_id,assembly,role,source
+illumina_GRCh38,GRCh38,original,illumina
+igenomes_hg38,GRCh38,candidate,igenomes

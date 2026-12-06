@@ -10,36 +10,121 @@ nextflow_workflow {
     tag "subworkflows_"
     tag "subworkflows/prepare_references"
     // TODO nf-core: Add tags for all modules used within this subworkflow. Example:
+    tag "aws/s3cp"
+    tag "aws/s3sync"
+    tag "wget"
+    tag "gunzip"
     tag "samtools"
-    tag "samtools/sort"
-    tag "samtools/index"
+    tag "samtools/faidx"
+    tag "samtools/dict"
 
 
     // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
-    test("sarscov2 - bam - single_end") {
+    test("GRCh38 - existing references") {
 
         when {
             workflow {
                 """
-                // TODO nf-core: define inputs of the workflow here. Example:
-                input[0] = [
-                    [ id:'test', single_end:false ], // meta map
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true),
-                ]
-                input[1] = [
-                    [ id:'genome' ],
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true),
-                ]
+                input[0] = channel.fromList([
+                    [id: 'illumina_GRCh38', assembly: 'GRCh38', role: 'original', source: 'illumina'],
+                    [id: 'igenomes_hg38', assembly: 'GRCh38', role: 'candidate', source: 'igenomes']
+                ])
+                input[1] = "${projectDir}/tests/fixtures/ref_dir"
                 """
             }
         }
 
         then {
             assertAll(
-                { assert workflow.success},
-                { assert snapshot(workflow.out).match()}
+                { assert workflow.success },
+                { assert workflow.out.references.size() == 2 },
+                { assert workflow.out.original_inputs.size() == 1 },
+                { assert workflow.out.auxiliary.size() == 1 },
+                { assert workflow.out.versions.isEmpty() },
+                { assert snapshot(workflow.out).match() }
                 //TODO nf-core: Add all required assertions to verify the test output.
             )
         }
     }
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("GRCh38 - missing reference FASTA") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.fromList([
+                    [id: 'illumina_GRCh38', assembly: 'GRCh38', role: 'original', source: 'illumina'],
+                    [id: 'ncbi_GRCh38', assembly: 'GRCh38', role: 'candidate', source: 'ncbi']
+                ])
+                input[1] = "${projectDir}/tests/fixtures/ref_dir"
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert workflow.errorReport.contains('ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa') }
+                //TODO nf-core: Add all required assertions to verify the test output.
+            )
+        }
+    }
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("GRCh38 - missing auxiliary resource") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.fromList([
+                    [id: 'illumina_GRCh38', assembly: 'GRCh38', role: 'original', source: 'illumina'],
+                    [id: 'igenomes_hg38', assembly: 'GRCh38', role: 'candidate', source: 'igenomes']
+                ])
+                input[1] = "${projectDir}/tests/fixtures/ref_dir_missing_auxiliary"
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert workflow.errorReport.contains('GRC_GRCh38/Modeled_regions_for_GRCh38.tsv') }
+                //TODO nf-core: Add all required assertions to verify the test output.
+            )
+        }
+    }
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("GRCh38 - download references - stub") {
+
+        options "-stub-run"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.fromList([
+                    [id: 'illumina_GRCh38', assembly: 'GRCh38', role: 'original', source: 'illumina'],
+                    [id: 'igenomes_hg38', assembly: 'GRCh38', role: 'candidate', source: 'igenomes'],
+                    [id: 'ncbi_GRCh38', assembly: 'GRCh38', role: 'candidate', source: 'ncbi'],
+                    [id: '1000genomes_GRCh38', assembly: 'GRCh38', role: 'candidate', source: '1000genomes']
+                ])
+                input[1] = null
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.references.size() == 4 },
+                { assert workflow.out.original_inputs.size() == 1 },
+                { assert workflow.out.auxiliary.size() == 1 },
+                { assert workflow.out.versions.size() == 4 },
+                { assert snapshot(workflow.out).match() }
+                //TODO nf-core: Add all required assertions to verify the test output.
+            )
+        }
+    }
+
 }

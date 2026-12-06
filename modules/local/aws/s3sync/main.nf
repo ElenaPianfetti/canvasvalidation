@@ -71,6 +71,8 @@ process AWS_S3SYNC {
 
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
+    def stub_files = task.ext.stub_files ?: ['stub.txt']
+    def touch_files = stub_files.collect { "touch \"${prefix}/${it}\"" }.join(' && ')
     // TODO nf-core: A stub section should mimic the execution of the original module as best as possible
     //               Have a look at the following examples:
     //               Simple example: https://github.com/nf-core/modules/blob/818474a292b4860ae8ff88e149fbcda68814114d/modules/nf-core/bcftools/annotate/main.nf#L47-L63
@@ -80,7 +82,7 @@ process AWS_S3SYNC {
     //               - The use of the variable in the script `echo $args ` below.
     """
     mkdir -p "${prefix}"
-    touch ${prefix}/stub.txt
+    ${touch_files}
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
