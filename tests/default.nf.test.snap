@@ -2,6 +2,9 @@
     "-profile test": {
         "content": [
             {
+                "COMPAREFAI": {
+                    "python": "3.12.16"
+                },
                 "SAMTOOLS_DICT": {
                     "samtools": 1.25
                 },
@@ -12,16 +15,19 @@
                     "ElenaPianfetti/canvasvalidation": "v1.0.0dev"
                 }
             },
-            "multiqc\nmultiqc/multiqc_data\nmultiqc/multiqc_data/llms-full.txt\nmultiqc/multiqc_data/multiqc.log\nmultiqc/multiqc_data/multiqc.parquet\nmultiqc/multiqc_data/multiqc_citations.txt\nmultiqc/multiqc_data/multiqc_data.json\nmultiqc/multiqc_data/multiqc_software_versions.txt\nmultiqc/multiqc_data/multiqc_sources.txt\nmultiqc/multiqc_report.html\npipeline_info\npipeline_info/canvasvalidation_software_mqc_versions.yml\nreferences\nreferences/igenomes_hg38\nreferences/igenomes_hg38/Sequence\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.dict\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/illumina_GRCh38\nreferences/illumina_GRCh38/Sequence\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai",
+            "multiqc\nmultiqc/multiqc_data\nmultiqc/multiqc_data/llms-full.txt\nmultiqc/multiqc_data/multiqc.log\nmultiqc/multiqc_data/multiqc.parquet\nmultiqc/multiqc_data/multiqc_citations.txt\nmultiqc/multiqc_data/multiqc_comparefai_table.txt\nmultiqc/multiqc_data/multiqc_data.json\nmultiqc/multiqc_data/multiqc_software_versions.txt\nmultiqc/multiqc_data/multiqc_sources.txt\nmultiqc/multiqc_plots\nmultiqc/multiqc_plots/pdf\nmultiqc/multiqc_plots/pdf/comparefai_table.pdf\nmultiqc/multiqc_plots/png\nmultiqc/multiqc_plots/png/comparefai_table.png\nmultiqc/multiqc_plots/svg\nmultiqc/multiqc_plots/svg/comparefai_table.svg\nmultiqc/multiqc_report.html\npipeline_info\npipeline_info/canvasvalidation_software_mqc_versions.yml\nreference_comparison\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json\nreferences\nreferences/igenomes_hg38\nreferences/igenomes_hg38/Sequence\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.dict\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/illumina_GRCh38\nreferences/illumina_GRCh38/Sequence\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai",
             [
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
+                "multiqc_comparefai_table.txt:md5,84cac17db709c57a4a87f68429ce1ab6",
+                "illumina_GRCh38_vs_igenomes_hg38.fai_differences.tsv:md5,5822765a4a1741f1f6a0b70bf836310f",
+                "illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json:md5,1cae0c88d698f13e6957cf9dab4a7973",
                 "genome.dict:md5,09e3fe440cb2614b27c3878a81c789b1",
                 "genome.fa.fai:md5,097802322da2f5e4962d6f45d789d20b",
                 "genome.dict:md5,5e8d82c2d0557f91013453d901b1d865",
                 "genome.fa.fai:md5,0f3ac2a7a1bda37912dc69c8f2362aeb"
             ]
         ],
-        "timestamp": "2026-12-06T15:45:56.775615364",
+        "timestamp": "2026-12-06T17:28:42.825289138",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
@@ -29,9 +35,9 @@
     },
     "Download references - stub": {
         "content": [
-            "multiqc\nmultiqc/multiqc_data\nmultiqc/multiqc_data/.stub\nmultiqc/multiqc_plots\nmultiqc/multiqc_plots/.stub\nmultiqc/multiqc_report.html\npipeline_info\npipeline_info/canvasvalidation_software_mqc_versions.yml\nreferences\nreferences/1000genomes_GRCh38\nreferences/1000genomes_GRCh38/Sequence\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/GRC_GRCh38\nreferences/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv\nreferences/UCSC_hg38\nreferences/UCSC_hg38/centromeres.txt\nreferences/UCSC_hg38/gap.txt\nreferences/igenomes_hg38\nreferences/igenomes_hg38/Sequence\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.dict\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/illumina_GRCh38\nreferences/illumina_GRCh38/Sequence\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/GenomeSize.xml\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/ncbi_GRCh38\nreferences/ncbi_GRCh38/Sequence\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai"
+            "multiqc\nmultiqc/multiqc_data\nmultiqc/multiqc_data/.stub\nmultiqc/multiqc_plots\nmultiqc/multiqc_plots/.stub\nmultiqc/multiqc_report.html\npipeline_info\npipeline_info/canvasvalidation_software_mqc_versions.yml\nreference_comparison\nreference_comparison/illumina_GRCh38_vs_1000genomes_GRCh38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_1000genomes_GRCh38.fai_mqc.json\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json\nreference_comparison/illumina_GRCh38_vs_ncbi_GRCh38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_ncbi_GRCh38.fai_mqc.json\nreferences\nreferences/1000genomes_GRCh38\nreferences/1000genomes_GRCh38/Sequence\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/GRC_GRCh38\nreferences/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv\nreferences/UCSC_hg38\nreferences/UCSC_hg38/centromeres.txt\nreferences/UCSC_hg38/gap.txt\nreferences/igenomes_hg38\nreferences/igenomes_hg38/Sequence\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.dict\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/illumina_GRCh38\nreferences/illumina_GRCh38/Sequence\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/GenomeSize.xml\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/ncbi_GRCh38\nreferences/ncbi_GRCh38/Sequence\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai"
         ],
-        "timestamp": "2026-12-05T20:06:44.615147849",
+        "timestamp": "2026-12-06T17:28:53.178377297",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
