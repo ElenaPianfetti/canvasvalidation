@@ -21,3 +21,13 @@ table_columns_visible:
     candidate_only: false
     shared_order_matches: false
     status: false
+
+  comparechr_table:
+    original_contig: false
+    candidate_contig: false
+    original_length: false
+    candidate_length: false
+    original_raw_md5: false
+    candidate_raw_md5: false
+    original_normalized_md5: false
+    candidate_normalized_md5: false

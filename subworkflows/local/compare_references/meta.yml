@@ -12,6 +12,7 @@ keywords:
 components:
   - comparefai
   - comparedict
+  - comparechr
 ## TODO nf-core: List all of the channels used as input with a description and their structure
 input:
   - ch_references:
@@ -87,6 +88,22 @@ output:
         - differences:
             type: file
             pattern: "*.dict_differences.tsv"
+  - chr_comparison:
+      type: file
+      description: Direct sequence comparison reports for shared contigs with mismatching MD5 checksums.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - contig:
+            type: string
+            description: Contig selected for sequence comparison.
+        - report:
+            type: file
+            pattern: "*.chr_mqc.json"
   - multiqc_files:
       type: file
       description: Aggregated MultiQC-compatible reference comparison reports.

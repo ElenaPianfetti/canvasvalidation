@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+# # TODO nf-core: Add a description of the module and list keywords
+name: "comparechr"
+description: Compare individual reference genome contig sequences using raw and normalized MD5 checksums and known nucleotide counts.
+keywords:
+  - reference
+  - fasta
+  - contig
+  - chromosome
+  - md5
+  - sequence
+  - comparison
+  - normalization
+tools:
+  ## TODO nf-core: Add a description and other details for the software below
+  - python:
+      description: Python programming language.
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3.12/
+      licence: ["PSF-2.0"]
+  - samtools:
+      description: Tools for manipulating sequencing alignment and reference sequence files.
+      homepage: https://www.htslib.org/
+      documentation: https://www.htslib.org/doc/samtools.html
+      tool_dev_url: https://github.com/samtools/samtools
+      licence: ["MIT"]
+
+input:
+  ### TODO nf-core: Add a description of all of the variables used as input
+  - - meta:
+        type: map
+        description: Metadata for the original reference genome.
+    - original_fasta:
+        type: file
+        description: FASTA file of the original reference genome.
+        pattern: "*.fa"
+    - original_fai:
+        type: file
+        description: FASTA index of the original reference genome.
+        pattern: "*.fai"
+    - meta2:
+        type: map
+        description: Metadata for the candidate reference genome.
+    - candidate_fasta:
+        type: file
+        description: FASTA file of the candidate reference genome.
+        pattern: "*.fa"
+    - candidate_fai:
+        type: file
+        description: FASTA index of the candidate reference genome.
+        pattern: "*.fai"
+    - contig:
+        type: string
+        description: Contig identifier selected for direct sequence comparison.
+
+output:
+  ### TODO nf-core: Add a description of all of the variables used as output
+  comparison:
+    - - meta:
+          type: map
+          description: Metadata for the original reference genome.
+      - meta2:
+          type: map
+          description: Metadata for the candidate reference genome.
+      - contig:
+          type: string
+          description: Contig identifier selected for direct sequence comparison.
+      - "*.chr_mqc.json":
+          type: file
+          description: MultiQC-compatible report containing sequence lengths, raw and normalized MD5 checksums, and known nucleotide counts.
+          pattern: "*.chr_mqc.json"
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions.
+        pattern: "versions.yml"
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

@@ -73,17 +73,6 @@ output:
           type: eval
           description: Python version.
 
-topics:
-  versions:
-    - - ${task.process}:
-          type: string
-          description: Process name.
-      - python:
-          type: string
-          description: Software name.
-      - python --version | sed 's/Python //':
-          type: eval
-          description: Python version.
 authors:
   - "@ElenaPianfetti"
 maintainers:

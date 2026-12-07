@@ -63,17 +63,6 @@ output:
         description: File containing software versions.
         pattern: "versions.yml"
 
-topics:
-  versions:
-    - - ${task.process}:
-          type: string
-          description: The name of the process
-      - comparedict:
-          type: string
-          description: The name of the tool
-      - comparedict --version:
-          type: eval
-          description: The expression to obtain the version of the tool
 authors:
   - "@ElenaPianfetti"
 maintainers:
