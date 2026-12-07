@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "analyse_canvas_inputs"
+## TODO nf-core: Add a description of the subworkflow and list keywords
+description: Generate, annotate and compare Canvas reference input files
+keywords:
+  - canvas
+  - reference
+  - genome
+  - validation
+## TODO nf-core: Add a list of the modules and/or subworkflows used in the subworkflow
+components:
+  - genomesizecreate
+  - genomesizeannotate
+  - genomesizecompare
+## TODO nf-core: List all of the channels used as input with a description and their structure
+input:
+  - ch_references:
+      type: file
+      description: Reference FASTAs and associated indexes
+      structure:
+        - meta
+        - fasta
+        - fai
+        - dict
+  - ch_original_inputs:
+      type: file
+      description: Original Illumina Canvas input files
+      structure:
+        - meta
+        - xml
+        - kmer
+        - filter
+  - ch_auxiliary:
+      type: file
+      description: Assembly-specific auxiliary reference files
+      structure:
+        - assembly
+        - grc
+        - gap
+        - centromeres
+        - par
+        - male_ploidy
+        - female_ploidy
+## TODO nf-core: List all of the channels used as output with a descriptions and their structure
+output:
+  - genomesize_generated:
+      type: file
+      description: Generated GenomeSize.xml files
+      structure:
+        - meta
+        - xml
+  - genomesize_annotated:
+      type: file
+      description: Annotated GenomeSize.xml files
+      structure:
+        - meta
+        - xml
+  - genomesize_comparison:
+      type: file
+      description: MultiQC summaries of GenomeSize.xml comparisons
+      structure:
+        - meta
+        - meta2
+        - report
+  - genomesize_differences:
+      type: file
+      description: Detailed GenomeSize.xml comparison results
+      structure:
+        - meta
+        - meta2
+        - differences
+  - multiqc_files:
+      type: file
+      description: Files for MultiQC reporting
+      structure:
+        - report
+  - versions:
+      type: file
+      description: Software version files
+      structure:
+        - versions.yml
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

@@ -197,7 +197,7 @@
                             "role": "original",
                             "source": "illumina"
                         },
-                        "GenomeSize.xml:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "GenomeSize.xml:md5,47a712d630ebdd09710a0f5ea5e5e477",
                         "kmer.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
                         "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
@@ -235,7 +235,7 @@
                             "role": "original",
                             "source": "illumina"
                         },
-                        "GenomeSize.xml:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "GenomeSize.xml:md5,47a712d630ebdd09710a0f5ea5e5e477",
                         "kmer.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
                         "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
@@ -269,7 +269,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-07T11:11:20.355369337",
+        "timestamp": "2026-12-07T13:43:29.988826216",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sequenceSizes genomeName="Homo sapiens (NCBI GRCh38)">
+    <chromosome fileName="genome.fa" contigName="chr1" totalBases="16" isCircular="false" md5="56b74a652b3ed2f610263b8bb423167c" ploidy="2" knownBases="16" type="Autosome" build="GRCh38" species="Homo_sapiens" />
+</sequenceSizes>

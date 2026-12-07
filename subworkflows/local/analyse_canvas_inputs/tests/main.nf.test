@@ -1,0 +1,235 @@
+import groovy.json.JsonSlurper
+// TODO nf-core: Once you have added the required tests, please run the following command to build this file:
+// nf-core subworkflows test analyse_canvas_inputs
+nextflow_workflow {
+
+    name "Test Subworkflow ANALYSE_CANVAS_INPUTS"
+    script "../main.nf"
+    workflow "ANALYSE_CANVAS_INPUTS"
+
+    tag "subworkflows"
+    tag "subworkflows_"
+    tag "subworkflows/analyse_canvas_inputs"
+    // TODO nf-core: Add tags for all modules used within this subworkflow. Example:
+    tag "genomesizecreate"
+    tag "genomesizeannotate"
+    tag "genomesizecompare"
+
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("Original reference reproduction") {
+
+        when {
+            workflow {
+                """
+                def fixture = "\${projectDir}/tests/fixtures/analyse_canvas_inputs"
+
+                def meta = [
+                    id: 'original',
+                    assembly: 'GRCh38',
+                    role: 'original',
+                    source: 'illumina'
+                ]
+
+                input[0] = channel.of([
+                    meta,
+                    file("\${fixture}/original/genome.fa", checkIfExists: true),
+                    file("\${fixture}/original/genome.fa.fai", checkIfExists: true),
+                    file("\${fixture}/original/genome.dict", checkIfExists: true)
+                ])
+
+                input[1] = channel.of([
+                    meta,
+                    file("\${fixture}/original/GenomeSize.xml", checkIfExists: true),
+                    file("\${fixture}/original/kmer.fa", checkIfExists: true),
+                    file("\${fixture}/original/filter13.bed", checkIfExists: true)
+                ])
+
+                input[2] = channel.empty()
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.genomesize_generated.size() == 1 },
+                { assert workflow.out.genomesize_annotated.size() == 1 },
+                { assert workflow.out.genomesize_comparison.size() == 1 },
+                { assert workflow.out.genomesize_differences.size() == 1 },
+                { assert workflow.out.multiqc_files.size() == 1 },
+                { assert workflow.out.versions.size() == 3 },
+                {
+                    def report = new JsonSlurper().parse(
+                        path(
+                            workflow.out.genomesize_comparison[0][2]
+                        ).toFile()
+                    )
+
+                    def summary = report.data.original_vs_original
+
+                    assert summary.original_contigs == 1
+                    assert summary.candidate_contigs == 1
+                    assert summary.shared_contigs == 1
+                    assert summary.matching_contigs == 1
+                    assert summary.sequence_differences == 0
+                    assert summary.annotation_differences == 0
+                    assert summary.status == 'EXACT MATCH'
+                },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("Original and candidate reference analysis") {
+
+        when {
+            workflow {
+                """
+                def fixture = "\${projectDir}/tests/fixtures/analyse_canvas_inputs"
+
+                def original_meta = [
+                    id: 'original',
+                    assembly: 'GRCh38',
+                    role: 'original',
+                    source: 'illumina'
+                ]
+
+                def candidate_meta = [
+                    id: 'candidate',
+                    assembly: 'GRCh38',
+                    role: 'candidate',
+                    source: 'igenomes'
+                ]
+
+                input[0] = channel.of(
+                    [
+                        original_meta,
+                        file("\${fixture}/original/genome.fa", checkIfExists: true),
+                        file("\${fixture}/original/genome.fa.fai", checkIfExists: true),
+                        file("\${fixture}/original/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        candidate_meta,
+                        file("\${fixture}/candidate/genome.fa", checkIfExists: true),
+                        file("\${fixture}/candidate/genome.fa.fai", checkIfExists: true),
+                        file("\${fixture}/candidate/genome.dict", checkIfExists: true)
+                    ]
+                )
+
+                input[1] = channel.of([
+                    original_meta,
+                    file("\${fixture}/original/GenomeSize.xml", checkIfExists: true),
+                    file("\${fixture}/original/kmer.fa", checkIfExists: true),
+                    file("\${fixture}/original/filter13.bed", checkIfExists: true)
+                ])
+
+                input[2] = channel.empty()
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.genomesize_generated.size() == 2 },
+                { assert workflow.out.genomesize_annotated.size() == 2 },
+                { assert workflow.out.genomesize_comparison.size() == 2 },
+                { assert workflow.out.genomesize_differences.size() == 2 },
+                { assert workflow.out.multiqc_files.size() == 2 },
+                { assert workflow.out.versions.size() == 6 },
+                {
+                    def reports = workflow.out.genomesize_comparison.collectEntries {
+                        def report = new JsonSlurper().parse(
+                            path(it[2]).toFile()
+                        )
+
+                        [(it[1].id): report.data.values().first()]
+                    }
+
+                    assert reports.original.status == 'EXACT MATCH'
+
+                    assert reports.candidate.original_contigs == 1
+                    assert reports.candidate.candidate_contigs == 2
+                    assert reports.candidate.shared_contigs == 1
+                    assert reports.candidate.matching_contigs == 1
+                    assert reports.candidate.missing_contigs == 0
+                    assert reports.candidate.extra_contigs == 1
+                    assert reports.candidate.sequence_differences == 0
+                    assert reports.candidate.annotation_differences == 0
+                    assert reports.candidate.status == 'DIFFERENT'
+                },
+                {
+                    def differences = workflow.out.genomesize_differences.find {
+                        it[1].id == 'candidate'
+                    }
+
+                    def rows = path(differences[2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t').toList() }
+
+                    assert rows == [
+                        [
+                            'chr2',
+                            'contigName',
+                            '<missing>',
+                            'chr2',
+                            'EXTRA_CONTIG'
+                        ]
+                    ]
+                },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("Original reference analysis - stub") {
+
+        options "-stub-run"
+
+        when {
+            workflow {
+                """
+                def fixture = "\${projectDir}/tests/fixtures/analyse_canvas_inputs"
+
+                def meta = [
+                    id: 'original',
+                    assembly: 'GRCh38',
+                    role: 'original',
+                    source: 'illumina'
+                ]
+
+                input[0] = channel.of([
+                    meta,
+                    file("\${fixture}/original/genome.fa", checkIfExists: true),
+                    file("\${fixture}/original/genome.fa.fai", checkIfExists: true),
+                    file("\${fixture}/original/genome.dict", checkIfExists: true)
+                ])
+
+                input[1] = channel.of([
+                    meta,
+                    file("\${fixture}/original/GenomeSize.xml", checkIfExists: true),
+                    file("\${fixture}/original/kmer.fa", checkIfExists: true),
+                    file("\${fixture}/original/filter13.bed", checkIfExists: true)
+                ])
+
+                input[2] = channel.empty()
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.genomesize_generated.size() == 1 },
+                { assert workflow.out.genomesize_annotated.size() == 1 },
+                { assert workflow.out.genomesize_comparison.size() == 1 },
+                { assert workflow.out.genomesize_differences.size() == 1 },
+                { assert workflow.out.multiqc_files.size() == 1 },
+                { assert workflow.out.versions.size() == 3 },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

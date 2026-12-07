@@ -9,8 +9,9 @@ include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pi
 include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText } from '../subworkflows/local/utils_nfcore_canvasvalidation_pipeline'
 
-include { PREPARE_REFERENCES } from '../subworkflows/local/prepare_references'
-include { COMPARE_REFERENCES } from '../subworkflows/local/compare_references'
+include { PREPARE_REFERENCES     } from '../subworkflows/local/prepare_references'
+include { COMPARE_REFERENCES     } from '../subworkflows/local/compare_references'
+include { ANALYSE_CANVAS_INPUTS  } from '../subworkflows/local/analyse_canvas_inputs/main'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -53,6 +54,18 @@ workflow CANVASVALIDATION {
 
     ch_versions = ch_versions.mix(COMPARE_REFERENCES.out.versions)
     ch_multiqc_files = ch_multiqc_files.mix(COMPARE_REFERENCES.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: Analyse Canvas input files
+    //
+    ANALYSE_CANVAS_INPUTS (
+        PREPARE_REFERENCES.out.references,
+        PREPARE_REFERENCES.out.original_inputs,
+        PREPARE_REFERENCES.out.auxiliary
+    )
+
+    ch_versions = ch_versions.mix(ANALYSE_CANVAS_INPUTS.out.versions)
+    ch_multiqc_files = ch_multiqc_files.mix(ANALYSE_CANVAS_INPUTS.out.multiqc_files)
 
 
     //
