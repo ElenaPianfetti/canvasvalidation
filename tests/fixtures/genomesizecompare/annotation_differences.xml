@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sequenceSizes genomeName="Homo sapiens (NCBI GRCh38)">
+    <chromosome contigName="chr1" fileName="genome.fa" totalBases="16" knownBases="16" md5="56b74a652b3ed2f610263b8bb423167c" type="Unknown" build="GRCh38" species="Homo_sapiens" ploidy="1" isCircular="false" />
+    <chromosome contigName="chrX" totalBases="12" type="Allosome" />
+    <chromosome contigName="chrM" totalBases="8" type="Mitochondria" />
+</sequenceSizes>

@@ -1,0 +1,392 @@
+import groovy.json.JsonSlurper
+// TODO nf-core: Once you have added the required tests, please run the following command to build this file:
+// nf-core modules test genomesizecompare
+nextflow_process {
+
+    name "Test Process GENOMESIZECOMPARE"
+    script "../main.nf"
+    process "GENOMESIZECOMPARE"
+
+    tag "modules"
+    tag "modules_"
+    tag "genomesizecompare"
+
+    config "./nextflow.config"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+     test("Identical XML files") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'candidate' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.comparison.size() == 1 },
+                { assert process.out.differences.size() == 1 },
+                {
+                    def report = new JsonSlurper().parse(
+                        path(process.out.comparison[0][2]).toFile()
+                    )
+
+                    def summary = report.data.original_vs_candidate
+
+                    assert summary.original_contigs == 3
+                    assert summary.candidate_contigs == 3
+                    assert summary.shared_contigs == 3
+                    assert summary.matching_contigs == 3
+                    assert summary.missing_contigs == 0
+                    assert summary.extra_contigs == 0
+                    assert summary.sequence_differences == 0
+                    assert summary.annotation_differences == 0
+                    assert summary.status == 'EXACT MATCH'
+                },
+                {
+                    def rows = path(
+                        process.out.differences[0][2]
+                    ).readLines()
+
+                    assert rows.size() == 1
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Sequence metadata differences") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'candidate' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/sequence_differences.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    def report = new JsonSlurper().parse(
+                        path(process.out.comparison[0][2]).toFile()
+                    )
+
+                    def summary = report.data.original_vs_candidate
+
+                    assert summary.shared_contigs == 3
+                    assert summary.matching_contigs == 2
+                    assert summary.sequence_differences == 2
+                    assert summary.annotation_differences == 0
+                    assert summary.status == 'DIFFERENT'
+                },
+                {
+                    def rows = path(
+                        process.out.differences[0][2]
+                    ).readLines().drop(1).collect {
+                        it.split('\t').toList()
+                    }
+
+                    assert rows.size() == 2
+                    assert rows.every { it[0] == 'chr1' }
+                    assert rows.every {
+                        it[4] == 'SEQUENCE_DIFFERENCE'
+                    }
+
+                    assert rows.collect { it[1] }.toSet() ==
+                        ['knownBases', 'md5'].toSet()
+
+                    assert rows.find {
+                        it[1] == 'knownBases'
+                    } == [
+                        'chr1', 'knownBases', '16', '12',
+                        'SEQUENCE_DIFFERENCE'
+                    ]
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Annotation differences") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'candidate' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/annotation_differences.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    def report = new JsonSlurper().parse(
+                        path(process.out.comparison[0][2]).toFile()
+                    )
+
+                    def summary = report.data.original_vs_candidate
+
+                    assert summary.shared_contigs == 3
+                    assert summary.matching_contigs == 2
+                    assert summary.sequence_differences == 0
+                    assert summary.annotation_differences == 2
+                    assert summary.status == 'DIFFERENT'
+                },
+                {
+                    def rows = path(
+                        process.out.differences[0][2]
+                    ).readLines().drop(1).collect {
+                        it.split('\t').toList()
+                    }
+
+                    assert rows.size() == 2
+                    assert rows.every { it[0] == 'chr1' }
+                    assert rows.every {
+                        it[4] == 'ANNOTATION_DIFFERENCE'
+                    }
+
+                    assert rows.collect { it[1] }.toSet() ==
+                        ['ploidy', 'type'].toSet()
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Missing and extra contigs") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'candidate' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/different_contigs.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    def report = new JsonSlurper().parse(
+                        path(process.out.comparison[0][2]).toFile()
+                    )
+
+                    def summary = report.data.original_vs_candidate
+
+                    assert summary.original_contigs == 3
+                    assert summary.candidate_contigs == 3
+                    assert summary.shared_contigs == 2
+                    assert summary.matching_contigs == 2
+                    assert summary.missing_contigs == 1
+                    assert summary.extra_contigs == 1
+                    assert summary.sequence_differences == 0
+                    assert summary.annotation_differences == 0
+                    assert summary.status == 'DIFFERENT'
+                },
+                {
+                    def rows = path(
+                        process.out.differences[0][2]
+                    ).readLines().drop(1).collect {
+                        it.split('\t').toList()
+                    }
+
+                    assert rows.size() == 2
+
+                    assert rows.contains([
+                        'chrX', 'contigName', 'chrX', '<missing>',
+                        'MISSING_CONTIG'
+                    ])
+
+                    assert rows.contains([
+                        'chr2', 'contigName', '<missing>', 'chr2',
+                        'EXTRA_CONTIG'
+                    ])
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Alternative chromosome names - normalization disabled") {
+
+        when {
+            params {
+                normalize_names = false
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'candidate' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/normalized_names.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    def report = new JsonSlurper().parse(
+                        path(process.out.comparison[0][2]).toFile()
+                    )
+
+                    def summary = report.data.original_vs_candidate
+
+                    assert summary.shared_contigs == 0
+                    assert summary.matching_contigs == 0
+                    assert summary.missing_contigs == 3
+                    assert summary.extra_contigs == 3
+                    assert summary.status == 'DIFFERENT'
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Alternative chromosome names - normalization enabled") {
+
+        when {
+            params {
+                normalize_names = true
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'candidate' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/normalized_names.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    def report = new JsonSlurper().parse(
+                        path(process.out.comparison[0][2]).toFile()
+                    )
+
+                    def summary = report.data.original_vs_candidate
+
+                    assert summary.shared_contigs == 3
+                    assert summary.matching_contigs == 3
+                    assert summary.missing_contigs == 0
+                    assert summary.extra_contigs == 0
+                    assert summary.sequence_differences == 0
+                    assert summary.annotation_differences == 0
+                    assert summary.status ==
+                        'MATCH AFTER NAME NORMALIZATION'
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Duplicate contig names") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'candidate' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/duplicate_contigs.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert !process.success
+        }
+    }
+
+    test("Identical XML files - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'candidate' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecompare/original.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.comparison.size() == 1 },
+                { assert process.out.differences.size() == 1 },
+                { assert path(process.out.comparison[0][2]).exists() },
+                { assert path(process.out.differences[0][2]).exists() },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}
