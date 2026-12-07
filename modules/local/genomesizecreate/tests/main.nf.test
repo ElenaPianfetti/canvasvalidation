@@ -10,6 +10,7 @@ nextflow_process {
     tag "modules"
     tag "modules_"
     tag "genomesizecreate"
+    tag "local_only"
 
     // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
     test("Single contig") {

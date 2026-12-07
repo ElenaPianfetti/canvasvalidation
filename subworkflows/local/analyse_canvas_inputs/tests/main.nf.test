@@ -14,6 +14,7 @@ nextflow_workflow {
     tag "genomesizecreate"
     tag "genomesizeannotate"
     tag "genomesizecompare"
+    tag "local_only"
 
 
     // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
