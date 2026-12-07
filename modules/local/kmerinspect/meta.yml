@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+# # TODO nf-core: Add a description of the module and list keywords
+name: "kmerinspect"
+description: Inspect selected nucleotide and case differences between Canvas k-mer masks
+keywords:
+  - canvas
+  - kmer
+  - comparison
+  - uniqueness
+  - reference
+tools:
+  ## TODO nf-core: Add a description and other details for the software below
+  - python:
+      description: Programming language for sequence inspection and report generation
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3/
+      licence: ["PSF-2.0"]
+
+  - samtools:
+      description: Tools for manipulating sequencing data and indexing FASTA files
+      homepage: https://www.htslib.org/
+      documentation: https://www.htslib.org/doc/samtools.html
+      tool_dev_url: https://github.com/samtools/samtools
+      licence: ["MIT"]
+
+input:
+  ### TODO nf-core: Add a description of all of the variables used as input
+  - - meta:
+        type: map
+        description: Groovy Map containing original reference metadata
+    - meta2:
+        type: map
+        description: Groovy Map containing candidate reference metadata
+    - mode:
+        type: string
+        description: K-mer generation mode
+    - original_kmer:
+        type: file
+        description: Original Canvas k-mer uniqueness mask
+        pattern: "*.{fa,fasta,fna}"
+    - generated_kmer:
+        type: file
+        description: Generated Canvas k-mer uniqueness mask
+        pattern: "*.{fa,fasta,fna}"
+    - differences:
+        type: file
+        description: >
+          Selected nucleotide and directional case differences
+          reported by KMERCOMPARE, including contig names,
+          1-based positions and original and generated bases.
+        pattern: "*.kmer_differences.tsv"
+
+output:
+  ### TODO nf-core: Add a description of all of the variables used as output
+  inspection:
+    - - meta:
+          type: map
+          description: Groovy Map containing original reference metadata
+      - meta2:
+          type: map
+          description: Groovy Map containing candidate reference metadata
+      - mode:
+          type: string
+          description: K-mer generation mode
+      - "*.kmer_inspection.txt":
+          type: file
+          description: >
+            Inspection report containing the sequences extracted
+            from both masks at selected discordant positions
+            and their difference classifications.
+          pattern: "*.kmer_inspection.txt"
+
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"
