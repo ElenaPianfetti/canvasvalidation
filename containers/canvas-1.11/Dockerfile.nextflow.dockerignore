@@ -1,0 +1,10 @@
+# Exclude everything by default
+**
+
+# Include the required patching source files
+!bin/patches/patchKmerLimit.cs
+!bin/patches/patchBookkeeping.cs
+
+# Include historical licence and copyright notices
+!containers/canvas-1.11/licenses/
+!containers/canvas-1.11/licenses/**

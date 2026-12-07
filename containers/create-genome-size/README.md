@@ -32,6 +32,6 @@ Other software and runtime dependencies remain subject to their respective licen
 ```bash
 docker build \
     -f containers/create-genome-size/Dockerfile.nextflow \
-    -t create-genome-size-nextflow:5.2.10.49 \
+    -t localhost:5000/create-genome-size-nextflow:5.2.10.49 \
     containers/create-genome-size
 ```

@@ -1,0 +1,64 @@
+
+FROM ubuntu:26.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+ARG CANVAS_VERSION=1.11.0
+
+# Historical Canvas licence and third-party notices
+COPY containers/canvas-1.11/licenses/ /usr/share/doc/canvas/
+
+# Install Mono runtime and development tools
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        wget \
+        unzip \
+        mono-runtime=6.14.1+ds2-2 \
+        mono-devel=6.14.1+ds2-2 \
+        mono-utils && \
+    rm -rf /var/lib/apt/lists/*
+
+# Download the original historical Canvas release
+RUN wget -O /tmp/canvas.zip \
+        "https://github.com/Illumina/canvas/releases/download/v${CANVAS_VERSION}/Canvas-${CANVAS_VERSION}_x64.zip" && \
+    unzip -q /tmp/canvas.zip -d /tmp/canvas && \
+    mv "/tmp/canvas/${CANVAS_VERSION}/Tools/FlagUniqueKmers" /opt/FlagUniqueKmers && \
+    rm -rf /tmp/canvas /tmp/canvas.zip
+
+# Copy the patching source code
+COPY bin/patches/patchKmerLimit.cs /tmp/patching/
+COPY bin/patches/patchBookkeeping.cs /tmp/patching/
+
+# Compile the patching utilities
+RUN cd /tmp/patching && \
+    mcs -r:/usr/lib/mono/gac/Mono.Cecil/0.11.1.0__0738eb9f132ed756/Mono.Cecil.dll \
+        -out:patchKmerLimit.exe patchKmerLimit.cs && \
+    mcs -r:/usr/lib/mono/gac/Mono.Cecil/0.11.1.0__0738eb9f132ed756/Mono.Cecil.dll \
+        -out:patchBookkeeping.exe patchBookkeeping.cs
+
+# Generate the dict85M_bookkeeping reproduction executable
+RUN cp -a /opt/FlagUniqueKmers /opt/FlagUniqueKmers-patched && \
+    mono /tmp/patching/patchKmerLimit.exe \
+        /opt/FlagUniqueKmers/FlagUniqueKmers.exe \
+        /tmp/patching/FlagUniqueKmers-limit.exe \
+        85000000 && \
+    mono /tmp/patching/patchBookkeeping.exe \
+        /tmp/patching/FlagUniqueKmers-limit.exe \
+        /opt/FlagUniqueKmers-patched/FlagUniqueKmers.exe \
+        0 && \
+    rm -rf /tmp/patching
+
+# Expose the original executable
+RUN printf '%s\n' \
+    '#!/bin/sh' \
+    'exec mono /opt/FlagUniqueKmers/FlagUniqueKmers.exe "$@"' \
+    > /usr/local/bin/FlagUniqueKmers && \
+    chmod +x /usr/local/bin/FlagUniqueKmers
+
+# Expose the patched executable
+RUN printf '%s\n' \
+    '#!/bin/sh' \
+    'exec mono /opt/FlagUniqueKmers-patched/FlagUniqueKmers.exe "$@"' \
+    > /usr/local/bin/FlagUniqueKmers-patched && \
+    chmod +x /usr/local/bin/FlagUniqueKmers-patched
