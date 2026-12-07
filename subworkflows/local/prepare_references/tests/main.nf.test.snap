@@ -173,9 +173,9 @@
                             "role": "candidate",
                             "source": "igenomes"
                         },
-                        "genome.fa:md5,1c967b77d0f429c02eb55474300dbfc6",
+                        "genome.fa:md5,f9bd39eb72f18c14c2178cb47330afb1",
                         "genome.fa.fai:md5,097802322da2f5e4962d6f45d789d20b",
-                        "genome.fa.dict:md5,09e3fe440cb2614b27c3878a81c789b1"
+                        "genome.fa.dict:md5,a9f690c9713b645644a0f052d95eea49"
                     ],
                     [
                         {
@@ -248,9 +248,9 @@
                             "role": "candidate",
                             "source": "igenomes"
                         },
-                        "genome.fa:md5,1c967b77d0f429c02eb55474300dbfc6",
+                        "genome.fa:md5,f9bd39eb72f18c14c2178cb47330afb1",
                         "genome.fa.fai:md5,097802322da2f5e4962d6f45d789d20b",
-                        "genome.fa.dict:md5,09e3fe440cb2614b27c3878a81c789b1"
+                        "genome.fa.dict:md5,a9f690c9713b645644a0f052d95eea49"
                     ],
                     [
                         {
@@ -269,7 +269,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-06T15:44:58.840612991",
+        "timestamp": "2026-12-07T11:11:20.355369337",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
