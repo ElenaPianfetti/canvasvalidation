@@ -1,0 +1,126 @@
+import groovy.xml.XmlSlurper
+// TODO nf-core: Once you have added the required tests, please run the following command to build this file:
+// nf-core modules test genomesizecreate
+nextflow_process {
+
+    name "Test Process GENOMESIZECREATE"
+    script "../main.nf"
+    process "GENOMESIZECREATE"
+
+    tag "modules"
+    tag "modules_"
+    tag "genomesizecreate"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("Single contig") {
+
+        // TODO nf-core: If you are created a test for a chained module
+        // (the module requires running more than one process to generate the required output)
+        // add the 'setup' method here.
+        // You can find more information about how to use a 'setup' method in the nf-test docs (https://www.nf-test.com/docs/testcases/setup/).
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'single', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecreate/single.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert process.success },
+                { assert process.out.xml.size() == 1 },
+                {
+                    def xml = new XmlSlurper().parse(
+                        path(process.out.xml[0][1]).toFile()
+                    )
+
+                    assert xml.@genomeName.text() == 'Homo sapiens (NCBI GRCh38)'
+                    assert xml.chromosome.size() == 1
+                    assert xml.chromosome[0].@fileName.text() == 'genome.fa'
+                    assert xml.chromosome[0].@contigName.text() == 'chr1'
+                    assert xml.chromosome[0].@totalBases.text() == '16'
+                    assert xml.chromosome[0].@knownBases.text() == '16'
+                    assert xml.chromosome[0].@md5.text() == '56b74a652b3ed2f610263b8bb423167c'
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used but keep the " - stub" suffix.
+    test("Multiple contigs with unknown bases") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'multiple', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecreate/multiple.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.xml.size() == 1 },
+                {
+                    def xml = new XmlSlurper().parse(
+                        path(process.out.xml[0][1]).toFile()
+                    )
+
+                    assert xml.chromosome.size() == 2
+
+                    def chr1 = xml.chromosome.find {
+                        it.@contigName.text() == 'chr1'
+                    }
+
+                    def chr2 = xml.chromosome.find {
+                        it.@contigName.text() == 'chr2'
+                    }
+
+                    assert chr1.@totalBases.text() == '16'
+                    assert chr1.@knownBases.text() == '16'
+
+                    assert chr2.@totalBases.text() == '8'
+                    assert chr2.@knownBases.text() == '4'
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Single contig - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'single', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizecreate/single.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.xml.size() == 1 },
+                { assert path(process.out.xml[0][1]).exists() },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}
