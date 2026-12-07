@@ -1,0 +1,87 @@
+{
+    "Legacy k-mer generation": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy",
+                    "kmer.fa:md5,2cfe558d7952378561a7e3bbae5bf352"
+                ]
+            ],
+            null
+        ],
+        "timestamp": "2026-12-07T15:43:04.675727345",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Legacy patched k-mer generation": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy_patched",
+                    "kmer.fa:md5,2cfe558d7952378561a7e3bbae5bf352"
+                ]
+            ],
+            null
+        ],
+        "timestamp": "2026-12-07T15:43:08.702770041",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "K-mer generation - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy_patched",
+                    "kmer.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy_patched",
+                    "run.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            null
+        ],
+        "timestamp": "2026-12-07T15:43:20.228261705",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Modern k-mer generation": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "modern",
+                    "kmer.fa:md5,2cfe558d7952378561a7e3bbae5bf352"
+                ]
+            ],
+            null
+        ],
+        "timestamp": "2026-12-07T15:43:00.673045488",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}
