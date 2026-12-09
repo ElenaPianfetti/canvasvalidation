@@ -19,6 +19,8 @@ components:
   - filtercreate
   - filtercompare
   - filterannotate
+  - ploidycreate
+  - ploidycompare
 ## TODO nf-core: List all of the channels used as input with a description and their structure
 input:
   - ch_references:
@@ -167,6 +169,34 @@ output:
         - meta
         - format
         - summary
+  - ploidy_generated:
+      type: file
+      description: Generated male and female Canvas reference ploidy VCFs
+      structure:
+        - meta
+        - male_vcf
+        - female_vcf
+  - ploidy_comparison:
+      type: file
+      description: MultiQC summaries of sex-specific reference ploidy comparisons
+      structure:
+        - meta
+        - meta2
+        - report
+  - ploidy_comparison_report:
+      type: file
+      description: Human-readable reference ploidy comparison reports
+      structure:
+        - meta
+        - meta2
+        - report
+  - ploidy_differences:
+      type: file
+      description: Detailed reference ploidy interval and copy number differences
+      structure:
+        - meta
+        - meta2
+        - differences
   - multiqc_files:
       type: file
       description: Files for MultiQC reporting

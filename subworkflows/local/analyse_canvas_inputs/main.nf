@@ -16,6 +16,9 @@ include { FILTERCREATE       } from '../../../modules/local/filtercreate/main'
 include { FILTERCOMPARE      } from '../../../modules/local/filtercompare/main'
 include { FILTERANNOTATE     } from '../../../modules/local/filterannotate/main'
 
+include { PLOIDYCREATE       } from '../../../modules/local/ploidycreate/main'
+include { PLOIDYCOMPARE      } from '../../../modules/local/ploidycompare/main'
+
 workflow ANALYSE_CANVAS_INPUTS {
 
     take:
@@ -249,6 +252,48 @@ workflow ANALYSE_CANVAS_INPUTS {
     // Ploidy file analysis
     //
 
+    // Associate each reference FASTA index with its assembly-specific PAR table.
+    def ch_ploidy_inputs = ch_references
+        .map { meta, _fasta, fai, _dict ->
+            [meta.assembly, meta, fai]
+        }
+        .combine(
+            ch_auxiliary.map { assembly, _grc, _gap, _centromeres, par, _male, _female ->
+                [assembly, par]
+            },
+            by: 0
+        )
+        .map { _assembly, meta, fai, par ->
+            [meta, fai, par]
+        }
+
+    PLOIDYCREATE (
+        ch_ploidy_inputs
+    )
+
+    ch_versions = ch_versions.mix(PLOIDYCREATE.out.versions)
+
+    // Obtain the assembly-specific nf-core reference ploidy templates.
+    def ch_original_ploidy = ch_auxiliary
+        .map { assembly, _grc, _gap, _centromeres, _par, male, female ->
+            [[id: "nfcore_${assembly}", assembly: assembly], male, female]
+        }
+        .first()
+
+    // Compare each generated VCF pair against the reference templates.
+    PLOIDYCOMPARE (
+        ch_original_ploidy,
+        PLOIDYCREATE.out.ploidy
+    )
+
+    ch_versions = ch_versions.mix(PLOIDYCOMPARE.out.versions)
+
+    ch_multiqc_files = ch_multiqc_files.mix(
+        PLOIDYCOMPARE.out.comparison.map { _meta, _meta2, report ->
+            report
+        }
+    )
+
     emit:
     // TODO nf-core: edit emitted channels
     genomesize_generated   = GENOMESIZECREATE.out.xml
@@ -274,6 +319,11 @@ workflow ANALYSE_CANVAS_INPUTS {
     filter_annotation_report   = FILTERANNOTATE.out.report
     filter_annotation_intervals = FILTERANNOTATE.out.intervals
     filter_annotation_summary   = FILTERANNOTATE.out.summary
+
+    ploidy_generated          = PLOIDYCREATE.out.ploidy
+    ploidy_comparison         = PLOIDYCOMPARE.out.comparison
+    ploidy_comparison_report  = PLOIDYCOMPARE.out.report
+    ploidy_differences        = PLOIDYCOMPARE.out.differences
 
     multiqc_files = ch_multiqc_files
     versions      = ch_versions
