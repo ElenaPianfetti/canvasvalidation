@@ -1,21 +1,19 @@
-
-FROM ubuntu:26.04
+# Build stage
+FROM ubuntu:26.04 AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive
 
 ARG CANVAS_VERSION=1.11.0
+ARG MONO_VERSION=6.14.1+ds2-2
 
-# Historical Canvas licence and third-party notices
-COPY containers/canvas-1.11/licenses/ /usr/share/doc/canvas/
-
-# Install Mono runtime and development tools
+# Install download and patching tools
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         wget \
         unzip \
-        mono-runtime=6.14.1+ds2-2 \
-        mono-devel=6.14.1+ds2-2 \
+        mono-runtime=${MONO_VERSION} \
+        mono-devel=${MONO_VERSION} \
         mono-utils && \
     rm -rf /var/lib/apt/lists/*
 
@@ -48,6 +46,35 @@ RUN cp -a /opt/FlagUniqueKmers /opt/FlagUniqueKmers-patched && \
         /opt/FlagUniqueKmers-patched/FlagUniqueKmers.exe \
         0 && \
     rm -rf /tmp/patching
+
+
+# Runtime stage
+FROM ubuntu:26.04
+
+LABEL org.opencontainers.image.source="https://github.com/ElenaPianfetti/canvasvalidation" \
+      org.opencontainers.image.title="FlagUniqueKmers" \
+      org.opencontainers.image.description="Historical Canvas utility and patched reproduction variant" \
+      org.opencontainers.image.version="1.11.0"
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+ARG MONO_VERSION=6.14.1+ds2-2
+
+# Historical Canvas licence, third-party notices and modification notice
+COPY containers/canvas-1.11/licenses/ /usr/share/doc/canvas/
+COPY containers/canvas-1.11/MODIFICATIONS.md /usr/share/doc/canvas/MODIFICATIONS.md
+
+# Install Mono runtime without development tools
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        mono-runtime=${MONO_VERSION} \
+        mono-libraries=${MONO_VERSION} && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copy the original and patched application distributions
+COPY --from=builder /opt/FlagUniqueKmers/ /opt/FlagUniqueKmers/
+COPY --from=builder /opt/FlagUniqueKmers-patched/ /opt/FlagUniqueKmers-patched/
 
 # Expose the original executable
 RUN printf '%s\n' \

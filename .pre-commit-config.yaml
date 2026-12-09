@@ -1,4 +1,4 @@
-exclude: ^(results/|GIAB/|references/|releases/)
+exclude: ^(results/|GIAB/|references/|releases/|containers/[^/]+/licenses/)
 
 repos:
   - repo: https://github.com/pre-commit/mirrors-prettier
