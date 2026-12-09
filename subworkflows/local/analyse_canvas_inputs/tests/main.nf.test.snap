@@ -9,7 +9,7 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "GenomeSize.xml:md5,1235561524770da3440b9d312c5ab421"
                     ]
@@ -21,7 +21,7 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "GenomeSize.xml:md5,023b7054d05d52ed79ad86603dbfdce9"
                     ]
@@ -33,14 +33,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_inspection.txt:md5,0b04d65981048ba4e4baea2d462ff29e"
@@ -53,14 +53,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_check.txt:md5,4cc8b1faeaca5b9c147b90009cf1fb47"
@@ -73,30 +73,147 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_check.tsv:md5,78932b0b8434b0dba371e8883b2c8d68"
                     ]
                 ],
                 "13": [
-                    "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2",
-                    "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
+                    [
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "filter13.bed:md5,b17d106b956149437b9a613ec9af99d0"
+                    ]
                 ],
                 "14": [
-                    "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
-                    "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
-                    "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
-                    "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
-                    "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
-                    "versions.yml:md5,fdee82313360e019fc573c8114f82060"
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,ecee7d61a95527ea89f278bf4053ab0c"
+                    ]
+                ],
+                "15": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison.txt:md5,d86c5191b8799bc3d9dd1049ae6c2098"
+                    ]
+                ],
+                "16": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "17": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_mqc.json:md5,31747cdc945f343177efd423340b60bf"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_mqc.json:md5,4ee30cd74d0f88840168696cd5e6872f"
+                    ]
+                ],
+                "18": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation.txt:md5,74ac609a05e5589c32b28e8c19f5d7b2"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation.txt:md5,11a8c607307dd81348f9acbe3d1f536d"
+                    ]
+                ],
+                "19": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_intervals.tsv:md5,5cc9f80080f23e0f891ef7f2d1815ac7"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_intervals.tsv:md5,23a960ced6ffd511dcc82cc5865d8390"
+                    ]
                 ],
                 "2": [
                     [
@@ -105,17 +222,60 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2"
                     ]
+                ],
+                "20": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_summary.tsv:md5,7af2f02339bde39cf6cffc69eb33eccd"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_summary.tsv:md5,edd55686cc2902a40d1379e6cacf2c5d"
+                    ]
+                ],
+                "21": [
+                    "original_centromeres.filter_annotation_mqc.json:md5,31747cdc945f343177efd423340b60bf",
+                    "original_gap.filter_annotation_mqc.json:md5,4ee30cd74d0f88840168696cd5e6872f",
+                    "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,ecee7d61a95527ea89f278bf4053ab0c",
+                    "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2",
+                    "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
+                ],
+                "22": [
+                    "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
+                    "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
+                    "versions.yml:md5,56d4e0a8854b0e172ab16d95311d09b0",
+                    "versions.yml:md5,60675bd3c4b9c65ddd50ce9b7c457379",
+                    "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
+                    "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
+                    "versions.yml:md5,fdee82313360e019fc573c8114f82060"
                 ],
                 "3": [
                     [
@@ -124,14 +284,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "original_vs_original.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729"
                     ]
@@ -143,10 +303,10 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
-                        "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                        "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                     ]
                 ],
                 "5": [
@@ -159,14 +319,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
@@ -179,14 +339,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_contigs.tsv:md5,bee88547229da936ffca2da451a0ae4b"
@@ -199,14 +359,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
@@ -219,17 +379,170 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "filter_annotation": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_mqc.json:md5,31747cdc945f343177efd423340b60bf"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_mqc.json:md5,4ee30cd74d0f88840168696cd5e6872f"
+                    ]
+                ],
+                "filter_annotation_intervals": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_intervals.tsv:md5,5cc9f80080f23e0f891ef7f2d1815ac7"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_intervals.tsv:md5,23a960ced6ffd511dcc82cc5865d8390"
+                    ]
+                ],
+                "filter_annotation_report": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation.txt:md5,74ac609a05e5589c32b28e8c19f5d7b2"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation.txt:md5,11a8c607307dd81348f9acbe3d1f536d"
+                    ]
+                ],
+                "filter_annotation_summary": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_summary.tsv:md5,7af2f02339bde39cf6cffc69eb33eccd"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_summary.tsv:md5,edd55686cc2902a40d1379e6cacf2c5d"
+                    ]
+                ],
+                "filter_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,ecee7d61a95527ea89f278bf4053ab0c"
+                    ]
+                ],
+                "filter_comparison_report": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison.txt:md5,d86c5191b8799bc3d9dd1049ae6c2098"
+                    ]
+                ],
+                "filter_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "filter_generated": [
+                    [
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "filter13.bed:md5,b17d106b956149437b9a613ec9af99d0"
                     ]
                 ],
                 "genomesize_annotated": [
@@ -239,7 +552,7 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "GenomeSize.xml:md5,023b7054d05d52ed79ad86603dbfdce9"
                     ]
@@ -251,14 +564,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2"
                     ]
@@ -270,14 +583,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "original_vs_original.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729"
                     ]
@@ -289,7 +602,7 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "GenomeSize.xml:md5,1235561524770da3440b9d312c5ab421"
                     ]
@@ -301,14 +614,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_check.txt:md5,4cc8b1faeaca5b9c147b90009cf1fb47"
@@ -321,14 +634,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_check.tsv:md5,78932b0b8434b0dba371e8883b2c8d68"
@@ -341,14 +654,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
@@ -361,14 +674,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_contigs.tsv:md5,bee88547229da936ffca2da451a0ae4b"
@@ -381,14 +694,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
@@ -401,10 +714,10 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
-                        "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                        "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                     ]
                 ],
                 "kmer_generation_log": [
@@ -417,14 +730,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_inspection.txt:md5,0b04d65981048ba4e4baea2d462ff29e"
@@ -437,34 +750,41 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
                     ]
                 ],
                 "multiqc_files": [
+                    "original_centromeres.filter_annotation_mqc.json:md5,31747cdc945f343177efd423340b60bf",
+                    "original_gap.filter_annotation_mqc.json:md5,4ee30cd74d0f88840168696cd5e6872f",
+                    "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,ecee7d61a95527ea89f278bf4053ab0c",
                     "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2",
                     "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
                 ],
                 "versions": [
                     "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
                     "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
+                    "versions.yml:md5,56d4e0a8854b0e172ab16d95311d09b0",
+                    "versions.yml:md5,60675bd3c4b9c65ddd50ce9b7c457379",
                     "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
                     "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
                     "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
                     "versions.yml:md5,fdee82313360e019fc573c8114f82060"
                 ]
             }
         ],
-        "timestamp": "2026-12-09T09:38:04.830772815",
+        "timestamp": "2026-12-09T13:05:31.670671492",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
@@ -480,7 +800,7 @@
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "GenomeSize.xml:md5,f4e9187d7e74cd0d061e6e45c482cbd9"
                     ],
@@ -490,7 +810,7 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "GenomeSize.xml:md5,1235561524770da3440b9d312c5ab421"
                     ]
@@ -502,7 +822,7 @@
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "GenomeSize.xml:md5,36f38c4d26aa2c56e93f513b049f0d74"
                     ],
@@ -512,7 +832,7 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "GenomeSize.xml:md5,023b7054d05d52ed79ad86603dbfdce9"
                     ]
@@ -524,14 +844,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_inspection.txt:md5,f8ace3bdff64000150953679ff867fab"
@@ -542,14 +862,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_inspection.txt:md5,0b04d65981048ba4e4baea2d462ff29e"
@@ -562,14 +882,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_check.txt:md5,e2ccce20137b75de88137abf3ce16c84"
@@ -580,14 +900,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_check.txt:md5,4cc8b1faeaca5b9c147b90009cf1fb47"
@@ -600,14 +920,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_check.tsv:md5,4d748f9e9bb5b1874243b4d6e92ce78d"
@@ -618,38 +938,147 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_check.tsv:md5,78932b0b8434b0dba371e8883b2c8d68"
                     ]
                 ],
                 "13": [
-                    "original_vs_candidate.genomesize_mqc.json:md5,c20eaf25f906e59412f18f7539b14009",
-                    "original_vs_candidate_modern.kmer_mqc.json:md5,f4e1e29c8e3161e0709e72d7ba450aae",
-                    "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2",
-                    "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
+                    [
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "filter13.bed:md5,b17d106b956149437b9a613ec9af99d0"
+                    ]
                 ],
                 "14": [
-                    "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
-                    "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
-                    "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
-                    "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
-                    "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
-                    "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
-                    "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
-                    "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
-                    "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
-                    "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
-                    "versions.yml:md5,fdee82313360e019fc573c8114f82060",
-                    "versions.yml:md5,fdee82313360e019fc573c8114f82060"
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,ecee7d61a95527ea89f278bf4053ab0c"
+                    ]
+                ],
+                "15": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison.txt:md5,d86c5191b8799bc3d9dd1049ae6c2098"
+                    ]
+                ],
+                "16": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "17": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_mqc.json:md5,31747cdc945f343177efd423340b60bf"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_mqc.json:md5,4ee30cd74d0f88840168696cd5e6872f"
+                    ]
+                ],
+                "18": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation.txt:md5,74ac609a05e5589c32b28e8c19f5d7b2"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation.txt:md5,11a8c607307dd81348f9acbe3d1f536d"
+                    ]
+                ],
+                "19": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_intervals.tsv:md5,5cc9f80080f23e0f891ef7f2d1815ac7"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_intervals.tsv:md5,23a960ced6ffd511dcc82cc5865d8390"
+                    ]
                 ],
                 "2": [
                     [
@@ -658,14 +1087,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "original_vs_candidate.genomesize_mqc.json:md5,c20eaf25f906e59412f18f7539b14009"
                     ],
@@ -675,17 +1104,68 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2"
                     ]
+                ],
+                "20": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_summary.tsv:md5,7af2f02339bde39cf6cffc69eb33eccd"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_summary.tsv:md5,edd55686cc2902a40d1379e6cacf2c5d"
+                    ]
+                ],
+                "21": [
+                    "original_centromeres.filter_annotation_mqc.json:md5,31747cdc945f343177efd423340b60bf",
+                    "original_gap.filter_annotation_mqc.json:md5,4ee30cd74d0f88840168696cd5e6872f",
+                    "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,ecee7d61a95527ea89f278bf4053ab0c",
+                    "original_vs_candidate.genomesize_mqc.json:md5,c20eaf25f906e59412f18f7539b14009",
+                    "original_vs_candidate_modern.kmer_mqc.json:md5,f4e1e29c8e3161e0709e72d7ba450aae",
+                    "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2",
+                    "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
+                ],
+                "22": [
+                    "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
+                    "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
+                    "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
+                    "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
+                    "versions.yml:md5,56d4e0a8854b0e172ab16d95311d09b0",
+                    "versions.yml:md5,60675bd3c4b9c65ddd50ce9b7c457379",
+                    "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
+                    "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
+                    "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
+                    "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
+                    "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
+                    "versions.yml:md5,fdee82313360e019fc573c8114f82060",
+                    "versions.yml:md5,fdee82313360e019fc573c8114f82060"
                 ],
                 "3": [
                     [
@@ -694,14 +1174,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "original_vs_candidate.genomesize_differences.tsv:md5,78d3d0572f9f5dbe72bb15e324c3f522"
                     ],
@@ -711,14 +1191,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "original_vs_original.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729"
                     ]
@@ -730,10 +1210,10 @@
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
-                        "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                        "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                     ],
                     [
                         {
@@ -741,10 +1221,10 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
-                        "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                        "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                     ]
                 ],
                 "5": [
@@ -757,14 +1237,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_mqc.json:md5,f4e1e29c8e3161e0709e72d7ba450aae"
@@ -775,14 +1255,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
@@ -795,14 +1275,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_contigs.tsv:md5,7704485c6a9c39f151e08027bf4467fa"
@@ -813,14 +1293,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_contigs.tsv:md5,bee88547229da936ffca2da451a0ae4b"
@@ -833,14 +1313,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_differences.tsv:md5,a27451f026e3713c09b483fe2b19ff10"
@@ -851,14 +1331,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
@@ -871,14 +1351,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,ac6b189d4fab128364554166f9e56b23"
@@ -889,17 +1369,170 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "filter_annotation": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_mqc.json:md5,31747cdc945f343177efd423340b60bf"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_mqc.json:md5,4ee30cd74d0f88840168696cd5e6872f"
+                    ]
+                ],
+                "filter_annotation_intervals": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_intervals.tsv:md5,5cc9f80080f23e0f891ef7f2d1815ac7"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_intervals.tsv:md5,23a960ced6ffd511dcc82cc5865d8390"
+                    ]
+                ],
+                "filter_annotation_report": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation.txt:md5,74ac609a05e5589c32b28e8c19f5d7b2"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation.txt:md5,11a8c607307dd81348f9acbe3d1f536d"
+                    ]
+                ],
+                "filter_annotation_summary": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_summary.tsv:md5,7af2f02339bde39cf6cffc69eb33eccd"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_summary.tsv:md5,edd55686cc2902a40d1379e6cacf2c5d"
+                    ]
+                ],
+                "filter_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,ecee7d61a95527ea89f278bf4053ab0c"
+                    ]
+                ],
+                "filter_comparison_report": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison.txt:md5,d86c5191b8799bc3d9dd1049ae6c2098"
+                    ]
+                ],
+                "filter_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina",
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "filter_generated": [
+                    [
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "filter13.bed:md5,b17d106b956149437b9a613ec9af99d0"
                     ]
                 ],
                 "genomesize_annotated": [
@@ -909,7 +1542,7 @@
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "GenomeSize.xml:md5,36f38c4d26aa2c56e93f513b049f0d74"
                     ],
@@ -919,7 +1552,7 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "GenomeSize.xml:md5,023b7054d05d52ed79ad86603dbfdce9"
                     ]
@@ -931,14 +1564,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "original_vs_candidate.genomesize_mqc.json:md5,c20eaf25f906e59412f18f7539b14009"
                     ],
@@ -948,14 +1581,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2"
                     ]
@@ -967,14 +1600,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "original_vs_candidate.genomesize_differences.tsv:md5,78d3d0572f9f5dbe72bb15e324c3f522"
                     ],
@@ -984,14 +1617,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "original_vs_original.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729"
                     ]
@@ -1003,7 +1636,7 @@
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "GenomeSize.xml:md5,f4e9187d7e74cd0d061e6e45c482cbd9"
                     ],
@@ -1013,7 +1646,7 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "GenomeSize.xml:md5,1235561524770da3440b9d312c5ab421"
                     ]
@@ -1025,14 +1658,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_check.txt:md5,e2ccce20137b75de88137abf3ce16c84"
@@ -1043,14 +1676,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_check.txt:md5,4cc8b1faeaca5b9c147b90009cf1fb47"
@@ -1063,14 +1696,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_check.tsv:md5,4d748f9e9bb5b1874243b4d6e92ce78d"
@@ -1081,14 +1714,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_check.tsv:md5,78932b0b8434b0dba371e8883b2c8d68"
@@ -1101,14 +1734,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_mqc.json:md5,f4e1e29c8e3161e0709e72d7ba450aae"
@@ -1119,14 +1752,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_mqc.json:md5,077c5b20d76ffb43d2f0cefa4e08a04b"
@@ -1139,14 +1772,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_contigs.tsv:md5,7704485c6a9c39f151e08027bf4467fa"
@@ -1157,14 +1790,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_contigs.tsv:md5,bee88547229da936ffca2da451a0ae4b"
@@ -1177,14 +1810,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_differences.tsv:md5,a27451f026e3713c09b483fe2b19ff10"
@@ -1195,14 +1828,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
@@ -1215,10 +1848,10 @@
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
-                        "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                        "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                     ],
                     [
                         {
@@ -1226,10 +1859,10 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
-                        "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                        "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                     ]
                 ],
                 "kmer_generation_log": [
@@ -1242,14 +1875,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_inspection.txt:md5,f8ace3bdff64000150953679ff867fab"
@@ -1260,14 +1893,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_inspection.txt:md5,0b04d65981048ba4e4baea2d462ff29e"
@@ -1280,14 +1913,14 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "candidate",
                             "assembly": "GRCh38",
                             "role": "candidate",
                             "source": "igenomes",
-                            "kmer_1_40": "kmer_1_40.fa:md5,28a08455bf0a14b8bc87e6c2c98f3ec7"
+                            "kmer_1_40": "kmer_1_40.fa:md5,61e9ff6aa2bb6cd19c2c82422d3d58ef"
                         },
                         "modern",
                         "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,ac6b189d4fab128364554166f9e56b23"
@@ -1298,20 +1931,23 @@
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         {
                             "id": "original",
                             "assembly": "GRCh38",
                             "role": "original",
                             "source": "illumina",
-                            "kmer_1_40": "kmer_1_40.fa:md5,e1a8fb0550e6cb79832054d83f707a12"
+                            "kmer_1_40": "kmer_1_40.fa:md5,640b54582588b9c74ed19c2151c00485"
                         },
                         "modern",
                         "original_vs_original_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
                     ]
                 ],
                 "multiqc_files": [
+                    "original_centromeres.filter_annotation_mqc.json:md5,31747cdc945f343177efd423340b60bf",
+                    "original_gap.filter_annotation_mqc.json:md5,4ee30cd74d0f88840168696cd5e6872f",
+                    "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,ecee7d61a95527ea89f278bf4053ab0c",
                     "original_vs_candidate.genomesize_mqc.json:md5,c20eaf25f906e59412f18f7539b14009",
                     "original_vs_candidate_modern.kmer_mqc.json:md5,f4e1e29c8e3161e0709e72d7ba450aae",
                     "original_vs_original.genomesize_mqc.json:md5,a6ab537a4cd8707f1aac6db4a9c81ac2",
@@ -1322,8 +1958,12 @@
                     "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
                     "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
                     "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
+                    "versions.yml:md5,56d4e0a8854b0e172ab16d95311d09b0",
+                    "versions.yml:md5,60675bd3c4b9c65ddd50ce9b7c457379",
                     "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
                     "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
                     "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
                     "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
                     "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
@@ -1333,7 +1973,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-09T09:38:10.870211244",
+        "timestamp": "2026-12-09T13:05:38.342792711",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
@@ -1419,17 +2059,124 @@
                     ]
                 ],
                 "13": [
-                    "original_vs_original.genomesize_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
-                    "original_vs_original_modern.kmer_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    [
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
                 ],
                 "14": [
-                    "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
-                    "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
-                    "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
-                    "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
-                    "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
-                    "versions.yml:md5,c265177fc9ca17c84ae3455d16447a47",
-                    "versions.yml:md5,fdee82313360e019fc573c8114f82060"
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "15": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "16": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "17": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "18": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "19": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_intervals.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_intervals.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
                 ],
                 "2": [
                     [
@@ -1447,6 +2194,48 @@
                         },
                         "original_vs_original.genomesize_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
+                ],
+                "20": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "21": [
+                    "original_centromeres.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "original_gap.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "original_vs_original.genomesize_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "original_vs_original_modern.kmer_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "22": [
+                    "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
+                    "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
+                    "versions.yml:md5,56d4e0a8854b0e172ab16d95311d09b0",
+                    "versions.yml:md5,60675bd3c4b9c65ddd50ce9b7c457379",
+                    "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
+                    "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
+                    "versions.yml:md5,c265177fc9ca17c84ae3455d16447a47",
+                    "versions.yml:md5,fdee82313360e019fc573c8114f82060"
                 ],
                 "3": [
                     [
@@ -1559,6 +2348,148 @@
                         },
                         "modern",
                         "original_vs_original_modern.kmer_unmatched_contigs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "filter_annotation": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "filter_annotation_intervals": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_intervals.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_intervals.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "filter_annotation_report": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "filter_annotation_summary": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "centromeres",
+                        "original_centromeres.filter_annotation_summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "gap",
+                        "original_gap.filter_annotation_summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "filter_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "filter_comparison_report": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "filter_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "original_vs_GRC_GRCh38.filter_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "filter_generated": [
+                    [
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "genomesize_annotated": [
@@ -1768,13 +2699,20 @@
                     ]
                 ],
                 "multiqc_files": [
+                    "original_centromeres.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "original_gap.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "original_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
                     "original_vs_original.genomesize_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
                     "original_vs_original_modern.kmer_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "versions": [
                     "versions.yml:md5,008d39e22ad0e98fb0bcc2ef5dbc62e9",
                     "versions.yml:md5,5451ddb3bf194811978eb1f64f6b7587",
+                    "versions.yml:md5,56d4e0a8854b0e172ab16d95311d09b0",
+                    "versions.yml:md5,60675bd3c4b9c65ddd50ce9b7c457379",
                     "versions.yml:md5,62cc3f7fa77ecefd42e7f0bf8afe2bcb",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
+                    "versions.yml:md5,6d0ade67335ac80a461b4e2cb2fbe042",
                     "versions.yml:md5,7e51b205949532b0a899e0135e4d4a23",
                     "versions.yml:md5,a30c443b123efe368d3f40385abb8577",
                     "versions.yml:md5,c265177fc9ca17c84ae3455d16447a47",
@@ -1782,7 +2720,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-09T09:38:16.551774511",
+        "timestamp": "2026-12-09T13:05:44.585605258",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

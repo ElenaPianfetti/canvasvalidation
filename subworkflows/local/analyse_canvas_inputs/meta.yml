@@ -16,6 +16,9 @@ components:
   - kmercompare
   - kmerinspect
   - kmercheck
+  - filtercreate
+  - filtercompare
+  - filterannotate
 ## TODO nf-core: List all of the channels used as input with a description and their structure
 input:
   - ch_references:
@@ -143,6 +146,27 @@ output:
         - meta2
         - mode
         - results
+  - filter_annotation_report:
+      type: file
+      description: Human-readable genomic annotation coverage reports
+      structure:
+        - meta
+        - format
+        - report
+  - filter_annotation_intervals:
+      type: file
+      description: Individual annotation interval coverage results
+      structure:
+        - meta
+        - format
+        - intervals
+  - filter_annotation_summary:
+      type: file
+      description: Annotation coverage statistics summarised by category
+      structure:
+        - meta
+        - format
+        - summary
   - multiqc_files:
       type: file
       description: Files for MultiQC reporting

@@ -12,13 +12,17 @@ include { KMERCOMPARE        } from '../../../modules/local/kmercompare/main'
 include { KMERINSPECT        } from '../../../modules/local/kmerinspect/main'
 include { KMERCHECK          } from '../../../modules/local/kmercheck/main'
 
+include { FILTERCREATE       } from '../../../modules/local/filtercreate/main'
+include { FILTERCOMPARE      } from '../../../modules/local/filtercompare/main'
+include { FILTERANNOTATE     } from '../../../modules/local/filterannotate/main'
+
 workflow ANALYSE_CANVAS_INPUTS {
 
     take:
     // TODO nf-core: edit input (take) channels
     ch_references      // [ val(meta), path(fasta), path(fai), path(dict) ]
     ch_original_inputs // [ val(meta), path(xml), path(kmer), path(filter) ]
-    ch_auxiliary       // Assembly-specific auxiliary files
+    ch_auxiliary       // [ val(assembly), path(grc), path(gap), path(centromeres), path(par), path(male_ploidy), path(female_ploidy) ]
 
     main:
     // TODO nf-core: substitute modules here for the modules of your subworkflow
@@ -177,6 +181,70 @@ workflow ANALYSE_CANVAS_INPUTS {
     // Filter BED analysis
     //
 
+    // Associate the original filter with the annotations for its assembly.
+    def ch_filter_inputs = ch_original_inputs
+        .map { meta, _xml, _kmer, filter ->
+            [meta.assembly, meta, filter]
+        }
+        .join(
+            ch_auxiliary.map { assembly, grc, gap, centromeres, _par, _male, _female ->
+                [assembly, grc, gap, centromeres]
+            },
+            failOnDuplicate: true,
+            failOnMismatch: true
+        )
+
+    // Generate the exclusion filter once per assembly.
+    FILTERCREATE (
+        ch_filter_inputs.map { assembly, _meta, _filter, grc, _gap, _centromeres ->
+            [[id: "GRC_${assembly}", assembly: assembly], grc]
+        }
+    )
+
+    ch_versions = ch_versions.mix(FILTERCREATE.out.versions)
+
+    // Obtain the original exclusion filter.
+    def ch_original_filter = ch_original_inputs
+        .map { meta, _xml, _kmer, filter ->
+            [meta, filter]
+        }
+        .first()
+
+    // Compare the reconstructed filter against the original Illumina filter.
+    FILTERCOMPARE (
+        ch_original_filter,
+        FILTERCREATE.out.bed
+    )
+
+    ch_versions = ch_versions.mix(FILTERCOMPARE.out.versions)
+
+    ch_multiqc_files = ch_multiqc_files.mix(
+        FILTERCOMPARE.out.comparison.map { _meta, _meta2, report ->
+            report
+        }
+    )
+
+    // Compare the original filter against both UCSC annotation tables.
+    def ch_filterannotate_inputs = ch_filter_inputs
+        .flatMap { _assembly, meta, filter, _grc, gap, centromeres ->
+            [
+                [meta, filter, gap, 'gap'],
+                [meta, filter, centromeres, 'centromeres']
+            ]
+        }
+
+    FILTERANNOTATE (
+        ch_filterannotate_inputs
+    )
+
+    ch_versions = ch_versions.mix(FILTERANNOTATE.out.versions)
+
+    ch_multiqc_files = ch_multiqc_files.mix(
+        FILTERANNOTATE.out.comparison.map { _meta, _format, report ->
+            report
+        }
+    )
+
     //
     // Ploidy file analysis
     //
@@ -197,6 +265,15 @@ workflow ANALYSE_CANVAS_INPUTS {
     kmer_inspection        = KMERINSPECT.out.inspection
     kmer_check_report      = KMERCHECK.out.report
     kmer_check_results     = KMERCHECK.out.results
+
+    filter_generated            = FILTERCREATE.out.bed
+    filter_comparison           = FILTERCOMPARE.out.comparison
+    filter_comparison_report    = FILTERCOMPARE.out.report
+    filter_differences          = FILTERCOMPARE.out.differences
+    filter_annotation          = FILTERANNOTATE.out.comparison
+    filter_annotation_report   = FILTERANNOTATE.out.report
+    filter_annotation_intervals = FILTERANNOTATE.out.intervals
+    filter_annotation_summary   = FILTERANNOTATE.out.summary
 
     multiqc_files = ch_multiqc_files
     versions      = ch_versions

@@ -1,0 +1,2 @@
+0	chr1	3	8	model1
+0	chr1	10	12	modelHET1
