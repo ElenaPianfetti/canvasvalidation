@@ -45,10 +45,9 @@ workflow PREPARE_REFERENCES {
                     "${ref_dir}/${meta.id}/Sequence/WholeGenomeFasta/GenomeSize.xml",
                     checkIfExists: true
                 )
-                def kmer = file(
-                    "${ref_dir}/${meta.id}/kmer.fa",
-                    checkIfExists: true
-                )
+                def kmer = meta.kmer_original
+                    ? file(meta.kmer_original, checkIfExists: true)
+                    : file("${ref_dir}/${meta.id}/kmer.fa", checkIfExists: true)
                 def filter = file(
                     "${ref_dir}/${meta.id}/filter13.bed",
                     checkIfExists: true
@@ -165,7 +164,9 @@ workflow PREPARE_REFERENCES {
                 [
                     meta,
                     genome_dir.resolve('GenomeSize.xml'),
-                    canvas_dir.resolve('kmer.fa'),
+                    meta.kmer_original
+                        ? file(meta.kmer_original, checkIfExists: true)
+                        : canvas_dir.resolve('kmer.fa'),
                     canvas_dir.resolve('filter13.bed')
                 ]
             }

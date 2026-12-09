@@ -12,6 +12,10 @@ components:
   - genomesizecreate
   - genomesizeannotate
   - genomesizecompare
+  - kmercreate
+  - kmercompare
+  - kmerinspect
+  - kmercheck
 ## TODO nf-core: List all of the channels used as input with a description and their structure
 input:
   - ch_references:
@@ -69,6 +73,76 @@ output:
         - meta
         - meta2
         - differences
+  - kmer_generated:
+      type: file
+      description: Generated or precomputed k-mer uniqueness masks
+      structure:
+        - meta
+        - mode
+        - kmer
+  - kmer_generation_log:
+      type: file
+      description: Logs from k-mer mask generation
+      structure:
+        - meta
+        - mode
+        - log
+  - kmer_comparison:
+      type: file
+      description: MultiQC summaries of k-mer mask comparisons
+      structure:
+        - meta
+        - meta2
+        - mode
+        - report
+  - kmer_contigs:
+      type: file
+      description: Per-contig k-mer mask comparison statistics
+      structure:
+        - meta
+        - meta2
+        - mode
+        - contigs
+  - kmer_differences:
+      type: file
+      description: Selected nucleotide and directional case differences
+      structure:
+        - meta
+        - meta2
+        - mode
+        - differences
+  - kmer_unmatched_contigs:
+      type: file
+      description: Unmatched contigs in k-mer mask comparisons
+      structure:
+        - meta
+        - meta2
+        - mode
+        - unmatched_contigs
+  - kmer_inspection:
+      type: file
+      description: Detailed inspection of selected discordant positions
+      structure:
+        - meta
+        - meta2
+        - mode
+        - inspection
+  - kmer_check_report:
+      type: file
+      description: Detailed report of exact k-mer occurrences
+      structure:
+        - meta
+        - meta2
+        - mode
+        - report
+  - kmer_check_results:
+      type: file
+      description: Per-position k-mer occurrence counts and uniqueness classifications
+      structure:
+        - meta
+        - meta2
+        - mode
+        - results
   - multiqc_files:
       type: file
       description: Files for MultiQC reporting

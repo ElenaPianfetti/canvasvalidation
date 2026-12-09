@@ -14,8 +14,13 @@ nextflow_workflow {
     tag "genomesizecreate"
     tag "genomesizeannotate"
     tag "genomesizecompare"
+    tag "kmercreate"
+    tag "kmercompare"
+    tag "kmerinspect"
+    tag "kmercheck"
     tag "local_only"
 
+    config "./nextflow.config"
 
     // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
     test("Original reference reproduction") {
@@ -29,7 +34,8 @@ nextflow_workflow {
                     id: 'original',
                     assembly: 'GRCh38',
                     role: 'original',
-                    source: 'illumina'
+                    source: 'illumina',
+                    kmer_1_40: "\${fixture}/original/kmer_1_40.fa"
                 ]
 
                 input[0] = channel.of([
@@ -52,14 +58,24 @@ nextflow_workflow {
         }
 
         then {
+            assert workflow.success
+
             assertAll(
-                { assert workflow.success },
                 { assert workflow.out.genomesize_generated.size() == 1 },
                 { assert workflow.out.genomesize_annotated.size() == 1 },
                 { assert workflow.out.genomesize_comparison.size() == 1 },
                 { assert workflow.out.genomesize_differences.size() == 1 },
-                { assert workflow.out.multiqc_files.size() == 1 },
-                { assert workflow.out.versions.size() == 3 },
+                { assert workflow.out.kmer_generated.size() == 1 },
+                { assert workflow.out.kmer_generation_log.isEmpty() },
+                { assert workflow.out.kmer_comparison.size() == 1 },
+                { assert workflow.out.kmer_contigs.size() == 1 },
+                { assert workflow.out.kmer_differences.size() == 1 },
+                { assert workflow.out.kmer_unmatched_contigs.size() == 1 },
+                { assert workflow.out.kmer_inspection.size() == 1 },
+                { assert workflow.out.kmer_check_report.size() == 1 },
+                { assert workflow.out.kmer_check_results.size() == 1 },
+                { assert workflow.out.multiqc_files.size() == 2 },
+                { assert workflow.out.versions.size() == 6 },
                 {
                     def report = new JsonSlurper().parse(
                         path(
@@ -77,6 +93,33 @@ nextflow_workflow {
                     assert summary.annotation_differences == 0
                     assert summary.status == 'EXACT MATCH'
                 },
+                {
+                    def generated = workflow.out.kmer_generated[0]
+
+                    assert generated[0].id == 'original'
+                    assert generated[1] == 'modern'
+                    assert path(generated[2]).getFileName().toString() == 'kmer_1_40.fa'
+                },
+                {
+                    def rows = path(workflow.out.kmer_differences[0][3])
+                        .readLines()
+                        .drop(1)
+
+                    assert rows.isEmpty()
+                },
+                {
+                    def report = path(workflow.out.kmer_inspection[0][3]).text
+
+                    assert !report.contains('CASE DIFFERENCE')
+                    assert !report.contains('NUCLEOTIDE DIFFERENCE')
+                },
+                {
+                    def rows = path(workflow.out.kmer_check_results[0][3])
+                        .readLines()
+                        .drop(1)
+
+                    assert rows.isEmpty()
+                },
                 { assert snapshot(workflow.out).match() }
             )
         }
@@ -93,14 +136,16 @@ nextflow_workflow {
                     id: 'original',
                     assembly: 'GRCh38',
                     role: 'original',
-                    source: 'illumina'
+                    source: 'illumina',
+                    kmer_1_40: "\${fixture}/original/kmer_1_40.fa"
                 ]
 
                 def candidate_meta = [
                     id: 'candidate',
                     assembly: 'GRCh38',
                     role: 'candidate',
-                    source: 'igenomes'
+                    source: 'igenomes',
+                    kmer_1_40: "\${fixture}/candidate/kmer_1_40.fa"
                 ]
 
                 input[0] = channel.of(
@@ -131,14 +176,24 @@ nextflow_workflow {
         }
 
         then {
+            assert workflow.success
+
             assertAll(
-                { assert workflow.success },
                 { assert workflow.out.genomesize_generated.size() == 2 },
                 { assert workflow.out.genomesize_annotated.size() == 2 },
                 { assert workflow.out.genomesize_comparison.size() == 2 },
                 { assert workflow.out.genomesize_differences.size() == 2 },
-                { assert workflow.out.multiqc_files.size() == 2 },
-                { assert workflow.out.versions.size() == 6 },
+                { assert workflow.out.kmer_generated.size() == 2 },
+                { assert workflow.out.kmer_generation_log.isEmpty() },
+                { assert workflow.out.kmer_comparison.size() == 2 },
+                { assert workflow.out.kmer_contigs.size() == 2 },
+                { assert workflow.out.kmer_differences.size() == 2 },
+                { assert workflow.out.kmer_unmatched_contigs.size() == 2 },
+                { assert workflow.out.kmer_inspection.size() == 2 },
+                { assert workflow.out.kmer_check_report.size() == 2 },
+                { assert workflow.out.kmer_check_results.size() == 2 },
+                { assert workflow.out.multiqc_files.size() == 4 },
+                { assert workflow.out.versions.size() == 12 },
                 {
                     def reports = workflow.out.genomesize_comparison.collectEntries {
                         def report = new JsonSlurper().parse(
@@ -179,6 +234,73 @@ nextflow_workflow {
                             'EXTRA_CONTIG'
                         ]
                     ]
+                },
+                {
+                    def differences = workflow.out.kmer_differences.find {
+                        it[1].id == 'candidate'
+                    }
+
+                    assert differences[0].id == 'original'
+                    assert differences[2] == 'modern'
+
+                    def rows = path(differences[3])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t').toList() }
+
+                    assert rows == [
+                        [
+                            'chr1',
+                            '1',
+                            'A',
+                            'a',
+                            'ORIGINAL_UNIQUE_ONLY'
+                        ]
+                    ]
+                },
+                {
+                    def inspection = workflow.out.kmer_inspection.find {
+                        it[1].id == 'candidate'
+                    }
+
+                    def report = path(inspection[3]).text
+
+                    assert report.contains('=== chr1:1-1 ===')
+                    assert report.contains('FASTA 1: A')
+                    assert report.contains('FASTA 2: a')
+                    assert report.count('CASE DIFFERENCE') == 1
+                    assert !report.contains('NUCLEOTIDE DIFFERENCE')
+                },
+                {
+                    def results = workflow.out.kmer_check_results.find {
+                        it[1].id == 'candidate'
+                    }
+
+                    def rows = path(results[3])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t').toList() }
+
+                    assert rows == [
+                        [
+                            'chr1',
+                            '1',
+                            'ORIGINAL_UNIQUE_ONLY',
+                            'ACGT',
+                            'ACGT',
+                            '5',
+                            '0',
+                            '5',
+                            'false'
+                        ]
+                    ]
+                },
+                {
+                    def results = workflow.out.kmer_check_results.find {
+                        it[1].id == 'original'
+                    }
+
+                    assert path(results[3]).readLines().drop(1).isEmpty()
                 },
                 { assert snapshot(workflow.out).match() }
             )
@@ -221,14 +343,24 @@ nextflow_workflow {
         }
 
         then {
+            assert workflow.success
+
             assertAll(
-                { assert workflow.success },
                 { assert workflow.out.genomesize_generated.size() == 1 },
                 { assert workflow.out.genomesize_annotated.size() == 1 },
                 { assert workflow.out.genomesize_comparison.size() == 1 },
                 { assert workflow.out.genomesize_differences.size() == 1 },
-                { assert workflow.out.multiqc_files.size() == 1 },
-                { assert workflow.out.versions.size() == 3 },
+                { assert workflow.out.kmer_generated.size() == 1 },
+                { assert workflow.out.kmer_generation_log.size() == 1 },
+                { assert workflow.out.kmer_comparison.size() == 1 },
+                { assert workflow.out.kmer_contigs.size() == 1 },
+                { assert workflow.out.kmer_differences.size() == 1 },
+                { assert workflow.out.kmer_unmatched_contigs.size() == 1 },
+                { assert workflow.out.kmer_inspection.size() == 1 },
+                { assert workflow.out.kmer_check_report.size() == 1 },
+                { assert workflow.out.kmer_check_results.size() == 1 },
+                { assert workflow.out.multiqc_files.size() == 2 },
+                { assert workflow.out.versions.size() == 7 },
                 { assert snapshot(workflow.out).match() }
             )
         }

@@ -30,6 +30,20 @@
                 "enum": ["illumina", "igenomes", "ncbi", "1000genomes"],
                 "errorMessage": "Unsupported reference source",
                 "meta": ["source"]
+            },
+            "kmer_original": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "description": "Path to an existing original Canvas k-mer mask",
+                "meta": ["kmer_original"]
+            },
+            "kmer_1_40": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "description": "Path to an existing k-mer mask generated using Canvas 1.40",
+                "meta": ["kmer_1_40"]
             }
         },
         "required": ["reference_id", "assembly", "role", "source"]
