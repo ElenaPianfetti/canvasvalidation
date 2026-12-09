@@ -1,5 +1,9 @@
-
 FROM ubuntu:18.04
+
+LABEL org.opencontainers.image.source="https://github.com/ElenaPianfetti/canvasvalidation" \
+      org.opencontainers.image.title="FlagUniqueKmers" \
+      org.opencontainers.image.description="Historical Canvas utility for k-mer uniqueness mask generation" \
+      org.opencontainers.image.version="1.40.0.1613"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
@@ -31,33 +35,22 @@ RUN mkdir -p /opt/dotnet && \
     tar -xzf /tmp/dotnet.tar.gz -C /opt/dotnet && \
     rm /tmp/dotnet.tar.gz
 
-# Install legacy libpng12 required by bedGraphToBigWig
-RUN curl -fL \
-    "https://archive.ubuntu.com/ubuntu/pool/main/libp/libpng/libpng12-0_1.2.54-1ubuntu1.1_amd64.deb" \
-    -o /tmp/libpng12.deb && \
-    dpkg -i /tmp/libpng12.deb && \
-    rm /tmp/libpng12.deb
-
-# Download and extract Canvas
-RUN mkdir -p /opt/canvas && \
+# Download Canvas and extract only FlagUniqueKmers
+# Exclude compression libraries not required for uncompressed FASTA processing
+RUN mkdir -p /opt/FlagUniqueKmers && \
     curl -fL \
         "https://github.com/Illumina/canvas/releases/download/${CANVAS_VERSION}%2Bmaster/Canvas-${CANVAS_VERSION}.master_x64.tar.gz" \
         -o /tmp/canvas.tar.gz && \
     tar -xzf /tmp/canvas.tar.gz \
-        -C /opt/canvas && \
-    rm /tmp/canvas.tar.gz
-
-# Locate FlagUniqueKmers
-RUN TOOL_DIR="$(dirname "$(find /opt/canvas \
-        -name FlagUniqueKmers.dll -print -quit)")" && \
-    test -f "$TOOL_DIR/FlagUniqueKmers.dll" && \
-    ln -s "$TOOL_DIR" /opt/FlagUniqueKmers
-
-# Restore executable permissions for bundled tools and launchers
-RUN find /opt/canvas -type f \
-    \( -name tabix -o -name bedGraphToBigWig -o -name Canvas \
-    -o -name EvaluateCNV -o -name FlagUniqueKmers \) \
-    -exec chmod a+x {} +
+        --exclude='*/libFileCompression.so' \
+        --exclude='*/FileCompression.dll' \
+        --strip-components=3 \
+        -C /opt/FlagUniqueKmers \
+        "Canvas-${CANVAS_VERSION}+master_x64/Tools/FlagUniqueKmers" && \
+    rm /tmp/canvas.tar.gz && \
+    test -f /opt/FlagUniqueKmers/FlagUniqueKmers.dll && \
+    test ! -e /opt/FlagUniqueKmers/libFileCompression.so && \
+    test ! -e /opt/FlagUniqueKmers/FileCompression.dll
 
 ENV PATH="/opt/dotnet:${PATH}"
 
