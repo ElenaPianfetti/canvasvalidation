@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+# # TODO nf-core: Add a description of the module and list keywords
+name: "filtercompare"
+description: Compare original and generated Canvas exclusion filters
+keywords:
+  - reference
+  - genome
+  - bed
+  - centromere
+  - comparison
+  - canvas
+tools:
+  ## TODO nf-core: Add a description and other details for the software below
+  - "python":
+      description: "Python programming language"
+      homepage: "https://www.python.org/"
+      documentation: "https://docs.python.org/3/"
+      licence: ["PSF-2.0"]
+
+input:
+  ### TODO nf-core: Add a description of all of the variables used as input
+  - - meta:
+        type: map
+        description: Groovy Map containing original reference metadata
+    - original_bed:
+        type: file
+        description: Original Canvas exclusion filter
+        pattern: "*.bed"
+  - - meta2:
+        type: map
+        description: Groovy Map containing generated filter metadata
+    - generated_bed:
+        type: file
+        description: Generated Canvas exclusion filter
+        pattern: "*.bed"
+
+output:
+  ### TODO nf-core: Add a description of all of the variables used as output
+  comparison:
+    - - meta:
+          type: map
+          description: Original reference metadata
+      - meta2:
+          type: map
+          description: Generated filter metadata
+      - "*.filter_comparison_mqc.json":
+          type: file
+          description: MultiQC custom content containing comparison statistics
+          pattern: "*.filter_comparison_mqc.json"
+  report:
+    - - meta:
+          type: map
+          description: Original reference metadata
+      - meta2:
+          type: map
+          description: Generated filter metadata
+      - "*.filter_comparison.txt":
+          type: file
+          description: Human-readable exclusion filter comparison report
+          pattern: "*.filter_comparison.txt"
+  differences:
+    - - meta:
+          type: map
+          description: Original reference metadata
+      - meta2:
+          type: map
+          description: Generated filter metadata
+      - "*.filter_differences.tsv":
+          type: file
+          description: Differences in interval coordinates and annotations
+          pattern: "*.filter_differences.tsv"
+  versions:
+    - "versions.yml":
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"
