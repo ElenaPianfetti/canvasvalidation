@@ -38,6 +38,7 @@ process KMERCREATE {
     // TODO nf-core: Named file extensions MUST be emitted for ALL output channels
     tuple val(meta), val(mode), path("kmer.fa"), emit: kmer
     tuple val(meta), val(mode), path("run.log"), emit: log
+    tuple val(meta), val(mode), path("run_sanitized.log"), emit: sanitized_log
     // TODO nf-core: List additional required output channels/values here
     // TODO nf-core: Update the command here to obtain the version number of the software used in this module
     // TODO nf-core: If multiple software packages are used in this module, all MUST be added here
@@ -70,6 +71,9 @@ process KMERCREATE {
 
     test -s kmer.fa
 
+    sed -E 's@^[0-9]{2}/[0-9]{2}/[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} @@' \\
+        run.log > run_sanitized.log
+
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
         canvas: ${version}
@@ -90,8 +94,9 @@ process KMERCREATE {
     //               - The definition of args `def args = task.ext.args ?: ''` above.
     //               - The use of the variable in the script `echo $args ` below.
     """
-     touch kmer.fa
+    touch kmer.fa
     touch run.log
+    touch run_sanitized.log
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

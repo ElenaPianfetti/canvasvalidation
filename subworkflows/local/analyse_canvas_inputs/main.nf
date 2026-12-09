@@ -303,6 +303,7 @@ workflow ANALYSE_CANVAS_INPUTS {
 
     kmer_generated         = ch_kmer_generated
     kmer_generation_log    = KMERCREATE.out.log
+    kmer_generation_sanitized_log = KMERCREATE.out.sanitized_log
     kmer_comparison        = KMERCOMPARE.out.comparison
     kmer_contigs           = KMERCOMPARE.out.contigs
     kmer_differences       = KMERCOMPARE.out.differences

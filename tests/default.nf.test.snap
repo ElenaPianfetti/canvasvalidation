@@ -12,6 +12,15 @@
                 "COMPAREFAI": {
                     "python": "3.12.16"
                 },
+                "FILTERANNOTATE": {
+                    "python": "3.12.16"
+                },
+                "FILTERCOMPARE": {
+                    "python": "3.12.16"
+                },
+                "FILTERCREATE": {
+                    "python": "3.12.16"
+                },
                 "GENOMESIZEANNOTATE": {
                     "python": "3.12.16"
                 },
@@ -20,6 +29,27 @@
                 },
                 "GENOMESIZECREATE": {
                     "CreateGenomeSizeFile": "5.2.10.49"
+                },
+                "KMERCHECK": {
+                    "python": "3.12.16",
+                    "samtools": 1.21
+                },
+                "KMERCOMPARE": {
+                    "python": "3.12.16",
+                    "samtools": 1.21
+                },
+                "KMERCREATE": {
+                    "canvas": "1.40.0.1613"
+                },
+                "KMERINSPECT": {
+                    "python": "3.12.16",
+                    "samtools": 1.21
+                },
+                "PLOIDYCOMPARE": {
+                    "python": "3.12.16"
+                },
+                "PLOIDYCREATE": {
+                    "python": "3.12.16"
                 },
                 "SAMTOOLS_DICT": {
                     "samtools": 1.25
@@ -31,33 +61,77 @@
                     "ElenaPianfetti/canvasvalidation": "v1.0.0dev"
                 }
             },
-            "genome_size\ngenome_size/comparison\ngenome_size/comparison/illumina_GRCh38_vs_igenomes_hg38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_igenomes_hg38.genomesize_mqc.json\ngenome_size/comparison/illumina_GRCh38_vs_illumina_GRCh38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_illumina_GRCh38.genomesize_mqc.json\ngenome_size/igenomes_hg38\ngenome_size/igenomes_hg38/annotated\ngenome_size/igenomes_hg38/annotated/GenomeSize.xml\ngenome_size/igenomes_hg38/generated\ngenome_size/igenomes_hg38/generated/GenomeSize.xml\ngenome_size/illumina_GRCh38\ngenome_size/illumina_GRCh38/annotated\ngenome_size/illumina_GRCh38/annotated/GenomeSize.xml\ngenome_size/illumina_GRCh38/generated\ngenome_size/illumina_GRCh38/generated/GenomeSize.xml\nmultiqc\nmultiqc/multiqc_data\nmultiqc/multiqc_data/llms-full.txt\nmultiqc/multiqc_data/multiqc.log\nmultiqc/multiqc_data/multiqc.parquet\nmultiqc/multiqc_data/multiqc_citations.txt\nmultiqc/multiqc_data/multiqc_comparechr_table.txt\nmultiqc/multiqc_data/multiqc_comparedict_table.txt\nmultiqc/multiqc_data/multiqc_comparefai_table.txt\nmultiqc/multiqc_data/multiqc_data.json\nmultiqc/multiqc_data/multiqc_genomesizecompare_table.txt\nmultiqc/multiqc_data/multiqc_software_versions.txt\nmultiqc/multiqc_data/multiqc_sources.txt\nmultiqc/multiqc_plots\nmultiqc/multiqc_plots/pdf\nmultiqc/multiqc_plots/pdf/comparechr_table.pdf\nmultiqc/multiqc_plots/pdf/comparedict_table.pdf\nmultiqc/multiqc_plots/pdf/comparefai_table.pdf\nmultiqc/multiqc_plots/pdf/genomesizecompare_table.pdf\nmultiqc/multiqc_plots/png\nmultiqc/multiqc_plots/png/comparechr_table.png\nmultiqc/multiqc_plots/png/comparedict_table.png\nmultiqc/multiqc_plots/png/comparefai_table.png\nmultiqc/multiqc_plots/png/genomesizecompare_table.png\nmultiqc/multiqc_plots/svg\nmultiqc/multiqc_plots/svg/comparechr_table.svg\nmultiqc/multiqc_plots/svg/comparedict_table.svg\nmultiqc/multiqc_plots/svg/comparefai_table.svg\nmultiqc/multiqc_plots/svg/genomesizecompare_table.svg\nmultiqc/multiqc_report.html\npipeline_info\npipeline_info/canvasvalidation_software_mqc_versions.yml\nreference_comparison\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.dict_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.dict_mqc.json\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38_chr1.chr_mqc.json\nreferences\nreferences/igenomes_hg38\nreferences/igenomes_hg38/Sequence\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.dict\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/illumina_GRCh38\nreferences/illumina_GRCh38/Sequence\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai",
+            "filter\nfilter/GRC_GRCh38\nfilter/GRC_GRCh38/generated\nfilter/GRC_GRCh38/generated/filter13.bed\nfilter/annotation\nfilter/annotation/illumina_GRCh38_centromeres.filter_annotation.txt\nfilter/annotation/illumina_GRCh38_centromeres.filter_annotation_intervals.tsv\nfilter/annotation/illumina_GRCh38_centromeres.filter_annotation_mqc.json\nfilter/annotation/illumina_GRCh38_centromeres.filter_annotation_summary.tsv\nfilter/annotation/illumina_GRCh38_gap.filter_annotation.txt\nfilter/annotation/illumina_GRCh38_gap.filter_annotation_intervals.tsv\nfilter/annotation/illumina_GRCh38_gap.filter_annotation_mqc.json\nfilter/annotation/illumina_GRCh38_gap.filter_annotation_summary.tsv\nfilter/comparison\nfilter/comparison/illumina_GRCh38_vs_GRC_GRCh38.filter_comparison.txt\nfilter/comparison/illumina_GRCh38_vs_GRC_GRCh38.filter_comparison_mqc.json\nfilter/comparison/illumina_GRCh38_vs_GRC_GRCh38.filter_differences.tsv\ngenome_size\ngenome_size/comparison\ngenome_size/comparison/illumina_GRCh38_vs_igenomes_hg38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_igenomes_hg38.genomesize_mqc.json\ngenome_size/comparison/illumina_GRCh38_vs_illumina_GRCh38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_illumina_GRCh38.genomesize_mqc.json\ngenome_size/igenomes_hg38\ngenome_size/igenomes_hg38/annotated\ngenome_size/igenomes_hg38/annotated/GenomeSize.xml\ngenome_size/igenomes_hg38/generated\ngenome_size/igenomes_hg38/generated/GenomeSize.xml\ngenome_size/illumina_GRCh38\ngenome_size/illumina_GRCh38/annotated\ngenome_size/illumina_GRCh38/annotated/GenomeSize.xml\ngenome_size/illumina_GRCh38/generated\ngenome_size/illumina_GRCh38/generated/GenomeSize.xml\nkmer\nkmer/check\nkmer/check/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_check.tsv\nkmer/check/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_check.txt\nkmer/check/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_check.tsv\nkmer/check/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_check.txt\nkmer/comparison\nkmer/comparison/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_contigs.tsv\nkmer/comparison/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_differences.tsv\nkmer/comparison/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_mqc.json\nkmer/comparison/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_unmatched_contigs.tsv\nkmer/comparison/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_contigs.tsv\nkmer/comparison/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_differences.tsv\nkmer/comparison/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_mqc.json\nkmer/comparison/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_unmatched_contigs.tsv\nkmer/igenomes_hg38\nkmer/igenomes_hg38/generated\nkmer/igenomes_hg38/generated/modern\nkmer/igenomes_hg38/generated/modern/kmer.fa\nkmer/igenomes_hg38/generated/modern/run.log\nkmer/igenomes_hg38/generated/modern/run_sanitized.log\nkmer/illumina_GRCh38\nkmer/illumina_GRCh38/generated\nkmer/illumina_GRCh38/generated/modern\nkmer/illumina_GRCh38/generated/modern/kmer.fa\nkmer/illumina_GRCh38/generated/modern/run.log\nkmer/illumina_GRCh38/generated/modern/run_sanitized.log\nkmer/inspection\nkmer/inspection/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_inspection.txt\nkmer/inspection/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_inspection.txt\nmultiqc\nmultiqc/multiqc_data\nmultiqc/multiqc_data/llms-full.txt\nmultiqc/multiqc_data/multiqc.log\nmultiqc/multiqc_data/multiqc.parquet\nmultiqc/multiqc_data/multiqc_citations.txt\nmultiqc/multiqc_data/multiqc_comparechr_table.txt\nmultiqc/multiqc_data/multiqc_comparedict_table.txt\nmultiqc/multiqc_data/multiqc_comparefai_table.txt\nmultiqc/multiqc_data/multiqc_data.json\nmultiqc/multiqc_data/multiqc_filterannotate_table.txt\nmultiqc/multiqc_data/multiqc_filtercompare_table.txt\nmultiqc/multiqc_data/multiqc_genomesizecompare_table.txt\nmultiqc/multiqc_data/multiqc_kmercompare_table.txt\nmultiqc/multiqc_data/multiqc_ploidycompare_table.txt\nmultiqc/multiqc_data/multiqc_software_versions.txt\nmultiqc/multiqc_data/multiqc_sources.txt\nmultiqc/multiqc_plots\nmultiqc/multiqc_plots/pdf\nmultiqc/multiqc_plots/pdf/comparechr_table.pdf\nmultiqc/multiqc_plots/pdf/comparedict_table.pdf\nmultiqc/multiqc_plots/pdf/comparefai_table.pdf\nmultiqc/multiqc_plots/pdf/filterannotate_table.pdf\nmultiqc/multiqc_plots/pdf/filtercompare_table.pdf\nmultiqc/multiqc_plots/pdf/genomesizecompare_table.pdf\nmultiqc/multiqc_plots/pdf/kmercompare_table.pdf\nmultiqc/multiqc_plots/pdf/ploidycompare_table.pdf\nmultiqc/multiqc_plots/png\nmultiqc/multiqc_plots/png/comparechr_table.png\nmultiqc/multiqc_plots/png/comparedict_table.png\nmultiqc/multiqc_plots/png/comparefai_table.png\nmultiqc/multiqc_plots/png/filterannotate_table.png\nmultiqc/multiqc_plots/png/filtercompare_table.png\nmultiqc/multiqc_plots/png/genomesizecompare_table.png\nmultiqc/multiqc_plots/png/kmercompare_table.png\nmultiqc/multiqc_plots/png/ploidycompare_table.png\nmultiqc/multiqc_plots/svg\nmultiqc/multiqc_plots/svg/comparechr_table.svg\nmultiqc/multiqc_plots/svg/comparedict_table.svg\nmultiqc/multiqc_plots/svg/comparefai_table.svg\nmultiqc/multiqc_plots/svg/filterannotate_table.svg\nmultiqc/multiqc_plots/svg/filtercompare_table.svg\nmultiqc/multiqc_plots/svg/genomesizecompare_table.svg\nmultiqc/multiqc_plots/svg/kmercompare_table.svg\nmultiqc/multiqc_plots/svg/ploidycompare_table.svg\nmultiqc/multiqc_report.html\npipeline_info\npipeline_info/canvasvalidation_software_mqc_versions.yml\nploidy\nploidy/comparison\nploidy/comparison/nfcore_GRCh38_vs_igenomes_hg38.ploidy_comparison.txt\nploidy/comparison/nfcore_GRCh38_vs_igenomes_hg38.ploidy_comparison_mqc.json\nploidy/comparison/nfcore_GRCh38_vs_igenomes_hg38.ploidy_differences.tsv\nploidy/comparison/nfcore_GRCh38_vs_illumina_GRCh38.ploidy_comparison.txt\nploidy/comparison/nfcore_GRCh38_vs_illumina_GRCh38.ploidy_comparison_mqc.json\nploidy/comparison/nfcore_GRCh38_vs_illumina_GRCh38.ploidy_differences.tsv\nploidy/igenomes_hg38\nploidy/igenomes_hg38/generated\nploidy/igenomes_hg38/generated/ploidy_female.vcf\nploidy/igenomes_hg38/generated/ploidy_male.vcf\nploidy/illumina_GRCh38\nploidy/illumina_GRCh38/generated\nploidy/illumina_GRCh38/generated/ploidy_female.vcf\nploidy/illumina_GRCh38/generated/ploidy_male.vcf\nreference_comparison\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.dict_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.dict_mqc.json\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38_chr1.chr_mqc.json\nreferences\nreferences/igenomes_hg38\nreferences/igenomes_hg38/Sequence\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.dict\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/illumina_GRCh38\nreferences/illumina_GRCh38/Sequence\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai",
             [
+                "filter13.bed:md5,b17d106b956149437b9a613ec9af99d0",
+                "illumina_GRCh38_centromeres.filter_annotation.txt:md5,1305806af34921c3deb09deae1fb6707",
+                "illumina_GRCh38_centromeres.filter_annotation_intervals.tsv:md5,5cc9f80080f23e0f891ef7f2d1815ac7",
+                "illumina_GRCh38_centromeres.filter_annotation_mqc.json:md5,85070ff6241d2ff7c29daf9cc1da5e5a",
+                "illumina_GRCh38_centromeres.filter_annotation_summary.tsv:md5,7af2f02339bde39cf6cffc69eb33eccd",
+                "illumina_GRCh38_gap.filter_annotation.txt:md5,c4bea110f3eebfb4e22c3f13b68e9571",
+                "illumina_GRCh38_gap.filter_annotation_intervals.tsv:md5,23a960ced6ffd511dcc82cc5865d8390",
+                "illumina_GRCh38_gap.filter_annotation_mqc.json:md5,89dcd30a888e0c8327e519afcc2ed2cf",
+                "illumina_GRCh38_gap.filter_annotation_summary.tsv:md5,edd55686cc2902a40d1379e6cacf2c5d",
+                "illumina_GRCh38_vs_GRC_GRCh38.filter_comparison.txt:md5,b87f98f150c8a1ed7d8169f088cd7117",
+                "illumina_GRCh38_vs_GRC_GRCh38.filter_comparison_mqc.json:md5,66f737416e235488cd4fc2091ccde579",
+                "illumina_GRCh38_vs_GRC_GRCh38.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07",
                 "illumina_GRCh38_vs_igenomes_hg38.genomesize_differences.tsv:md5,8c10f3abb5156d8d5f0285b4b1cc8568",
-                "illumina_GRCh38_vs_igenomes_hg38.genomesize_mqc.json:md5,2dd79404682f25336afbd4a6a528d68e",
+                "illumina_GRCh38_vs_igenomes_hg38.genomesize_mqc.json:md5,635f0bc081f4520986d65ae9674413ee",
                 "illumina_GRCh38_vs_illumina_GRCh38.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729",
-                "illumina_GRCh38_vs_illumina_GRCh38.genomesize_mqc.json:md5,480fa18e94785d9f9cf880be954cbb34",
-                "GenomeSize.xml:md5,77dd7692d10c5556df989ef51e54e277",
-                "GenomeSize.xml:md5,bd2104eeab257dc449337c09ab33ab37",
-                "GenomeSize.xml:md5,023b7054d05d52ed79ad86603dbfdce9",
-                "GenomeSize.xml:md5,1235561524770da3440b9d312c5ab421",
+                "illumina_GRCh38_vs_illumina_GRCh38.genomesize_mqc.json:md5,4f8e1b8736755c06e50ba86f3f7f1070",
+                "GenomeSize.xml:md5,5d4249e32108455b985189d2559eb6d3",
+                "GenomeSize.xml:md5,fb0f74f2e8568a94fed53efd3183e0ab",
+                "GenomeSize.xml:md5,545bbe904bf8b9b484bb0ab6d75ebe6c",
+                "GenomeSize.xml:md5,5d17d24b1c5b5533d281e7a0ada691b0",
+                "illumina_GRCh38_vs_igenomes_hg38_modern.kmer_check.tsv:md5,60d07d2d52fcbafb62f58cb32876bb01",
+                "illumina_GRCh38_vs_igenomes_hg38_modern.kmer_check.txt:md5,9f7028b2aab6b373a29ccc578af93115",
+                "illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_check.tsv:md5,5d302afb283a4c9e0c65bd20d54eaf52",
+                "illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_check.txt:md5,dfd87ad09f14585cc3747f6164fd9a35",
+                "illumina_GRCh38_vs_igenomes_hg38_modern.kmer_contigs.tsv:md5,a3fe084ebad528af1d9bdbe9babd3ff0",
+                "illumina_GRCh38_vs_igenomes_hg38_modern.kmer_differences.tsv:md5,b55dc122e3955d0dff1264251e62b8ca",
+                "illumina_GRCh38_vs_igenomes_hg38_modern.kmer_mqc.json:md5,77093e2e7981b4dc4ed5da90b254efd9",
+                "illumina_GRCh38_vs_igenomes_hg38_modern.kmer_unmatched_contigs.tsv:md5,ac6b189d4fab128364554166f9e56b23",
+                "illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_contigs.tsv:md5,ddc417d5785884765b14b792ccaeae18",
+                "illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_differences.tsv:md5,95e5ceae6240fae81a2dc00a3c16e83a",
+                "illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_mqc.json:md5,76fa300888a1eb5c65840805e2c03579",
+                "illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba",
+                "kmer.fa:md5,4455575351f81d1112c6f4480d52fa55",
+                "run_sanitized.log:md5,bc70a3ad2c6acfeddb2e251bd0a8c38e",
+                "kmer.fa:md5,f54b2e7b80e160906b5162ee8634f1b0",
+                "run_sanitized.log:md5,c2291dc6caa6d21212c7293541170bc7",
+                "illumina_GRCh38_vs_igenomes_hg38_modern.kmer_inspection.txt:md5,c176dbacdc81e5ce1814bd2742f9411e",
+                "illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_inspection.txt:md5,2a24f43df91d860ee630cadcd3b68917",
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
                 "multiqc_comparechr_table.txt:md5,c3ee35d52c72fff424a4f3e7f9fff53b",
-                "multiqc_comparedict_table.txt:md5,e6d34a541abeb3fab2a96adbed57ccf8",
-                "multiqc_comparefai_table.txt:md5,84cac17db709c57a4a87f68429ce1ab6",
-                "multiqc_genomesizecompare_table.txt:md5,b8a7ff24648ce812b4aea8c6e370d267",
+                "multiqc_comparedict_table.txt:md5,525246209f9ed3c710fdd0f75fb68b86",
+                "multiqc_comparefai_table.txt:md5,9fc4a68cc2bd815435c4671dfdd0d5a2",
+                "multiqc_filterannotate_table.txt:md5,4cda879e65d21b51eb4195884ce02422",
+                "multiqc_filtercompare_table.txt:md5,75d3dbc5289401e109b8bdcef8b468f4",
+                "multiqc_genomesizecompare_table.txt:md5,82b5412b055519460d73b1de907a6499",
+                "multiqc_kmercompare_table.txt:md5,bf4a0a8a63f77e05184aa91bf9f303cf",
+                "multiqc_ploidycompare_table.txt:md5,93276b4afb894b1dcc73627de1c929ab",
+                "nfcore_GRCh38_vs_igenomes_hg38.ploidy_comparison.txt:md5,9e654a638fed1ae8f2b582eeafbab7a6",
+                "nfcore_GRCh38_vs_igenomes_hg38.ploidy_comparison_mqc.json:md5,78e8df4bd7364c06602ed1790272151d",
+                "nfcore_GRCh38_vs_igenomes_hg38.ploidy_differences.tsv:md5,3a239ef6ada19bd910821f070e16731e",
+                "nfcore_GRCh38_vs_illumina_GRCh38.ploidy_comparison.txt:md5,f42e5502d0f2df2c26d9c295d67dfe3d",
+                "nfcore_GRCh38_vs_illumina_GRCh38.ploidy_comparison_mqc.json:md5,4923d69c5dbed02ece3c8778f3a5f2b6",
+                "nfcore_GRCh38_vs_illumina_GRCh38.ploidy_differences.tsv:md5,3a239ef6ada19bd910821f070e16731e",
+                "ploidy_female.vcf:md5,f794bb8ac593517420ecec9600957345",
+                "ploidy_male.vcf:md5,5e1b679a49a4a978626564ba6f3117a5",
+                "ploidy_female.vcf:md5,f794bb8ac593517420ecec9600957345",
+                "ploidy_male.vcf:md5,5e1b679a49a4a978626564ba6f3117a5",
                 "illumina_GRCh38_vs_igenomes_hg38.dict_differences.tsv:md5,159644df14b85f0012d4d07bc6223cf8",
-                "illumina_GRCh38_vs_igenomes_hg38.dict_mqc.json:md5,5d4f5130f81ccc6852d408b15de7a97e",
+                "illumina_GRCh38_vs_igenomes_hg38.dict_mqc.json:md5,6a57678f6991d2b77324b129471a83f1",
                 "illumina_GRCh38_vs_igenomes_hg38.fai_differences.tsv:md5,5822765a4a1741f1f6a0b70bf836310f",
-                "illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json:md5,1cae0c88d698f13e6957cf9dab4a7973",
+                "illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json:md5,d949b6869136f43e0fafb39b606de7a4",
                 "illumina_GRCh38_vs_igenomes_hg38_chr1.chr_mqc.json:md5,4d1447c4ad4b9a14f526f6dc0fa07190",
-                "genome.dict:md5,a9f690c9713b645644a0f052d95eea49",
-                "genome.fa.fai:md5,097802322da2f5e4962d6f45d789d20b",
-                "genome.dict:md5,5e8d82c2d0557f91013453d901b1d865",
-                "genome.fa.fai:md5,0f3ac2a7a1bda37912dc69c8f2362aeb"
+                "genome.dict:md5,5857da7ef0d21aba6fc757fbd0c2d61c",
+                "genome.fa.fai:md5,1dbe2dad6d01980f920ccf0928e5f267",
+                "genome.dict:md5,29cbb6117ea38676cfae0ca4f0279b4a",
+                "genome.fa.fai:md5,8faa378c9d01e2533c9ba50ab8a2fa10"
             ]
         ],
-        "timestamp": "2026-12-07T13:45:49.776133282",
+        "timestamp": "2026-12-09T16:32:48.742986565",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
@@ -65,9 +139,9 @@
     },
     "Download references - stub": {
         "content": [
-            "genome_size\ngenome_size/1000genomes_GRCh38\ngenome_size/1000genomes_GRCh38/annotated\ngenome_size/1000genomes_GRCh38/annotated/GenomeSize.xml\ngenome_size/1000genomes_GRCh38/generated\ngenome_size/1000genomes_GRCh38/generated/GenomeSize.xml\ngenome_size/comparison\ngenome_size/comparison/illumina_GRCh38_vs_1000genomes_GRCh38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_1000genomes_GRCh38.genomesize_mqc.json\ngenome_size/comparison/illumina_GRCh38_vs_igenomes_hg38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_igenomes_hg38.genomesize_mqc.json\ngenome_size/comparison/illumina_GRCh38_vs_illumina_GRCh38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_illumina_GRCh38.genomesize_mqc.json\ngenome_size/comparison/illumina_GRCh38_vs_ncbi_GRCh38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_ncbi_GRCh38.genomesize_mqc.json\ngenome_size/igenomes_hg38\ngenome_size/igenomes_hg38/annotated\ngenome_size/igenomes_hg38/annotated/GenomeSize.xml\ngenome_size/igenomes_hg38/generated\ngenome_size/igenomes_hg38/generated/GenomeSize.xml\ngenome_size/illumina_GRCh38\ngenome_size/illumina_GRCh38/annotated\ngenome_size/illumina_GRCh38/annotated/GenomeSize.xml\ngenome_size/illumina_GRCh38/generated\ngenome_size/illumina_GRCh38/generated/GenomeSize.xml\ngenome_size/ncbi_GRCh38\ngenome_size/ncbi_GRCh38/annotated\ngenome_size/ncbi_GRCh38/annotated/GenomeSize.xml\ngenome_size/ncbi_GRCh38/generated\ngenome_size/ncbi_GRCh38/generated/GenomeSize.xml\nmultiqc\nmultiqc/multiqc_data\nmultiqc/multiqc_data/.stub\nmultiqc/multiqc_plots\nmultiqc/multiqc_plots/.stub\nmultiqc/multiqc_report.html\npipeline_info\npipeline_info/canvasvalidation_software_mqc_versions.yml\nreference_comparison\nreference_comparison/illumina_GRCh38_vs_1000genomes_GRCh38.dict_differences.tsv\nreference_comparison/illumina_GRCh38_vs_1000genomes_GRCh38.dict_mqc.json\nreference_comparison/illumina_GRCh38_vs_1000genomes_GRCh38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_1000genomes_GRCh38.fai_mqc.json\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.dict_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.dict_mqc.json\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json\nreference_comparison/illumina_GRCh38_vs_ncbi_GRCh38.dict_differences.tsv\nreference_comparison/illumina_GRCh38_vs_ncbi_GRCh38.dict_mqc.json\nreference_comparison/illumina_GRCh38_vs_ncbi_GRCh38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_ncbi_GRCh38.fai_mqc.json\nreferences\nreferences/1000genomes_GRCh38\nreferences/1000genomes_GRCh38/Sequence\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/1000genomes_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/GRC_GRCh38\nreferences/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv\nreferences/UCSC_hg38\nreferences/UCSC_hg38/centromeres.txt\nreferences/UCSC_hg38/gap.txt\nreferences/igenomes_hg38\nreferences/igenomes_hg38/Sequence\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.dict\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/illumina_GRCh38\nreferences/illumina_GRCh38/Sequence\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/GenomeSize.xml\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/ncbi_GRCh38\nreferences/ncbi_GRCh38/Sequence\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/ncbi_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai"
+            "filter\nfilter/GRC_GRCh38\nfilter/GRC_GRCh38/generated\nfilter/GRC_GRCh38/generated/filter13.bed\nfilter/annotation\nfilter/annotation/illumina_GRCh38_centromeres.filter_annotation.txt\nfilter/annotation/illumina_GRCh38_centromeres.filter_annotation_intervals.tsv\nfilter/annotation/illumina_GRCh38_centromeres.filter_annotation_mqc.json\nfilter/annotation/illumina_GRCh38_centromeres.filter_annotation_summary.tsv\nfilter/annotation/illumina_GRCh38_gap.filter_annotation.txt\nfilter/annotation/illumina_GRCh38_gap.filter_annotation_intervals.tsv\nfilter/annotation/illumina_GRCh38_gap.filter_annotation_mqc.json\nfilter/annotation/illumina_GRCh38_gap.filter_annotation_summary.tsv\nfilter/comparison\nfilter/comparison/illumina_GRCh38_vs_GRC_GRCh38.filter_comparison.txt\nfilter/comparison/illumina_GRCh38_vs_GRC_GRCh38.filter_comparison_mqc.json\nfilter/comparison/illumina_GRCh38_vs_GRC_GRCh38.filter_differences.tsv\ngenome_size\ngenome_size/comparison\ngenome_size/comparison/illumina_GRCh38_vs_igenomes_hg38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_igenomes_hg38.genomesize_mqc.json\ngenome_size/comparison/illumina_GRCh38_vs_illumina_GRCh38.genomesize_differences.tsv\ngenome_size/comparison/illumina_GRCh38_vs_illumina_GRCh38.genomesize_mqc.json\ngenome_size/igenomes_hg38\ngenome_size/igenomes_hg38/annotated\ngenome_size/igenomes_hg38/annotated/GenomeSize.xml\ngenome_size/igenomes_hg38/generated\ngenome_size/igenomes_hg38/generated/GenomeSize.xml\ngenome_size/illumina_GRCh38\ngenome_size/illumina_GRCh38/annotated\ngenome_size/illumina_GRCh38/annotated/GenomeSize.xml\ngenome_size/illumina_GRCh38/generated\ngenome_size/illumina_GRCh38/generated/GenomeSize.xml\nkmer\nkmer/check\nkmer/check/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_check.tsv\nkmer/check/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_check.txt\nkmer/check/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_check.tsv\nkmer/check/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_check.txt\nkmer/comparison\nkmer/comparison/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_contigs.tsv\nkmer/comparison/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_differences.tsv\nkmer/comparison/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_mqc.json\nkmer/comparison/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_unmatched_contigs.tsv\nkmer/comparison/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_contigs.tsv\nkmer/comparison/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_differences.tsv\nkmer/comparison/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_mqc.json\nkmer/comparison/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_unmatched_contigs.tsv\nkmer/igenomes_hg38\nkmer/igenomes_hg38/generated\nkmer/igenomes_hg38/generated/modern\nkmer/igenomes_hg38/generated/modern/kmer.fa\nkmer/igenomes_hg38/generated/modern/run.log\nkmer/igenomes_hg38/generated/modern/run_sanitized.log\nkmer/illumina_GRCh38\nkmer/illumina_GRCh38/generated\nkmer/illumina_GRCh38/generated/modern\nkmer/illumina_GRCh38/generated/modern/kmer.fa\nkmer/illumina_GRCh38/generated/modern/run.log\nkmer/illumina_GRCh38/generated/modern/run_sanitized.log\nkmer/inspection\nkmer/inspection/illumina_GRCh38_vs_igenomes_hg38_modern.kmer_inspection.txt\nkmer/inspection/illumina_GRCh38_vs_illumina_GRCh38_modern.kmer_inspection.txt\nmultiqc\nmultiqc/multiqc_data\nmultiqc/multiqc_data/.stub\nmultiqc/multiqc_plots\nmultiqc/multiqc_plots/.stub\nmultiqc/multiqc_report.html\npipeline_info\npipeline_info/canvasvalidation_software_mqc_versions.yml\nploidy\nploidy/comparison\nploidy/comparison/nfcore_GRCh38_vs_igenomes_hg38.ploidy_comparison.txt\nploidy/comparison/nfcore_GRCh38_vs_igenomes_hg38.ploidy_comparison_mqc.json\nploidy/comparison/nfcore_GRCh38_vs_igenomes_hg38.ploidy_differences.tsv\nploidy/comparison/nfcore_GRCh38_vs_illumina_GRCh38.ploidy_comparison.txt\nploidy/comparison/nfcore_GRCh38_vs_illumina_GRCh38.ploidy_comparison_mqc.json\nploidy/comparison/nfcore_GRCh38_vs_illumina_GRCh38.ploidy_differences.tsv\nploidy/igenomes_hg38\nploidy/igenomes_hg38/generated\nploidy/igenomes_hg38/generated/ploidy_female.vcf\nploidy/igenomes_hg38/generated/ploidy_male.vcf\nploidy/illumina_GRCh38\nploidy/illumina_GRCh38/generated\nploidy/illumina_GRCh38/generated/ploidy_female.vcf\nploidy/illumina_GRCh38/generated/ploidy_male.vcf\nreference_comparison\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.dict_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.dict_mqc.json\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_differences.tsv\nreference_comparison/illumina_GRCh38_vs_igenomes_hg38.fai_mqc.json\nreferences\nreferences/GRC_GRCh38\nreferences/GRC_GRCh38/Modeled_regions_for_GRCh38.tsv\nreferences/UCSC_hg38\nreferences/UCSC_hg38/centromeres.txt\nreferences/UCSC_hg38/gap.txt\nreferences/igenomes_hg38\nreferences/igenomes_hg38/Sequence\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.dict\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa\nreferences/igenomes_hg38/Sequence/WholeGenomeFasta/genome.fa.fai\nreferences/illumina_GRCh38\nreferences/illumina_GRCh38/Sequence\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/GenomeSize.xml\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.dict\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa\nreferences/illumina_GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai"
         ],
-        "timestamp": "2026-12-07T13:46:01.452579929",
+        "timestamp": "2026-12-09T16:33:01.627671236",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

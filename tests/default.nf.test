@@ -38,7 +38,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "${projectDir}/assets/samplesheet.csv"
+                input = "${projectDir}/tests/fixtures/samplesheet.csv"
                 ref_dir = null
                 outdir = "$outputDir"
             }

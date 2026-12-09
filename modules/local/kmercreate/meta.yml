@@ -58,6 +58,18 @@ output:
           description: FlagUniqueKmers execution log
           pattern: "run.log"
 
+  sanitized_log:
+    - - meta:
+          type: map
+          description: Groovy Map containing reference metadata
+      - mode:
+          type: string
+          description: K-mer generation mode
+      - run_sanitized.log:
+          type: file
+          description: FlagUniqueKmers execution log, without timestamps
+          pattern: "run_sanitized.log"
+
   versions:
     - versions.yml:
         type: file
