@@ -41,6 +41,22 @@ nextflow_workflow {
                 { assert workflow.out.original_inputs.size() == 1 },
                 { assert workflow.out.auxiliary.size() == 1 },
                 { assert workflow.out.versions.isEmpty() },
+                {
+                    def auxiliary = workflow.out.auxiliary[0]
+
+                    assert auxiliary[0] == 'GRCh38'
+
+                    def fixture = "${projectDir}/tests/fixtures/ref_dir"
+
+                    assert path(auxiliary[4]).text ==
+                        new File("${fixture}/GRC_GRCh38/PAR_GRCh38.tsv").text
+
+                    assert path(auxiliary[5]).text ==
+                        new File("${fixture}/nf-core_ploidy/male.vcf").text
+
+                    assert path(auxiliary[6]).text ==
+                        new File("${fixture}/nf-core_ploidy/female.vcf").text
+                },
                 { assert snapshot(workflow.out).match() }
                 //TODO nf-core: Add all required assertions to verify the test output.
             )

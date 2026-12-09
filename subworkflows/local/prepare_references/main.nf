@@ -72,19 +72,33 @@ workflow PREPARE_REFERENCES {
                     "${ref_dir}/UCSC_hg38/centromeres.txt",
                     checkIfExists: true
                 )
-                def par = file(
-                    "${projectDir}/bin/data/PAR_${assembly}.tsv",
-                    checkIfExists: true
+                def local_par = file(
+                    "${ref_dir}/GRC_${assembly}/PAR_${assembly}.tsv"
                 )
-                def male_ploidy = file(
-                    "${projectDir}/bin/data/nf-core_ploidy/male.vcf",
-                    checkIfExists: true
+                def local_male_ploidy = file(
+                    "${ref_dir}/nf-core_ploidy/male.vcf"
                 )
-                def female_ploidy = file(
-                    "${projectDir}/bin/data/nf-core_ploidy/female.vcf",
-                    checkIfExists: true
+                def local_female_ploidy = file(
+                    "${ref_dir}/nf-core_ploidy/female.vcf"
                 )
-
+                def par = local_par.exists()
+                    ? local_par
+                    : file(
+                        "${projectDir}/bin/data/PAR_${assembly}.tsv",
+                        checkIfExists: true
+                    )
+                def male_ploidy = local_male_ploidy.exists()
+                    ? local_male_ploidy
+                    : file(
+                        "${projectDir}/bin/data/nf-core_ploidy/male.vcf",
+                        checkIfExists: true
+                    )
+                def female_ploidy = local_female_ploidy.exists()
+                    ? local_female_ploidy
+                    : file(
+                        "${projectDir}/bin/data/nf-core_ploidy/female.vcf",
+                        checkIfExists: true
+                    )
                 [assembly, grc, gap, centromeres, par, male_ploidy, female_ploidy]
             }
 

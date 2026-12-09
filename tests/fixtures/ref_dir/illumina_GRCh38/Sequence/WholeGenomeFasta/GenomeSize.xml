@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sequenceSizes genomeName="Homo sapiens (NCBI GRCh38)">
     <chromosome fileName="genome.fa" contigName="chr1" totalBases="16" isCircular="false" md5="56b74a652b3ed2f610263b8bb423167c" ploidy="2" knownBases="16" type="Autosome" build="GRCh38" species="Homo_sapiens" />
+    <chromosome fileName="genome.fa" contigName="chrX" totalBases="20" isCircular="false" md5="85103e0d0138e4ae2ae01bca3dbabd30" ploidy="2" knownBases="20" type="Allosome" build="GRCh38" species="Homo_sapiens" />
+    <chromosome fileName="genome.fa" contigName="chrY" totalBases="12" isCircular="false" md5="94bc8c5abfa1fa2938bbb1da3c4f8a4e" ploidy="2" knownBases="12" type="Allosome" build="GRCh38" species="Homo_sapiens" />
 </sequenceSizes>
