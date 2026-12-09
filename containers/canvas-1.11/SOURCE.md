@@ -240,3 +240,33 @@ The following limitations remain:
 - Applicable corresponding-source delivery arrangements have not been established for public binary redistribution.
 
 The reduced container is intended for local reproducibility workflows. Public redistribution remains deferred pending resolution of the outstanding licensing and corresponding-source questions.
+
+## Validated container image
+
+The final reduced Nextflow container was rebuilt and validated on 9 December 2026 following the addition of the supplementary licensing documentation and modification notice.
+
+| Property          | Value                                           |
+| ----------------- | ----------------------------------------------- |
+| Registry          | GitHub Container Registry                       |
+| Image             | `ghcr.io/elenapianfetti/canvas-nextflow:1.11.0` |
+| Architecture      | linux/amd64                                     |
+| Visibility        | Private                                         |
+| Validation date   | 2026-12-09                                      |
+| Validation status | Passed                                          |
+
+Immutable image reference:
+
+```text
+ghcr.io/elenapianfetti/canvas-nextflow@sha256:048b9dda1100f7e869bdad1891fab3273d3633269c09ac7d141b7f0862cd2863
+```
+
+The final validation confirmed:
+
+- Byte-identical preservation of all 22 original and modified application distribution files.
+- Byte-identical preservation of the seven repository licensing files and the modification notice within the container.
+- Matching SHA-256 checksums for both installed Ubuntu Mono copyright files and the supplementary preserved copy.
+- An unchanged Ubuntu source package inventory containing 94 distinct source package/version pairs.
+- Successful execution of all six KMERCREATE regression tests.
+- Matching registry digests for the local and GHCR image references.
+
+The image remains private pending resolution of the outstanding licensing and corresponding-source questions.

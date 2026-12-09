@@ -15,7 +15,7 @@ License notice for RFC 3492
 ---------------------------
 
 The punycode implementation is based on the sample code in RFC 3492
-
+        
 Copyright (C) The Internet Society (2003).  All Rights Reserved.
 
 This document and translations of it may be copied and furnished to
@@ -85,7 +85,7 @@ ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY
 RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A
 PARTICULAR PURPOSE.
 
-License notice for Algorithm from RFC 4122 -
+License notice for Algorithm from RFC 4122 - 
 A Universally Unique IDentifier (UUID) URN Namespace
 ----------------------------------------------------
 
@@ -157,7 +157,7 @@ noted) — feel free to use them however you please. The aggregate collection an
 descriptions are © 1997-2005 Sean Eron Anderson. The code and descriptions are
 distributed in the hope that they will be useful, but WITHOUT ANY WARRANTY and
 without even the implied warranty of merchantability or fitness for a particular
-purpose.
+purpose. 
 
 License notice for Bob Jenkins
 ------------------------------
@@ -169,5 +169,6 @@ License notice for Greg Parker
 ------------------------------
 
 Greg Parker     gparker@cs.stanford.edu     December 2000
-This code is in the public domain and may be copied or modified without
-permission.
+This code is in the public domain and may be copied or modified without 
+permission. 
+
