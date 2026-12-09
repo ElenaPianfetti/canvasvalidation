@@ -253,7 +253,9 @@ and pushed to the private GitHub Container Registry.
 
 ### Immutable image reference
 
-`ghcr.io/elenapianfetti/canvas-nextflow@sha256:e68ae1ea660cc5381dabeb60ec60a7c94e2946ae28cd79aedf9eecf3f34f02ac`
+`ghcr.io/elenapianfetti/canvas-nextflow@sha256:2739abfc9497b7b772553f501faf9818cd184c155aa8667a44b7d1e833368ca4`
+
+The image was subsequently rebuilt on 9 December 2026 following restoration of the original byte-identical third-party licensing files. All installed supplementary licensing files were verified against their historical source files or official licence reference copies. The applicable Nextflow module regression tests passed without snapshot updates. The recorded immutable image reference identifies this final validated build.
 
 ### Validation results
 

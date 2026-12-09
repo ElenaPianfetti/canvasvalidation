@@ -257,8 +257,10 @@ The final reduced Nextflow container was rebuilt and validated on 9 December 202
 Immutable image reference:
 
 ```text
-ghcr.io/elenapianfetti/canvas-nextflow@sha256:048b9dda1100f7e869bdad1891fab3273d3633269c09ac7d141b7f0862cd2863
+ghcr.io/elenapianfetti/canvas-nextflow@sha256:2e640f004fbbeec04203518c52c3c825ab27d9991d11a0ab5ae7c74e34e4296f
 ```
+
+The image was subsequently rebuilt on 9 December 2026 following restoration of the original byte-identical third-party licensing files. All installed supplementary licensing files were verified against their historical source files or official licence reference copies. The applicable Nextflow module regression tests passed without snapshot updates. The recorded immutable image reference identifies this final validated build.
 
 The final validation confirmed:
 

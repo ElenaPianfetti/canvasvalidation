@@ -248,7 +248,7 @@ The container remains private pending completion of this review.
 ## Validated container image
 
 - Registry: GitHub Container Registry (GHCR)
-- Image: `ghcr.io/elenapianfetti/create-genome-size-nextflow`
+- Image: `ghcr.io/elenapianfetti/create-genome-size-nextflow@sha256:ae32315aafb23285cc27fa15963eb268156f38a98e120debb13c336e113192fc`
 - Tag: `5.2.10.49`
 - Digest: `sha256:INSERT_DIGEST_HERE`
 - Architecture: `linux/amd64`
@@ -257,3 +257,5 @@ The container remains private pending completion of this review.
 - Native FileCompression library: excluded
 - Licence files: verified
 - Visibility: private
+
+The image was subsequently rebuilt on 9 December 2026 following restoration of the original byte-identical third-party licensing files. All installed supplementary licensing files were verified against their historical source files or official licence reference copies. The applicable Nextflow module regression tests passed without snapshot updates. The recorded immutable image reference identifies this final validated build.
