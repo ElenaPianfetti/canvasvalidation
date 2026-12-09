@@ -3,14 +3,18 @@ report_comment: >
   analysis pipeline.
 report_section_order:
   comparefai_table:
-    order: 50
+    order: 70
   comparedict_table:
-    order: 40
+    order: 60
   comparechr_table:
-    order: 30
+    order: 50
   genomesizecompare_table:
-    order: 20
+    order: 40
   kmercompare_table:
+    order: 30
+  filtercompare_table:
+    order: 20
+  filterannotate_table:
     order: 10
   "ElenaPianfetti-canvasvalidation-methods-description":
     order: -1000

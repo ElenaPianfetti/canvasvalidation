@@ -1,0 +1,5 @@
+Region	Chromosome	Start	Stop
+PAR1	X	10	100
+PAR2	X	900	990
+PAR1	Y	10	100
+PAR2	Y	500	590
