@@ -1,0 +1,13 @@
+0	chr1	100	200	1	N	100	centromere	no
+0	chr1	120	180	2	N	60	contig	no
+0	chr1	150	250	3	N	100	scaffold	no
+0	chr1	300	400	4	N	100	telomere	no
+0	chr1	200	250	5	N	50	contig	no
+0	chr1	50	100	6	N	50	contig	no
+0	chr2	100	200	7	N	100	centromere	no
+0	chr3	100	200	8	N	100	centromere	no
+0	chr7	100	200	9	N	100	centromere	no
+0	chrX	100	200	10	N	100	centromere	no
+0	Y	100	200	11	N	100	centromere	no
+0	chrM	100	200	12	N	100	centromere	no
+0	chr1_random	100	200	13	N	100	contig	no

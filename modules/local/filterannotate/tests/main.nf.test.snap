@@ -1,0 +1,487 @@
+{
+    "Compare UCSC centromere model annotations": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "centromeres",
+                        "reference_centromeres.filter_annotation_mqc.json:md5,17ea51c4ca9b36a869888b8187cd4a3b"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "centromeres",
+                        "reference_centromeres.filter_annotation.txt:md5,35074cc340e21cea0a13b25de0e52c21"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "centromeres",
+                        "reference_centromeres.filter_annotation_intervals.tsv:md5,74cfdb553ea3084454a4e79c4f3c02c3"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "centromeres",
+                        "reference_centromeres.filter_annotation_summary.tsv:md5,f7462e6fd46732cce4d4c6f65d57e5e6"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "centromeres",
+                        "reference_centromeres.filter_annotation_mqc.json:md5,17ea51c4ca9b36a869888b8187cd4a3b"
+                    ]
+                ],
+                "intervals": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "centromeres",
+                        "reference_centromeres.filter_annotation_intervals.tsv:md5,74cfdb553ea3084454a4e79c4f3c02c3"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "centromeres",
+                        "reference_centromeres.filter_annotation.txt:md5,35074cc340e21cea0a13b25de0e52c21"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "centromeres",
+                        "reference_centromeres.filter_annotation_summary.tsv:md5,f7462e6fd46732cce4d4c6f65d57e5e6"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:37:02.326658297",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Select a single annotation category": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_mqc.json:md5,3366c2ce90517b79a3efd5193503b783"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation.txt:md5,0848bda5e337518ec352a136da71d603"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_intervals.tsv:md5,f34e955fa55d33ea198cd4a030415a58"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_summary.tsv:md5,c225430125caf6e12769f00e2b5f1bad"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_mqc.json:md5,3366c2ce90517b79a3efd5193503b783"
+                    ]
+                ],
+                "intervals": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_intervals.tsv:md5,f34e955fa55d33ea198cd4a030415a58"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation.txt:md5,0848bda5e337518ec352a136da71d603"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_summary.tsv:md5,c225430125caf6e12769f00e2b5f1bad"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:37:06.416389031",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Stub - Annotate exclusion filter": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_intervals.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "intervals": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_intervals.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:37:43.640010098",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Select multiple annotation categories": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_mqc.json:md5,57c20b4791f6c3e98e39d36c737a7f5b"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation.txt:md5,524c5e4290d4e819dd1974aa9f419edd"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_intervals.tsv:md5,f99410627e6ea19c2680f0cd75143f35"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_summary.tsv:md5,f855b26cf44f6e3404b066943d405c5d"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_mqc.json:md5,57c20b4791f6c3e98e39d36c737a7f5b"
+                    ]
+                ],
+                "intervals": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_intervals.tsv:md5,f99410627e6ea19c2680f0cd75143f35"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation.txt:md5,524c5e4290d4e819dd1974aa9f419edd"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_summary.tsv:md5,f855b26cf44f6e3404b066943d405c5d"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:37:10.548228261",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare assembly gaps against exclusion filter": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_mqc.json:md5,fd419a80520628b75dabeddfa3f92df8"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation.txt:md5,6c70322cd6b92db0262e7defd97b36ab"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_intervals.tsv:md5,e01057ad6a3373effe9db881e253c78b"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_summary.tsv:md5,78c9cd634bca40739f73dfde4e5428d7"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_mqc.json:md5,fd419a80520628b75dabeddfa3f92df8"
+                    ]
+                ],
+                "intervals": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_intervals.tsv:md5,e01057ad6a3373effe9db881e253c78b"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation.txt:md5,6c70322cd6b92db0262e7defd97b36ab"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "gap",
+                        "reference_gap.filter_annotation_summary.tsv:md5,78c9cd634bca40739f73dfde4e5428d7"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,ba74984dbe9384b1dfc27a5c34bb2e84"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:36:58.166780848",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}
