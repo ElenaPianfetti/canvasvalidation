@@ -71,6 +71,7 @@ jobs:
     if: ${{ needs.nf-test-changes.outputs.total_shards != '0' }}
     runs-on: # use GitHub runners
       - "ubuntu-latest"
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
