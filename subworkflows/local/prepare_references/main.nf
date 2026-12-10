@@ -1,8 +1,4 @@
-// TODO nf-core: If in doubt look at other nf-core/subworkflows to see how we are doing things! :)
-//               https://github.com/nf-core/modules/tree/master/subworkflows
-//               You can also ask for help via your pull request or on the #subworkflows channel on the nf-core Slack workspace:
-//               https://nf-co.re/join
-// TODO nf-core: A subworkflow SHOULD import at least two modules
+
 include { AWS_S3CP   } from '../../../modules/local/aws/s3cp'
 include { AWS_S3SYNC as AWS_S3SYNC_GENOME } from '../../../modules/local/aws/s3sync'
 include { AWS_S3SYNC as AWS_S3SYNC_CANVAS } from '../../../modules/local/aws/s3sync'
@@ -17,7 +13,7 @@ include { SAMTOOLS_DICT  } from '../../../modules/nf-core/samtools/dict'
 workflow PREPARE_REFERENCES {
 
     take:
-    // TODO nf-core: edit input (take) channels
+
     ch_samplesheet  // channel: [ val(meta) ]
     ref_dir         // val: Path to existing reference resources
 
@@ -312,7 +308,7 @@ workflow PREPARE_REFERENCES {
 
 
     emit:
-    // TODO nf-core: edit emitted channels
+
     references      = ch_references      // channel: [ val(meta), path(fasta), path(fai), path(dict) ]
     original_inputs = ch_original_inputs // channel: [ val(meta), path(genome_size), path(kmer), path(filter) ]
     auxiliary       = ch_auxiliary       // channel: [ val(assembly), path(grc), path(gap), path(centromeres), path(par), path(male_ploidy), path(female_ploidy) ]

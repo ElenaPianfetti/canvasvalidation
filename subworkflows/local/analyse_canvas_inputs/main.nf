@@ -1,8 +1,4 @@
-// TODO nf-core: If in doubt look at other nf-core/subworkflows to see how we are doing things! :)
-//               https://github.com/nf-core/modules/tree/master/subworkflows
-//               You can also ask for help via your pull request or on the #subworkflows channel on the nf-core Slack workspace:
-//               https://nf-co.re/join
-// TODO nf-core: A subworkflow SHOULD import at least two modules
+
 include { GENOMESIZECREATE   } from '../../../modules/local/genomesizecreate/main'
 include { GENOMESIZEANNOTATE } from '../../../modules/local/genomesizeannotate/main'
 include { GENOMESIZECOMPARE  } from '../../../modules/local/genomesizecompare/main'
@@ -22,13 +18,13 @@ include { PLOIDYCOMPARE      } from '../../../modules/local/ploidycompare/main'
 workflow ANALYSE_CANVAS_INPUTS {
 
     take:
-    // TODO nf-core: edit input (take) channels
+
     ch_references      // [ val(meta), path(fasta), path(fai), path(dict) ]
     ch_original_inputs // [ val(meta), path(xml), path(kmer), path(filter) ]
     ch_auxiliary       // [ val(assembly), path(grc), path(gap), path(centromeres), path(par), path(male_ploidy), path(female_ploidy) ]
 
     main:
-    // TODO nf-core: substitute modules here for the modules of your subworkflow
+
 
     def ch_versions = channel.empty()
     def ch_multiqc_files = channel.empty()
@@ -295,7 +291,7 @@ workflow ANALYSE_CANVAS_INPUTS {
     )
 
     emit:
-    // TODO nf-core: edit emitted channels
+
     genomesize_generated   = GENOMESIZECREATE.out.xml
     genomesize_annotated   = GENOMESIZEANNOTATE.out.xml
     genomesize_comparison  = GENOMESIZECOMPARE.out.comparison
