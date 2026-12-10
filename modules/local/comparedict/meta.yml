@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+
+name: "comparedict"
+description: Compare reference genome per-contig sequence MD5 checksums using sequence dictionaries.
+keywords:
+  - reference
+  - dictionary
+  - contig
+  - md5
+  - comparison
+tools:
+  - python:
+      description: Python programming language.
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3.12/
+      licence: ["PSF-2.0"]
+
+input:
+  - - meta:
+        type: map
+        description: Metadata for the original reference genome.
+    - original_dict:
+        type: file
+        description: Sequence dictionary of the original reference genome.
+        pattern: "*.dict"
+  - - meta2:
+        type: map
+        description: Metadata for the candidate reference genome.
+    - candidate_dict:
+        type: file
+        description: Sequence dictionary of the candidate reference genome.
+        pattern: "*.dict"
+
+output:
+  comparison:
+    - - meta:
+          type: map
+          description: Metadata for the original reference genome.
+      - meta2:
+          type: map
+          description: Metadata for the candidate reference genome.
+      - "*.dict_mqc.json":
+          type: file
+          description: MultiQC-compatible sequence dictionary comparison report.
+          pattern: "*.dict_mqc.json"
+  differences:
+    - - meta:
+          type: map
+          description: Metadata for the original reference genome.
+      - meta2:
+          type: map
+          description: Metadata for the candidate reference genome.
+      - "*.dict_differences.tsv":
+          type: file
+          description: Detailed report of contig composition, sequence MD5 checksum and order differences.
+          pattern: "*.dict_differences.tsv"
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions.
+        pattern: "versions.yml"
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

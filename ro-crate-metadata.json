@@ -1,0 +1,335 @@
+{
+    "@context": [
+        "https://w3id.org/ro/crate/1.3/context",
+        "https://w3id.org/ro/terms/test"
+    ],
+    "@graph": [
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.3"
+            }
+        },
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "conformsTo": [
+                {
+                    "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.1"
+                },
+                {
+                    "@id": "https://w3id.org/ro/wftest/0.2"
+                }
+            ],
+            "creativeWorkStatus": "Stable",
+            "datePublished": "2026-12-10T13:18:43+00:00",
+            "description": "# Canvasvalidation\n\nIndependent generation and validation of reference-specific inputs for Canvas germline copy number variant (CNV) detection.\n\nThis project provides an nf-core-style Nextflow pipeline alongside the original Bash/Python implementation used for the scientific investigations and functional validation experiments.\n\n## Background and objectives\n\n[Canvas](https://github.com/Illumina/canvas) detects copy number variants (CNVs) from DNA sequencing data.\nThe [nf-core module](https://nf-co.re/modules/canvas_germline/) uses its `SmallPedigree-WGS` mode for germline CNV detection.\n\nThis project investigates how to regenerate the reference files distributed by Illumina, explain discrepancies and enable analysis using alternative or custom references.\n\n## Nextflow pipeline\n\nThe Nextflow DSL2 pipeline automates the preparation, generation and validation of Canvas reference-specific inputs using an nf-core-style modular architecture.\n\nThe current implementation supports GRCh38 references from Illumina, iGenomes, NCBI and the 1000 Genomes Project.\n\nThe workflow comprises three main stages:\n\n1. **Reference preparation:** download or reuse reference genomes original Illumina inputs and auxiliary genomic annotations. Generate FASTA indexes and sequence dictionaries.\n2. **Reference comparison:** compare contig composition, sequence lengths, sequence checksums and nucleotide differences between references.\n3. **Canvas input analysis:** generate, annotate and compare GenomeSize.xml files, k-mer uniqueness masks, exclusion filters and ploidy VCFs. Investigate individual k-mer disagreements through sequence extraction and uniqueness checks.\n\nComparison results are collected into structured reports and an interactive MultiQC report.\n\nThe pipeline currently focuses on reference-specific inputs.\nHistorical Canvas reproduction and GIAB functional validation remain available through the standalone Bash/Python implementation.\n\n## Key findings\n\n| Component                   | Result                                                                                                                                                                                                                                                                                                                                                                                     |\n| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| Reference genomes           | All 195 Illumina GRCh38 contigs match the three alternative GRCh38 references after sequence normalisation.                                                                                                                                                                                                                                                                                |\n| GenomeSize.xml              | Exact compared attributes for the original Illumina references; sequence metadata and annotations reproduced for shared GRCh38 contigs across alternative references.                                                                                                                                                                                                                      |\n| K-mer mask                  | Canvas 1.40 differs at 19,043,054 case annotations. Historical Canvas 1.11 with an 85M binary-level bookkeeping patch reproduces all 195 contigs with zero differences.                                                                                                                                                                                                                    |\n| Exclusion filter            | Exact GRCh38 reproduction from GRC annotations; historical hg19/GRCh37 filters remain partially explained.                                                                                                                                                                                                                                                                                 |\n| Ploidy                      | GRCh38 male/female files match the supplied nf-core templates byte-for-byte.                                                                                                                                                                                                                                                                                                               |\n| HG002 functional validation | All twelve configurations completed at 10× and 30×. Historical reproduction yields identical VCF data records and intermediate outputs; matched modern Illumina and iGenomes configurations yield identical VCF data records. Crossed masks demonstrate reference-context-dependent coverage and CNV effects. See [validation results](docs/06_GIAB_validation.md#functional-experiments). |\n\n## Technical investigations\n\nThe [investigations directory](docs/investigations/README.md) contains the main technical contributions of this project.\n\n- **[Historical integer overflow in FlagUniqueKmers](docs/investigations/kmer_integer_overflow.md)** — investigation of a historical software defect through sequence analysis, binary inspection, controlled experiments and full-genome reproduction.\n- [Reference-specific sequence differences](docs/investigations/reference_sequence_differences.md) — ambiguous bases, additional contigs, mitochondrial sequences and chromosome Y PAR masking.\n- [Historical Illumina exclusion filters](docs/investigations/historical_exclusion_filters.md) — assembly annotations, coordinate conventions and exclusion strategies.\n\n## Canvas input requirements\n\n| Sample-specific input | Purpose                              |\n| --------------------- | ------------------------------------ |\n| BAM and BAI           | Aligned WGS reads and index          |\n| Germline SNV VCF      | Allelic ratios at heterozygous sites |\n\n| Reference-specific input | Purpose                             |\n| ------------------------ | ----------------------------------- |\n| `genome.fa`              | Alignment reference                 |\n| `GenomeSize.xml`         | Contig metadata and classifications |\n| `kmer.fa`                | 35-mer uniqueness annotations       |\n| `filter13.bed`           | Excluded genomic regions            |\n| Ploidy VCF               | Expected regional copy number       |\n\n## Nextflow quick start\n\n### Requirements\n\n- Linux environment on x86-64 (linux/amd64).\n- Nextflow >= 25.10.4.\n- Docker.\n- Sufficient storage and memory for the selected reference genomes\n  and analyses.\n\nThe pipeline has been validated locally using the Docker profile.\nThe custom containers must be built locally before execution.\n\n### Build the containers\n\nFrom the repository root:\n\n```bash\ndocker build --platform linux/amd64 \\\n    -f containers/create-genome-size/Dockerfile.nextflow \\\n    -t localhost:5000/create-genome-size-nextflow:5.2.10.49 \\\n    containers/create-genome-size\n\ndocker build --platform linux/amd64 \\\n    -f containers/canvas-1.40/Dockerfile.nextflow \\\n    -t localhost:5000/canvas-nextflow:1.40.0.1613 \\\n    containers/canvas-1.40\n```\n\nThe container tags correspond to those used by the Nextflow modules.\nA running local container registry is not required when the images are already available in the local Docker image store.\n\nThe historical Canvas 1.11 container is required for the legacy KMERCREATE module modes but is not used by the main workflow.\nSee the [container documentation](containers/) for build instructions, software provenance and redistribution limitations.\n\n### Run the test dataset\n\n```bash\nnextflow run . -profile test,docker --outdir test_results\n```\n\nThe test profile uses small reference fixtures included in the repository and reduced resource limits.\nIt is intended to validate pipeline execution, not to reproduce the full-genome scientific results.\n\n### Run the full-genome analysis\n\nTo reuse previously downloaded references and precomputed k-mer masks:\n\n```bash\nnextflow run . -profile docker \\\n    --input assets/samplesheet.csv \\\n    --ref_dir references \\\n    --outdir nextflow_results \\\n    -resume\n```\n\nThe supplied samplesheet describes the four GRCh38 references used in the original investigations and assumes that the referenced k-mer masks are already available locally.\n\nFull-genome k-mer mask generation is computationally expensive.\nThe default memory request for KMERCREATE is 200 GB, increasing on retry.\nPrecomputed masks can be supplied to avoid regeneration.\n\nSee the [usage documentation](docs/usage.md) for samplesheet requirements, reference directory layout, configuration and execution options, and the [output documentation](docs/output.md) for the generated files and comparison reports.\n\n## Standalone reproduction\n\nRun commands from the repository root on a Linux host with Conda, Docker and standard command-line utilities (including Git, wget, gzip, unzip and tar).\nThe shared environment defines Python, SAMtools, bcftools, SeqKit and AWS CLI dependencies.\n\n```bash\nconda env create -f env.yml\nconda activate canvas-input-files\n```\n\nThe Bash entry points activate the project environment automatically.\nActivate it explicitly before running Python scripts directly.\nDedicated Docker images isolate the legacy Pisces and Canvas runtimes; the reproduction scripts build these images when missing.\nDocker must be running for the container-based experiments.\n\nA general-purpose Dockerfile is also provided for non-container-launching operations.\nBuild it using `docker build -t canvas-input-files:latest .`.\nRun the full reproduction workflow on the host rather than inside this image.\n\n### Reproduce the experiments\n\n```bash\nbash reproduce_project.sh\n```\n\nFull-genome downloads and mask generation require substantial disk space, memory and time.\nTo reuse downloaded references and avoid full-genome mask generation:\n\n```bash\nbash reproduce_project.sh --skip downloads --skip kmer-fullgenome\n```\n\n| Skip target            | Behaviour                                                              |\n| ---------------------- | ---------------------------------------------------------------------- |\n| `downloads`            | Skip reference, source and release downloads                           |\n| `reference_comparison` | Skip reference comparisons and PAR masking                             |\n| `genome_size`          | Skip XML generation, annotation and comparison                         |\n| `kmer`                 | Skip the entire k-mer investigation                                    |\n| `kmer-fullgenome`      | Skip full-genome mask generation only                                  |\n| `kmer-creation`        | Skip synthetic and full-genome mask generation; analyse existing masks |\n| `filter13`             | Skip filter generation and comparison                                  |\n| `ploidy`               | Skip ploidy generation and comparison                                  |\n\nRepeat `--skip` for multiple targets.\nBoth k-mer generation skip modes retain patch preparation and comparisons of available masks.\nMissing masks are reported with absolute paths and existing reports are retained.\n\nGeneration scripts reuse nonempty outputs by default.\nUse `--force` to regenerate them; skip options take precedence.\nComparisons are rerun, and patch preparation and the synthetic timeout experiment run whenever their respective sections are enabled.\nUse `--help` to see the supported arguments of individual scripts.\n\nThe historical full-genome workflow uses the Canvas 1.11 binary with an 85-million-entry dictionary limit and corrected multipass bookkeeping, preserving the original duplicate-handling behaviour.\n\n### Reports\n\nComparison reports are saved under `results/`.\nComparison exit status 1 indicates differences, not an execution error; handled errors use status 2.\nRaw historical execution logs (`run.log`) are local, while `run_sanitized.log` and `overflow_summary.txt` omit timestamps.\nThe timeout summary still contains execution-dependent pass counts.\n\n### GIAB functional validation\n\nGIAB validation is performed separately from the reference reproduction workflow.\nRun the standalone script from the repository root after preparing the reference inputs:\n\n```bash\nbash bin/GIAB_validation/reproduce_GIAB_validation.sh --fastqs /path/to/fastqs\n```\n\nThis mode checks available disk space, downloads the original FASTQs, calculates statistics and downsamples the reads.\nAllow approximately 310 GiB of free space for a fresh preparation on a single filesystem; actual requirements depend on existing files and compression.\nPreprocessing and alignment remain external steps.\n\nOnce the eight marked BAMs are available, run:\n\n```bash\nbash bin/GIAB_validation/reproduce_GIAB_validation.sh\n```\n\nThis mode prepares variant and benchmark inputs, checks compatibility, calculates alignment statistics, runs or reuses the Canvas baseline and generates comparison and evaluation reports.\nSee [GIAB functional validation](docs/06_GIAB_validation.md) for prerequisites, storage checks and individual commands.\nAll twelve configurations have completed at both depths, including historical reproduction, corrections, alternative references and crossed mask/alignment experiments.\nRun `bash bin/GIAB_validation/compare_canvas_experiments.sh` to regenerate the reports from completed outputs.\nA fresh end-to-end FASTQ preparation with the new storage checks has not yet been validated.\nCanvas reports are grouped by scientific comparison, sequencing depth and benchmark under [`results/GIAB_validation/canvas/`](results/GIAB_validation/canvas/).\n\n## Regression validation\n\nThe Nextflow outputs were compared against the results of the original Bash/Python implementation.\n\n| Component             | Regression result                                               |\n| --------------------- | --------------------------------------------------------------- |\n| FASTA indexes         | Byte-identical across all four references                       |\n| Sequence dictionaries | Identical sequence names, lengths and MD5 checksums             |\n| GenomeSize.xml        | Byte-identical generated and annotated files                    |\n| K-mer comparisons     | Equivalent disagreement counts on shared primary contigs        |\n| K-mer diagnostics     | Historical targeted investigation reproduced and extended       |\n| Exclusion filter      | Byte-identical generated BED                                    |\n| Filter annotation     | Equivalent classifications for all 712 intervals                |\n| Ploidy VCFs           | Byte-identical male and female files across all four references |\n\nThe regression comparison supports preservation of the historical scientific findings within the implemented pipeline scope.\n\nThe full-genome Nextflow execution reused precomputed k-mer masks.\nConsequently, this comparison validates the analysis of those masks rather than independently repeating full-genome mask generation.\n\nHistorical GIAB functional validation was not repeated through Nextflow.\n\n## Documentation\n\n### Nextflow pipeline\n\n| Topic                   | Documentation                          |\n| ----------------------- | -------------------------------------- |\n| Usage and configuration | [Usage](docs/usage.md)                 |\n| Published outputs       | [Output](docs/output.md)               |\n| Workflow architecture   | [Workflow](docs/usage/workflow.md)     |\n| Regression validation   | [Regression](docs/usage/regression.md) |\n\n### Scientific investigations and standalone reproduction\n\n| Component                             | Documentation                                                 |\n| ------------------------------------- | ------------------------------------------------------------- |\n| Reference downloads and compatibility | [01 — Reference genomes](docs/01_reference_genomes.md)        |\n| XML generation and annotation         | [02 — GenomeSize](docs/02_genome_size.md)                     |\n| Uniqueness masks                      | [03 — K-mer masks](docs/03_kmer.md)                           |\n| Exclusion intervals                   | [04 — Filters](docs/04_filter.md)                             |\n| Ploidy templates                      | [05 — Ploidy](docs/05_ploidy.md)                              |\n| GIAB functional validation            | [06 — GIAB functional validation](docs/06_GIAB_validation.md) |\n\n## Repository structure\n\n```text\nassets/          Pipeline input schemas, samplesheets and reporting configuration\nbin/             Standalone generation, comparison and experimental patch utilities\nconf/            Nextflow execution and module configuration\ncontainers/      Standalone and Nextflow software environments\ndocs/            Pipeline documentation and scientific investigations\nmodules/         Nextflow process definitions\nsubworkflows/    Modular Nextflow workflow components\nworkflows/       Main Nextflow workflow\ntests/           Pipeline tests and synthetic reference fixtures\nreleases/        Historical executables for inspection (local)\nreferences/      Downloaded and prepared input references (local)\nGIAB/            Sample data, benchmark inputs and Canvas outputs (local)\nresults/         Historical generated files and comparison reports\npatches/         Patched executables (local, experimental)\n```\n\n## Current status and limitations\n\nThe Nextflow implementation currently supports GRCh38 reference preparation, comparison and reference-specific Canvas input analysis.\n\nThe main workflow uses Canvas 1.40 for k-mer mask generation.\nHistorical Canvas 1.11 and patched generation modes are implemented and tested at module level but are not invoked by the main workflow.\n\nLocal Docker execution is supported.\nAlternative container runtimes and Conda execution have not been validated for the complete pipeline.\nCustom container redistribution remains restricted pending clarification of upstream dependencies.\n\nHybrid mask generation, Canvas CNV calling and GIAB functional validation are outside the current Nextflow implementation.\n\nThe historical k-mer mask has been reproduced exactly using the Mono.Cecil binary-level patch, which preserves the original integer overflow behaviour during duplicate handling.\n\nExtended references require their own uniqueness masks.\n\nHistorical GRCh37 exclusion filter reconstruction and GRCh37 ploidy generation remain incomplete.\n\nHistorical regenerated inputs reproduce the baseline VCF data records and intermediate outputs at both depths.\nAlternative-reference and crossed mask/alignment experiments are complete.\nThe 1000 Genomes alignment combined with Illumina primary uniqueness annotations exhibits increased coverage dispersion and fragmentation; the precise read-level mechanism remains unverified.\nAn upstream partition visualization defect was identified and worked around by comparing `HG002.partitioned` directly; patching Canvas remains future work.\nThe GIAB evaluation is restricted to eligible autosomal deletions and does not establish duplication accuracy or precision.\nThe external read preprocessing and alignment workflow is not yet fully documented in this repository.\n\n## References\n\n- [Illumina Canvas](https://github.com/Illumina/canvas)\n- [Public Canvas reference files](https://canvas-cnv-public.s3.amazonaws.com/)\n- [nf-core canvas_germline](https://nf-co.re/modules/canvas_germline/)\n",
+            "hasPart": [
+                {
+                    "@id": "main.nf"
+                },
+                {
+                    "@id": "assets/"
+                },
+                {
+                    "@id": "bin/"
+                },
+                {
+                    "@id": "conf/"
+                },
+                {
+                    "@id": "docs/"
+                },
+                {
+                    "@id": "modules/"
+                },
+                {
+                    "@id": "modules/local/"
+                },
+                {
+                    "@id": "modules/nf-core/"
+                },
+                {
+                    "@id": "workflows/"
+                },
+                {
+                    "@id": "subworkflows/"
+                },
+                {
+                    "@id": "nextflow.config"
+                },
+                {
+                    "@id": "README.md"
+                },
+                {
+                    "@id": "nextflow_schema.json"
+                },
+                {
+                    "@id": "CHANGELOG.md"
+                },
+                {
+                    "@id": "LICENSE"
+                },
+                {
+                    "@id": "CITATIONS.md"
+                },
+                {
+                    "@id": "modules.json"
+                },
+                {
+                    "@id": "docs/usage.md"
+                },
+                {
+                    "@id": "docs/output.md"
+                },
+                {
+                    "@id": ".nf-core.yml"
+                },
+                {
+                    "@id": ".pre-commit-config.yaml"
+                },
+                {
+                    "@id": ".prettierignore"
+                }
+            ],
+            "isBasedOn": "https://github.com/ElenaPianfetti/canvasvalidation",
+            "license": "MIT",
+            "mainEntity": {
+                "@id": "main.nf"
+            },
+            "mentions": [
+                {
+                    "@id": "#2970f761-4a19-4a9c-b341-7019e5b65331"
+                }
+            ],
+            "name": "ElenaPianfetti/canvasvalidation"
+        },
+        {
+            "@id": "main.nf",
+            "@type": [
+                "File",
+                "SoftwareSourceCode",
+                "ComputationalWorkflow"
+            ],
+            "author": [
+                {
+                    "@id": "#3bdd8746-f31d-4748-9db8-423c3e7f4a44"
+                }
+            ],
+            "dateCreated": "",
+            "dateModified": "2026-12-10T14:18:43Z",
+            "dct:conformsTo": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE/",
+            "keywords": [
+                "nf-core",
+                "nextflow"
+            ],
+            "license": [
+                "MIT"
+            ],
+            "maintainer": [
+                {
+                    "@id": "#3bdd8746-f31d-4748-9db8-423c3e7f4a44"
+                }
+            ],
+            "name": [
+                "ElenaPianfetti/canvasvalidation"
+            ],
+            "programmingLanguage": {
+                "@id": "https://w3id.org/workflowhub/workflow-ro-crate#nextflow"
+            },
+            "sdPublisher": {
+                "@id": "https://nf-co.re/"
+            },
+            "url": [
+                "https://github.com/ElenaPianfetti/canvasvalidation",
+                "https://nf-co.re/ElenaPianfetti/canvasvalidation/1.0.0/"
+            ],
+            "version": [
+                "1.0.0"
+            ]
+        },
+        {
+            "@id": "https://w3id.org/workflowhub/workflow-ro-crate#nextflow",
+            "@type": "ComputerLanguage",
+            "identifier": {
+                "@id": "https://www.nextflow.io/"
+            },
+            "name": "Nextflow",
+            "url": {
+                "@id": "https://www.nextflow.io/"
+            },
+            "version": "!>=25.10.4"
+        },
+        {
+            "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.1",
+            "@type": [
+                "CreativeWork",
+                "Profile"
+            ],
+            "name": "Workflow RO-Crate",
+            "version": "1.1"
+        },
+        {
+            "@id": "#2970f761-4a19-4a9c-b341-7019e5b65331",
+            "@type": "TestSuite",
+            "instance": [
+                {
+                    "@id": "#53590a53-f8b4-49ce-8c55-ec1a6be35e26"
+                }
+            ],
+            "mainEntity": {
+                "@id": "main.nf"
+            },
+            "name": "Test suite for ElenaPianfetti/canvasvalidation"
+        },
+        {
+            "@id": "https://w3id.org/ro/wftest/0.2",
+            "@type": [
+                "CreativeWork",
+                "Profile"
+            ],
+            "name": "Workflow Testing RO-Crate",
+            "version": "0.2"
+        },
+        {
+            "@id": "#53590a53-f8b4-49ce-8c55-ec1a6be35e26",
+            "@type": "TestInstance",
+            "name": "GitHub Actions workflow for testing ElenaPianfetti/canvasvalidation",
+            "resource": "repos/ElenaPianfetti/canvasvalidation/actions/workflows/nf-test.yml",
+            "runsOn": {
+                "@id": "https://w3id.org/ro/terms/test#GithubService"
+            },
+            "url": "https://api.github.com"
+        },
+        {
+            "@id": "https://w3id.org/ro/terms/test#GithubService",
+            "@type": "TestService",
+            "name": "Github Actions",
+            "url": {
+                "@id": "https://github.com"
+            }
+        },
+        {
+            "@id": "assets/",
+            "@type": "Dataset",
+            "description": "Additional files"
+        },
+        {
+            "@id": "bin/",
+            "@type": "Dataset",
+            "description": "Scripts that must be callable from a pipeline process"
+        },
+        {
+            "@id": "conf/",
+            "@type": "Dataset",
+            "description": "Configuration files"
+        },
+        {
+            "@id": "docs/",
+            "@type": "Dataset",
+            "description": "Markdown files for documenting the pipeline"
+        },
+        {
+            "@id": "modules/",
+            "@type": "Dataset",
+            "description": "Modules used by the pipeline"
+        },
+        {
+            "@id": "modules/local/",
+            "@type": "Dataset",
+            "description": "Pipeline-specific modules"
+        },
+        {
+            "@id": "modules/nf-core/",
+            "@type": "Dataset",
+            "description": "nf-core modules"
+        },
+        {
+            "@id": "workflows/",
+            "@type": "Dataset",
+            "description": "Main pipeline workflows to be executed in main.nf"
+        },
+        {
+            "@id": "subworkflows/",
+            "@type": "Dataset",
+            "description": "Smaller subworkflows"
+        },
+        {
+            "@id": "nextflow.config",
+            "@type": "File",
+            "description": "Main Nextflow configuration file"
+        },
+        {
+            "@id": "README.md",
+            "@type": "File",
+            "description": "Basic pipeline usage information"
+        },
+        {
+            "@id": "nextflow_schema.json",
+            "@type": "File",
+            "description": "JSON schema for pipeline parameter specification"
+        },
+        {
+            "@id": "CHANGELOG.md",
+            "@type": "File",
+            "description": "Information on changes made to the pipeline"
+        },
+        {
+            "@id": "LICENSE",
+            "@type": "File",
+            "description": "The license - should be MIT"
+        },
+        {
+            "@id": "CITATIONS.md",
+            "@type": "File",
+            "description": "Citations needed when using the pipeline"
+        },
+        {
+            "@id": "modules.json",
+            "@type": "File",
+            "description": "Version information for modules from nf-core/modules"
+        },
+        {
+            "@id": "docs/usage.md",
+            "@type": "File",
+            "description": "Usage documentation"
+        },
+        {
+            "@id": "docs/output.md",
+            "@type": "File",
+            "description": "Output documentation"
+        },
+        {
+            "@id": ".nf-core.yml",
+            "@type": "File",
+            "description": "nf-core configuration file, configuring template features and linting rules"
+        },
+        {
+            "@id": ".pre-commit-config.yaml",
+            "@type": "File",
+            "description": "Configuration file for pre-commit hooks"
+        },
+        {
+            "@id": ".prettierignore",
+            "@type": "File",
+            "description": "Ignore file for prettier"
+        },
+        {
+            "@id": "https://nf-co.re/",
+            "@type": "Organization",
+            "name": "nf-core",
+            "url": "https://nf-co.re/"
+        },
+        {
+            "@id": "#3bdd8746-f31d-4748-9db8-423c3e7f4a44",
+            "@type": "Person",
+            "email": "elenapianfetti@gmail.com",
+            "name": "ElenaPianfetti",
+            "url": "https://github.com/ElenaPianfetti"
+        }
+    ]
+}

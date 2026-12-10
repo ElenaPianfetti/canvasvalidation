@@ -20,12 +20,12 @@ To account for these differences, both reference sequences are normalised by:
 
 Following this normalisation, all Illumina contigs match their corresponding iGenomes contigs.
 
-| Comparison | Result |
-|---|---|
-| Contig names, lengths and order | Match |
+| Comparison                        | Result    |
+| --------------------------------- | --------- |
+| Contig names, lengths and order   | Match     |
 | Sequence dictionary MD5 checksums | Different |
-| Uppercase chromosome 1 sequence | Different |
-| IUPAC-normalised sequences | Match |
+| Uppercase chromosome 1 sequence   | Different |
+| IUPAC-normalised sequences        | Match     |
 
 The Illumina and iGenomes references share the same contig structure and nucleotide sequences under the applied normalisation, despite differences in the representation of ambiguous bases.
 
@@ -33,14 +33,14 @@ The Illumina and iGenomes references share the same contig structure and nucleot
 
 FASTA index comparisons showed that the NCBI and 1000 Genomes references differ from the Illumina reference in contig composition, while iGenomes hg38 matches its contig names, lengths and order.
 
-| Metric | NCBI GRCh38 | 1000 Genomes GRCh38 |
-|---|---:|---:|
-| Shared contigs | 195 | 195 |
-| Matching normalised sequences | 195 | 195 |
-| Illumina-only contigs | 0 | 0 |
-| Reference-only contigs | 2385 | 3171 |
-| Contigs with different lengths | 0 | 0 |
-| Contigs with different normalised sequences | 0 | 0 |
+| Metric                                      | NCBI GRCh38 | 1000 Genomes GRCh38 |
+| ------------------------------------------- | ----------: | ------------------: |
+| Shared contigs                              |         195 |                 195 |
+| Matching normalised sequences               |         195 |                 195 |
+| Illumina-only contigs                       |           0 |                   0 |
+| Reference-only contigs                      |        2385 |                3171 |
+| Contigs with different lengths              |           0 |                   0 |
+| Contigs with different normalised sequences |           0 |                   0 |
 
 Both references contain all 195 contigs present in the Illumina GRCh38 reference, with identical lengths and identical sequences after normalisation.
 
@@ -66,11 +66,11 @@ This distinction is particularly relevant when generating Canvas inputs for samp
 
 After chromosome name normalisation, the comparison between the iGenomes and Illumina references identified sequence metadata differences restricted to chromosome Y and the mitochondrial chromosome.
 
-| Chromosome | Attribute | Illumina hg19 | Illumina GRCh37 | iGenomes hg19 |
-|---|---|---:|---:|---:|
-| Y | knownBases | 22984529 | 22984529 | 25653566 |
-| MT | totalBases | 16571 | 16569 | 16571 |
-| MT | knownBases | 16571 | 16568 | 16571 |
+| Chromosome | Attribute  | Illumina hg19 | Illumina GRCh37 | iGenomes hg19 |
+| ---------- | ---------- | ------------: | --------------: | ------------: |
+| Y          | knownBases |      22984529 |        22984529 |      25653566 |
+| MT         | totalBases |         16571 |           16569 |         16571 |
+| MT         | knownBases |         16571 |           16568 |         16571 |
 
 Both Illumina references have the same chromosome Y MD5 checksum, which differs from that of the iGenomes reference. The iGenomes reference contains 2669037 additional known bases on chromosome Y.
 
@@ -96,11 +96,11 @@ The two PAR intervals were extracted from the Illumina and iGenomes hg19 referen
 
 Coordinates are expressed as 1-based inclusive intervals.
 
-| Region | Coordinates | Total bases | Illumina known bases | iGenomes known bases |
-|---|---|---:|---:|---:|
-| PAR1 | chrY:10001-2649520 | 2639520 | 0 | 2339520 |
-| PAR2 | chrY:59034050-59363566 | 329517 | 0 | 329517 |
-| Total | | 2969037 | 0 | 2669037 |
+| Region | Coordinates            | Total bases | Illumina known bases | iGenomes known bases |
+| ------ | ---------------------- | ----------: | -------------------: | -------------------: |
+| PAR1   | chrY:10001-2649520     |     2639520 |                    0 |              2339520 |
+| PAR2   | chrY:59034050-59363566 |      329517 |                    0 |               329517 |
+| Total  |                        |     2969037 |                    0 |              2669037 |
 
 The iGenomes PAR1 interval already contains 300000 unknown bases, explaining why the difference in known-base counts is smaller than the combined length of the two PAR intervals.
 

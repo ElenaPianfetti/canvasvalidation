@@ -1,0 +1,5 @@
+reference_id,assembly,role,source,kmer_original,kmer_1_40
+illumina_GRCh38,GRCh38,original,illumina,references/illumina_GRCh38/kmer.fa,results/kmer_creation/1.40/illumina_GRCh38/kmer.fa
+igenomes_hg38,GRCh38,candidate,igenomes,,results/kmer_creation/1.40/igenomes_hg38/kmer.fa
+ncbi_GRCh38,GRCh38,candidate,ncbi,,results/kmer_creation/1.40/ncbi_GRCh38/kmer.fa
+1000genomes_GRCh38,GRCh38,candidate,1000genomes,,results/kmer_creation/1.40/1000genomes_GRCh38/kmer.fa

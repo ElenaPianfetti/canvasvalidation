@@ -1,32 +1,48 @@
-# python cache
+# Python cache
 *.pyc
 
-# big reference files that can be downloaded with 00_download_refs.sh
+# Nextflow and nf-core
+.nextflow*
+.nf-test/
+.nf-test.log
+work/
+data/
+nextflow_results/
+testing/
+testing*
+null/
+
+# Operating system files
+.DS_Store
+
+# Reference files downloaded with 00_download_refs.sh
 references/
 
-# results
+# Generated reference resources
 results/genome_size/*/CreateGenomeSizeFileLogs
 results/kmer_creation/**/kmer.fa
 results/kmer_creation/**/kmer.fa.fai
 
-# Only keep FlagUniqueKmers on the releases
-# Ignore downloaded Canvas releases except FlagUniqueKmers binaries
-/releases/**/*
-!/releases/**/
-!/releases/**/FlagUniqueKmers.exe
-!/releases/**/FlagUniqueKmers.dll
+# Compiled Canvas patching utilities
+bin/patches/*.exe
 
-# patched executables
+# Patched executables
 patches/*/*/*.exe
 
+# Third-party Canvas software
+releases/
 
-# raw execution logs
+
+# Raw execution logs
 run.log
 
 # GIAB data for validation
 GIAB/
 
-# FastQC archives
+# FastQC and fastp outputs
 results/GIAB_validation/fastqc/*/*_fastqc.zip
 results/GIAB_validation/fastp/*.fastp.json
 results/GIAB_validation/fastp/*.fastp.log
+.lineage/
+.nf-test/
+.nf-test.log

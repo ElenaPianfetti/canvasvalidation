@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "aws_s3sync"
+description: Download files from an Amazon S3 location into a local directory using the AWS Command Line Interface.
+keywords:
+  - aws
+  - s3
+  - download
+  - storage
+  - directory
+  - synchronisation
+tools:
+  - aws:
+      description: Universal Command Line Interface for Amazon Web Services.
+      homepage: https://aws.amazon.com/cli/
+      documentation: https://docs.aws.amazon.com/cli/
+      tool_dev_url: https://github.com/aws/aws-cli
+      licence: ["Apache-2.0"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing resource metadata.
+    - url:
+        type: string
+        description: S3 URI of the source location.
+
+output:
+  directory:
+    - - meta:
+          type: map
+          description: Groovy Map containing resource metadata.
+      - "*":
+          type: directory
+          description: Directory containing the synchronised S3 resources.
+          pattern: "*"
+  files:
+    - - meta:
+          type: map
+          description: Groovy Map containing resource metadata.
+      - "*/*":
+          type: file
+          description: Downloaded files or subdirectories matched within the synchronised directory.
+          pattern: "*/*"
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions.
+        pattern: "versions.yml"
+        ontologies:
+          - edam: "http://edamontology.org/format_3750" # YAML
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

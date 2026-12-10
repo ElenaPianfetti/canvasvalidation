@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "prepare_references"
+description: Download or load reference genomes and auxiliary resources, generate FASTA indexes and sequence dictionaries.
+keywords:
+  - reference
+  - genome
+  - fasta
+  - download
+  - index
+  - dictionary
+  - canvas
+components:
+  - aws/s3cp
+  - aws/s3sync
+  - wget
+  - gunzip
+  - samtools/faidx
+  - samtools/dict
+input:
+  - ch_samplesheet:
+      type: map
+      description: |
+        Channel containing reference metadata, including ID, assembly, role and source.
+        Structure: [ val(meta) ]
+  - ref_dir:
+      type: string
+      description: |
+        Directory containing existing reference and auxiliary resources.
+        If not provided, resources are downloaded.
+output:
+  - references:
+      type: file
+      description: |
+        Reference FASTAs, generated indexes and sequence dictionaries.
+        Structure: [ val(meta), path(fasta), path(fai), path(dict) ]
+      pattern: "*.{fa,fai,dict}"
+  - original_inputs:
+      type: file
+      description: |
+        Original Illumina Canvas reference-specific input files.
+        Structure: [ val(meta), path(genome_size), path(kmer), path(filter) ]
+      pattern: "*.{xml,fa,bed}"
+  - auxiliary:
+      type: file
+      description: |
+        Assembly-specific GRC and UCSC annotations, PAR coordinates and ploidy templates.
+        Structure: [ val(assembly), path(grc), path(gap), path(centromeres), path(par), path(male_ploidy), path(female_ploidy) ]
+      pattern: "*.{tsv,txt,vcf}"
+  - versions:
+      type: file
+      description: |
+        Software version files emitted by local download modules.
+        Structure: [ path(versions.yml) ]
+      pattern: "versions.yml"
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

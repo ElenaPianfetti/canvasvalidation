@@ -1,0 +1,125 @@
+{
+    "Identical masks": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_inspection.txt:md5,0b04d65981048ba4e4baea2d462ff29e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,a71ce7c3cde74195700538791a2e4294"
+                ],
+                "inspection": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_inspection.txt:md5,0b04d65981048ba4e4baea2d462ff29e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,a71ce7c3cde74195700538791a2e4294"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:48:45.52607153",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Mixed differences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_inspection.txt:md5,a7a667c6e71e9e054d543d31ef95e8b3"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,a71ce7c3cde74195700538791a2e4294"
+                ],
+                "inspection": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_inspection.txt:md5,a7a667c6e71e9e054d543d31ef95e8b3"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,a71ce7c3cde74195700538791a2e4294"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:48:41.902230824",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "K-mer inspection - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_inspection.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,a71ce7c3cde74195700538791a2e4294"
+                ],
+                "inspection": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_inspection.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,a71ce7c3cde74195700538791a2e4294"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:48:59.71550703",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

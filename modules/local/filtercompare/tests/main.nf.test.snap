@@ -1,0 +1,749 @@
+{
+    "Compare filters with different chromosome names": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "different_names"
+                        },
+                        "original_vs_different_names.filter_comparison_mqc.json:md5,6bdfe3d4d7c98aa08547073152c044a1"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "different_names"
+                        },
+                        "original_vs_different_names.filter_comparison.txt:md5,e9494f54344fdf7985926b32c0807713"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "different_names"
+                        },
+                        "original_vs_different_names.filter_differences.tsv:md5,2d7ce998870353b5329903c2ba11f4ce"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "different_names"
+                        },
+                        "original_vs_different_names.filter_comparison_mqc.json:md5,6bdfe3d4d7c98aa08547073152c044a1"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "different_names"
+                        },
+                        "original_vs_different_names.filter_differences.tsv:md5,2d7ce998870353b5329903c2ba11f4ce"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "different_names"
+                        },
+                        "original_vs_different_names.filter_comparison.txt:md5,e9494f54344fdf7985926b32c0807713"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:23:50.658448874",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare identical filters": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison_mqc.json:md5,984fe65a9a5f4cce6be2257d442cad2e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison.txt:md5,453105acd41c23390d5bbf0ca4c2ea72"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison_mqc.json:md5,984fe65a9a5f4cce6be2257d442cad2e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison.txt:md5,453105acd41c23390d5bbf0ca4c2ea72"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:23:26.203361786",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare filters with mixed interval differences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "mixed"
+                        },
+                        "original_vs_mixed.filter_comparison_mqc.json:md5,8169a32612f7a95ed0aced385e4ae4bb"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "mixed"
+                        },
+                        "original_vs_mixed.filter_comparison.txt:md5,2cbd4224a363172e1a688f25a6eb104c"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "mixed"
+                        },
+                        "original_vs_mixed.filter_differences.tsv:md5,93b2a06dbc13e83630db9c69aaffb5b1"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "mixed"
+                        },
+                        "original_vs_mixed.filter_comparison_mqc.json:md5,8169a32612f7a95ed0aced385e4ae4bb"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "mixed"
+                        },
+                        "original_vs_mixed.filter_differences.tsv:md5,93b2a06dbc13e83630db9c69aaffb5b1"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "mixed"
+                        },
+                        "original_vs_mixed.filter_comparison.txt:md5,2cbd4224a363172e1a688f25a6eb104c"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:23:54.784500734",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare equivalent filters with different interval order": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "reordered"
+                        },
+                        "original_vs_reordered.filter_comparison_mqc.json:md5,69f19322a81957b9e564f7819a5265ae"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "reordered"
+                        },
+                        "original_vs_reordered.filter_comparison.txt:md5,e9ece297000b7e5b6427e047d854d167"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "reordered"
+                        },
+                        "original_vs_reordered.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "reordered"
+                        },
+                        "original_vs_reordered.filter_comparison_mqc.json:md5,69f19322a81957b9e564f7819a5265ae"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "reordered"
+                        },
+                        "original_vs_reordered.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "reordered"
+                        },
+                        "original_vs_reordered.filter_comparison.txt:md5,e9ece297000b7e5b6427e047d854d167"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:23:30.357196868",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare extended filter containing heterochromatin": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "extended"
+                        },
+                        "original_vs_extended.filter_comparison_mqc.json:md5,36626956cffa8d66e16a05254734c175"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "extended"
+                        },
+                        "original_vs_extended.filter_comparison.txt:md5,9ce3bdcebcd94adfaa102cb75d51c421"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "extended"
+                        },
+                        "original_vs_extended.filter_differences.tsv:md5,fdf46b6fc3cc6566fe9402c0ce17bd1f"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "extended"
+                        },
+                        "original_vs_extended.filter_comparison_mqc.json:md5,36626956cffa8d66e16a05254734c175"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "extended"
+                        },
+                        "original_vs_extended.filter_differences.tsv:md5,fdf46b6fc3cc6566fe9402c0ce17bd1f"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "extended"
+                        },
+                        "original_vs_extended.filter_comparison.txt:md5,9ce3bdcebcd94adfaa102cb75d51c421"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:23:38.356100026",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare exclusion filters - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-10T12:16:23.78789871",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare filter with missing interval": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "missing"
+                        },
+                        "original_vs_missing.filter_comparison_mqc.json:md5,2c534d11328e5ec0036d07d31dda39b8"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "missing"
+                        },
+                        "original_vs_missing.filter_comparison.txt:md5,1d026c38c9ad4c16e7c480f7b19f2f80"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "missing"
+                        },
+                        "original_vs_missing.filter_differences.tsv:md5,edef61e7518e5f62b3db595b0fa4f6df"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "missing"
+                        },
+                        "original_vs_missing.filter_comparison_mqc.json:md5,2c534d11328e5ec0036d07d31dda39b8"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "missing"
+                        },
+                        "original_vs_missing.filter_differences.tsv:md5,edef61e7518e5f62b3db595b0fa4f6df"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "missing"
+                        },
+                        "original_vs_missing.filter_comparison.txt:md5,1d026c38c9ad4c16e7c480f7b19f2f80"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:23:42.527713101",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare filters with different interval annotations": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "annotation"
+                        },
+                        "original_vs_annotation.filter_comparison_mqc.json:md5,31ae30061e665b1915fd4303250ed6a7"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "annotation"
+                        },
+                        "original_vs_annotation.filter_comparison.txt:md5,fb620a99d09a202a8ac8b74014c5b150"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "annotation"
+                        },
+                        "original_vs_annotation.filter_differences.tsv:md5,652d3e3710d2351c4a9c13824381b4bb"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "annotation"
+                        },
+                        "original_vs_annotation.filter_comparison_mqc.json:md5,31ae30061e665b1915fd4303250ed6a7"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "annotation"
+                        },
+                        "original_vs_annotation.filter_differences.tsv:md5,652d3e3710d2351c4a9c13824381b4bb"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "annotation"
+                        },
+                        "original_vs_annotation.filter_comparison.txt:md5,fb620a99d09a202a8ac8b74014c5b150"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:23:46.626751885",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare equivalent filters with different whitespace": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "whitespace"
+                        },
+                        "original_vs_whitespace.filter_comparison_mqc.json:md5,28f94bbd7826c5f55cfd531ed3d67964"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "whitespace"
+                        },
+                        "original_vs_whitespace.filter_comparison.txt:md5,aff3c18a35679fae201c6819d94989a5"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "whitespace"
+                        },
+                        "original_vs_whitespace.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "whitespace"
+                        },
+                        "original_vs_whitespace.filter_comparison_mqc.json:md5,28f94bbd7826c5f55cfd531ed3d67964"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "whitespace"
+                        },
+                        "original_vs_whitespace.filter_differences.tsv:md5,e1b282a9b34ba83af89928a2e8479e07"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "whitespace"
+                        },
+                        "original_vs_whitespace.filter_comparison.txt:md5,aff3c18a35679fae201c6819d94989a5"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T12:23:34.348991089",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+
+name: "genomesizeannotate"
+description: Annotate GenomeSize.xml with chromosome classifications, species and assembly information
+keywords:
+  - reference
+  - genome
+  - annotation
+  - xml
+  - canvas
+tools:
+  - "python":
+      description: "Python programming language"
+      homepage: "https://www.python.org/"
+      documentation: "https://docs.python.org/3/"
+      licence: ["PSF-2.0"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing reference metadata, including id and assembly
+    - xml:
+        type: file
+        description: Genome size XML to annotate
+        pattern: "*.xml"
+  - - meta2:
+        type: map
+        description: Groovy Map containing original reference metadata
+    - reference_xml:
+        type: file
+        description: Original GenomeSize.xml used for non-primary contig classification
+        pattern: "*.xml"
+
+output:
+  xml:
+    - - meta:
+          type: map
+          description: Groovy Map containing reference metadata
+      - "GenomeSize.xml":
+          type: file
+          description: Annotated genome size XML
+          pattern: "GenomeSize.xml"
+  versions:
+    - "versions.yml":
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

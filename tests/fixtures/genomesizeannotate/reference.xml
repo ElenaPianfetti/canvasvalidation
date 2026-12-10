@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sequenceSizes genomeName="Homo sapiens (NCBI GRCh38)">
+    <chromosome contigName="chr1" totalBases="16" type="Autosome" />
+    <chromosome contigName="chrX" totalBases="12" type="Allosome" />
+    <chromosome contigName="chrY" totalBases="8" type="Allosome" />
+    <chromosome contigName="chrM" totalBases="8" type="Mitochondria" />
+    <chromosome contigName="chrUn_test" totalBases="20" type="Unplaced" />
+    <chromosome contigName="chr1_alt" totalBases="24" type="Alternate" />
+</sequenceSizes>

@@ -1,0 +1,183 @@
+nextflow_process {
+
+    name "Test Process KMERINSPECT"
+    script "../main.nf"
+    process "KMERINSPECT"
+
+    tag "modules"
+    tag "modules_"
+    tag "kmerinspect"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("Mixed differences") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmerinspect/mixed.kmer_differences.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = path(process.out.inspection[0][3]).text
+
+            assertAll(
+                { assert process.out.inspection.size() == 1 },
+                { assert process.out.inspection[0][0].id == 'original' },
+                { assert process.out.inspection[0][1].id == 'candidate' },
+                { assert process.out.inspection[0][2] == 'modern' },
+                { assert report.count('CASE DIFFERENCE') == 6 },
+                { assert report.count('NUCLEOTIDE DIFFERENCE') == 1 },
+                { assert report.contains('=== chr1:1-1 ===\nFASTA 1: A\nFASTA 2: a\nCASE DIFFERENCE') },
+                { assert report.contains('=== chr1:2-2 ===\nFASTA 1: A\nFASTA 2: T\nNUCLEOTIDE DIFFERENCE') },
+                { assert report.contains('=== chr1:9-9 ===\nFASTA 1: a\nFASTA 2: A\nCASE DIFFERENCE') },
+                { assert report.contains('=== chr2:9-9 ===\nFASTA 1: t\nFASTA 2: T\nCASE DIFFERENCE') },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Identical masks") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmercompare/identical.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmerinspect/identical.kmer_differences.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = path(process.out.inspection[0][3]).text
+
+            assertAll(
+                { assert process.out.inspection.size() == 1 },
+                { assert report.contains('FASTA 1: original.fa') },
+                { assert report.contains('FASTA 2: generated.fa') },
+                { assert !report.contains('===') },
+                { assert !report.contains('CASE DIFFERENCE') },
+                { assert !report.contains('NUCLEOTIDE DIFFERENCE') },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Inconsistent differences TSV") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmerinspect/inconsistent.kmer_differences.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("Invalid genomic position") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmerinspect/invalid_position.kmer_differences.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("Invalid differences TSV header") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmerinspect/invalid_header.kmer_differences.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("K-mer inspection - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    [ id: 'candidate' ],
+                    'legacy_patched',
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/kmerinspect/mixed.kmer_differences.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            assertAll(
+                { assert process.out.inspection.size() == 1 },
+                { assert process.out.versions.size() == 1 },
+                { assert process.out.inspection[0][0].id == 'original' },
+                { assert process.out.inspection[0][1].id == 'candidate' },
+                { assert process.out.inspection[0][2] == 'legacy_patched' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}

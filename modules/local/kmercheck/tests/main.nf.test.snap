@@ -1,0 +1,522 @@
+{
+    "Maximum reported hits": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,ea391511cb46819e55ac297c91f00cb6"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,081c59e29adf1a2be7a882266f524366"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,ea391511cb46819e55ac297c91f00cb6"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,081c59e29adf1a2be7a882266f524366"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T17:13:58.979140043",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Default 35-mer length": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,125ef4c15fd8b249be81dd8c9f51fb02"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,ac3be99533e7ff6ded52b7a629f10505"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,125ef4c15fd8b249be81dd8c9f51fb02"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,ac3be99533e7ff6ded52b7a629f10505"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T17:14:10.720099979",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Match spanning chunk boundary": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,ebcfaa14dacd2646ec167bfcc04f34ed"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,eead53a262ff64a64ddca691082f6bf3"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,ebcfaa14dacd2646ec167bfcc04f34ed"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,eead53a262ff64a64ddca691082f6bf3"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T17:14:06.749252633",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "No reported hits": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,d62a5211145c351ed4e19f0373dc8eda"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,081c59e29adf1a2be7a882266f524366"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,d62a5211145c351ed4e19f0373dc8eda"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,081c59e29adf1a2be7a882266f524366"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T17:14:02.851518331",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Nucleotide differences only": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,4cc8b1faeaca5b9c147b90009cf1fb47"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,78932b0b8434b0dba371e8883b2c8d68"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,4cc8b1faeaca5b9c147b90009cf1fb47"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,78932b0b8434b0dba371e8883b2c8d68"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T17:13:55.018453243",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Mixed uniqueness disagreements": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,e396c99b2d07b5b22cca0efadf45f024"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,081c59e29adf1a2be7a882266f524366"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,e396c99b2d07b5b22cca0efadf45f024"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,081c59e29adf1a2be7a882266f524366"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T17:13:47.449731184",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "No differences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,4cc8b1faeaca5b9c147b90009cf1fb47"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,78932b0b8434b0dba371e8883b2c8d68"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,4cc8b1faeaca5b9c147b90009cf1fb47"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,78932b0b8434b0dba371e8883b2c8d68"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T17:13:51.259225981",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "K-mer check - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "results": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_check.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,3830c24bbebff9dcd82d0bcb50d6cd4b"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T17:14:25.981538623",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,497 @@
+import groovy.json.JsonSlurper
+nextflow_process {
+
+    name "Test Process FILTERANNOTATE"
+    script "../main.nf"
+    process "FILTERANNOTATE"
+
+    tag "modules"
+    tag "modules_"
+    tag "filterannotate"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+     test("Compare assembly gaps against exclusion filter") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/gap.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.comparison.size() == 1 },
+                { assert process.out[1].size() == 1 },
+                { assert process.out.intervals.size() == 1 },
+                { assert process.out.summary.size() == 1 },
+                { assert process.out.versions.size() == 1 },
+                {
+                    assert path(process.out.summary[0][2]).readLines() == [
+                        'category\ttotal\texact\tcovered\tpartial\tnot_covered',
+                        'centromere\t6\t3\t2\t1\t0',
+                        'contig\t3\t0\t1\t0\t2',
+                        'scaffold\t1\t0\t0\t1\t0',
+                        'telomere\t1\t0\t0\t0\t1',
+                        'TOTAL\t11\t3\t3\t2\t3'
+                    ]
+                },
+                {
+                    def rows = path(process.out.intervals[0][2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t', -1).toList() }
+
+                    assert rows.size() == 11
+
+                    assert rows.collect {
+                        [it[0], it[1], it[2], it[5], it[8]]
+                    } == [
+                        ['1', '100', '200', '100', 'EXACT'],
+                        ['1', '120', '180', '60', 'COVERED'],
+                        ['1', '150', '250', '50', 'PARTIAL'],
+                        ['1', '300', '400', '0', 'NOT_COVERED'],
+                        ['1', '200', '250', '0', 'NOT_COVERED'],
+                        ['1', '50', '100', '0', 'NOT_COVERED'],
+                        ['2', '100', '200', '100', 'COVERED'],
+                        ['3', '100', '200', '100', 'COVERED'],
+                        ['7', '100', '200', '99', 'PARTIAL'],
+                        ['X', '100', '200', '100', 'EXACT'],
+                        ['Y', '100', '200', '100', 'EXACT']
+                    ]
+                },
+                {
+                    // Overlapping intervals must not double count bases.
+                    def rows = path(process.out.intervals[0][2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t', -1) }
+
+                    def overlapping = rows.find { it[0] == '2' }
+
+                    assert overlapping[4] == '100'
+                    assert overlapping[5] == '100'
+                    assert overlapping[6] == '0'
+                    assert overlapping[7].toDouble() == 100.0
+                    assert overlapping[8] == 'COVERED'
+                    assert overlapping[9] == '100-160, 140-200'
+                },
+                {
+                    // Adjacent intervals must provide complete coverage.
+                    def rows = path(process.out.intervals[0][2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t', -1) }
+
+                    def adjacent = rows.find { it[0] == '3' }
+
+                    assert adjacent[5] == '100'
+                    assert adjacent[6] == '0'
+                    assert adjacent[7].toDouble() == 100.0
+                    assert adjacent[8] == 'COVERED'
+                    assert adjacent[9] == '100-150, 150-200'
+                },
+                {
+                    // Preserve the historical one-base discrepancy.
+                    def rows = path(process.out.intervals[0][2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t', -1) }
+
+                    def partial = rows.find { it[0] == '7' }
+
+                    assert partial[4] == '100'
+                    assert partial[5] == '99'
+                    assert partial[6] == '1'
+                    assert partial[7].toDouble() == 99.0
+                    assert partial[8] == 'PARTIAL'
+                },
+                {
+                    // Verify MultiQC statistics independently.
+                    def data = new JsonSlurper()
+                        .parseText(path(process.out.comparison[0][2]).text)
+                        .data
+
+                    def total = data.reference_gap_TOTAL
+
+                    assert data.size() == 5
+                    assert total.annotation_format == 'gap'
+                    assert total.category == 'TOTAL'
+                    assert total.total == 11
+                    assert total.exact == 3
+                    assert total.covered == 3
+                    assert total.partial == 2
+                    assert total.not_covered == 3
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Compare UCSC centromere model annotations") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/centromeres.txt", checkIfExists: true),
+                    'centromeres'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    assert path(process.out.summary[0][2]).readLines() == [
+                        'category\ttotal\texact\tcovered\tpartial\tnot_covered',
+                        'centromere\t7\t3\t2\t1\t1',
+                        'TOTAL\t7\t3\t2\t1\t1'
+                    ]
+                },
+                {
+                    def rows = path(process.out.intervals[0][2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t', -1) }
+
+                    assert rows.size() == 7
+                    assert rows.every { it[3] == 'centromere' }
+
+                    def uncovered = rows.findAll { it[8] == 'NOT_COVERED' }
+
+                    assert uncovered.size() == 1
+                    assert uncovered[0][0] == '7'
+                    assert uncovered[0][1] == '300'
+                    assert uncovered[0][2] == '400'
+                    assert uncovered[0][5] == '0'
+                    assert uncovered[0][6] == '100'
+                },
+                {
+                    def data = new JsonSlurper()
+                        .parseText(path(process.out.comparison[0][2]).text)
+                        .data
+
+                    def total = data.reference_centromeres_TOTAL
+
+                    assert data.size() == 2
+                    assert total.annotation_format == 'centromeres'
+                    assert total.total == 7
+                    assert total.exact == 3
+                    assert total.covered == 2
+                    assert total.partial == 1
+                    assert total.not_covered == 1
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Select a single annotation category") {
+
+        config "./nextflow.config"
+
+        when {
+            params {
+                categories = ['centromere']
+            }
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/gap.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    assert path(process.out.summary[0][2]).readLines() == [
+                        'category\ttotal\texact\tcovered\tpartial\tnot_covered',
+                        'centromere\t6\t3\t2\t1\t0',
+                        'TOTAL\t6\t3\t2\t1\t0'
+                    ]
+                },
+                {
+                    def rows = path(process.out.intervals[0][2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t', -1) }
+
+                    assert rows.size() == 6
+                    assert rows.every { it[3] == 'centromere' }
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Select multiple annotation categories") {
+
+        config "./nextflow.config"
+
+        when {
+            params {
+                categories = ['contig', 'scaffold']
+            }
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/gap.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    assert path(process.out.summary[0][2]).readLines() == [
+                        'category\ttotal\texact\tcovered\tpartial\tnot_covered',
+                        'contig\t3\t0\t1\t0\t2',
+                        'scaffold\t1\t0\t0\t1\t0',
+                        'TOTAL\t4\t0\t1\t1\t2'
+                    ]
+                },
+                {
+                    def rows = path(process.out.intervals[0][2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t', -1) }
+
+                    assert rows.size() == 4
+                    assert rows.every { it[3] in ['contig', 'scaffold'] }
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Fail when selected category has no matching annotations") {
+
+        config "./nextflow.config"
+
+        when {
+            params {
+                categories = ['heterochromatin']
+            }
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/gap.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('No matching annotations found') }
+            )
+        }
+    }
+
+    test("Fail on unsupported annotation format") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/gap.txt", checkIfExists: true),
+                    'unsupported'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Unsupported annotation format') }
+            )
+        }
+    }
+
+    test("Fail on invalid BED coordinates") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/invalid_filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/gap.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Invalid BED coordinates') }
+            )
+        }
+    }
+
+    test("Fail on invalid annotation coordinates") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/invalid_annotation.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Invalid annotation coordinates') }
+            )
+        }
+    }
+
+    test("Fail on malformed annotation row") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/malformed_annotation.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Invalid annotation row') }
+            )
+        }
+    }
+
+    test("Fail on empty exclusion filter") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/empty.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/gap.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Missing or empty input file: filter.bed') }
+            )
+        }
+    }
+
+    test("Fail on empty annotation file") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/empty.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Missing or empty input file: annotation.tsv') }
+            )
+        }
+    }
+
+    test("Annotate exclusion filter - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'reference', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filterannotate/filter.bed", checkIfExists: true),
+                    file("\${projectDir}/tests/fixtures/filterannotate/gap.txt", checkIfExists: true),
+                    'gap'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.comparison.size() == 1 },
+                { assert process.out[1].size() == 1 },
+                { assert process.out.intervals.size() == 1 },
+                { assert process.out.summary.size() == 1 },
+                { assert process.out.versions.size() == 1 },
+                { assert path(process.out.comparison[0][2]).size() == 0 },
+                { assert path(process.out[1][0][2]).size() == 0 },
+                { assert path(process.out.intervals[0][2]).size() == 0 },
+                { assert path(process.out.summary[0][2]).size() == 0 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}

@@ -1,0 +1,429 @@
+{
+    "Sequence metadata differences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,08b6bcae12f06facc0467a2b267fc491"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,d18675105bee7a4f3637501d6d6fa057"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,08b6bcae12f06facc0467a2b267fc491"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,d18675105bee7a4f3637501d6d6fa057"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:22:24.788035748",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Annotation differences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,411729daa8c22c6cce575aa87f24993a"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,e382b2eee6be613386c90c7222c2cc07"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,411729daa8c22c6cce575aa87f24993a"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,e382b2eee6be613386c90c7222c2cc07"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:22:28.990970429",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Alternative chromosome names - normalization enabled": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,752ea3ff0effdc6b3ad047999d58e231"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,752ea3ff0effdc6b3ad047999d58e231"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:22:41.02462522",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Identical XML files": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,0feafbf3e1976408c5bf1716d7cc69d6"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,0feafbf3e1976408c5bf1716d7cc69d6"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,011bb6251900b9e4a5da850dcdf39729"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:22:20.554120042",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Missing and extra contigs": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,5aaec636729968ccbb8dd18552589bc8"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,1603982e902609c032a8f53476e9291c"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,5aaec636729968ccbb8dd18552589bc8"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,1603982e902609c032a8f53476e9291c"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:22:32.991993135",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Alternative chromosome names - normalization disabled": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,19def69a8fae5262b0b5264f6d9fc77a"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,ce3d52f157a1ad048d33b70e23341285"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,19def69a8fae5262b0b5264f6d9fc77a"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,ce3d52f157a1ad048d33b70e23341285"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:22:36.969421907",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Identical XML files - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.genomesize_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,b11a6c3283566d2657e8583298b92fd1"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:22:48.945941905",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

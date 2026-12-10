@@ -1,0 +1,62 @@
+FROM ubuntu:18.04
+
+LABEL org.opencontainers.image.source="https://github.com/ElenaPianfetti/canvasvalidation" \
+      org.opencontainers.image.title="FlagUniqueKmers" \
+      org.opencontainers.image.description="Historical Canvas utility for k-mer uniqueness mask generation" \
+      org.opencontainers.image.version="1.40.0.1613"
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+
+ARG DOTNET_VERSION=2.0.9
+ARG CANVAS_VERSION=1.40.0.1613
+
+# Historical Canvas licence and third-party notices
+COPY licenses/ /usr/share/doc/canvas/
+
+# Install runtime dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        libssl1.0.0 \
+        libunwind8 \
+        libicu60 \
+        libcurl4 \
+        zlib1g \
+        liblttng-ust0 && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install .NET Core runtime
+RUN mkdir -p /opt/dotnet && \
+    curl -fL \
+        "https://builds.dotnet.microsoft.com/dotnet/Runtime/${DOTNET_VERSION}/dotnet-runtime-${DOTNET_VERSION}-linux-x64.tar.gz" \
+        -o /tmp/dotnet.tar.gz && \
+    tar -xzf /tmp/dotnet.tar.gz -C /opt/dotnet && \
+    rm /tmp/dotnet.tar.gz
+
+# Download Canvas and extract only FlagUniqueKmers
+# Exclude compression libraries not required for uncompressed FASTA processing
+RUN mkdir -p /opt/FlagUniqueKmers && \
+    curl -fL \
+        "https://github.com/Illumina/canvas/releases/download/${CANVAS_VERSION}%2Bmaster/Canvas-${CANVAS_VERSION}.master_x64.tar.gz" \
+        -o /tmp/canvas.tar.gz && \
+    tar -xzf /tmp/canvas.tar.gz \
+        --exclude='*/libFileCompression.so' \
+        --exclude='*/FileCompression.dll' \
+        --strip-components=3 \
+        -C /opt/FlagUniqueKmers \
+        "Canvas-${CANVAS_VERSION}+master_x64/Tools/FlagUniqueKmers" && \
+    rm /tmp/canvas.tar.gz && \
+    test -f /opt/FlagUniqueKmers/FlagUniqueKmers.dll && \
+    test ! -e /opt/FlagUniqueKmers/libFileCompression.so && \
+    test ! -e /opt/FlagUniqueKmers/FileCompression.dll
+
+ENV PATH="/opt/dotnet:${PATH}"
+
+# Expose FlagUniqueKmers as a command
+RUN printf '%s\n' \
+    '#!/bin/sh' \
+    'exec /opt/dotnet/dotnet /opt/FlagUniqueKmers/FlagUniqueKmers.dll "$@"' \
+    > /usr/local/bin/FlagUniqueKmers && \
+    chmod +x /usr/local/bin/FlagUniqueKmers

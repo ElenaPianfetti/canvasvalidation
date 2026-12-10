@@ -1,0 +1,1358 @@
+{
+    "Identical masks": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,6a8ea16cd19f2995e72846b3a5662f6c"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,443d6cc1a7d4cc019bff09c08a92c745"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,6a8ea16cd19f2995e72846b3a5662f6c"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,443d6cc1a7d4cc019bff09c08a92c745"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:14:48.447693806",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Nucleotide differences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,78401b0d64e05a2cdd822f093a8ac735"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,00c3ed99b483339954178cec6abe6650"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,d568188489c31d143f9f4684449745e9"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,78401b0d64e05a2cdd822f093a8ac735"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,00c3ed99b483339954178cec6abe6650"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,d568188489c31d143f9f4684449745e9"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:00.657854343",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Nonprimary contigs only": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,746aed057cd9f692542096fbfaff6b2e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,5850f72acdc791fc4ea0e11559c772b8"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,558233d46fd995be63d774d7ef2abf63"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,746aed057cd9f692542096fbfaff6b2e"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,5850f72acdc791fc4ea0e11559c772b8"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,558233d46fd995be63d774d7ef2abf63"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:16.973541779",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Missing and additional contigs": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,f203bfbbd279409f5841abf53c4a7d20"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,b1d965780262bb15fa115179573d51fb"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,f4fd1262a54df14eb25f1ddf0666ee84"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,f203bfbbd279409f5841abf53c4a7d20"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,b1d965780262bb15fa115179573d51fb"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,f4fd1262a54df14eb25f1ddf0666ee84"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:08.82592398",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Zero maximum differences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,88a37c65bbc285953a244c94179ff10f"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,78be9ae8edfed8ec39d16b2f931e9931"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,88a37c65bbc285953a244c94179ff10f"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,78be9ae8edfed8ec39d16b2f931e9931"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,9779b3bf4d40d6287ad96bba5559b3ef"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:29.170992288",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "K-mer comparison - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_contigs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_unmatched_contigs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_contigs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "legacy_patched",
+                        "original_vs_candidate_legacy_patched.kmer_unmatched_contigs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:49.244249196",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Mixed nucleotide and case differences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,ebc6c9233846cfe8dce784925327b51d"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,522e3544c4df654d732c5f70e5857193"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,ffac835bd7091337a0310a1a8f57cbcf"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,ebc6c9233846cfe8dce784925327b51d"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,522e3544c4df654d732c5f70e5857193"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,ffac835bd7091337a0310a1a8f57cbcf"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:04.786936986",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "All contigs": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,88a37c65bbc285953a244c94179ff10f"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,78be9ae8edfed8ec39d16b2f931e9931"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,58f157e795471dc1c821e305e84671df"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,88a37c65bbc285953a244c94179ff10f"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,78be9ae8edfed8ec39d16b2f931e9931"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,58f157e795471dc1c821e305e84671df"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:21.047501486",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Generated unique only": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,bd2268cbcc8c539f9d9777f43127b00e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,efaaf101a34bcc2445ea987fc01f77ff"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,f2d5d6f886d36b273ae18c811e56a730"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,bd2268cbcc8c539f9d9777f43127b00e"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,efaaf101a34bcc2445ea987fc01f77ff"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,f2d5d6f886d36b273ae18c811e56a730"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:14:56.664553478",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Primary contigs only": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,ebc6c9233846cfe8dce784925327b51d"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,522e3544c4df654d732c5f70e5857193"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,ffac835bd7091337a0310a1a8f57cbcf"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,ebc6c9233846cfe8dce784925327b51d"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,522e3544c4df654d732c5f70e5857193"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,ffac835bd7091337a0310a1a8f57cbcf"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:12.882483327",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Maximum differences per contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,88a37c65bbc285953a244c94179ff10f"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,78be9ae8edfed8ec39d16b2f931e9931"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,22e39ccaffe5d95b62f0f5cfca0ff15e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,88a37c65bbc285953a244c94179ff10f"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,78be9ae8edfed8ec39d16b2f931e9931"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,22e39ccaffe5d95b62f0f5cfca0ff15e"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:15:25.116984319",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Original unique only": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,1ce650fa45daf586c45aeee3a242de82"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,dcce0c021788576011ec8b9cd606fece"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,e0d66219353ff419a6c21a6d10f00079"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "4": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_mqc.json:md5,1ce650fa45daf586c45aeee3a242de82"
+                    ]
+                ],
+                "contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_contigs.tsv:md5,dcce0c021788576011ec8b9cd606fece"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_differences.tsv:md5,e0d66219353ff419a6c21a6d10f00079"
+                    ]
+                ],
+                "unmatched_contigs": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "modern",
+                        "original_vs_candidate_modern.kmer_unmatched_contigs.tsv:md5,7a9c3a7bc5602ea91695f9f51a0124ba"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,bc1dbbf8013811ebb7cde39d75fed347"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T16:14:52.516483485",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+
+name: "filtercreate"
+description: Generate Canvas exclusion filters from GRC modelled regions
+keywords:
+  - reference
+  - genome
+  - centromere
+  - heterochromatin
+  - bed
+  - canvas
+tools:
+  - "python":
+      description: "Python programming language"
+      homepage: "https://www.python.org/"
+      documentation: "https://docs.python.org/3/"
+      licence: ["PSF-2.0"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing assembly metadata, including id and assembly
+    - modelled_regions:
+        type: file
+        description: GRC modelled regions annotation table
+        pattern: "*.tsv"
+
+output:
+  bed:
+    - - meta:
+          type: map
+          description: Groovy Map containing assembly metadata
+      - "filter13*.bed":
+          type: file
+          description: >
+            Canvas exclusion filter containing centromeric and optionally
+            heterochromatic regions, preserving the historical Illumina
+            coordinate convention
+          pattern: "filter13*.bed"
+  versions:
+    - "versions.yml":
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

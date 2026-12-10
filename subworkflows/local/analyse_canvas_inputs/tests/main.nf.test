@@ -1,0 +1,746 @@
+import groovy.json.JsonSlurper
+nextflow_workflow {
+
+    name "Test Subworkflow ANALYSE_CANVAS_INPUTS"
+    script "../main.nf"
+    workflow "ANALYSE_CANVAS_INPUTS"
+
+    tag "subworkflows"
+    tag "subworkflows_"
+    tag "subworkflows/analyse_canvas_inputs"
+
+    tag "genomesizecreate"
+    tag "genomesizeannotate"
+    tag "genomesizecompare"
+
+    tag "kmercreate"
+    tag "kmercompare"
+    tag "kmerinspect"
+    tag "kmercheck"
+
+    tag "filtercreate"
+    tag "filtercompare"
+    tag "filterannotate"
+
+    tag "ploidycreate"
+    tag "ploidycompare"
+
+    tag "local_only"
+
+    config "./nextflow.config"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("Original reference reproduction") {
+
+        when {
+            workflow {
+                """
+                def fixture = "\${projectDir}/tests/fixtures/analyse_canvas_inputs"
+
+                def meta = [
+                    id: 'original',
+                    assembly: 'GRCh38',
+                    role: 'original',
+                    source: 'illumina',
+                    kmer_1_40: "\${fixture}/original/kmer_1_40.fa"
+                ]
+
+                input[0] = channel.of([
+                    meta,
+                    file("\${fixture}/original/genome.fa", checkIfExists: true),
+                    file("\${fixture}/original/genome.fa.fai", checkIfExists: true),
+                    file("\${fixture}/original/genome.dict", checkIfExists: true)
+                ])
+
+                input[1] = channel.of([
+                    meta,
+                    file("\${fixture}/original/GenomeSize.xml", checkIfExists: true),
+                    file("\${fixture}/original/kmer.fa", checkIfExists: true),
+                    file("\${fixture}/original/filter13.bed", checkIfExists: true)
+                ])
+
+                input[2] = channel.of([
+                    'GRCh38',
+                    file("\${fixture}/auxiliary/Modeled_regions_for_GRCh38.tsv", checkIfExists: true),
+                    file("\${fixture}/auxiliary/gap.txt", checkIfExists: true),
+                    file("\${fixture}/auxiliary/centromeres.txt", checkIfExists: true),
+                    file("\${fixture}/auxiliary/PAR_GRCh38.tsv", checkIfExists: true),
+                    file("\${fixture}/auxiliary/male.vcf", checkIfExists: true),
+                    file("\${fixture}/auxiliary/female.vcf", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            assertAll(
+                { assert workflow.out.genomesize_generated.size() == 1 },
+                { assert workflow.out.genomesize_annotated.size() == 1 },
+                { assert workflow.out.genomesize_comparison.size() == 1 },
+                { assert workflow.out.genomesize_differences.size() == 1 },
+                { assert workflow.out.kmer_generated.size() == 1 },
+                { assert workflow.out.kmer_generation_log.isEmpty() },
+                { assert workflow.out.kmer_comparison.size() == 1 },
+                { assert workflow.out.kmer_contigs.size() == 1 },
+                { assert workflow.out.kmer_differences.size() == 1 },
+                { assert workflow.out.kmer_unmatched_contigs.size() == 1 },
+                { assert workflow.out.kmer_inspection.size() == 1 },
+                { assert workflow.out.kmer_check_report.size() == 1 },
+                { assert workflow.out.kmer_check_results.size() == 1 },
+                { assert workflow.out.filter_generated.size() == 1 },
+                { assert workflow.out.filter_comparison.size() == 1 },
+                { assert workflow.out.filter_comparison_report.size() == 1 },
+                { assert workflow.out.filter_differences.size() == 1 },
+                { assert workflow.out.filter_annotation.size() == 2 },
+                { assert workflow.out.filter_annotation_report.size() == 2 },
+                { assert workflow.out.filter_annotation_intervals.size() == 2 },
+                { assert workflow.out.filter_annotation_summary.size() == 2 },
+                { assert workflow.out.ploidy_generated.size() == 1 },
+                { assert workflow.out.ploidy_comparison.size() == 1 },
+                { assert workflow.out.ploidy_comparison_report.size() == 1 },
+                { assert workflow.out.ploidy_differences.size() == 1 },
+                { assert workflow.out.multiqc_files.size() == 6 },
+                { assert workflow.out.versions.size() == 12 },
+                {
+                    def report = new JsonSlurper().parse(
+                        path(
+                            workflow.out.genomesize_comparison[0][2]
+                        ).toFile()
+                    )
+
+                    def summary = report.data.original_vs_original
+
+                    assert summary.original_contigs == 3
+                    assert summary.candidate_contigs == 3
+                    assert summary.shared_contigs == 3
+                    assert summary.matching_contigs == 3
+                    assert summary.sequence_differences == 0
+                    assert summary.annotation_differences == 0
+                    assert summary.status == 'EXACT MATCH'
+                },
+                {
+                    def generated = workflow.out.kmer_generated[0]
+
+                    assert generated[0].id == 'original'
+                    assert generated[1] == 'modern'
+                    assert path(generated[2]).getFileName().toString() == 'kmer_1_40.fa'
+                },
+                {
+                    def rows = path(workflow.out.kmer_differences[0][3])
+                        .readLines()
+                        .drop(1)
+
+                    assert rows.isEmpty()
+                },
+                {
+                    def report = path(workflow.out.kmer_inspection[0][3]).text
+
+                    assert !report.contains('CASE DIFFERENCE')
+                    assert !report.contains('NUCLEOTIDE DIFFERENCE')
+                },
+                {
+                    def rows = path(workflow.out.kmer_check_results[0][3])
+                        .readLines()
+                        .drop(1)
+
+                    assert rows.isEmpty()
+                },
+                {
+                    def generated = workflow.out.filter_generated[0]
+
+                    assert generated[0].id == 'GRC_GRCh38'
+                    assert generated[0].assembly == 'GRCh38'
+
+                    assert path(generated[1]).getFileName().toString() == 'filter13.bed'
+
+                    assert path(generated[1]).readLines() == [
+                        'chr1\t4\t8\tcentromere'
+                    ]
+                },
+                {
+                    def comparison = workflow.out.filter_comparison[0]
+
+                    assert comparison[0].id == 'original'
+                    assert comparison[1].id == 'GRC_GRCh38'
+
+                    def report = new JsonSlurper().parse(
+                        path(comparison[2]).toFile()
+                    )
+
+                    def summary = report.data.values().first()
+
+                    assert summary.status == 'IDENTICAL'
+                    assert summary.identical_files == true
+                    assert summary.original_intervals == 1
+                    assert summary.generated_intervals == 1
+                    assert summary.shared_coordinates == 1
+                    assert summary.matching_intervals == 1
+                    assert summary.original_only == 0
+                    assert summary.generated_only == 0
+                    assert summary.annotation_differences == 0
+                },
+                {
+                    def differences = workflow.out.filter_differences[0]
+
+                    assert path(differences[2]).readLines().drop(1).isEmpty()
+                },
+                {
+                    def summary = workflow.out.filter_annotation_summary.find {
+                        it[1] == 'gap'
+                    }
+
+                    assert summary[0].id == 'original'
+
+                    assert path(summary[2]).readLines() == [
+                        'category\ttotal\texact\tcovered\tpartial\tnot_covered',
+                        'centromere\t1\t1\t0\t0\t0',
+                        'contig\t1\t0\t1\t0\t0',
+                        'scaffold\t1\t0\t0\t1\t0',
+                        'telomere\t1\t0\t0\t0\t1',
+                        'TOTAL\t4\t1\t1\t1\t1'
+                    ]
+                },
+                                {
+                    def summary = workflow.out.filter_annotation_summary.find {
+                        it[1] == 'centromeres'
+                    }
+
+                    assert summary[0].id == 'original'
+
+                    assert path(summary[2]).readLines() == [
+                        'category\ttotal\texact\tcovered\tpartial\tnot_covered',
+                        'centromere\t2\t0\t0\t1\t1',
+                        'TOTAL\t2\t0\t0\t1\t1'
+                    ]
+                },
+                                {
+                    def intervals = workflow.out.filter_annotation_intervals.find {
+                        it[1] == 'centromeres'
+                    }
+
+                    def rows = path(intervals[2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t', -1).toList() }
+
+                    assert rows.size() == 2
+
+                    assert rows[0][0] == '1'
+                    assert rows[0][1] == '3'
+                    assert rows[0][2] == '8'
+                    assert rows[0][4] == '5'
+                    assert rows[0][5] == '4'
+                    assert rows[0][6] == '1'
+                    assert rows[0][7].toDouble() == 80.0
+                    assert rows[0][8] == 'PARTIAL'
+
+                    assert rows[1][1] == '10'
+                    assert rows[1][2] == '12'
+                    assert rows[1][5] == '0'
+                    assert rows[1][6] == '2'
+                    assert rows[1][8] == 'NOT_COVERED'
+                },
+                {
+                    def reports = workflow.out.multiqc_files.collect {
+                        new JsonSlurper().parse(path(it).toFile())
+                    }
+
+                    assert reports.count { it.id == 'filtercompare_table' } == 1
+                    assert reports.count { it.id == 'filterannotate_table' } == 2
+                },
+                                {
+                    def generated = workflow.out.ploidy_generated[0]
+
+                    assert generated[0].id == 'original'
+                    assert generated[0].assembly == 'GRCh38'
+
+                    assert path(generated[1]).getFileName().toString() ==
+                        'ploidy_male.vcf'
+
+                    assert path(generated[2]).getFileName().toString() ==
+                        'ploidy_female.vcf'
+                },
+                {
+                    def generated = workflow.out.ploidy_generated[0]
+
+                    def male = path(generated[1])
+                        .readLines()
+                        .findAll { !it.startsWith('#') }
+
+                    def female = path(generated[2])
+                        .readLines()
+                        .findAll { !it.startsWith('#') }
+
+                    assert male == [
+                        'chrX\t0\t.\tN\t<CNV>\t.\tPASS\tEND=2\tCN\t1',
+                        'chrX\t5\t.\tN\t<CNV>\t.\tPASS\tEND=15\tCN\t1',
+                        'chrX\t18\t.\tN\t<CNV>\t.\tPASS\tEND=20\tCN\t1',
+                        'chrY\t0\t.\tN\t<CNV>\t.\tPASS\tEND=12\tCN\t1'
+                    ]
+
+                    assert female == [
+                        'chrY\t0\t.\tN\t<CNV>\t.\tPASS\tEND=12\tCN\t0'
+                    ]
+                },
+                {
+                    def comparison = workflow.out.ploidy_comparison[0]
+
+                    assert comparison[0].id == 'nfcore_GRCh38'
+                    assert comparison[0].assembly == 'GRCh38'
+                    assert comparison[1].id == 'original'
+
+                    def report = new JsonSlurper().parse(
+                        path(comparison[2]).toFile()
+                    )
+
+                    assert report.id == 'ploidycompare_table'
+                    assert report.data.size() == 2
+
+                    assert report.data.nfcore_GRCh38_vs_original_male == [
+                        sex: 'male',
+                        normalized_names: false,
+                        original_records: 4,
+                        generated_records: 4,
+                        shared_coordinates: 4,
+                        matching_records: 4,
+                        original_only: 0,
+                        generated_only: 0,
+                        copy_number_differences: 0,
+                        identical_files: true,
+                        status: 'IDENTICAL'
+                    ]
+
+                    assert report.data.nfcore_GRCh38_vs_original_female == [
+                        sex: 'female',
+                        normalized_names: false,
+                        original_records: 1,
+                        generated_records: 1,
+                        shared_coordinates: 1,
+                        matching_records: 1,
+                        original_only: 0,
+                        generated_only: 0,
+                        copy_number_differences: 0,
+                        identical_files: true,
+                        status: 'IDENTICAL'
+                    ]
+                },
+                {
+                    def differences = workflow.out.ploidy_differences[0]
+
+                    assert path(differences[2]).readLines() == [
+                        'sex\tcontig\tstart\tend\toriginal_cn\tgenerated_cn\tdifference_type'
+                    ]
+                },
+                {
+                    def reports = workflow.out.multiqc_files.collect {
+                        new JsonSlurper().parse(path(it).toFile())
+                    }
+
+                    assert reports.count {
+                        it.id == 'ploidycompare_table'
+                    } == 1
+                },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("Original and candidate reference analysis") {
+
+        when {
+            workflow {
+                """
+                def fixture = "\${projectDir}/tests/fixtures/analyse_canvas_inputs"
+
+                def original_meta = [
+                    id: 'original',
+                    assembly: 'GRCh38',
+                    role: 'original',
+                    source: 'illumina',
+                    kmer_1_40: "\${fixture}/original/kmer_1_40.fa"
+                ]
+
+                def candidate_meta = [
+                    id: 'candidate',
+                    assembly: 'GRCh38',
+                    role: 'candidate',
+                    source: 'igenomes',
+                    kmer_1_40: "\${fixture}/candidate/kmer_1_40.fa"
+                ]
+
+                input[0] = channel.of(
+                    [
+                        original_meta,
+                        file("\${fixture}/original/genome.fa", checkIfExists: true),
+                        file("\${fixture}/original/genome.fa.fai", checkIfExists: true),
+                        file("\${fixture}/original/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        candidate_meta,
+                        file("\${fixture}/candidate/genome.fa", checkIfExists: true),
+                        file("\${fixture}/candidate/genome.fa.fai", checkIfExists: true),
+                        file("\${fixture}/candidate/genome.dict", checkIfExists: true)
+                    ]
+                )
+
+                input[1] = channel.of([
+                    original_meta,
+                    file("\${fixture}/original/GenomeSize.xml", checkIfExists: true),
+                    file("\${fixture}/original/kmer.fa", checkIfExists: true),
+                    file("\${fixture}/original/filter13.bed", checkIfExists: true)
+                ])
+
+                input[2] = channel.of([
+                    'GRCh38',
+                    file("\${fixture}/auxiliary/Modeled_regions_for_GRCh38.tsv", checkIfExists: true),
+                    file("\${fixture}/auxiliary/gap.txt", checkIfExists: true),
+                    file("\${fixture}/auxiliary/centromeres.txt", checkIfExists: true),
+                    file("\${fixture}/auxiliary/PAR_GRCh38.tsv", checkIfExists: true),
+                    file("\${fixture}/auxiliary/male.vcf", checkIfExists: true),
+                    file("\${fixture}/auxiliary/female.vcf", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            assertAll(
+                { assert workflow.out.genomesize_generated.size() == 2 },
+                { assert workflow.out.genomesize_annotated.size() == 2 },
+                { assert workflow.out.genomesize_comparison.size() == 2 },
+                { assert workflow.out.genomesize_differences.size() == 2 },
+                { assert workflow.out.kmer_generated.size() == 2 },
+                { assert workflow.out.kmer_generation_log.isEmpty() },
+                { assert workflow.out.kmer_comparison.size() == 2 },
+                { assert workflow.out.kmer_contigs.size() == 2 },
+                { assert workflow.out.kmer_differences.size() == 2 },
+                { assert workflow.out.kmer_unmatched_contigs.size() == 2 },
+                { assert workflow.out.kmer_inspection.size() == 2 },
+                { assert workflow.out.kmer_check_report.size() == 2 },
+                { assert workflow.out.kmer_check_results.size() == 2 },
+                { assert workflow.out.filter_generated.size() == 1 },
+                { assert workflow.out.filter_comparison.size() == 1 },
+                { assert workflow.out.filter_comparison_report.size() == 1 },
+                { assert workflow.out.filter_differences.size() == 1 },
+                { assert workflow.out.filter_annotation.size() == 2 },
+                { assert workflow.out.filter_annotation_report.size() == 2 },
+                { assert workflow.out.filter_annotation_intervals.size() == 2 },
+                { assert workflow.out.filter_annotation_summary.size() == 2 },
+                { assert workflow.out.ploidy_generated.size() == 2 },
+                { assert workflow.out.ploidy_comparison.size() == 2 },
+                { assert workflow.out.ploidy_comparison_report.size() == 2 },
+                { assert workflow.out.ploidy_differences.size() == 2 },
+                { assert workflow.out.multiqc_files.size() == 9 },
+                { assert workflow.out.versions.size() == 20 },
+                {
+                    def reports = workflow.out.genomesize_comparison.collectEntries {
+                        def report = new JsonSlurper().parse(
+                            path(it[2]).toFile()
+                        )
+
+                        [(it[1].id): report.data.values().first()]
+                    }
+
+                    assert reports.original.status == 'EXACT MATCH'
+
+                    assert reports.candidate.original_contigs == 3
+                    assert reports.candidate.candidate_contigs == 4
+                    assert reports.candidate.shared_contigs == 3
+                    assert reports.candidate.matching_contigs == 3
+                    assert reports.candidate.missing_contigs == 0
+                    assert reports.candidate.extra_contigs == 1
+                    assert reports.candidate.sequence_differences == 0
+                    assert reports.candidate.annotation_differences == 0
+                    assert reports.candidate.status == 'DIFFERENT'
+                },
+                {
+                    def differences = workflow.out.genomesize_differences.find {
+                        it[1].id == 'candidate'
+                    }
+
+                    def rows = path(differences[2])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t').toList() }
+
+                    assert rows == [
+                        [
+                            'chr2',
+                            'contigName',
+                            '<missing>',
+                            'chr2',
+                            'EXTRA_CONTIG'
+                        ]
+                    ]
+                },
+                {
+                    def differences = workflow.out.kmer_differences.find {
+                        it[1].id == 'candidate'
+                    }
+
+                    assert differences[0].id == 'original'
+                    assert differences[2] == 'modern'
+
+                    def rows = path(differences[3])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t').toList() }
+
+                    assert rows == [
+                        [
+                            'chr1',
+                            '1',
+                            'A',
+                            'a',
+                            'ORIGINAL_UNIQUE_ONLY'
+                        ]
+                    ]
+                },
+                {
+                    def inspection = workflow.out.kmer_inspection.find {
+                        it[1].id == 'candidate'
+                    }
+
+                    def report = path(inspection[3]).text
+
+                    assert report.contains('=== chr1:1-1 ===')
+                    assert report.contains('FASTA 1: A')
+                    assert report.contains('FASTA 2: a')
+                    assert report.count('CASE DIFFERENCE') == 1
+                    assert !report.contains('NUCLEOTIDE DIFFERENCE')
+                },
+                {
+                    def results = workflow.out.kmer_check_results.find {
+                        it[1].id == 'candidate'
+                    }
+
+                    def rows = path(results[3])
+                        .readLines()
+                        .drop(1)
+                        .collect { it.split('\t').toList() }
+
+                    assert rows == [
+                        [
+                            'chr1',
+                            '1',
+                            'ORIGINAL_UNIQUE_ONLY',
+                            'ACGT',
+                            'ACGT',
+                            '5',
+                            '0',
+                            '5',
+                            'false'
+                        ]
+                    ]
+                },
+                {
+                    def results = workflow.out.kmer_check_results.find {
+                        it[1].id == 'original'
+                    }
+
+                    assert path(results[3]).readLines().drop(1).isEmpty()
+                },
+                {
+                    def generated = workflow.out.filter_generated[0]
+
+                    assert generated[0].id == 'GRC_GRCh38'
+                    assert generated[0].assembly == 'GRCh38'
+
+                    assert path(generated[1]).readLines() == [
+                        'chr1\t4\t8\tcentromere'
+                    ]
+                },
+                {
+                    def comparison = workflow.out.filter_comparison[0]
+
+                    assert comparison[0].id == 'original'
+                    assert comparison[1].id == 'GRC_GRCh38'
+
+                    def report = new JsonSlurper().parse(
+                        path(comparison[2]).toFile()
+                    )
+
+                    assert report.data.values().first().status == 'IDENTICAL'
+                },
+                {
+                    assert workflow.out.filter_annotation.every {
+                        it[0].id == 'original'
+                    }
+
+                    assert workflow.out.filter_annotation.collect {
+                        it[1]
+                    }.sort() == ['centromeres', 'gap']
+                },
+                                {
+                    def generated = workflow.out.ploidy_generated
+
+                    assert generated.collect {
+                        it[0].id
+                    }.sort() == ['candidate', 'original']
+
+                    assert generated.every {
+                        it[0].assembly == 'GRCh38'
+                    }
+                },
+                {
+                    def generated = workflow.out.ploidy_generated.collectEntries {
+                        [
+                            (it[0].id): [
+                                male: path(it[1]).text,
+                                female: path(it[2]).text
+                            ]
+                        ]
+                    }
+
+                    assert generated.original.male ==
+                        generated.candidate.male
+
+                    assert generated.original.female ==
+                        generated.candidate.female
+                },
+                {
+                    def reports = workflow.out.ploidy_comparison.collectEntries {
+                        def report = new JsonSlurper().parse(
+                            path(it[2]).toFile()
+                        )
+
+                        [(it[1].id): report.data.values().toList()]
+                    }
+
+                    assert reports.keySet() == ['original', 'candidate'] as Set
+
+                    reports.each { reference, summaries ->
+
+                        assert summaries.size() == 2
+
+                        def male = summaries.find {
+                            it.sex == 'male'
+                        }
+
+                        def female = summaries.find {
+                            it.sex == 'female'
+                        }
+
+                        assert male.status == 'IDENTICAL'
+                        assert male.identical_files == true
+                        assert male.original_records == 4
+                        assert male.generated_records == 4
+                        assert male.shared_coordinates == 4
+                        assert male.matching_records == 4
+                        assert male.original_only == 0
+                        assert male.generated_only == 0
+                        assert male.copy_number_differences == 0
+
+                        assert female.status == 'IDENTICAL'
+                        assert female.identical_files == true
+                        assert female.original_records == 1
+                        assert female.generated_records == 1
+                        assert female.shared_coordinates == 1
+                        assert female.matching_records == 1
+                        assert female.original_only == 0
+                        assert female.generated_only == 0
+                        assert female.copy_number_differences == 0
+                    }
+                },
+                {
+                    assert workflow.out.ploidy_differences.every {
+                        path(it[2]).readLines().drop(1).isEmpty()
+                    }
+                },
+                {
+                    def reports = workflow.out.multiqc_files.collect {
+                        new JsonSlurper().parse(path(it).toFile())
+                    }
+
+                    assert reports.count {
+                        it.id == 'ploidycompare_table'
+                    } == 2
+                },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("Original reference analysis - stub") {
+
+        options "-stub-run"
+
+        when {
+            workflow {
+                """
+                def fixture = "\${projectDir}/tests/fixtures/analyse_canvas_inputs"
+
+                def meta = [
+                    id: 'original',
+                    assembly: 'GRCh38',
+                    role: 'original',
+                    source: 'illumina'
+                ]
+
+                input[0] = channel.of([
+                    meta,
+                    file("\${fixture}/original/genome.fa", checkIfExists: true),
+                    file("\${fixture}/original/genome.fa.fai", checkIfExists: true),
+                    file("\${fixture}/original/genome.dict", checkIfExists: true)
+                ])
+
+                input[1] = channel.of([
+                    meta,
+                    file("\${fixture}/original/GenomeSize.xml", checkIfExists: true),
+                    file("\${fixture}/original/kmer.fa", checkIfExists: true),
+                    file("\${fixture}/original/filter13.bed", checkIfExists: true)
+                ])
+
+                input[2] = channel.of([
+                    'GRCh38',
+                    file("\${fixture}/auxiliary/Modeled_regions_for_GRCh38.tsv", checkIfExists: true),
+                    file("\${fixture}/auxiliary/gap.txt", checkIfExists: true),
+                    file("\${fixture}/auxiliary/centromeres.txt", checkIfExists: true),
+                    file("\${fixture}/auxiliary/PAR_GRCh38.tsv", checkIfExists: true),
+                    file("\${fixture}/auxiliary/male.vcf", checkIfExists: true),
+                    file("\${fixture}/auxiliary/female.vcf", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            assertAll(
+                { assert workflow.out.genomesize_generated.size() == 1 },
+                { assert workflow.out.genomesize_annotated.size() == 1 },
+                { assert workflow.out.genomesize_comparison.size() == 1 },
+                { assert workflow.out.genomesize_differences.size() == 1 },
+                { assert workflow.out.kmer_generated.size() == 1 },
+                { assert workflow.out.kmer_generation_log.size() == 1 },
+                { assert workflow.out.kmer_comparison.size() == 1 },
+                { assert workflow.out.kmer_contigs.size() == 1 },
+                { assert workflow.out.kmer_differences.size() == 1 },
+                { assert workflow.out.kmer_unmatched_contigs.size() == 1 },
+                { assert workflow.out.kmer_inspection.size() == 1 },
+                { assert workflow.out.kmer_check_report.size() == 1 },
+                { assert workflow.out.kmer_check_results.size() == 1 },
+                { assert workflow.out.filter_generated.size() == 1 },
+                { assert workflow.out.filter_comparison.size() == 1 },
+                { assert workflow.out.filter_comparison_report.size() == 1 },
+                { assert workflow.out.filter_differences.size() == 1 },
+                { assert workflow.out.filter_annotation.size() == 2 },
+                { assert workflow.out.filter_annotation_report.size() == 2 },
+                { assert workflow.out.filter_annotation_intervals.size() == 2 },
+                { assert workflow.out.filter_annotation_summary.size() == 2 },
+                { assert workflow.out.ploidy_generated.size() == 1 },
+                { assert workflow.out.ploidy_comparison.size() == 1 },
+                { assert workflow.out.ploidy_comparison_report.size() == 1 },
+                { assert workflow.out.ploidy_differences.size() == 1 },
+                { assert workflow.out.multiqc_files.size() == 6 },
+                { assert workflow.out.versions.size() == 13 },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+}

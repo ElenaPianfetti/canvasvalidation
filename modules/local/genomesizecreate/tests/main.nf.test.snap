@@ -1,0 +1,107 @@
+{
+    "Single contig - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "single",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,c5e5d54ed86a179f44c7c1b8020d8691"
+                ],
+                "versions": [
+                    "versions.yml:md5,c5e5d54ed86a179f44c7c1b8020d8691"
+                ],
+                "xml": [
+                    [
+                        {
+                            "id": "single",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T12:53:38.343576447",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Single contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "single",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,1235561524770da3440b9d312c5ab421"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,c5e5d54ed86a179f44c7c1b8020d8691"
+                ],
+                "versions": [
+                    "versions.yml:md5,c5e5d54ed86a179f44c7c1b8020d8691"
+                ],
+                "xml": [
+                    [
+                        {
+                            "id": "single",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,1235561524770da3440b9d312c5ab421"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T12:53:30.278284859",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Multiple contigs with unknown bases": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "multiple",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,f4e9187d7e74cd0d061e6e45c482cbd9"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,c5e5d54ed86a179f44c7c1b8020d8691"
+                ],
+                "versions": [
+                    "versions.yml:md5,c5e5d54ed86a179f44c7c1b8020d8691"
+                ],
+                "xml": [
+                    [
+                        {
+                            "id": "multiple",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,f4e9187d7e74cd0d061e6e45c482cbd9"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T12:53:34.38756946",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -10,12 +10,12 @@ The male and female ploidy VCF examples in the [nf-core `canvas/germline` module
 
 The coordinates used in the GRCh38 ploidy templates correspond to the pseudoautosomal regions (PARs) described by the [Genome Reference Consortium (GRC)](https://www.ncbi.nlm.nih.gov/grc/human).
 
-| Region | Chromosome | Start | Stop |
-|---|---|---:|---:|
-| PAR1 | X | 10001 | 2781479 |
-| PAR2 | X | 155701383 | 156030895 |
-| PAR1 | Y | 10001 | 2781479 |
-| PAR2 | Y | 56887903 | 57217415 |
+| Region | Chromosome |     Start |      Stop |
+| ------ | ---------- | --------: | --------: |
+| PAR1   | X          |     10001 |   2781479 |
+| PAR2   | X          | 155701383 | 156030895 |
+| PAR1   | Y          |     10001 |   2781479 |
+| PAR2   | Y          |  56887903 |  57217415 |
 
 Since no downloadable annotation table was identified, these coordinates were manually transcribed into [`bin/data/PAR_GRCh38.tsv`](../bin/data/PAR_GRCh38.tsv).
 
@@ -27,12 +27,12 @@ Inspection of the Canvas source code (`PloidyInfo.cs` and `ReferencePloidy.cs`) 
 
 The nf-core templates implement the following reference ploidy configuration:
 
-| Region | Male (XY) | Female (XX) |
-|---|---:|---:|
-| Autosomes | 2 | 2 |
-| Chromosome X outside PARs | 1 | 2 |
-| Chromosome X PARs | 2 | 2 |
-| Chromosome Y | 1 | 0 |
+| Region                    | Male (XY) | Female (XX) |
+| ------------------------- | --------: | ----------: |
+| Autosomes                 |         2 |           2 |
+| Chromosome X outside PARs |         1 |           2 |
+| Chromosome X PARs         |         2 |           2 |
+| Chromosome Y              |         1 |           0 |
 
 Only regions with a reference copy number different from 2 are explicitly included in the VCF files.
 

@@ -1,0 +1,278 @@
+{
+    "GRCh38 - download references - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "1000genomes_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "1000genomes"
+                        },
+                        "genome.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.dict:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "igenomes_hg38",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "genome.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.dict:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "illumina_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "genome.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.dict:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "ncbi_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "ncbi_GRCh38.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "ncbi_GRCh38.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "ncbi_GRCh38.fa.dict:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "illumina_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "GenomeSize.xml:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "kmer.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "GRCh38",
+                        "Modeled_regions_for_GRCh38.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "gap.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "centromeres.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "PAR_GRCh38.tsv:md5,8bf709b322e11790ad99f49c624fa2bd",
+                        "male.vcf:md5,47357b8190b09af7f51baa360b527659",
+                        "female.vcf:md5,f81528d85318de2b9ae9dfc4234468e9"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,108d27f317a4324bc7e3a9a5f417880b",
+                    "versions.yml:md5,108d27f317a4324bc7e3a9a5f417880b",
+                    "versions.yml:md5,4c2edc36f31b096888f0decb8fb3b010",
+                    "versions.yml:md5,deb469946acf00ba4643c78bc09c5c5a"
+                ],
+                "auxiliary": [
+                    [
+                        "GRCh38",
+                        "Modeled_regions_for_GRCh38.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "gap.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "centromeres.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "PAR_GRCh38.tsv:md5,8bf709b322e11790ad99f49c624fa2bd",
+                        "male.vcf:md5,47357b8190b09af7f51baa360b527659",
+                        "female.vcf:md5,f81528d85318de2b9ae9dfc4234468e9"
+                    ]
+                ],
+                "original_inputs": [
+                    [
+                        {
+                            "id": "illumina_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "GenomeSize.xml:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "kmer.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "references": [
+                    [
+                        {
+                            "id": "1000genomes_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "1000genomes"
+                        },
+                        "genome.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.dict:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "igenomes_hg38",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "genome.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.dict:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "illumina_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "genome.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "genome.fa.dict:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "ncbi_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "ncbi_GRCh38.fa:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "ncbi_GRCh38.fa.fai:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "ncbi_GRCh38.fa.dict:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,108d27f317a4324bc7e3a9a5f417880b",
+                    "versions.yml:md5,108d27f317a4324bc7e3a9a5f417880b",
+                    "versions.yml:md5,4c2edc36f31b096888f0decb8fb3b010",
+                    "versions.yml:md5,deb469946acf00ba4643c78bc09c5c5a"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T20:05:29.143098869",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "GRCh38 - existing references": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "igenomes_hg38",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "genome.fa:md5,9d081390c837f909c35ce6907bc1a64f",
+                        "genome.fa.fai:md5,1dbe2dad6d01980f920ccf0928e5f267",
+                        "genome.fa.dict:md5,5857da7ef0d21aba6fc757fbd0c2d61c"
+                    ],
+                    [
+                        {
+                            "id": "illumina_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "genome.fa:md5,507efe2f727f9efe2cc23b0627bfc604",
+                        "genome.fa.fai:md5,8faa378c9d01e2533c9ba50ab8a2fa10",
+                        "genome.fa.dict:md5,29cbb6117ea38676cfae0ca4f0279b4a"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "illumina_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "GenomeSize.xml:md5,253a35321219d565abd23d23b45d976d",
+                        "kmer.fa:md5,fb0cfe5a523b892b86b6a005f31d7f1b",
+                        "filter13.bed:md5,b17d106b956149437b9a613ec9af99d0"
+                    ]
+                ],
+                "2": [
+                    [
+                        "GRCh38",
+                        "Modeled_regions_for_GRCh38.tsv:md5,5a5505b3642e039b7cf51448c21077d7",
+                        "gap.txt:md5,7c42d46f3c8d6781e7c52ef327c59da2",
+                        "centromeres.txt:md5,85035af69d9dc8783819929141e44f3a",
+                        "PAR_GRCh38.tsv:md5,b1118a542a1db34d2718236876f5764c",
+                        "male.vcf:md5,5e1b679a49a4a978626564ba6f3117a5",
+                        "female.vcf:md5,f794bb8ac593517420ecec9600957345"
+                    ]
+                ],
+                "3": [
+                    
+                ],
+                "auxiliary": [
+                    [
+                        "GRCh38",
+                        "Modeled_regions_for_GRCh38.tsv:md5,5a5505b3642e039b7cf51448c21077d7",
+                        "gap.txt:md5,7c42d46f3c8d6781e7c52ef327c59da2",
+                        "centromeres.txt:md5,85035af69d9dc8783819929141e44f3a",
+                        "PAR_GRCh38.tsv:md5,b1118a542a1db34d2718236876f5764c",
+                        "male.vcf:md5,5e1b679a49a4a978626564ba6f3117a5",
+                        "female.vcf:md5,f794bb8ac593517420ecec9600957345"
+                    ]
+                ],
+                "original_inputs": [
+                    [
+                        {
+                            "id": "illumina_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "GenomeSize.xml:md5,253a35321219d565abd23d23b45d976d",
+                        "kmer.fa:md5,fb0cfe5a523b892b86b6a005f31d7f1b",
+                        "filter13.bed:md5,b17d106b956149437b9a613ec9af99d0"
+                    ]
+                ],
+                "references": [
+                    [
+                        {
+                            "id": "igenomes_hg38",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "genome.fa:md5,9d081390c837f909c35ce6907bc1a64f",
+                        "genome.fa.fai:md5,1dbe2dad6d01980f920ccf0928e5f267",
+                        "genome.fa.dict:md5,5857da7ef0d21aba6fc757fbd0c2d61c"
+                    ],
+                    [
+                        {
+                            "id": "illumina_GRCh38",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        "genome.fa:md5,507efe2f727f9efe2cc23b0627bfc604",
+                        "genome.fa.fai:md5,8faa378c9d01e2533c9ba50ab8a2fa10",
+                        "genome.fa.dict:md5,29cbb6117ea38676cfae0ca4f0279b4a"
+                    ]
+                ],
+                "versions": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T15:12:10.244668738",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}
