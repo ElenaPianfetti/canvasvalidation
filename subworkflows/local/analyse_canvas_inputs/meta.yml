@@ -1,13 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "analyse_canvas_inputs"
-## TODO nf-core: Add a description of the subworkflow and list keywords
 description: Generate, annotate and compare Canvas reference input files
 keywords:
   - canvas
   - reference
   - genome
   - validation
-## TODO nf-core: Add a list of the modules and/or subworkflows used in the subworkflow
 components:
   - genomesizecreate
   - genomesizeannotate
@@ -21,7 +19,6 @@ components:
   - filterannotate
   - ploidycreate
   - ploidycompare
-## TODO nf-core: List all of the channels used as input with a description and their structure
 input:
   - ch_references:
       type: file
@@ -50,7 +47,6 @@ input:
         - par
         - male_ploidy
         - female_ploidy
-## TODO nf-core: List all of the channels used as output with a descriptions and their structure
 output:
   - genomesize_generated:
       type: file
@@ -92,6 +88,13 @@ output:
         - meta
         - mode
         - log
+  - kmer_generation_sanitized_log:
+      type: file
+      description: Sanitised k-mer mask generation logs with variable timestamp information removed
+      structure:
+        - meta
+        - mode
+        - sanitized_log
   - kmer_comparison:
       type: file
       description: MultiQC summaries of k-mer mask comparisons
@@ -148,6 +151,40 @@ output:
         - meta2
         - mode
         - results
+  - filter_generated:
+      type: file
+      description: Exclusion filter BED files reconstructed from assembly-specific GRC annotations
+      structure:
+        - meta
+        - bed
+  - filter_comparison:
+      type: file
+      description: MultiQC summaries of original and reconstructed exclusion filter comparisons
+      structure:
+        - meta
+        - meta2
+        - report
+  - filter_comparison_report:
+      type: file
+      description: Human-readable exclusion filter comparison reports
+      structure:
+        - meta
+        - meta2
+        - report
+  - filter_differences:
+      type: file
+      description: Detailed exclusion filter interval and annotation differences
+      structure:
+        - meta
+        - meta2
+        - differences
+  - filter_annotation:
+      type: file
+      description: MultiQC summaries of exclusion filter coverage of genomic annotations
+      structure:
+        - meta
+        - format
+        - report
   - filter_annotation_report:
       type: file
       description: Human-readable genomic annotation coverage reports

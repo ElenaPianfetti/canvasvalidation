@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
+
 name: "comparechr"
 description: Compare individual reference genome contig sequences using raw and normalized MD5 checksums and known nucleotide counts.
 keywords:
@@ -12,7 +12,6 @@ keywords:
   - comparison
   - normalization
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - python:
       description: Python programming language.
       homepage: https://www.python.org/
@@ -26,7 +25,6 @@ tools:
       licence: ["MIT"]
 
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
         description: Metadata for the original reference genome.
@@ -54,7 +52,6 @@ input:
         description: Contig identifier selected for direct sequence comparison.
 
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
   comparison:
     - - meta:
           type: map

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
+
 name: "comparedict"
 description: Compare reference genome per-contig sequence MD5 checksums using sequence dictionaries.
 keywords:
@@ -9,7 +9,6 @@ keywords:
   - md5
   - comparison
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - python:
       description: Python programming language.
       homepage: https://www.python.org/
@@ -17,7 +16,6 @@ tools:
       licence: ["PSF-2.0"]
 
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
         description: Metadata for the original reference genome.
@@ -34,7 +32,6 @@ input:
         pattern: "*.dict"
 
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
   comparison:
     - - meta:
           type: map

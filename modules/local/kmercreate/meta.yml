@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
+
 name: "kmercreate"
 description: Generate a k-mer uniqueness mask using historical Canvas versions
 keywords:
@@ -8,7 +8,6 @@ keywords:
   - reference
   - uniqueness
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - canvas:
       description: Copy number variant calling software providing the FlagUniqueKmers utility
       homepage: https://github.com/Illumina/canvas
@@ -17,7 +16,6 @@ tools:
       licence: ["GPL-3.0-only"]
 
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
         description: Groovy Map containing reference metadata
@@ -33,7 +31,6 @@ input:
           (Canvas 1.11.0 with dictionary limit and bookkeeping patches).
 
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
   kmer:
     - - meta:
           type: map

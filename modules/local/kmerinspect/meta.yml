@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
+
 name: "kmerinspect"
 description: Inspect selected nucleotide and case differences between Canvas k-mer masks
 keywords:
@@ -9,7 +9,6 @@ keywords:
   - uniqueness
   - reference
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - python:
       description: Programming language for sequence inspection and report generation
       homepage: https://www.python.org/
@@ -24,7 +23,6 @@ tools:
       licence: ["MIT"]
 
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
         description: Groovy Map containing original reference metadata
@@ -51,7 +49,6 @@ input:
         pattern: "*.kmer_differences.tsv"
 
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
   inspection:
     - - meta:
           type: map

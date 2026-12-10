@@ -1,5 +1,4 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "comparefai"
 description: Compare reference genome contig names, lengths and order using FASTA indexes.
 keywords:
@@ -9,7 +8,6 @@ keywords:
   - contig
   - comparison
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - python:
       description: Python programming language.
       homepage: https://www.python.org/
@@ -17,7 +15,6 @@ tools:
       licence: ["PSF-2.0"]
 
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
         description: Metadata for the original reference genome.
@@ -34,7 +31,6 @@ input:
         pattern: "*.fai"
 
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
   comparison:
     - - meta:
           type: map
@@ -62,16 +58,6 @@ output:
         type: file
         description: File containing software versions.
         pattern: "versions.yml"
-  versions_python:
-    - - ${task.process}:
-          type: string
-          description: Process name.
-      - python:
-          type: string
-          description: Software name.
-      - python --version | sed 's/Python //':
-          type: eval
-          description: Python version.
 
 authors:
   - "@ElenaPianfetti"

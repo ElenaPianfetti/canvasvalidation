@@ -1,5 +1,4 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "kmercheck"
 description: Check exact k-mer occurrences at selected Canvas uniqueness disagreements
 keywords:
@@ -8,7 +7,6 @@ keywords:
   - uniqueness
   - reference
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - python:
       description: Programming language for sequence searching and report generation
       homepage: https://www.python.org/
@@ -23,7 +21,6 @@ tools:
       licence: ["MIT"]
 
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
         description: Groovy Map containing original reference metadata
@@ -43,7 +40,6 @@ input:
         pattern: "*.kmer_differences.tsv"
 
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
   report:
     - - meta:
           type: map
@@ -58,6 +54,25 @@ output:
           type: file
           description: Detailed occurrence counts, reported hit locations and uniqueness classifications
           pattern: "*.kmer_check.txt"
+  results:
+    - - meta:
+          type: map
+          description: Groovy Map containing original reference metadata
+      - meta2:
+          type: map
+          description: Groovy Map containing candidate reference metadata
+      - mode:
+          type: string
+          description: K-mer generation mode
+      - "*.kmer_check.tsv":
+          type: file
+          description: Structured report containing extracted k-mer sequences, occurrence counts and uniqueness classifications
+          pattern: "*.kmer_check.tsv"
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
 
 authors:
   - "@ElenaPianfetti"

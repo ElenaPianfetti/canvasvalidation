@@ -1,58 +1,44 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: "aws_s3cp"
-description: write your description here
+description: Download an individual file from Amazon S3 using the AWS Command Line Interface.
 keywords:
-  - sort
-  - example
-  - genomics
+  - aws
+  - s3
+  - download
+  - storage
+  - file
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
-  - "aws":
-      description: "Universal Command Line Environment for AWS"
-      homepage: "None"
-      documentation: "None"
-      tool_dev_url: "None"
-      doi: ""
-      licence: ["Apache License 2.0"]
-      identifier: null
+  - aws:
+      description: Universal Command Line Interface for Amazon Web Services.
+      homepage: https://aws.amazon.com/cli/
+      documentation: https://docs.aws.amazon.com/cli/
+      tool_dev_url: https://github.com/aws/aws-cli
+      licence: ["Apache-2.0"]
 
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
-        description: |
-          Groovy Map containing sample information
-          e.g. `[ id:'sample1' ]`
-    - bam:
-        type: file
-        description: Sorted BAM/CRAM/SAM file
-        pattern: "*.{bam,cram,sam}"
-        ontologies:
-          - edam: "http://edamontology.org/format_2572" # BAM
-          - edam: "http://edamontology.org/format_2573" # CRAM
-          - edam: "http://edamontology.org/format_3462" # SAM
+        description: Groovy Map containing resource metadata.
+    - url:
+        type: string
+        description: S3 URI of the source file.
+    - filename:
+        type: string
+        description: Name of the downloaded file.
 
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
-  bam:
+  file:
     - - meta:
           type: map
-          description: |
-            Groovy Map containing sample information
-            e.g. `[ id:'sample1' ]`
-      - "*.bam":
+          description: Groovy Map containing resource metadata.
+      - "${filename}":
           type: file
-          description: Sorted BAM/CRAM/SAM file
-          pattern: "*.{bam,cram,sam}"
-          ontologies:
-            - edam: "http://edamontology.org/format_2572" # BAM
-            - edam: "http://edamontology.org/format_2573" # CRAM
-            - edam: "http://edamontology.org/format_3462" # SAM
+          description: File downloaded from the specified S3 URI.
+          pattern: "${filename}"
   versions:
-    - "versions.yml":
+    - versions.yml:
         type: file
-        description: File containing software versions
+        description: File containing software versions.
         pattern: "versions.yml"
         ontologies:
           - edam: "http://edamontology.org/format_3750" # YAML

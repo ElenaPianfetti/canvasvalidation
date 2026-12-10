@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
+
 name: "genomesizecreate"
 description: Generate GenomeSize.xml from a reference FASTA using Illumina Pisces
 keywords:
@@ -9,7 +9,6 @@ keywords:
   - xml
   - canvas
 tools:
-  ## TODO nf-core: Add a description and other details for the software below
   - "pisces":
       description: "Illumina Pisces variant calling software and associated utilities"
       homepage: "https://github.com/Illumina/Pisces"
@@ -17,7 +16,6 @@ tools:
       licence: ["GPL-3.0-only"]
 
 input:
-  ### TODO nf-core: Add a description of all of the variables used as input
   - - meta:
         type: map
         description: |
@@ -29,7 +27,6 @@ input:
         pattern: "*.fa"
 
 output:
-  ### TODO nf-core: Add a description of all of the variables used as output
   xml:
     - - meta:
           type: map
