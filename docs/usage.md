@@ -1,211 +1,412 @@
-# ElenaPianfetti/canvasvalidation: Usage
-
-> _Documentation of pipeline parameters is generated automatically from the pipeline schema and can no longer be found in markdown files._
+# Canvasvalidation: Usage
 
 ## Introduction
 
-<!-- TODO nf-core: Add documentation about anything specific to running your pipeline. For general topics, please point to (and add to) the main nf-core website. -->
+Canvasvalidation is an independent nf-core-style Nextflow pipeline for the generation, comparison and validation of reference-specific inputs for Canvas germline copy number variant (CNV) detection.
+
+The pipeline currently supports GRCh38 and performs:
+
+- Reference genome preparation and comparison.
+- GenomeSize.xml generation, annotation and comparison.
+- K-mer uniqueness mask generation, comparison and investigation.
+- Exclusion filter generation, comparison and annotation.
+- Ploidy VCF generation and comparison.
+
+The pipeline does not perform read alignment, Canvas CNV calling or GIAB functional validation.
+These analyses are available through the original standalone Bash/Python implementation described in the [scientific documentation](README.md).
+
+## Requirements
+
+The pipeline has been validated locally using:
+
+- A Linux environment on x86-64 (linux/amd64).
+- Nextflow >= 25.10.4.
+- Docker.
+- Sufficient storage and memory for the selected analyses.
+
+An internet connection is required to download software containers and reference resources that are not already available locally.
+
+### Custom containers
+
+The pipeline uses custom containers for historical Illumina software.
+These must be built locally before running the pipeline.
+
+From the repository root:
+
+```bash
+docker build --platform linux/amd64 \
+    -f containers/create-genome-size/Dockerfile.nextflow \
+    -t localhost:5000/create-genome-size-nextflow:5.2.10.49 \
+    containers/create-genome-size
+
+docker build --platform linux/amd64 \
+    -f containers/canvas-1.40/Dockerfile.nextflow \
+    -t localhost:5000/canvas-nextflow:1.40.0.1613 \
+    containers/canvas-1.40
+```
+
+The historical Canvas 1.11 container is required when testing the legacy and legacy_patched KMERCREATE module modes:
+
+```bash
+docker build --platform linux/amd64 \
+    -f containers/canvas-1.11/Dockerfile.nextflow \
+    -t localhost:5000/canvas-nextflow:1.11.0 .
+```
+
+This container is not required by the main pipeline workflow.
+
+The custom image tags correspond to those specified in the Nextflow modules.
+A running registry at localhost:5000 is not required when the images are already available in the local Docker image store.
+
+For software provenance, build instructions, modifications and redistribution limitations, see the individual container documentation:
+
+- [CreateGenomeSizeFile](../containers/create-genome-size/README.md)
+- [Canvas 1.40](../containers/canvas-1.40/README.md)
+- [Canvas 1.11](../containers/canvas-1.11/README.md)
 
 ## Samplesheet input
 
-You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row as shown in the examples below.
+The pipeline requires a CSV samplesheet describing the reference genomes to analyse.
+Unlike sequencing analysis pipelines, each row represents a reference genome rather than a biological sample.
 
-```bash
---input '[path to samplesheet file]'
+Provide the samplesheet using `--input`.
+
+### Samplesheet format
+
+A samplesheet for the four GRCh38 references investigated in this project is shown below:
+
+```csv
+reference_id,assembly,role,source
+illumina_GRCh38,GRCh38,original,illumina
+igenomes_hg38,GRCh38,candidate,igenomes
+ncbi_GRCh38,GRCh38,candidate,ncbi
+1000genomes_GRCh38,GRCh38,candidate,1000genomes
 ```
 
-### Multiple runs of the same sample
+| Column          | Required | Description                                                                                 |
+| --------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `reference_id`  | Yes      | Unique identifier for the reference. May contain letters, numbers, underscores and hyphens. |
+| `assembly`      | Yes      | Reference assembly. Currently restricted to `GRCh38`.                                       |
+| `role`          | Yes      | Reference role: `original` or `candidate`.                                                  |
+| `source`        | Yes      | Reference source: `illumina`, `igenomes`, `ncbi` or `1000genomes`.                          |
+| `kmer_original` | No       | Path to an existing original Canvas k-mer mask. Used for the original reference.            |
+| `kmer_1_40`     | No       | Path to an existing k-mer mask generated using Canvas 1.40.                                 |
 
-The `sample` identifiers have to be the same when you have re-sequenced the same sample more than once e.g. to increase sequencing depth. The pipeline will concatenate the raw reads before performing any downstream analysis. Below is an example for the same sample sequenced across 3 lanes:
+The samplesheet must contain:
 
-```csv title="samplesheet.csv"
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP1,AEG588A1_S1_L003_R1_001.fastq.gz,AEG588A1_S1_L003_R2_001.fastq.gz
-CONTROL_REP1,AEG588A1_S1_L004_R1_001.fastq.gz,AEG588A1_S1_L004_R2_001.fastq.gz
+- Unique reference identifiers.
+- Exactly one original reference.
+- At least one candidate reference.
+- An original reference with `source` set to `illumina`.
+
+The samplesheet format is defined in [`assets/schema_input.json`](../assets/schema_input.json).
+
+### Reference sources
+
+The supported reference sources are configured in
+[`conf/references.config`](../conf/references.config).
+
+| Source        | Reference                                             | Download method |
+| ------------- | ----------------------------------------------------- | --------------- |
+| `illumina`    | Original Canvas GRCh38 reference                      | AWS S3 sync     |
+| `igenomes`    | iGenomes UCSC hg38 reference                          | AWS S3 copy     |
+| `ncbi`        | NCBI GRCh38 analysis set                              | HTTPS           |
+| `1000genomes` | GRCh38 full analysis set with decoy and HLA sequences | AWS S3 copy     |
+
+The original Illumina reference provides the original Canvas inputs against which generated resources are compared.
+
+See [Reference genomes](01_reference_genomes.md) for the scientific background and differences between these references.
+
+### Precomputed k-mer masks
+
+K-mer uniqueness mask generation for complete human reference genomes is computationally expensive.
+
+Existing masks can be supplied through the optional `kmer_original` and `kmer_1_40` columns.
+
+For example:
+
+```csv
+reference_id,assembly,role,source,kmer_original,kmer_1_40
+illumina_GRCh38,GRCh38,original,illumina,references/illumina_GRCh38/kmer.fa,results/kmer_creation/1.40/illumina_GRCh38/kmer.fa
+igenomes_hg38,GRCh38,candidate,igenomes,,results/kmer_creation/1.40/igenomes_hg38/kmer.fa
 ```
 
-### Full samplesheet
+The `kmer_original` column overrides the original mask obtained from the Illumina reference resources.
 
-The pipeline will auto-detect whether a sample is single- or paired-end using the information provided in the samplesheet. The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
+The `kmer_1_40` column allows the pipeline to reuse a previously generated mask instead of executing KMERCREATE for that reference.
 
-A final samplesheet file consisting of both single- and paired-end data may look something like the one below. This is for 6 samples, where `TREATMENT_REP3` has been sequenced twice.
+If `kmer_1_40` is not provided, the pipeline generates a mask using Canvas 1.40.
 
-```csv title="samplesheet.csv"
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP2,AEG588A2_S2_L002_R1_001.fastq.gz,AEG588A2_S2_L002_R2_001.fastq.gz
-CONTROL_REP3,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
-TREATMENT_REP1,AEG588A4_S4_L003_R1_001.fastq.gz,
-TREATMENT_REP2,AEG588A5_S5_L003_R1_001.fastq.gz,
-TREATMENT_REP3,AEG588A6_S6_L003_R1_001.fastq.gz,
-TREATMENT_REP3,AEG588A6_S6_L004_R1_001.fastq.gz,
+Precomputed and newly generated masks are processed together by the same comparison, inspection and uniqueness-checking modules.
+
+Precomputed masks are labelled as modern masks by the workflow.
+Their generation software, version and provenance are not independently verified by the pipeline.
+Users must ensure that the supplied masks correspond to the correct reference genomes and software version.
+
+Relative paths in the examples assume that the pipeline is launched from the repository root.
+
+The supplied [`assets/samplesheet.csv`](../assets/samplesheet.csv) is the reproduction samplesheet used for the full-genome regression analysis.
+It contains paths to existing local masks and therefore cannot be used directly on a clean checkout without preparing those files.
+
+## Reference resources
+
+The pipeline supports two approaches to obtaining reference resources:
+
+- Automatic downloading from the configured sources.
+- Reuse of previously downloaded local resources.
+
+### Automatic downloading
+
+When `--ref_dir` is not provided, the pipeline downloads the selected reference genomes and the required original Canvas inputs.
+
+The pipeline also downloads:
+
+- GRC GRCh38 modelled regions.
+- UCSC hg38 gap annotations.
+- UCSC hg38 centromere annotations.
+
+PAR annotations and reference ploidy VCFs are supplied with the repository under [`bin/data/`](../bin/data/).
+
+Download locations are defined in [`conf/references.config`](../conf/references.config).
+
+To perform a full-genome analysis without precomputed masks, create a samplesheet containing only the four required columns.
+
+### Existing reference resources
+
+Previously downloaded reference resources can be reused by providing `--ref_dir`.
+
+When this parameter is supplied, the reference and auxiliary resource download processes are skipped.
+
+The directory must follow the structure below.
+Reference directory names must match the corresponding `reference_id` values in the samplesheet.
+
+```text
+references/
+├── illumina_GRCh38/
+│   ├── Sequence/
+│   │   └── WholeGenomeFasta/
+│   │       ├── genome.fa
+│   │       └── GenomeSize.xml
+│   ├── kmer.fa
+│   └── filter13.bed
+├── igenomes_hg38/
+│   └── Sequence/
+│       └── WholeGenomeFasta/
+│           └── genome.fa
+├── ncbi_GRCh38/
+│   └── Sequence/
+│       └── WholeGenomeFasta/
+│           └── genome.fa
+├── 1000genomes_GRCh38/
+│   └── Sequence/
+│       └── WholeGenomeFasta/
+│           └── genome.fa
+├── GRC_GRCh38/
+│   ├── Modeled_regions_for_GRCh38.tsv
+│   └── PAR_GRCh38.tsv
+├── UCSC_hg38/
+│   ├── gap.txt
+│   └── centromeres.txt
+└── nf-core_ploidy/
+    ├── male.vcf
+    └── female.vcf
 ```
 
-| Column    | Description                                                                                                                                                                            |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sample`  | Custom sample name. This entry will be identical for multiple sequencing libraries/runs from the same sample. Spaces in sample names are automatically converted to underscores (`_`). |
-| `fastq_1` | Full path to FastQ file for Illumina short reads 1. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
-| `fastq_2` | Full path to FastQ file for Illumina short reads 2. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
+Only reference genomes included in the samplesheet are required.
 
-An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
+The original reference must contain GenomeSize.xml, kmer.fa and filter13.bed.
+If `kmer_original` is provided in the samplesheet, the local kmer.fa file is not required at the default location.
+
+Candidate references require only their genome FASTA files.
+
+The following local auxiliary files are optional:
+
+| File                        | Repository fallback                  |
+| --------------------------- | ------------------------------------ |
+| `GRC_GRCh38/PAR_GRCh38.tsv` | `bin/data/PAR_GRCh38.tsv`            |
+| `nf-core_ploidy/male.vcf`   | `bin/data/nf-core_ploidy/male.vcf`   |
+| `nf-core_ploidy/female.vcf` | `bin/data/nf-core_ploidy/female.vcf` |
+
+FASTA indexes and sequence dictionaries are generated by the pipeline regardless of whether the reference genomes are downloaded or reused.
 
 ## Running the pipeline
 
-The typical command for running the pipeline is as follows:
+Run the following commands from the repository root.
+
+### Test dataset
+
+To run the pipeline using the bundled synthetic reference fixtures:
 
 ```bash
-nextflow run ElenaPianfetti/canvasvalidation --input ./samplesheet.csv --outdir ./results  -profile docker
+nextflow run . \
+    -profile test,docker \
+    --outdir test_results
 ```
 
-This will launch the pipeline with the `docker` configuration profile. See below for more information about profiles.
+The test profile provides the input samplesheet and reference directory
+automatically:
 
-Note that the pipeline will create the following files in your working directory:
+- `tests/fixtures/samplesheet.csv`
+- `tests/fixtures/ref_dir/`
+
+The test profile limits process resource requests to 4 CPUs, 15 GB of memory and one hour of execution time per task.
+
+The k-mer uniqueness-checking module uses a k-mer length of 4 for the synthetic test dataset instead of the full-genome default of 35.
+
+The test dataset is intended to validate pipeline execution and module integration, not to reproduce the full-genome scientific findings.
+
+### Full-genome analysis with automatic downloading
+
+Create a samplesheet without precomputed mask paths, as described in the [samplesheet format](#samplesheet-format) section.
 
 ```bash
-work                # Directory containing the nextflow working files
-<OUTDIR>            # Finished results in specified location (defined with --outdir)
-.nextflow_log       # Log file from Nextflow
-# Other nextflow hidden files, eg. history of pipeline runs and old logs.
+nextflow run . \
+    -profile docker \
+    --input references.csv \
+    --outdir nextflow_results
 ```
 
-If you wish to repeatedly use the same parameters for multiple runs, rather than specifying each flag in the command, you can specify these in a params file.
+The pipeline downloads the required resources and generates modern k-mer masks for the selected references.
 
-Pipeline settings can be provided in a `yaml` or `json` file via `-params-file <file>`.
+Full-genome mask generation requires substantial computational resources.
+See [Computational requirements](#computational-requirements) before launching this analysis.
 
-> [!WARNING]
-> Do not use `-c <file>` to specify parameters as this will result in errors. Custom config files specified with `-c` must only be used for [tuning process resource specifications](https://nf-co.re/docs/running/run-pipelines#configuring-pipelines), other infrastructural tweaks (such as output directories), or module arguments (args).
+### Full-genome analysis with existing resources
 
-The above pipeline run specified with a params file in yaml format:
+To reproduce the reference-resource analysis using the locally prepared references and precomputed masks:
 
 ```bash
-nextflow run ElenaPianfetti/canvasvalidation -profile docker -params-file params.yaml
+nextflow run . \
+    -profile docker \
+    --input assets/samplesheet.csv \
+    --ref_dir references \
+    --outdir nextflow_results \
+    -resume
 ```
 
-with:
+This is the execution approach used for the full-genome regression validation against the standalone implementation.
 
-```yaml title="params.yaml"
-input: './samplesheet.csv'
-outdir: './results/'
-<...>
-```
+### Resuming an analysis
 
-You can also generate such `YAML`/`JSON` files via [nf-core/launch](https://nf-co.re/launch).
-
-### Updating the pipeline
-
-When you run the above command, Nextflow automatically pulls the pipeline code from GitHub and stores it as a cached version. When running the pipeline after this, it will always use the cached version if available - even if the pipeline has been updated since. To make sure that you're running the latest version of the pipeline, make sure that you regularly update the cached version of the pipeline:
+Nextflow can reuse previously completed tasks when an analysis is resumed using `-resume`.
 
 ```bash
-nextflow pull ElenaPianfetti/canvasvalidation
+nextflow run . \
+    -profile docker \
+    --input assets/samplesheet.csv \
+    --ref_dir references \
+    --outdir nextflow_results \
+    -resume
 ```
 
-### Reproducibility
+Keep the Nextflow working directory and execution cache if the analysis needs to be resumed.
 
-It is a good idea to specify the pipeline version when running the pipeline on your data. This ensures that a specific version of the pipeline code and software are used when you run your pipeline. If you keep using the same tag, you'll be running the same version of the pipeline, even if there have been changes to the code since.
+The published output directory alone is not sufficient to resume previously completed tasks.
 
-First, go to the [ElenaPianfetti/canvasvalidation releases page](https://github.com/ElenaPianfetti/canvasvalidation/releases) and find the latest pipeline version - numeric only (eg. `1.3.1`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 1.3.1`. Of course, you can switch to another version by changing the number after the `-r` flag.
+## Pipeline configuration
 
-This version number will be logged in reports when you run the pipeline, so that you'll know what you used when you look back in the future. For example, at the bottom of the MultiQC reports.
+### Profiles
 
-To further assist in reproducibility, you can use share and reuse [parameter files](#running-the-pipeline) to repeat pipeline runs with the same settings without having to write out a command with every single parameter.
+The following profiles are relevant to the current implementation:
 
-> [!TIP]
-> If you wish to share such profile (such as upload as supplementary material for academic publications), make sure to NOT include cluster specific paths to files, nor institutional specific profiles.
+| Profile     | Description                                                                      |
+| ----------- | -------------------------------------------------------------------------------- |
+| `docker`    | Run processes in Docker containers. Validated for the complete pipeline.         |
+| `test`      | Use bundled synthetic reference fixtures and reduced resource limits.            |
+| `test_full` | Use the full-genome reproduction samplesheet with automatic reference downloads. |
 
-## Core Nextflow arguments
+The `test_full` profile requires the precomputed mask files referenced by `assets/samplesheet.csv`.
+It is not a self-contained test for a clean checkout.
 
-> [!NOTE]
-> These options are part of Nextflow and use a _single_ hyphen (pipeline parameters use a double-hyphen)
+The standard nf-core template also provides profiles for alternative software environments and container runtimes, including Conda, Singularity, Apptainer and Podman.
 
-### `-profile`
+These profiles have not been validated for complete pipeline execution.
+The custom historical software modules currently rely on locally built Docker images.
 
-Use this parameter to choose a configuration profile. Profiles can give configuration presets for different compute environments.
+Use the Docker profile for the validated execution environment.
 
-Several generic profiles are bundled with the pipeline which instruct the pipeline to use software packaged using different methods (Docker, Singularity, Podman, Shifter, Charliecloud, Apptainer, Conda) - see below.
+### Computational requirements
 
-> [!IMPORTANT]
-> We highly recommend the use of Docker or Singularity containers for full pipeline reproducibility, however when this is not possible, Conda is also supported.
+Computational requirements depend on the reference genomes and whether existing k-mer masks are supplied.
 
-The pipeline also dynamically loads configurations from [https://github.com/nf-core/configs](https://github.com/nf-core/configs) when it runs, making multiple config profiles for various institutional clusters available at run time. For more information and to check if your system is supported, please see the [nf-core/configs documentation](https://github.com/nf-core/configs#documentation).
+Full-genome analyses require storage for:
 
-Note that multiple profiles can be loaded, for example: `-profile test,docker` - the order of arguments is important!
-They are loaded in sequence, so later profiles can overwrite earlier profiles.
+- Reference genome FASTA files.
+- FASTA indexes and sequence dictionaries.
+- Original and generated k-mer masks.
+- Nextflow intermediate files.
+- Published resources and comparison reports.
 
-If `-profile` is not specified, the pipeline will run locally and expect all software to be installed and available on the `PATH`. This is _not_ recommended, since it can lead to different results on different machines dependent on the computer environment.
+KMERCREATE uses the `process_high_memory` label, which requests 200 GB of memory on the first attempt under the default configuration.
 
-- `test`
-  - A profile with a complete configuration for automated testing
-  - Includes links to test data so needs no other parameters
-- `docker`
-  - A generic configuration profile to be used with [Docker](https://docker.com/)
-- `singularity`
-  - A generic configuration profile to be used with [Singularity](https://sylabs.io/docs/)
-- `podman`
-  - A generic configuration profile to be used with [Podman](https://podman.io/)
-- `shifter`
-  - A generic configuration profile to be used with [Shifter](https://nersc.gitlab.io/development/shifter/how-to-use/)
-- `charliecloud`
-  - A generic configuration profile to be used with [Charliecloud](https://charliecloud.io/)
-- `apptainer`
-  - A generic configuration profile to be used with [Apptainer](https://apptainer.org/)
-- `wave`
-  - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow `24.03.0-edge` or later).
-- `conda`
-  - A generic configuration profile to be used with [Conda](https://conda.io/docs/). Please only use Conda as a last resort i.e. when it's not possible to run the pipeline with Docker, Singularity, Podman, Shifter, Charliecloud, or Apptainer.
+For retryable failures, the memory request increases with the task attempt number.
+The default configuration permits one retry.
 
-### `-resume`
+These values are configured resource requests, rather than measured peak memory consumption for every reference.
 
-Specify this when restarting a pipeline. Nextflow will use cached results from any pipeline steps where the inputs are the same, continuing from where it got to previously. For input to be considered the same, not only the names must be identical but the files' contents as well. For more info about this parameter, see [this blog post](https://www.nextflow.io/blog/2019/demystifying-nextflow-resume.html).
+Supplying precomputed masks avoids the high-memory mask generation step, while retaining the downstream comparisons and investigations.
 
-You can also supply a run name to resume a specific run: `-resume [run-name]`. Use the `nextflow log` command to show previous run names.
+See [`conf/base.config`](../conf/base.config) for resource requirements and retry behaviour.
 
-### `-c`
+### Custom configuration
 
-Specify the path to a specific config file (this is a core Nextflow command). See the [nf-core website documentation](https://nf-co.re/usage/configuration) for more information.
-
-## Custom configuration
-
-### Resource requests
-
-Whilst the default requirements set within the pipeline will hopefully work for most people and with most input data, you may find that you want to customise the compute resources that the pipeline requests. Each step in the pipeline has a default set of requirements for number of CPUs, memory and time. For most of the pipeline steps, if the job exits with any of the error codes specified [here](https://github.com/nf-core/rnaseq/blob/4c27ef5610c87db00c3c5a3eed10b1d161abf575/conf/base.config#L18) it will automatically be resubmitted with higher resources request (2 x original, then 3 x original). If it still fails after the third attempt then the pipeline execution is stopped.
-
-To change the resource requests, please see the [max resources](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#set-max-resources) and [customise process resources](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#customize-process-resources) section of the nf-core website.
-
-### Custom Containers
-
-In some cases, you may wish to change the container or conda environment used by a pipeline steps for a particular tool. By default, nf-core pipelines use containers and software from the [biocontainers](https://biocontainers.pro/) or [bioconda](https://bioconda.github.io/) projects. However, in some cases the pipeline specified version maybe out of date.
-
-To use a different container from the default container or conda environment specified in a pipeline, please see the [updating tool versions](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#update-tool-versions) section of the nf-core website.
-
-### Custom Tool Arguments
-
-A pipeline might not always support every possible argument or option of a particular tool used in pipeline. Fortunately, nf-core pipelines provide some freedom to users to insert additional parameters that the pipeline does not include by default.
-
-To learn how to provide additional arguments to a particular tool of the pipeline, please see the [customising tool arguments](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#modifying-tool-arguments) section of the nf-core website.
-
-### nf-core/configs
-
-In most cases, you will only need to create a custom config as a one-off but if you and others within your organisation are likely to be running nf-core pipelines regularly and need to use the same settings regularly it may be a good idea to request that your custom config file is uploaded to the `nf-core/configs` git repository. Before you do this please can you test that the config file works with your pipeline of choice using the `-c` parameter. You can then create a pull request to the `nf-core/configs` repository with the addition of your config file, associated documentation file (see examples in [`nf-core/configs/docs`](https://github.com/nf-core/configs/tree/master/docs)), and amending [`nfcore_custom.config`](https://github.com/nf-core/configs/blob/master/nfcore_custom.config) to include your custom profile.
-
-See the main [Nextflow documentation](https://www.nextflow.io/docs/latest/config.html) for more information about creating your own configuration files.
-
-If you have any questions or issues please send us a message on [Slack](https://nf-co.re/join/slack) on the [`#configs` channel](https://nfcore.slack.com/channels/configs).
-
-## Running in the background
-
-Nextflow handles job submissions and supervises the running jobs. The Nextflow process must run until the pipeline is finished.
-
-The Nextflow `-bg` flag launches Nextflow in the background, detached from your terminal so that the workflow does not stop if you log out of your session. The logs are saved to a file.
-
-Alternatively, you can use `screen` / `tmux` or similar tool to create a detached session which you can log back into at a later time.
-Some HPC setups also allow you to run nextflow within a cluster job submitted your job scheduler (from where it submits more jobs).
-
-## Nextflow memory requirements
-
-In some cases, the Nextflow Java virtual machines can start to request a large amount of memory.
-We recommend adding the following line to your environment to limit this (typically in `~/.bashrc` or `~./bash_profile`):
+Additional Nextflow configuration can be supplied using `-c`.
 
 ```bash
-NXF_OPTS='-Xms1g -Xmx4g'
+nextflow run . \
+    -profile docker \
+    -c custom.config \
+    --input references.csv \
+    --outdir nextflow_results
 ```
+
+Custom configuration can be used to adjust computational resources, execution environments and process-specific settings.
+
+The default scientific comparison settings should be preserved when reproducing the results described in the project documentation.
+
+Changes to comparison scope, coordinate conventions or k-mer length may affect the resulting scientific conclusions.
+
+## Pipeline parameters
+
+The main pipeline parameters are:
+
+| Parameter                       | Description                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| `--input`                       | Reference samplesheet in CSV format.                                          |
+| `--outdir`                      | Directory in which results are published.                                     |
+| `--ref_dir`                     | Directory containing previously downloaded reference and auxiliary resources. |
+| `--multiqc_title`               | Custom title for the MultiQC report.                                          |
+| `--email`                       | Email address for the pipeline completion summary.                            |
+| `--multiqc_methods_description` | Custom methods description for the MultiQC report.                            |
+
+The `--input` and `--outdir` parameters are required unless provided by the selected configuration profile or a custom configuration.
+
+Additional generic pipeline options are defined in [`nextflow_schema.json`](../nextflow_schema.json).
+
+Pipeline help can be displayed using:
+
+```bash
+nextflow run . --help
+```
+
+Nextflow execution options, such as `-profile`, `-resume` and `-c`, use a single leading hyphen. Pipeline parameters use two leading hyphens.
+
+## Results
+
+The pipeline publishes generated reference-specific resources, comparison reports, diagnostic results and a MultiQC report.
+
+See the [output documentation](output.md) for the directory structure and interpretation of individual results.
+
+## Validation and limitations
+
+The pipeline has been tested using module, subworkflow and full-pipeline tests with synthetic reference fixtures.
+
+Full-genome regression validation was performed by comparing Nextflow outputs against the historical Bash/Python results.
+
+The full-genome validation reused precomputed k-mer masks rather than independently repeating full-genome mask generation.
+
+K-mer uniqueness investigations examine selected disagreement positions and do not exhaustively validate every disagreement.
+
+Only GRCh38 is currently supported. Hybrid mask generation, Canvas CNV calling and GIAB functional validation are outside the current Nextflow implementation.
+
+The original scientific investigations and standalone reproduction instructions remain available through the [project documentation](README.md).
