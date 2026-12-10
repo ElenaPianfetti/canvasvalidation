@@ -94,7 +94,7 @@ docker build --platform linux/amd64 \
 The container tags correspond to those used by the Nextflow modules.
 A running local container registry is not required when the images are already available in the local Docker image store.
 
-The historical Canvas 1.11 container is required for the legacy KMERCREATE module modes but is not used by the main workflow.
+The historical Canvas 1.11 container is required for the legacy KMERCREATELEGACY module modes but is not used by the main workflow.
 See the [container documentation](containers/) for build instructions, software provenance and redistribution limitations.
 
 ### Run the test dataset
@@ -123,6 +123,7 @@ The supplied samplesheet describes the four GRCh38 references used in the origin
 Full-genome k-mer mask generation is computationally expensive.
 The default memory request for KMERCREATE is 200 GB, increasing on retry.
 Precomputed masks can be supplied to avoid regeneration.
+The `local` profile provides resource limits for execution on memory-constrained local systems.
 
 See the [usage documentation](docs/usage.md) for samplesheet requirements, reference directory layout, configuration and execution options, and the [output documentation](docs/output.md) for the generated files and comparison reports.
 
