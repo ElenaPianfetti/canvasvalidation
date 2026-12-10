@@ -3,163 +3,280 @@ title: Contributing
 markdownPlugin: checklist
 ---
 
-# `ElenaPianfetti/canvasvalidation`: Contributing guidelines
+# Canvasvalidation: Contributing guidelines
 
-Hi there!
-Thanks for taking an interest in improving ElenaPianfetti/canvasvalidation.
+## Overview
 
-This page describes the recommended nf-core way to contribute to both ElenaPianfetti/canvasvalidation and nf-core pipelines in general, including:
+Canvasvalidation is an independent project developed using the nf-core pipeline template and development conventions.
 
-- [General contribution guidelines](#general-contribution-guidelines): common procedures or guides across all nf-core pipelines.
-- [Pipeline-specific contribution guidelines](#pipeline-specific-contribution-guidelines): procedures or guides specific to the development conventions of ElenaPianfetti/canvasvalidation.
+The repository contains both a modular Nextflow DSL2 pipeline and the original standalone Bash/Python implementation used for the scientific investigations.
 
-## General contribution guidelines
+Contributions should preserve the scientific methodology, reproducibility and historical results of the project.
 
-### Contribution quick start
+## Development workflow
 
-To contribute code to any nf-core pipeline:
+### Getting started
 
-- [ ] Ensure you have Nextflow, nf-core tools, and nf-test installed. See the [nf-core/tools repository](https://github.com/nf-core/tools) for instructions.
-- [ ] Check whether a GitHub [issue](https://github.com/ElenaPianfetti/canvasvalidation/issues) about your idea already exists. If an issue does not exist, create one so that others are aware you are working on it.
-- [ ] [Fork](https://help.github.com/en/github/getting-started-with-github/fork-a-repo) the [ElenaPianfetti/canvasvalidation repository](https://github.com/ElenaPianfetti/canvasvalidation) to your GitHub account.
-- [ ] Create a branch on your forked repository and make your changes following [pipeline conventions](#pipeline-contribution-conventions) (if applicable).
-- [ ] To fix major bugs, name your branch `patch` and follow the [patch release](#patch-release) process.
-- [ ] Update relevant documentation within the `docs/` folder, use nf-core/tools to update `nextflow_schema.json`, and update `CITATIONS.md`.
-- [ ] Run and/or update tests. See [Testing](#testing) for more information.
-- [ ] [Lint](#lint-tests) your code with nf-core/tools.
-- [ ] Submit a pull request (PR) against the `dev` branch and request a review.
+- Install Nextflow, nf-core/tools, nf-test and Docker.
+- Clone or fork the [repository](https://github.com/ElenaPianfetti/canvasvalidation).
+- Create a development branch for the proposed changes.
+- Build the required custom containers as described in the [usage documentation](usage.md).
+- Implement and test changes locally.
+- Update the relevant documentation.
+- Run the appropriate tests and lint checks before submitting a pull request.
 
-If you are not used to this workflow with Git, see the [GitHub documentation](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests) or [Git resources](https://try.github.io/) for more information.
+Keep changes focused on a specific purpose.
+Separate scientific methodology changes, code refactoring, dependency updates and documentation changes into meaningful commits where practical.
 
-### GitHub Codespaces
+## Development conventions
 
-You can contribute to ElenaPianfetti/canvasvalidation without installing a local development environment on your machine by using [GitHub Codespaces](https://github.com/codespaces).
+### General coding conventions
 
-[GitHub Codespaces](https://github.com/codespaces) is an online developer environment that runs in your browser, complete with VS Code and a terminal.
-Most nf-core repositories include a devcontainer configuration, which creates a GitHub Codespaces environment specifically for Nextflow development.
-The environment includes pre-installed nf-core tools, Nextflow, and a few other helpful utilities via a Docker container.
+- Use descriptive snake_case filenames, variables and function names.
+- Use four spaces for indentation in locally developed scripts and Nextflow code.
+- Use British English in project-authored documentation, comments and reports.
+- Prefer straightforward, readable implementations over unnecessary abstractions.
+- Remove unused variables, imports, parameters and obsolete comments.
+- Write comments explaining scientific assumptions and non-obvious implementation decisions.
+- Avoid modifying functioning code without a specific reason.
 
-To get started, open the repository in [Codespaces](https://github.com/ElenaPianfetti/canvasvalidation/codespaces).
+Preserve external software identifiers, command-line options and established output filenames.
 
-### Testing
+Follow the existing language-specific conventions when modifying Bash, Python, Nextflow, JSON and YAML files.
 
-Once you have made your changes, run the pipeline with nf-test to test them locally.
-For additional information, use the `--verbose` flag to view the Nextflow console log output.
+### Scientific methodology
 
-```bash
-nf-test test --tag test --profile +docker --verbose
-```
+Scientific behaviour must not change unintentionally during refactoring.
 
-If you have added new functionality, ensure you update the test assertions in the `.nf.test` files in the `tests/` directory.
-Update the snapshots with the following command:
+Preserve the following unless a change is explicitly intended and documented:
 
-```bash
-nf-test test --tag test --profile +docker --verbose --update-snapshots
-```
+- Reference genome definitions.
+- Coordinate conventions.
+- Nucleotide and contig name normalisation.
+- K-mer lengths and comparison scopes.
+- Scientific thresholds and default parameters.
+- Copy number assignments.
+- Historical software versions and modifications.
+- Established output formats.
 
-When you create a pull request with changes, GitHub Actions will run automatic tests.
-Pull requests are typically reviewed when these tests are passing.
+Changes affecting scientific results must be accompanied by appropriate validation and an explanation of their impact.
 
-Two types of tests are typically run:
+### Nextflow conventions
 
-#### Lint tests
+Follow the existing nf-core-style modular architecture.
 
-nf-core has a [set of guidelines](https://nf-co.re/docs/specifications/overview) which all pipelines must follow.
-To enforce these, run linting with nf-core/tools:
+- Keep individual processes focused on a single task.
+- Use subworkflows to organise related processes.
+- Reuse existing modules where appropriate.
+- Preserve imported nf-core modules unless a specific modification is required.
+- Use descriptive channel names with the `ch_` prefix.
+- Declare closure parameters explicitly.
+- Prefix deliberately unused closure parameters with an underscore.
+- Preserve channel tuple structure, metadata and resource associations.
+- Use existing process labels and configuration mechanisms for resource allocation.
 
-```bash
-nf-core pipelines lint <pipeline_directory>
-```
+Inspect both the producing and consuming processes before modifying channel contracts.
 
-If you encounter failures or warnings, follow the linked documentation printed to screen.
-For more information about linting tests, see [nf-core/tools API documentation](https://nf-co.re/docs/nf-core-tools/api_reference/latest/pipeline_lint_tests/actions_awsfulltest).
+See [Workflow architecture](usage/workflow.md) for the current pipeline structure and data flow.
 
-#### Pipeline tests
+## Adding or modifying pipeline functionality
 
-Each nf-core pipeline should be set up with a minimal set of test data.
-GitHub Actions runs the pipeline on this data to ensure it runs through and exits successfully.
-If there are any failures then the automated tests fail.
-These tests are run with the latest available version of Nextflow and the minimum required version specified in the pipeline code.
+When introducing a new module or modifying an existing workflow:
 
-### Patch release
+- [ ] Define the required inputs, outputs and metadata.
+- [ ] Implement or reuse the appropriate module.
+- [ ] Configure process resource requirements.
+- [ ] Define module-specific arguments and publication paths in `conf/modules.config`.
+- [ ] Update workflow and subworkflow channel associations.
+- [ ] Collect software version information.
+- [ ] Integrate relevant comparison summaries into MultiQC.
+- [ ] Add parameter definitions and validation where required.
+- [ ] Add or update module and integration tests.
+- [ ] Update the relevant documentation and citations.
+- [ ] Run applicable tests and lint checks.
 
-> [!WARNING]
-> Only in the unlikely event of a release that contains a critical bug.
+### Pipeline parameters
 
-- [ ] Create a new branch `patch` on your fork based on `upstream/main` or `upstream/master`.
-- [ ] Fix the bug and use nf-core/tools to bump the version to the next semantic version, for example, `1.2.3` → `1.2.4`.
-- [ ] Open a Pull Request from `patch` directly to `main`/`master` with the changes.
+Define pipeline parameter defaults in the `params` block of `nextflow.config`.
 
-### Pipeline contribution conventions
+Document and validate parameters in `nextflow_schema.json`.
 
-nf-core semi-standardises how you write code and other contributions to make the ElenaPianfetti/canvasvalidation code and processing logic more understandable for new contributors and to ensure quality.
-
-#### Add a new pipeline step
-
-To contribute a new step to the pipeline, follow the general nf-core coding procedure.
-Please also refer to the [pipeline-specific contribution guidelines](#pipeline-specific-contribution-guidelines):
-
-- [ ] Define the corresponding [input channel](#channel-naming-schemes) into your new process from the expected previous process channel.
-- [ ] Install a module with nf-core/tools, or write a local module (see [default processes resource requirements](#default-processes-resource-requirements)), and add it to the target `<workflow>.nf`.
-- [ ] Define the output channel if needed. Mix the version output channel into `ch_versions` and relevant files into `ch_multiqc`.
-- [ ] Add new or updated parameters to `nextflow.config` with a [default value](#default-parameter-values).
-- [ ] Add new or updated parameters and relevant help text to `nextflow_schema.json` with [nf-core/tools](#default-parameter-values).
-- [ ] Add validation for relevant parameters to the pipeline utilisation section of `utils_nfcore_\_pipeline/main.nf` subworkflow.
-- [ ] Perform local tests to validate that the new code works as expected.
-  - [ ] If applicable, add a new test in the `tests` directory.
-- [ ] Update `usage.md`, `output.md`, and `citation.md` as appropriate.
-- [ ] [Lint](#lint-tests) the code with nf-core/tools.
-- [ ] Update any diagrams or pipeline images as necessary.
-- [ ] Update MultiQC config `assets/multiqc_config.yml` so relevant suffixes, file name cleanup, and module plots are in the appropriate order.
-- [ ] If applicable, create a [MultiQC](https://seqera.io/multiqc/) module.
-- [ ] Add a description of the output files and, if relevant, images from the MultiQC report to `docs/output.md`.
-
-To update the minimum required Nextflow version, see the [Nextflow version bumping](#nextflow-version-bumping) section below. For more information about pipeline contributions, see [pipeline-specific contribution guidelines](#pipeline-specific-contribution-guidelines).
-
-#### Channel naming schemes
-
-Use the following naming schemes for channels to make the channel flow easier to understand:
-
-- Initial process channel: `ch_output_from_<process>`
-- Intermediate and terminal channels: `ch_<previousprocess>_for_<nextprocess>`
-
-#### Default parameter values
-
-Parameters should be initialised and defined with default values within the `params` scope in `nextflow.config`.
-They should also be documented in the pipeline JSON schema.
-
-To update `nextflow_schema.json`, run:
+The schema can be edited using nf-core/tools:
 
 ```bash
 nf-core pipelines schema build
 ```
 
-The schema builder interface that loads in your browser should automatically update the defaults in the parameter documentation.
+Samplesheet column definitions and validation rules are maintained separately in `assets/schema_input.json`.
 
-#### Default processes resource requirements
+Additional validation involving relationships between samplesheet records must be implemented in the appropriate pipeline initialisation logic.
 
-If you write a local module, specify a default set of resource requirements for the process.
+### Process configuration
 
-Sensible defaults for process resource requirements (CPUs, memory, time) should be defined in `conf/base.config`.
-Specify these with generic `withLabel:` selectors, so they can be shared across multiple processes and steps of the pipeline.
+Default computational resource requirements are defined in `conf/base.config`.
 
-nf-core provides a set of standard labels that you should follow where possible, as seen in the [nf-core pipeline template](https://github.com/nf-core/tools/blob/main/nf_core/pipeline-template/conf/base.config).
-These labels define resource defaults for single-core processes, modules that require a GPU, and different levels of multi-core configurations with increasing memory requirements.
+Use existing process labels where appropriate rather than introducing hard-coded resource requirements in individual modules.
 
-Values assigned within these labels can be dynamically passed to a tool using the `${task.cpus}` and `${task.memory}` Nextflow variables in the `script:` block of a module (see an example in the [modules repository](https://github.com/nf-core/modules/blob/bd1b6a40f55933d94b8c9ca94ec8c1ea0eaf4b82/modules/nf-core/samtools/bam2fq/main.nf#L30)).
+Module-specific arguments, settings and publication paths are defined in `conf/modules.config`.
 
-#### Nextflow version bumping
+Reference download locations are maintained in `conf/references.config`.
 
-If you use a new feature from core Nextflow, bump the minimum required Nextflow version in the pipeline with:
+## Testing and validation
+
+### Automated tests
+
+The pipeline uses nf-test to validate individual modules, subworkflows and complete pipeline execution.
+
+Run the local test suite using:
 
 ```bash
-nf-core pipelines bump-version --nextflow . <min_nf_version>
+nf-test test --profile +docker
 ```
 
-#### Images and figures guidelines
+To test an individual module:
 
-If you update images or graphics, follow the nf-core [style guidelines](https://nf-co.re/docs/community/brand/workflow-schematics).
+```bash
+nf-test test modules/local/kmercreate/tests/main.nf.test --profile +docker
+```
 
-## Pipeline specific contribution guidelines
+Use `--verbose` when additional Nextflow execution information is required.
 
-<!-- TODO nf-core: Add any pipeline specific contribution guidelines here, such as coding styles, procedures, checklists etc. -->
+The custom Docker containers must be available locally before running tests that depend on them.
+
+Tests should cover expected outputs, relevant scientific edge cases and invalid inputs.
+
+Stub tests should validate output channel contracts without unnecessarily duplicating scientific tests.
+
+### Snapshot validation
+
+Deterministic outputs are validated using nf-test snapshots where appropriate.
+
+Unexpected snapshot differences must be investigated before updating the expected results.
+
+Update snapshots only when the corresponding output changes are intentional and understood.
+
+Preserve raw scientific diagnostic logs.
+Where necessary, generate separate sanitised outputs for deterministic testing.
+
+### Continuous integration
+
+GitHub Actions runs automated tests and lint checks for the repository.
+
+Tests requiring custom locally built containers are currently excluded from hosted CI.
+
+The exclusions are defined in `nf-test.config` and must not be removed without providing a suitable execution environment.
+
+Hosted CI may run only selected tests according to the changed files and workflow configuration.
+A successful CI run does not necessarily indicate that the complete local test suite has been executed.
+
+Local Docker testing remains necessary for validating the complete pipeline.
+
+### Regression validation
+
+Changes affecting scientific outputs should be compared against the existing validated results.
+
+Use byte-level comparisons when generated resources are expected to remain identical.
+Use appropriate structured or semantic comparisons when reporting formats differ.
+
+Account for differences in comparison scope, reference distributions, resource provenance and normalisation before interpreting discrepancies.
+
+Reuse existing full-genome resources and results where appropriate instead of repeating expensive calculations unnecessarily.
+
+See [Regression validation](usage/regression.md) for the established comparison methodology and validation limitations.
+
+### Lint checks
+
+Run nf-core pipeline linting from the repository root:
+
+```bash
+nf-core pipelines lint .
+```
+
+Investigate lint failures rather than disabling checks indiscriminately.
+
+Intentional deviations from the nf-core template must be narrowly defined and justified in `.nf-core.yml`.
+
+Preserve the original template metadata where required for template integrity checks.
+
+## Reproducibility and software provenance
+
+### Software environments
+
+Preserve the validated software versions and container configurations unless an update is explicitly intended.
+
+Declare software dependencies in the appropriate environment or container definition.
+
+Changes to custom containers should include appropriate functional tests and updates to their provenance documentation.
+
+The container documentation records upstream sources, software versions, modifications, dependencies and applicable redistribution limitations.
+
+### Third-party files
+
+Third-party licence and copyright files must be preserved byte-for-byte, including whitespace, line endings and the presence or absence of final newlines.
+
+Retain the existing Git text normalisation and formatting-hook exclusions protecting `containers/*/licenses/`.
+
+Do not apply automatic formatting to these files.
+
+Custom container images must remain private while the documented upstream redistribution questions remain unresolved.
+
+### Reference resources and generated data
+
+Preserve the established repository directory layout.
+
+Downloaded full-genome references, large intermediate files and GIAB datasets should remain outside version control.
+
+Retain meaningful historical result summaries and scientific evidence under `results/`.
+
+Do not regenerate or download large datasets unnecessarily.
+
+Validate required inputs and their compatibility before performing computationally expensive operations.
+
+## Documentation
+
+Update the documentation whenever changes affect pipeline execution, configuration, outputs or scientific interpretation.
+
+| Document                   | Responsibility                                           |
+| -------------------------- | -------------------------------------------------------- |
+| `README.md`                | Project overview, scientific findings and quick start.   |
+| `docs/usage.md`            | Pipeline requirements, inputs and execution.             |
+| `docs/output.md`           | Published files and report interpretation.               |
+| `docs/usage/workflow.md`   | Workflow architecture and data flow.                     |
+| `docs/usage/regression.md` | Regression methodology and validation results.           |
+| `docs/01_*` to `docs/06_*` | Original scientific investigations.                      |
+| `docs/investigations/`     | Detailed scientific and software-related investigations. |
+| `CITATIONS.md`             | Software and reference resource citations.               |
+
+Use British English and a maximum Markdown heading depth of three levels.
+
+Keep individual sentences on single source lines without manual wrapping within sentences.
+Start a new source line after each complete sentence.
+
+Use relative links for repository documentation.
+
+Workflow diagrams should follow the established Mermaid conventions and, where appropriate, the [nf-core workflow schematic guidelines](https://nf-co.re/docs/community/brand/workflow-schematics).
+
+Preserve the distinction between the current Nextflow implementation and the historical standalone investigations.
+
+## Review checklist
+
+Before submitting changes for review:
+
+- [ ] Review the complete Git diff.
+- [ ] Check that scientific behaviour is preserved or that intentional changes are documented.
+- [ ] Check input validation and failure handling.
+- [ ] Review channel contracts and metadata associations.
+- [ ] Run relevant module, subworkflow and pipeline tests.
+- [ ] Investigate unexpected snapshot changes.
+- [ ] Run nf-core lint checks.
+- [ ] Update documentation and citations where required.
+- [ ] Verify that third-party licence files remain unchanged.
+- [ ] Ensure that large datasets, temporary files and unintended generated artefacts are not included.
+- [ ] Record any tests that could not be performed and remaining validation limitations.
+
+## Additional resources
+
+- [Nextflow documentation](https://www.nextflow.io/docs/latest/)
+- [nf-core documentation](https://nf-co.re/docs/)
+- [nf-core pipeline specifications](https://nf-co.re/docs/specifications/overview)
+- [nf-test documentation](https://www.nf-test.com/)
