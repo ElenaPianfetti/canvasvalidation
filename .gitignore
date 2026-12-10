@@ -23,14 +23,15 @@ results/genome_size/*/CreateGenomeSizeFileLogs
 results/kmer_creation/**/kmer.fa
 results/kmer_creation/**/kmer.fa.fai
 
-# Ignore downloaded Canvas releases except FlagUniqueKmers binaries
-/releases/**/*
-!/releases/**/
-!/releases/**/FlagUniqueKmers.exe
-!/releases/**/FlagUniqueKmers.dll
+# Compiled Canvas patching utilities
+bin/patches/*.exe
 
 # Patched executables
 patches/*/*/*.exe
+
+# Third-party Canvas software
+releases/
+
 
 # Raw execution logs
 run.log

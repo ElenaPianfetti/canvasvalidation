@@ -11,6 +11,11 @@ on:
         description: "The specific branch you wish to utilize for the test execution of nf-core pipelines download."
         required: true
         default: "dev"
+      test_execution:
+        description: "Execute the downloaded pipeline. Requires access to private Canvas containers."
+        required: false
+        type: boolean
+        default: false
   pull_request:
     branches:
       - main
@@ -92,7 +97,11 @@ jobs:
       - name: Inspect container images
         run: tree ./singularity_container_images | tee ./container_initial
 
+      # Full execution and offline validation require access to the private
+      # Canvas containers, which are unavailable on hosted GitHub runners.
+
       - name: Count the downloaded number of container images
+        if: ${{ inputs.test_execution == true }}
         id: count_initial
         run: |
           image_count=$(ls -1 ./singularity_container_images | wc -l | xargs)
@@ -100,21 +109,24 @@ jobs:
           echo "IMAGE_COUNT_INITIAL=$image_count" >> "$GITHUB_OUTPUT"
 
       - name: Run the downloaded pipeline (stub)
+        if: ${{ inputs.test_execution == true }}
         id: stub_run_pipeline
         continue-on-error: true
         env:
           NXF_SINGULARITY_CACHEDIR: ./singularity_container_images
           NXF_SINGULARITY_HOME_MOUNT: true
         run: nextflow run ./${{needs.configure.outputs.REPOTITLE_LOWERCASE }}/$( sed 's/\W/_/g' <<< ${{ needs.configure.outputs.REPO_BRANCH }}) -stub -profile test,singularity --outdir ./results
+
       - name: Run the downloaded pipeline (stub run not supported)
         id: run_pipeline
-        if: ${{ steps.stub_run_pipeline.outcome == 'failure' }}
+        if: ${{ inputs.test_execution == true && steps.stub_run_pipeline.outcome == 'failure' }}
         env:
           NXF_SINGULARITY_CACHEDIR: ./singularity_container_images
           NXF_SINGULARITY_HOME_MOUNT: true
         run: nextflow run ./${{ needs.configure.outputs.REPOTITLE_LOWERCASE }}/$( sed 's/\W/_/g' <<< ${{ needs.configure.outputs.REPO_BRANCH }}) -profile test,singularity --outdir ./results
 
       - name: Count the downloaded number of container images
+        if: ${{ inputs.test_execution == true }}
         id: count_afterwards
         run: |
           image_count=$(ls -1 ./singularity_container_images | wc -l | xargs)
@@ -122,13 +134,14 @@ jobs:
           echo "IMAGE_COUNT_AFTER=$image_count" >> "$GITHUB_OUTPUT"
 
       - name: Compare container image counts
+        if: ${{ inputs.test_execution == true }}
         id: count_comparison
         run: |
           if [ "${{ steps.count_initial.outputs.IMAGE_COUNT_INITIAL }}" -ne "${{ steps.count_afterwards.outputs.IMAGE_COUNT_AFTER }}" ]; then
             initial_count=${{ steps.count_initial.outputs.IMAGE_COUNT_INITIAL }}
             final_count=${{ steps.count_afterwards.outputs.IMAGE_COUNT_AFTER }}
             difference=$((final_count - initial_count))
-            echo "$difference additional container images were \n downloaded at runtime . The pipeline has no support for offline runs!"
+            echo "$difference additional container images were downloaded at runtime. The pipeline has no support for offline runs!"
             tree ./singularity_container_images > ./container_afterwards
             diff ./container_initial ./container_afterwards
             exit 1
@@ -136,7 +149,15 @@ jobs:
             echo "The pipeline can be downloaded successfully!"
           fi
 
+      - name: Report execution validation limitation
+        if: ${{ inputs.test_execution != true }}
+        run: |
+          echo "## Download validation" >> "$GITHUB_STEP_SUMMARY"
+          echo "Pipeline download completed." >> "$GITHUB_STEP_SUMMARY"
+          echo "Execution and offline validation were skipped because the pipeline requires private Canvas containers." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload Nextflow logfile for debugging purposes
+        if: ${{ always() && inputs.test_execution == true }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nextflow_logfile.txt
