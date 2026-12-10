@@ -4,4 +4,4 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - "bioconda::awscli=2.43.2"
+  - conda-forge::awscli=2.43.2
