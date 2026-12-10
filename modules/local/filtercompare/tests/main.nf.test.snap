@@ -1,87 +1,4 @@
 {
-    "Stub - Compare exclusion filters": {
-        "content": [
-            {
-                "0": [
-                    [
-                        {
-                            "id": "original"
-                        },
-                        {
-                            "id": "generated"
-                        },
-                        "original_vs_generated.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "original"
-                        },
-                        {
-                            "id": "generated"
-                        },
-                        "original_vs_generated.filter_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    [
-                        {
-                            "id": "original"
-                        },
-                        {
-                            "id": "generated"
-                        },
-                        "original_vs_generated.filter_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "3": [
-                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
-                ],
-                "comparison": [
-                    [
-                        {
-                            "id": "original"
-                        },
-                        {
-                            "id": "generated"
-                        },
-                        "original_vs_generated.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "differences": [
-                    [
-                        {
-                            "id": "original"
-                        },
-                        {
-                            "id": "generated"
-                        },
-                        "original_vs_generated.filter_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "report": [
-                    [
-                        {
-                            "id": "original"
-                        },
-                        {
-                            "id": "generated"
-                        },
-                        "original_vs_generated.filter_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "versions": [
-                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
-                ]
-            }
-        ],
-        "timestamp": "2026-12-09T12:24:15.04356235",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
-        }
-    },
     "Compare filters with different chromosome names": {
         "content": [
             {
@@ -492,6 +409,89 @@
             }
         ],
         "timestamp": "2026-12-09T12:23:38.356100026",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare exclusion filters - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "generated"
+                        },
+                        "original_vs_generated.filter_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,6119aeb1add025f2a6f73acae0e1c0a3"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-10T12:16:23.78789871",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

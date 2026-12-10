@@ -592,101 +592,6 @@
             "nextflow": "25.10.4"
         }
     },
-    "Stub - Compare ploidy VCFs": {
-        "content": [
-            {
-                "0": [
-                    [
-                        {
-                            "id": "nfcore",
-                            "assembly": "GRCh38"
-                        },
-                        {
-                            "id": "reference",
-                            "assembly": "GRCh38"
-                        },
-                        "nfcore_vs_reference.ploidy_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    [
-                        {
-                            "id": "nfcore",
-                            "assembly": "GRCh38"
-                        },
-                        {
-                            "id": "reference",
-                            "assembly": "GRCh38"
-                        },
-                        "nfcore_vs_reference.ploidy_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "2": [
-                    [
-                        {
-                            "id": "nfcore",
-                            "assembly": "GRCh38"
-                        },
-                        {
-                            "id": "reference",
-                            "assembly": "GRCh38"
-                        },
-                        "nfcore_vs_reference.ploidy_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "3": [
-                    "versions.yml:md5,43f191b0294f4eb234b4c59c9a108a9f"
-                ],
-                "comparison": [
-                    [
-                        {
-                            "id": "nfcore",
-                            "assembly": "GRCh38"
-                        },
-                        {
-                            "id": "reference",
-                            "assembly": "GRCh38"
-                        },
-                        "nfcore_vs_reference.ploidy_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "differences": [
-                    [
-                        {
-                            "id": "nfcore",
-                            "assembly": "GRCh38"
-                        },
-                        {
-                            "id": "reference",
-                            "assembly": "GRCh38"
-                        },
-                        "nfcore_vs_reference.ploidy_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "report": [
-                    [
-                        {
-                            "id": "nfcore",
-                            "assembly": "GRCh38"
-                        },
-                        {
-                            "id": "reference",
-                            "assembly": "GRCh38"
-                        },
-                        "nfcore_vs_reference.ploidy_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "versions": [
-                    "versions.yml:md5,43f191b0294f4eb234b4c59c9a108a9f"
-                ]
-            }
-        ],
-        "timestamp": "2026-12-09T14:38:01.865835019",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
-        }
-    },
     "Compare equivalent VCFs with reordered records": {
         "content": [
             {
@@ -848,6 +753,101 @@
             }
         ],
         "timestamp": "2026-12-09T14:37:02.065906436",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Compare ploidy VCFs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "nfcore",
+                            "assembly": "GRCh38"
+                        },
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "nfcore_vs_reference.ploidy_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "nfcore",
+                            "assembly": "GRCh38"
+                        },
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "nfcore_vs_reference.ploidy_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "nfcore",
+                            "assembly": "GRCh38"
+                        },
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "nfcore_vs_reference.ploidy_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,43f191b0294f4eb234b4c59c9a108a9f"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "nfcore",
+                            "assembly": "GRCh38"
+                        },
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "nfcore_vs_reference.ploidy_comparison_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "nfcore",
+                            "assembly": "GRCh38"
+                        },
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "nfcore_vs_reference.ploidy_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "nfcore",
+                            "assembly": "GRCh38"
+                        },
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "nfcore_vs_reference.ploidy_comparison.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,43f191b0294f4eb234b4c59c9a108a9f"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-10T12:21:46.858556903",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

@@ -4,7 +4,7 @@
             {
                 "COMPARECHR": {
                     "python": "3.12.16",
-                    "samtools": 1.21
+                    "samtools": "1.21"
                 },
                 "COMPAREDICT": {
                     "python": "3.12.16"
@@ -32,18 +32,18 @@
                 },
                 "KMERCHECK": {
                     "python": "3.12.16",
-                    "samtools": 1.21
+                    "samtools": "1.21"
                 },
                 "KMERCOMPARE": {
                     "python": "3.12.16",
-                    "samtools": 1.21
+                    "samtools": "1.21"
                 },
                 "KMERCREATE": {
                     "canvas": "1.40.0.1613"
                 },
                 "KMERINSPECT": {
                     "python": "3.12.16",
-                    "samtools": 1.21
+                    "samtools": "1.21"
                 },
                 "PLOIDYCOMPARE": {
                     "python": "3.12.16"
@@ -131,7 +131,7 @@
                 "genome.fa.fai:md5,8faa378c9d01e2533c9ba50ab8a2fa10"
             ]
         ],
-        "timestamp": "2026-12-09T16:32:48.742986565",
+        "timestamp": "2026-12-10T12:56:32.062610282",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

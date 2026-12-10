@@ -34,41 +34,6 @@
             "nextflow": "25.10.4"
         }
     },
-    "Stub - Generate centromere-only filter": {
-        "content": [
-            {
-                "0": [
-                    [
-                        {
-                            "id": "GRC_GRCh38",
-                            "assembly": "GRCh38"
-                        },
-                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,1fcb01cdb4d150e58bd9560cd474a200"
-                ],
-                "bed": [
-                    [
-                        {
-                            "id": "GRC_GRCh38",
-                            "assembly": "GRCh38"
-                        },
-                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "versions": [
-                    "versions.yml:md5,1fcb01cdb4d150e58bd9560cd474a200"
-                ]
-            }
-        ],
-        "timestamp": "2026-12-09T12:09:59.786038825",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
-        }
-    },
     "Generate extended filter including heterochromatin": {
         "content": [
             {
@@ -99,6 +64,41 @@
             }
         ],
         "timestamp": "2026-12-09T12:09:39.966882171",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Generate centromere-only filter - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,1fcb01cdb4d150e58bd9560cd474a200"
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "GRC_GRCh38",
+                            "assembly": "GRCh38"
+                        },
+                        "filter13.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1fcb01cdb4d150e58bd9560cd474a200"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-10T12:16:51.641938257",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

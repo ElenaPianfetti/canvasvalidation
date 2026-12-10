@@ -36,6 +36,43 @@
             "nextflow": "25.10.4"
         }
     },
+    "Generate male and female ploidy VCFs - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "ploidy_male.vcf:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "ploidy_female.vcf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,7c2a8099386cf6e66dc1d7cedd6f10d2"
+                ],
+                "ploidy": [
+                    [
+                        {
+                            "id": "reference",
+                            "assembly": "GRCh38"
+                        },
+                        "ploidy_male.vcf:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "ploidy_female.vcf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,7c2a8099386cf6e66dc1d7cedd6f10d2"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-10T12:22:47.278016856",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
     "Generate ploidy VCFs for unprefixed chromosome names": {
         "content": [
             {
@@ -105,43 +142,6 @@
             }
         ],
         "timestamp": "2026-12-09T14:23:51.01141251",
-        "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
-        }
-    },
-    "Stub - Generate male and female ploidy VCFs": {
-        "content": [
-            {
-                "0": [
-                    [
-                        {
-                            "id": "reference",
-                            "assembly": "GRCh38"
-                        },
-                        "ploidy_male.vcf:md5,d41d8cd98f00b204e9800998ecf8427e",
-                        "ploidy_female.vcf:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "1": [
-                    "versions.yml:md5,7c2a8099386cf6e66dc1d7cedd6f10d2"
-                ],
-                "ploidy": [
-                    [
-                        {
-                            "id": "reference",
-                            "assembly": "GRCh38"
-                        },
-                        "ploidy_male.vcf:md5,d41d8cd98f00b204e9800998ecf8427e",
-                        "ploidy_female.vcf:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
-                "versions": [
-                    "versions.yml:md5,7c2a8099386cf6e66dc1d7cedd6f10d2"
-                ]
-            }
-        ],
-        "timestamp": "2026-12-09T14:24:38.92029962",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"

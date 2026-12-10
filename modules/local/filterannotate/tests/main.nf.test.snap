@@ -193,7 +193,7 @@
             "nextflow": "25.10.4"
         }
     },
-    "Stub - Annotate exclusion filter": {
+    "Annotate exclusion filter - stub": {
         "content": [
             {
                 "0": [
@@ -284,7 +284,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-09T12:37:43.640010098",
+        "timestamp": "2026-12-10T12:15:31.89502747",
         "meta": {
             "nf-test": "0.9.4",
             "nextflow": "25.10.4"
