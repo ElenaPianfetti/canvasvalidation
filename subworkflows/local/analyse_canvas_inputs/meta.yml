@@ -1,0 +1,250 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "analyse_canvas_inputs"
+description: Generate, annotate and compare Canvas reference input files
+keywords:
+  - canvas
+  - reference
+  - genome
+  - validation
+components:
+  - genomesizecreate
+  - genomesizeannotate
+  - genomesizecompare
+  - kmercreate
+  - kmercompare
+  - kmerinspect
+  - kmercheck
+  - filtercreate
+  - filtercompare
+  - filterannotate
+  - ploidycreate
+  - ploidycompare
+input:
+  - ch_references:
+      type: file
+      description: Reference FASTAs and associated indexes
+      structure:
+        - meta
+        - fasta
+        - fai
+        - dict
+  - ch_original_inputs:
+      type: file
+      description: Original Illumina Canvas input files
+      structure:
+        - meta
+        - xml
+        - kmer
+        - filter
+  - ch_auxiliary:
+      type: file
+      description: Assembly-specific auxiliary reference files
+      structure:
+        - assembly
+        - grc
+        - gap
+        - centromeres
+        - par
+        - male_ploidy
+        - female_ploidy
+output:
+  - genomesize_generated:
+      type: file
+      description: Generated GenomeSize.xml files
+      structure:
+        - meta
+        - xml
+  - genomesize_annotated:
+      type: file
+      description: Annotated GenomeSize.xml files
+      structure:
+        - meta
+        - xml
+  - genomesize_comparison:
+      type: file
+      description: MultiQC summaries of GenomeSize.xml comparisons
+      structure:
+        - meta
+        - meta2
+        - report
+  - genomesize_differences:
+      type: file
+      description: Detailed GenomeSize.xml comparison results
+      structure:
+        - meta
+        - meta2
+        - differences
+  - kmer_generated:
+      type: file
+      description: Generated or precomputed k-mer uniqueness masks
+      structure:
+        - meta
+        - mode
+        - kmer
+  - kmer_generation_log:
+      type: file
+      description: Logs from k-mer mask generation
+      structure:
+        - meta
+        - mode
+        - log
+  - kmer_generation_sanitized_log:
+      type: file
+      description: Sanitised k-mer mask generation logs with variable timestamp information removed
+      structure:
+        - meta
+        - mode
+        - sanitized_log
+  - kmer_comparison:
+      type: file
+      description: MultiQC summaries of k-mer mask comparisons
+      structure:
+        - meta
+        - meta2
+        - mode
+        - report
+  - kmer_contigs:
+      type: file
+      description: Per-contig k-mer mask comparison statistics
+      structure:
+        - meta
+        - meta2
+        - mode
+        - contigs
+  - kmer_differences:
+      type: file
+      description: Selected nucleotide and directional case differences
+      structure:
+        - meta
+        - meta2
+        - mode
+        - differences
+  - kmer_unmatched_contigs:
+      type: file
+      description: Unmatched contigs in k-mer mask comparisons
+      structure:
+        - meta
+        - meta2
+        - mode
+        - unmatched_contigs
+  - kmer_inspection:
+      type: file
+      description: Detailed inspection of selected discordant positions
+      structure:
+        - meta
+        - meta2
+        - mode
+        - inspection
+  - kmer_check_report:
+      type: file
+      description: Detailed report of exact k-mer occurrences
+      structure:
+        - meta
+        - meta2
+        - mode
+        - report
+  - kmer_check_results:
+      type: file
+      description: Per-position k-mer occurrence counts and uniqueness classifications
+      structure:
+        - meta
+        - meta2
+        - mode
+        - results
+  - filter_generated:
+      type: file
+      description: Exclusion filter BED files reconstructed from assembly-specific GRC annotations
+      structure:
+        - meta
+        - bed
+  - filter_comparison:
+      type: file
+      description: MultiQC summaries of original and reconstructed exclusion filter comparisons
+      structure:
+        - meta
+        - meta2
+        - report
+  - filter_comparison_report:
+      type: file
+      description: Human-readable exclusion filter comparison reports
+      structure:
+        - meta
+        - meta2
+        - report
+  - filter_differences:
+      type: file
+      description: Detailed exclusion filter interval and annotation differences
+      structure:
+        - meta
+        - meta2
+        - differences
+  - filter_annotation:
+      type: file
+      description: MultiQC summaries of exclusion filter coverage of genomic annotations
+      structure:
+        - meta
+        - format
+        - report
+  - filter_annotation_report:
+      type: file
+      description: Human-readable genomic annotation coverage reports
+      structure:
+        - meta
+        - format
+        - report
+  - filter_annotation_intervals:
+      type: file
+      description: Individual annotation interval coverage results
+      structure:
+        - meta
+        - format
+        - intervals
+  - filter_annotation_summary:
+      type: file
+      description: Annotation coverage statistics summarised by category
+      structure:
+        - meta
+        - format
+        - summary
+  - ploidy_generated:
+      type: file
+      description: Generated male and female Canvas reference ploidy VCFs
+      structure:
+        - meta
+        - male_vcf
+        - female_vcf
+  - ploidy_comparison:
+      type: file
+      description: MultiQC summaries of sex-specific reference ploidy comparisons
+      structure:
+        - meta
+        - meta2
+        - report
+  - ploidy_comparison_report:
+      type: file
+      description: Human-readable reference ploidy comparison reports
+      structure:
+        - meta
+        - meta2
+        - report
+  - ploidy_differences:
+      type: file
+      description: Detailed reference ploidy interval and copy number differences
+      structure:
+        - meta
+        - meta2
+        - differences
+  - multiqc_files:
+      type: file
+      description: Files for MultiQC reporting
+      structure:
+        - report
+  - versions:
+      type: file
+      description: Software version files
+      structure:
+        - versions.yml
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

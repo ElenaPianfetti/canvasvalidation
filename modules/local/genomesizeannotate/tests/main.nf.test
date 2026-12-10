@@ -1,0 +1,152 @@
+import groovy.xml.XmlSlurper
+nextflow_process {
+
+    name "Test Process GENOMESIZEANNOTATE"
+    script "../main.nf"
+    process "GENOMESIZEANNOTATE"
+
+    tag "modules"
+    tag "modules_"
+    tag "genomesizeannotate"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("Chromosome classification") {
+
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'candidate', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizeannotate/input.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'original', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizeannotate/reference.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assertAll(
+                { assert process.success },
+                { assert process.out.xml.size() == 1 },
+                {
+                    def xml = new XmlSlurper().parse(
+                        path(process.out.xml[0][1]).toFile()
+                    )
+
+                    def types = xml.chromosome.collectEntries {
+                        [
+                            it.@contigName.text(),
+                            it.@type.text()
+                        ]
+                    }
+
+                    assert types == [
+                        'chr1': 'Autosome',
+                        'chrX': 'Allosome',
+                        'chrY': 'Allosome',
+                        'chrM': 'Mitochondria',
+                        '2': 'Autosome',
+                        'X': 'Allosome',
+                        'MT': 'Mitochondria',
+                        'chrUn_test': 'Unplaced',
+                        'chr1_alt': 'Unknown',
+                        'chrNovel': 'Unknown'
+                    ]
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used but keep the " - stub" suffix.
+    test("Metadata annotation and attribute preservation") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'candidate', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizeannotate/input.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'original', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizeannotate/reference.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                {
+                    def xml = new XmlSlurper().parse(
+                        path(process.out.xml[0][1]).toFile()
+                    )
+
+                    assert xml.@genomeName.text() ==
+                        'Homo sapiens (NCBI GRCh38)'
+
+                    assert xml.chromosome.size() == 10
+
+                    assert xml.chromosome.every {
+                        it.@build.text() == 'GRCh38'
+                    }
+
+                    assert xml.chromosome.every {
+                        it.@species.text() == 'Homo_sapiens'
+                    }
+
+                    def chr1 = xml.chromosome.find {
+                        it.@contigName.text() == 'chr1'
+                    }
+
+                    assert chr1.@totalBases.text() == '16'
+                    assert chr1.@knownBases.text() == '16'
+                    assert chr1.@md5.text() ==
+                        '56b74a652b3ed2f610263b8bb423167c'
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Chromosome classification - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'candidate', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizeannotate/input.xml", checkIfExists: true)
+                ]
+
+                input[1] = [
+                    [ id: 'original', assembly: 'GRCh38' ],
+                    file("\${projectDir}/tests/fixtures/genomesizeannotate/reference.xml", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.xml.size() == 1 },
+                { assert path(process.out.xml[0][1]).exists() },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}

@@ -1,0 +1,4 @@
+0	chr1	4	8	1	N	4	centromere	no
+0	chr1	5	7	2	N	2	contig	no
+0	chr1	7	9	3	N	2	scaffold	no
+0	chr1	12	16	4	N	4	telomere	no

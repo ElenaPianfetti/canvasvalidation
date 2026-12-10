@@ -1,0 +1,551 @@
+{
+    "Synthetic - chromosome aliases - normalized": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,a6b7dbc1a844e736ad9e6a6ef52bf825"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,a6b7dbc1a844e736ad9e6a6ef52bf825"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:08:00.566984505",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - different contig order": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,b3923d2f968ecc498746f0da4c5899ca"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,22aaaa07d3b00dfe9d86f698c595b8fb"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,b3923d2f968ecc498746f0da4c5899ca"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,22aaaa07d3b00dfe9d86f698c595b8fb"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:07:52.415481838",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - chromosome aliases": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,547e881842dd25aa20f683963056aa4f"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,6b4bf44fbf0ced4f6c3f89cfaa1457fa"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,547e881842dd25aa20f683963056aa4f"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,6b4bf44fbf0ced4f6c3f89cfaa1457fa"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:07:56.512366288",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:08:08.541696618",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - different contig length": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,fe8ed58e1752036f82bfa342a21fbc54"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,c0acccfe2db2786da2dbb7d0d790e5b4"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,fe8ed58e1752036f82bfa342a21fbc54"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,c0acccfe2db2786da2dbb7d0d790e5b4"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:07:48.426972794",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - identical contigs": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,a6b7dbc1a844e736ad9e6a6ef52bf825"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,a6b7dbc1a844e736ad9e6a6ef52bf825"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:07:32.222164896",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - additional contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,454bfb53ca6c4583f06a331bf6914600"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,175d7fe0cdaaadedd925dfe1805dd7af"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,454bfb53ca6c4583f06a331bf6914600"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,175d7fe0cdaaadedd925dfe1805dd7af"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:07:36.249416572",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - missing contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,05b77f82f771c55826f7037e08bd7010"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,18ac0b1b4036c37129035cd2e5cd3727"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,05b77f82f771c55826f7037e08bd7010"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,18ac0b1b4036c37129035cd2e5cd3727"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:07:40.307787952",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - interleaved additional contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,454bfb53ca6c4583f06a331bf6914600"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,175d7fe0cdaaadedd925dfe1805dd7af"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_mqc.json:md5,454bfb53ca6c4583f06a331bf6914600"
+                    ]
+                ],
+                "differences": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "original_vs_candidate.fai_differences.tsv:md5,175d7fe0cdaaadedd925dfe1805dd7af"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,1915ef708e646d80c9ce2fb235387308"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-06T17:07:44.34140017",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

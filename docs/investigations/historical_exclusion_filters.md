@@ -45,20 +45,20 @@ python3 bin/04b_compare_filter.py \
 All 24 centromeres were found to be fully covered by the Illumina exclusion filter.
 
 | Total centromeres | Exact | Covered | Partial | Not covered |
-|---:|---:|---:|---:|---:|
-| 24 | 17 | 7 | 0 | 0 |
+| ----------------: | ----: | ------: | ------: | ----------: |
+|                24 |    17 |       7 |       0 |           0 |
 
 The seven centromeres contained within larger exclusion intervals are:
 
-| Chromosome | UCSC centromere | Illumina exclusion interval |
-|---|---|---|
-| chr1 | 121535434–124535434 | 121353623–142542394 |
-| chr6 | 58830166–61830166 | 58753131–61887716 |
-| chr11 | 51644205–54644205 | 51569059–54799555 |
-| chr15 | 17000000–20000000 | 0–20052798 |
-| chr16 | 35335801–38335801 | 35271805–46500223 |
-| chr17 | 22263006–25263006 | 22258903–25303219 |
-| chr20 | 26369569–29369569 | 26280165–29470984 |
+| Chromosome | UCSC centromere     | Illumina exclusion interval |
+| ---------- | ------------------- | --------------------------- |
+| chr1       | 121535434–124535434 | 121353623–142542394         |
+| chr6       | 58830166–61830166   | 58753131–61887716           |
+| chr11      | 51644205–54644205   | 51569059–54799555           |
+| chr15      | 17000000–20000000   | 0–20052798                  |
+| chr16      | 35335801–38335801   | 35271805–46500223           |
+| chr17      | 22263006–25263006   | 22258903–25303219           |
+| chr20      | 26369569–29369569   | 26280165–29470984           |
 
 All seven intervals are explicitly labelled `covers centromere` in the original Illumina file.
 
@@ -72,15 +72,15 @@ python3 bin/04b_compare_filter.py \
     references/illumina_hg19/filter13.bed
 ```
 
-| Category | Total | Exact | Covered | Partial | Not covered |
-|---|---:|---:|---:|---:|---:|
-| Centromere | 24 | 17 | 7 | 0 | 0 |
-| Clone | 107 | 0 | 49 | 0 | 58 |
-| Contig | 163 | 0 | 64 | 0 | 99 |
-| Heterochromatin | 12 | 0 | 4 | 0 | 8 |
-| Short arm | 5 | 0 | 2 | 0 | 3 |
-| Telomere | 46 | 0 | 12 | 0 | 34 |
-| **Total** | **357** | **17** | **138** | **0** | **202** |
+| Category        |   Total |  Exact | Covered | Partial | Not covered |
+| --------------- | ------: | -----: | ------: | ------: | ----------: |
+| Centromere      |      24 |     17 |       7 |       0 |           0 |
+| Clone           |     107 |      0 |      49 |       0 |          58 |
+| Contig          |     163 |      0 |      64 |       0 |          99 |
+| Heterochromatin |      12 |      0 |       4 |       0 |           8 |
+| Short arm       |       5 |      0 |       2 |       0 |           3 |
+| Telomere        |      46 |      0 |      12 |       0 |          34 |
+| **Total**       | **357** | **17** | **138** |   **0** |     **202** |
 
 Of the 357 assembly gaps located on the primary nuclear chromosomes, 155 are fully covered by the Illumina exclusion filter, while 202 are not covered. No partially covered gaps were identified under the coordinate convention used for this comparison.
 
@@ -138,8 +138,8 @@ python3 bin/04b_compare_filter.py \
 ```
 
 | Total model intervals | Exact | Covered | Partial | Not covered |
-|---:|---:|---:|---:|---:|
-| 109 | 0 | 87 | 21 | 1 |
+| --------------------: | ----: | ------: | ------: | ----------: |
+|                   109 |     0 |      87 |      21 |           1 |
 
 The UCSC table describes individual centromere model sequences, whereas the Illumina filter contains a single exclusion interval per nuclear chromosome encompassing the corresponding centromeric region.
 
@@ -171,14 +171,14 @@ python3 bin/04b_compare_filter.py \
     references/illumina_GRCh38/filter13.bed
 ```
 
-| Category | Total | Exact | Covered | Partial | Not covered |
-|---|---:|---:|---:|---:|---:|
-| Contig | 285 | 0 | 119 | 0 | 166 |
-| Heterochromatin | 11 | 0 | 0 | 0 | 11 |
-| Scaffold | 254 | 0 | 92 | 0 | 162 |
-| Short arm | 5 | 0 | 0 | 0 | 5 |
-| Telomere | 48 | 0 | 0 | 0 | 48 |
-| **Total** | **603** | **0** | **211** | **0** | **392** |
+| Category        |   Total | Exact | Covered | Partial | Not covered |
+| --------------- | ------: | ----: | ------: | ------: | ----------: |
+| Contig          |     285 |     0 |     119 |       0 |         166 |
+| Heterochromatin |      11 |     0 |       0 |       0 |          11 |
+| Scaffold        |     254 |     0 |      92 |       0 |         162 |
+| Short arm       |       5 |     0 |       0 |       0 |           5 |
+| Telomere        |      48 |     0 |       0 |       0 |          48 |
+| **Total**       | **603** | **0** | **211** |   **0** |     **392** |
 
 Of the 603 assembly gaps located on the primary nuclear chromosomes, 211 are fully contained within the Illumina centromeric exclusion intervals.
 
@@ -190,13 +190,13 @@ None of the annotated heterochromatin, short arm or telomere gaps are covered by
 
 The original Illumina filters differ substantially in their scope.
 
-| Property | hg19 / GRCh37 | GRCh38 |
-|---|---:|---:|
-| Exclusion intervals | 416 | 24 |
-| Assembly gaps on primary nuclear chromosomes | 357 | 603 |
-| Fully covered assembly gaps | 155 | 211 |
-| Uncovered assembly gaps | 202 | 392 |
-| Heterochromatin gaps covered | 4/12 | 0/11 |
+| Property                                     | hg19 / GRCh37 | GRCh38 |
+| -------------------------------------------- | ------------: | -----: |
+| Exclusion intervals                          |           416 |     24 |
+| Assembly gaps on primary nuclear chromosomes |           357 |    603 |
+| Fully covered assembly gaps                  |           155 |    211 |
+| Uncovered assembly gaps                      |           202 |    392 |
+| Heterochromatin gaps covered                 |          4/12 |   0/11 |
 
 While the historical hg19 and GRCh37 filters contain numerous additional exclusion intervals of unresolved origin, the GRCh38 filter is restricted to centromeric regions.
 

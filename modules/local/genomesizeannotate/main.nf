@@ -1,0 +1,41 @@
+
+
+
+process GENOMESIZEANNOTATE {
+    tag "$meta.id"
+    label 'process_single'
+
+
+    conda "${moduleDir}/environment.yml"
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/python:3.12.16--64dc48bb3d8aadc1' :
+        'community.wave.seqera.io/library/python:3.12.16--c63e48ffd171dfa7' }"
+
+    input:
+    tuple val(meta), path(xml, stageAs: 'input.xml')
+    tuple val(meta2), path(reference_xml, stageAs: 'reference.xml')
+
+    output:
+
+    tuple val(meta), path("GenomeSize.xml"), emit: xml
+
+
+    path "versions.yml"                    , emit: versions
+
+    when:
+    task.ext.when == null || task.ext.when
+
+    script:
+template 'genomesizeannotate.py'
+
+    stub:
+
+    """
+    touch GenomeSize.xml
+
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        python: \$(python --version | sed 's/Python //')
+    END_VERSIONS
+    """
+}

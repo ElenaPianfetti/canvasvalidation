@@ -1,0 +1,71 @@
+nextflow_process {
+
+    name "Test Process AWS_S3CP"
+    script "../main.nf"
+    process "AWS_S3CP"
+
+    tag "modules"
+    tag "modules_"
+    tag "aws"
+    tag "aws/s3cp"
+
+    config "./nextflow.config"
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("illumina - bed") {
+
+
+        when {
+            process {
+                """
+
+
+                input[0] = [
+                    [ id:'test' ],
+                    's3://canvas-cnv-public/GRCh38/filter13.bed',
+                    'filter13.bed'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.file[0][1]).size() > 0 },
+                { assert snapshot(process.out).match() }
+
+            )
+        }
+
+    }
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used but keep the " - stub" suffix.
+    test("illumina - bed - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+
+
+                input[0] = [
+                    [ id:'test' ],
+                    's3://canvas-cnv-public/GRCh38/filter13.bed',
+                    'filter13.bed'
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+
+            )
+        }
+
+    }
+
+}

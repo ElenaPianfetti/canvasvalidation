@@ -1,0 +1,4 @@
+@HD	VN:1.6	SO:unsorted
+@SQ	SN:chr1	LN:16	M5:56b74a652b3ed2f610263b8bb423167c	UR:genome.fa
+@SQ	SN:chr3	LN:8	M5:cc0af3a4fedb18378b4b57b98068e69f	UR:genome.fa
+@SQ	SN:chr2	LN:8	M5:cc0af3a4fedb18378b4b57b98068e69f	UR:genome.fa

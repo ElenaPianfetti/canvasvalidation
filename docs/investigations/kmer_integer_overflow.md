@@ -12,15 +12,15 @@ The k-mer uniqueness mask regenerated using Canvas 1.40 was compared against the
 
 ### Overall results
 
-| Metric | Result |
-|---|---:|
-| Contigs compared | 195 |
-| Matching contigs | 81 |
-| Contigs with differences | 114 |
-| Nucleotide differences | 0 |
+| Metric                                 |     Result |
+| -------------------------------------- | ---------: |
+| Contigs compared                       |        195 |
+| Matching contigs                       |         81 |
+| Contigs with differences               |        114 |
+| Nucleotide differences                 |          0 |
 | Published unique, generated non-unique | 19,043,054 |
-| Published non-unique, generated unique | 0 |
-| Total case differences | 19,043,054 |
+| Published non-unique, generated unique |          0 |
+| Total case differences                 | 19,043,054 |
 
 No nucleotide differences were detected when ignoring letter case, confirming that the regenerated k-mer FASTA reproduces the nucleotide sequence of the published Illumina file.
 
@@ -28,13 +28,13 @@ However, substantial differences were detected in the uniqueness information enc
 
 ### Distribution of differences
 
-| Chromosome group | Case differences |
-|---|---:|
-| Autosomes | 12,193,004 |
-| Allosomes | 6,374,408 |
-| Mitochondria | 0 |
-| Non-primary contigs | 475,642 |
-| **Total** | **19,043,054** |
+| Chromosome group    | Case differences |
+| ------------------- | ---------------: |
+| Autosomes           |       12,193,004 |
+| Allosomes           |        6,374,408 |
+| Mitochondria        |                0 |
+| Non-primary contigs |          475,642 |
+| **Total**           |   **19,043,054** |
 
 The differences are not uniformly distributed across the reference genome:
 
@@ -109,11 +109,11 @@ First overflowing position (1-based): 70440667
 
 Assuming zero-based cumulative genomic coordinates, the first overflowing position is only 1,187 bases before the first observed discrepancy.
 
-| Event | Genomic position (1-based) |
-|---|---|
-| First overflowing position | chr13:70440667 |
-| First observed discrepancy | chr13:70441854 |
-| Distance | 1,187 bp |
+| Event                      | Genomic position (1-based) |
+| -------------------------- | -------------------------- |
+| First overflowing position | chr13:70440667             |
+| First observed discrepancy | chr13:70441854             |
+| Distance                   | 1,187 bp                   |
 
 An exact correspondence between the overflow boundary and the first discrepancy is not necessarily expected. The first observable discrepancy would instead occur when an affected genomic coordinate is involved in an operation that incorrectly handles the overflowed value, such as updating the uniqueness status of a duplicated k-mer.
 
@@ -177,10 +177,10 @@ FASTA 2: t
 MATCH
 ```
 
-| Occurrence | Published Illumina | Canvas 1.40 | Expected classification |
-|---|---|---|---|
-| chr13:70441854 (+) | Unique | Non-unique | Non-unique |
-| chrX:34774759 (-) | Non-unique | Non-unique | Non-unique |
+| Occurrence         | Published Illumina | Canvas 1.40 | Expected classification |
+| ------------------ | ------------------ | ----------- | ----------------------- |
+| chr13:70441854 (+) | Unique             | Non-unique  | Non-unique              |
+| chrX:34774759 (-)  | Non-unique         | Non-unique  | Non-unique              |
 
 ### Interpretation of the duplicate search
 
@@ -223,16 +223,16 @@ done < <(git tag | sort -V)
 
 The relevant results are summarised below:
 
-| Git tag | GenomePosition type |
-|---|---|
-| `v1.11.0` | Int32 |
-| `1.19.1` | Int32 |
-| `v1.25.0` | Int32 |
-| `1.28.0.272` | Int32 |
-| `1.29.0` | Int32 |
-| `1.30.0-test` | Int32 |
-| `1.30.0.722+master` | Int64 |
-| Subsequent examined tags | Int64 |
+| Git tag                  | GenomePosition type |
+| ------------------------ | ------------------- |
+| `v1.11.0`                | Int32               |
+| `1.19.1`                 | Int32               |
+| `v1.25.0`                | Int32               |
+| `1.28.0.272`             | Int32               |
+| `1.29.0`                 | Int32               |
+| `1.30.0-test`            | Int32               |
+| `1.30.0.722+master`      | Int64               |
+| Subsequent examined tags | Int64               |
 
 Based on these results, Canvas 1.29 was initially selected and downloaded from the official GitHub releases:
 
@@ -388,10 +388,10 @@ To isolate the effects of integer overflow, two small synthetic references were 
 
 To isolate the effects of integer overflow, two deterministic synthetic references were generated using a fixed random seed.
 
-| Reference | Generator | Purpose |
-|---|---|---|
-| `TwoChromOverflowTest` | [`create_multichrom_ref.py`](../../bin/test_references/create_multichrom_ref.py) | Investigation of duplicate k-mer handling after integer overflow |
-| `MultipassOverflowTest` | [`create_multipass_ref.py`](../../bin/test_references/create_multipass_ref.py) | Investigation of multipass processing after integer overflow |
+| Reference               | Generator                                                                        | Purpose                                                          |
+| ----------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `TwoChromOverflowTest`  | [`create_multichrom_ref.py`](../../bin/test_references/create_multichrom_ref.py) | Investigation of duplicate k-mer handling after integer overflow |
+| `MultipassOverflowTest` | [`create_multipass_ref.py`](../../bin/test_references/create_multipass_ref.py)   | Investigation of multipass processing after integer overflow     |
 
 The references can be generated using:
 
@@ -499,22 +499,22 @@ python3 -u bin/03b_compare_kmer.py \
 
 The comparison identified a single difference in the uniqueness annotation at position `chrA:41`.
 
-| Metric | Result |
-|---|---:|
-| Contigs compared | 2 |
-| Matching contigs | 1 |
-| Contigs with differences | 1 |
-| Nucleotide differences | 0 |
-| Control unique, overflow non-unique | 0 |
-| Control non-unique, overflow unique | 1 |
-| Total case differences | 1 |
+| Metric                              | Result |
+| ----------------------------------- | -----: |
+| Contigs compared                    |      2 |
+| Matching contigs                    |      1 |
+| Contigs with differences            |      1 |
+| Nucleotide differences              |      0 |
+| Control unique, overflow non-unique |      0 |
+| Control non-unique, overflow unique |      1 |
+| Total case differences              |      1 |
 
 The annotations of the two occurrences of the shared 35-mer were:
 
-| Position | Control | Overflow |
-|---|---|---|
+| Position  | Control          | Overflow     |
+| --------- | ---------------- | ------------ |
 | `chrA:41` | `a` (non-unique) | `A` (unique) |
-| `chrB:41` | Non-unique | Non-unique |
+| `chrB:41` | Non-unique       | Non-unique   |
 
 ### Discussion
 
@@ -551,10 +551,10 @@ Since the reference contains four distinct valid 35-mers, this configuration for
 
 Two patched executables were generated using the previously described patching utilities:
 
-| Executable | MaxDictEntries | Initial GenomePosition |
-|---|---:|---:|
-| `dict2` | 2 | 0 |
-| `dict2_overflow` | 2 | 2147483627 |
+| Executable       | MaxDictEntries | Initial GenomePosition |
+| ---------------- | -------------: | ---------------------: |
+| `dict2`          |              2 |                      0 |
+| `dict2_overflow` |              2 |             2147483627 |
 
 The control executable was generated by applying only the dictionary capacity patch. The overflow executable was generated by subsequently applying the genomic position initialisation patch. With the patching utilities compiled as above, the following commands recreate the two configurations:
 
@@ -633,13 +633,13 @@ An excerpt from the end of the execution log is shown below:
 
 **Results**
 
-| Metric | Control | Overflow |
-|---|---:|---:|
-| Dictionary capacity | 2 | 2 |
-| Distinct valid 35-mers | 4 | 4 |
-| Unique k-mers flagged per pass | 2 | 0 |
-| Processing passes observed | 2 | 95867 |
-| Successful termination | Yes | No |
+| Metric                         | Control | Overflow |
+| ------------------------------ | ------: | -------: |
+| Dictionary capacity            |       2 |        2 |
+| Distinct valid 35-mers         |       4 |        4 |
+| Unique k-mers flagged per pass |       2 |        0 |
+| Processing passes observed     |       2 |    95867 |
+| Successful termination         |     Yes |       No |
 
 **Discussion**
 
@@ -758,11 +758,11 @@ The two-chromosome reference was processed again using the resulting executable.
 
 The following comparisons summarize the validation; the original reports are linked at the end of this document.
 
-| Reference | Comparison | Nucleotide differences | Case differences |
-|---|---|---:|---:|
-| MultipassOverflowTest | Control vs. bookkeeping | 0 | 0 |
-| TwoChromOverflowTest | Overflow vs. bookkeeping | 0 | 0 |
-| TwoChromOverflowTest | Control vs. bookkeeping | 0 | 1 |
+| Reference             | Comparison               | Nucleotide differences | Case differences |
+| --------------------- | ------------------------ | ---------------------: | ---------------: |
+| MultipassOverflowTest | Control vs. bookkeeping  |                      0 |                0 |
+| TwoChromOverflowTest  | Overflow vs. bookkeeping |                      0 |                0 |
+| TwoChromOverflowTest  | Control vs. bookkeeping  |                      0 |                1 |
 
 The single difference against the two-chromosome control remained at `chrA:41`, where the first occurrence of the duplicated 35-mer was incorrectly annotated as unique.
 
@@ -780,15 +780,15 @@ Following the identification of the integer overflow bug and the correction of t
 
 The following configuration was used for the successful reproduction:
 
-| Parameter | Value |
-|---|---|
-| Canvas version | 1.11.0 |
-| K-mer length | 35 |
-| Maximum dictionary capacity | 85,000,000 |
-| GenomePosition type | Int32 |
-| Initial GenomePosition | 0 |
-| Multipass bookkeeping | Corrected |
-| Historical duplicate-handling behaviour | Preserved |
+| Parameter                               | Value      |
+| --------------------------------------- | ---------- |
+| Canvas version                          | 1.11.0     |
+| K-mer length                            | 35         |
+| Maximum dictionary capacity             | 85,000,000 |
+| GenomePosition type                     | Int32      |
+| Initial GenomePosition                  | 0          |
+| Multipass bookkeeping                   | Corrected  |
+| Historical duplicate-handling behaviour | Preserved  |
 
 The original release executable was modified directly using `patchKmerLimit.cs` and `patchBookkeeping.cs` with an initial genomic position of zero. No source recompilation was required.
 
@@ -811,13 +811,13 @@ Total case differences:                           0
 
 Comparison with the initial regeneration attempt using Canvas 1.40:
 
-| Metric | Canvas 1.40 | Patched Canvas 1.11 |
-|---|---:|---:|
-| Contigs compared | 195 | 195 |
-| Matching contigs | 81 | 195 |
-| Contigs with differences | 114 | 0 |
-| Nucleotide differences | 0 | 0 |
-| Case differences | 19,043,054 | 0 |
+| Metric                   | Canvas 1.40 | Patched Canvas 1.11 |
+| ------------------------ | ----------: | ------------------: |
+| Contigs compared         |         195 |                 195 |
+| Matching contigs         |          81 |                 195 |
+| Contigs with differences |         114 |                   0 |
+| Nucleotide differences   |           0 |                   0 |
+| Case differences         |  19,043,054 |                   0 |
 
 ### Discussion
 
@@ -841,7 +841,6 @@ bash bin/experiments/inspect_canvas_versions.sh
 ```
 
 Omit the full-genome generation command to analyse existing masks. The two generation wrappers accept `--force`. Patch creation prepares the five synthetic experiment patches and the final full-genome patched executable together. Historical generation retains raw logs locally and writes timestamp-sanitised logs; the timeout summary retains the actual pass counts and can differ between runs.
-
 
 - [Modern mask comparison](../../results/kmer_creation/1.40/illumina_GRCh38/comparison.txt)
 - [Integer overflow boundary calculation](../../results/kmer_creation/investigation/overflow_boundary.txt)

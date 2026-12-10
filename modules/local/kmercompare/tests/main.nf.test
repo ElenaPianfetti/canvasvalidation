@@ -1,0 +1,621 @@
+import groovy.json.JsonSlurper
+nextflow_process {
+
+    name "Test Process KMERCOMPARE"
+    script "../main.nf"
+    process "KMERCOMPARE"
+
+    tag "modules"
+    tag "modules_"
+    tag "kmercompare"
+
+    config "./nextflow.config"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+
+    test("Identical masks") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/identical.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            assertAll(
+                { assert summary.compared_contigs == 2 },
+                { assert summary.matching_contigs == 2 },
+                { assert summary.different_contigs == 0 },
+                { assert summary.compared_bases == 24 },
+                { assert summary.nucleotide_differences == 0 },
+                { assert summary.case_differences == 0 },
+                { assert summary.status == 'MATCH' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Original unique only") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/original_unique_only.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            assertAll(
+                { assert summary.original_unique_only == 2 },
+                { assert summary.generated_unique_only == 0 },
+                { assert summary.nucleotide_differences == 0 },
+                { assert summary.case_differences == 2 },
+                { assert summary.status == 'DIFFERENT' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Generated unique only") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/generated_unique_only.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            assertAll(
+                { assert summary.original_unique_only == 0 },
+                { assert summary.generated_unique_only == 2 },
+                { assert summary.nucleotide_differences == 0 },
+                { assert summary.case_differences == 2 },
+                { assert summary.status == 'DIFFERENT' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Nucleotide differences") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/nucleotide_differences.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            assertAll(
+                { assert summary.nucleotide_differences == 2 },
+                { assert summary.original_unique_only == 0 },
+                { assert summary.generated_unique_only == 0 },
+                { assert summary.case_differences == 0 },
+                { assert summary.status == 'DIFFERENT' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Mixed nucleotide and case differences") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            assertAll(
+                { assert summary.nucleotide_differences == 1 },
+                { assert summary.original_unique_only == 3 },
+                { assert summary.generated_unique_only == 3 },
+                { assert summary.case_differences == 6 },
+                { assert summary.case_disagreement_pct == 25 },
+                { assert summary.matching_contigs == 0 },
+                { assert summary.different_contigs == 2 },
+                { assert summary.status == 'DIFFERENT' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Missing and additional contigs") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/unmatched.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            def unmatched = path(
+                process.out.unmatched_contigs[0][3]
+            ).readLines()
+
+            assertAll(
+                { assert summary.compared_contigs == 1 },
+                { assert summary.matching_contigs == 1 },
+                { assert summary.missing_contigs == 1 },
+                { assert summary.extra_contigs == 1 },
+                { assert summary.case_differences == 0 },
+                { assert summary.status == 'DIFFERENT' },
+                { assert unmatched.size() == 5 },
+                { assert unmatched.contains("chr2\t12\tMISSING\tTrue") },
+                { assert unmatched.contains("chrUn\t8\tMISSING\tFalse") },
+                { assert unmatched.contains("chr3\t8\tEXTRA\tTrue") },
+                { assert unmatched.contains("chrExtra\t8\tEXTRA\tFalse") },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Primary contigs only") {
+
+        when {
+            params {
+                scope = 'primary'
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+            def contigs = path(process.out.contigs[0][3]).readLines().drop(1)
+
+            assertAll(
+                { assert summary.scope == 'primary' },
+                { assert summary.compared_contigs == 2 },
+                { assert summary.compared_bases == 24 },
+                { assert summary.case_differences == 6 },
+                { assert contigs.collect { it.split('\t')[0] } == ['chr1', 'chr2'] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Nonprimary contigs only") {
+
+        when {
+            params {
+                scope = 'other'
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+            def contigs = path(process.out.contigs[0][3]).readLines().drop(1)
+
+            assertAll(
+                { assert summary.scope == 'other' },
+                { assert summary.compared_contigs == 1 },
+                { assert summary.compared_bases == 8 },
+                { assert summary.nucleotide_differences == 0 },
+                { assert summary.original_unique_only == 2 },
+                { assert summary.generated_unique_only == 2 },
+                { assert summary.case_differences == 4 },
+                { assert summary.case_disagreement_pct == 50 },
+                { assert contigs.collect { it.split('\t')[0] } == ['chrUn'] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("All contigs") {
+
+        when {
+            params {
+                scope = 'all'
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            assertAll(
+                { assert summary.scope == 'all' },
+                { assert summary.compared_contigs == 3 },
+                { assert summary.compared_bases == 32 },
+                { assert summary.nucleotide_differences == 1 },
+                { assert summary.original_unique_only == 5 },
+                { assert summary.generated_unique_only == 5 },
+                { assert summary.case_differences == 10 },
+                { assert summary.case_disagreement_pct == 31.25 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Maximum differences per contig") {
+
+        when {
+            params {
+                scope = 'all'
+                max_diffs = 2
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            def differences = path(
+                process.out.differences[0][3]
+            ).readLines().drop(1)
+
+            assertAll(
+                { assert summary.nucleotide_differences == 1 },
+                { assert summary.case_differences == 10 },
+                { assert differences.size() == 6 },
+                { assert differences == [
+                    "chr1\t1\tA\ta\tORIGINAL_UNIQUE_ONLY",
+                    "chr1\t2\tA\tT\tNUCLEOTIDE_DIFFERENCE",
+                    "chr2\t1\tT\tt\tORIGINAL_UNIQUE_ONLY",
+                    "chr2\t2\tT\tt\tORIGINAL_UNIQUE_ONLY",
+                    "chrUn\t1\tA\ta\tORIGINAL_UNIQUE_ONLY",
+                    "chrUn\t2\tC\tc\tORIGINAL_UNIQUE_ONLY"
+                ] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Zero maximum differences") {
+
+        when {
+            params {
+                scope = 'all'
+                max_diffs = 0
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            def report = new JsonSlurper().parse(
+                path(process.out.comparison[0][3]).toFile()
+            )
+            def summary = report.data.values().first()
+
+            def differences = path(
+                process.out.differences[0][3]
+            ).readLines()
+
+            assertAll(
+                { assert summary.nucleotide_differences == 1 },
+                { assert summary.original_unique_only == 5 },
+                { assert summary.generated_unique_only == 5 },
+                { assert summary.case_differences == 10 },
+                { assert differences == [
+                    "contig\tposition\toriginal_base\tgenerated_base\tdifference_type"
+                ] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Contig length mismatch") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/length_mismatch.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("No shared selected contigs") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/no_shared.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("Invalid comparison scope") {
+
+        when {
+            params {
+                scope = 'invalid'
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/identical.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("Negative maximum differences") {
+
+        when {
+            params {
+                max_diffs = -1
+            }
+
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'modern',
+                    file("\${projectDir}/tests/fixtures/kmercompare/identical.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("K-mer comparison - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id: 'original' ],
+                    file("\${projectDir}/tests/fixtures/kmercompare/original.fa", checkIfExists: true)
+                ]
+                input[1] = [
+                    [ id: 'candidate' ],
+                    'legacy_patched',
+                    file("\${projectDir}/tests/fixtures/kmercompare/mixed.fa", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+
+            assertAll(
+                { assert process.out.comparison.size() == 1 },
+                { assert process.out.contigs.size() == 1 },
+                { assert process.out.differences.size() == 1 },
+                { assert process.out.unmatched_contigs.size() == 1 },
+                { assert process.out.comparison[0][0].id == 'original' },
+                { assert process.out.comparison[0][1].id == 'candidate' },
+                { assert process.out.comparison[0][2] == 'legacy_patched' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}

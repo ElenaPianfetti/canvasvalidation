@@ -1,0 +1,198 @@
+nextflow_process {
+
+    name "Test Process FILTERCREATE"
+    script "../main.nf"
+    process "FILTERCREATE"
+
+    tag "modules"
+    tag "modules_"
+    tag "filtercreate"
+
+    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
+    test("Generate centromere-only filter") {
+
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'GRC_GRCh38', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filtercreate/modelled_regions.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.bed.size() == 1 },
+                { assert process.out.versions.size() == 1 },
+                { assert path(process.out.bed[0][1]).getFileName().toString() == 'filter13.bed' },
+                {
+                    assert path(process.out.bed[0][1]).readLines() == [
+                        'chr1\t101\t200\tcentromere',
+                        'chr7\t301\t400\tcentromere',
+                        'chrX\t701\t800\tcentromere',
+                        'chrY\t901\t1000\tcentromere'
+                    ]
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Generate extended filter including heterochromatin") {
+
+        config "./nextflow.config"
+
+        when {
+            params {
+                all_regions = true
+            }
+            process {
+                """
+                input[0] = [
+                    [id: 'GRC_GRCh38', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filtercreate/modelled_regions.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.bed.size() == 1 },
+                { assert process.out.versions.size() == 1 },
+                { assert path(process.out.bed[0][1]).getFileName().toString() == 'filter13_extended.bed' },
+                {
+                    assert path(process.out.bed[0][1]).readLines() == [
+                        'chr1\t101\t200\tcentromere',
+                        'chr7\t301\t400\tcentromere',
+                        'chr7\t501\t600\theterochromatin',
+                        'chrX\t701\t800\tcentromere',
+                        'chrY\t901\t1000\tcentromere'
+                    ]
+                },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("Fail on invalid coordinates") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'invalid_coordinates', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filtercreate/invalid_coordinates.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Invalid modelled region') }
+            )
+        }
+    }
+
+    test("Fail on malformed modelled region") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'malformed_region', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filtercreate/malformed_region.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('Invalid modelled region') }
+            )
+        }
+    }
+
+    test("Fail when no centromeric regions are present") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'no_centromeres', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filtercreate/no_centromeres.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('No filter intervals generated') }
+            )
+        }
+    }
+
+    test("Fail on empty annotation file") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'empty', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filtercreate/empty.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.failed },
+                { assert process.exitStatus == 1 },
+                { assert process.errorReport.contains('No filter intervals generated') }
+            )
+        }
+    }
+
+    test("Generate centromere-only filter - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [id: 'GRC_GRCh38', assembly: 'GRCh38'],
+                    file("\${projectDir}/tests/fixtures/filtercreate/modelled_regions.tsv", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.bed.size() == 1 },
+                { assert process.out.versions.size() == 1 },
+                { assert path(process.out.bed[0][1]).getFileName().toString() == 'filter13.bed' },
+                { assert path(process.out.bed[0][1]).size() == 0 },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+}

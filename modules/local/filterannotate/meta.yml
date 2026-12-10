@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+
+name: "filterannotate"
+description: Characterise genomic annotation coverage by Canvas exclusion filters
+keywords:
+  - reference
+  - genome
+  - bed
+  - centromere
+  - annotation
+  - coverage
+  - canvas
+tools:
+  - "python":
+      description: "Python programming language"
+      homepage: "https://www.python.org/"
+      documentation: "https://docs.python.org/3/"
+      licence: ["PSF-2.0"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing reference metadata
+    - filter:
+        type: file
+        description: Canvas exclusion BED
+        pattern: "*.bed"
+    - annotation:
+        type: file
+        description: Uncompressed UCSC gap or centromere annotation table
+        pattern: "*.{txt,tsv}"
+    - format:
+        type: string
+        description: UCSC annotation format, either gap or centromeres
+
+output:
+  comparison:
+    - - meta:
+          type: map
+          description: Reference metadata
+      - format:
+          type: string
+          description: UCSC annotation format
+      - "*.filter_annotation_mqc.json":
+          type: file
+          description: MultiQC custom content containing annotation coverage statistics
+          pattern: "*.filter_annotation_mqc.json"
+  report:
+    - - meta:
+          type: map
+          description: Reference metadata
+      - format:
+          type: string
+          description: UCSC annotation format
+      - "*.filter_annotation.txt":
+          type: file
+          description: Human-readable annotation coverage report
+          pattern: "*.filter_annotation.txt"
+  intervals:
+    - - meta:
+          type: map
+          description: Reference metadata
+      - format:
+          type: string
+          description: UCSC annotation format
+      - "*.filter_annotation_intervals.tsv":
+          type: file
+          description: Individual annotation intervals and their coverage classifications
+          pattern: "*.filter_annotation_intervals.tsv"
+  summary:
+    - - meta:
+          type: map
+          description: Reference metadata
+      - format:
+          type: string
+          description: UCSC annotation format
+      - "*.filter_annotation_summary.tsv":
+          type: file
+          description: Annotation coverage statistics summarised by category
+          pattern: "*.filter_annotation_summary.tsv"
+  versions:
+    - "versions.yml":
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

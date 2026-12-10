@@ -1,0 +1,391 @@
+nextflow_workflow {
+
+    name "Test Subworkflow COMPARE_REFERENCES"
+    script "../main.nf"
+    workflow "COMPARE_REFERENCES"
+
+    tag "subworkflows"
+    tag "subworkflows_"
+    tag "subworkflows/compare_references"
+
+    tag "comparefai"
+    tag "comparedict"
+    tag "comparechr"
+
+    config "./nextflow.config"
+
+    test("Synthetic - single candidate") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [
+                            id: 'original',
+                            assembly: 'GRCh38',
+                            role: 'original',
+                            source: 'illumina'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        [
+                            id: 'candidate1',
+                            assembly: 'GRCh38',
+                            role: 'candidate',
+                            source: 'igenomes'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.dict", checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            assertAll(
+                { assert workflow.out.fai_comparison.size() == 1 },
+                { assert workflow.out.fai_differences.size() == 1 },
+                { assert workflow.out.dict_comparison.size() == 1 },
+                { assert workflow.out.dict_differences.size() == 1 },
+                { assert workflow.out.chr_comparison.size() == 0 },
+                { assert workflow.out.multiqc_files.size() == 2 },
+                { assert workflow.out.versions.size() == 2 },
+
+                { assert workflow.out.fai_comparison[0][0].id == "original" },
+                { assert workflow.out.fai_comparison[0][1].id == "candidate1" },
+                { assert workflow.out.dict_comparison[0][0].id == "original" },
+                { assert workflow.out.dict_comparison[0][1].id == "candidate1" },
+
+                { assert new File(workflow.out.fai_comparison[0][2]).name ==
+                    "original_vs_candidate1.fai_mqc.json" },
+                { assert new File(workflow.out.dict_comparison[0][2]).name ==
+                    "original_vs_candidate1.dict_mqc.json" },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - multiple candidates") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [
+                            id: 'original',
+                            assembly: 'GRCh38',
+                            role: 'original',
+                            source: 'illumina'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        [
+                            id: 'candidate1',
+                            assembly: 'GRCh38',
+                            role: 'candidate',
+                            source: 'igenomes'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        [
+                            id: 'candidate2',
+                            assembly: 'GRCh38',
+                            role: 'candidate',
+                            source: 'ncbi'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/candidate2/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate2/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate2/genome.dict", checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            def expected_candidates = ["candidate1", "candidate2"]
+
+            def expected_reports = [
+                "original_vs_candidate1.fai_mqc.json",
+                "original_vs_candidate2.fai_mqc.json",
+                "original_vs_candidate1.dict_mqc.json",
+                "original_vs_candidate2.dict_mqc.json"
+            ].sort()
+
+            def observed_reports = workflow.out.multiqc_files
+                .collect { new File(it).name }
+                .sort()
+
+            assertAll(
+                { assert workflow.out.fai_comparison.size() == 2 },
+                { assert workflow.out.fai_differences.size() == 2 },
+                { assert workflow.out.dict_comparison.size() == 2 },
+                { assert workflow.out.dict_differences.size() == 2 },
+                { assert workflow.out.multiqc_files.size() == 4 },
+                { assert workflow.out.versions.size() == 4 },
+
+                { assert workflow.out.fai_comparison.every {
+                    it[0].id == "original"
+                } },
+                { assert workflow.out.dict_comparison.every {
+                    it[0].id == "original"
+                } },
+
+                { assert workflow.out.fai_comparison.collect {
+                    it[1].id
+                }.sort() == expected_candidates },
+                { assert workflow.out.dict_comparison.collect {
+                    it[1].id
+                }.sort() == expected_candidates },
+
+                { assert observed_reports == expected_reports },
+                { assert workflow.out.chr_comparison.size() == 0 },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - stub") {
+
+        options "-stub-run"
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [
+                            id: 'original',
+                            assembly: 'GRCh38',
+                            role: 'original',
+                            source: 'illumina'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        [
+                            id: 'candidate1',
+                            assembly: 'GRCh38',
+                            role: 'candidate',
+                            source: 'igenomes'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate1/genome.dict", checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            assertAll(
+                { assert workflow.out.fai_comparison.size() == 1 },
+                { assert workflow.out.fai_differences.size() == 1 },
+                { assert workflow.out.dict_comparison.size() == 1 },
+                { assert workflow.out.dict_differences.size() == 1 },
+                { assert workflow.out.chr_comparison.size() == 0 },
+                { assert workflow.out.multiqc_files.size() == 2 },
+                { assert workflow.out.versions.size() == 2 },
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - single MD5 mismatch") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [
+                            id: 'original_multi',
+                            assembly: 'GRCh38',
+                            role: 'original',
+                            source: 'illumina'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/original_multi/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original_multi/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original_multi/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        [
+                            id: 'candidate3',
+                            assembly: 'GRCh38',
+                            role: 'candidate',
+                            source: 'igenomes'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/candidate3/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate3/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate3/genome.dict", checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert workflow.out.chr_comparison.size() == 1
+
+            def comparison = workflow.out.chr_comparison[0]
+
+            def expected_reports = [
+                "original_multi_vs_candidate3.fai_mqc.json",
+                "original_multi_vs_candidate3.dict_mqc.json",
+                "original_multi_vs_candidate3_chr1.chr_mqc.json"
+            ].sort()
+
+            def observed_reports = workflow.out.multiqc_files
+                .collect { new File(it).name }
+                .sort()
+
+            assertAll(
+                { assert workflow.out.fai_comparison.size() == 1 },
+                { assert workflow.out.fai_differences.size() == 1 },
+                { assert workflow.out.dict_comparison.size() == 1 },
+                { assert workflow.out.dict_differences.size() == 1 },
+                { assert workflow.out.multiqc_files.size() == 3 },
+                { assert workflow.out.versions.size() == 3 },
+
+                { assert comparison[0].id == "original_multi" },
+                { assert comparison[1].id == "candidate3" },
+                { assert comparison[2] == "chr1" },
+
+                { assert observed_reports == expected_reports },
+
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+    test("Synthetic - multiple MD5 mismatches across candidates") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [
+                            id: 'original_multi',
+                            assembly: 'GRCh38',
+                            role: 'original',
+                            source: 'illumina'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/original_multi/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original_multi/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/original_multi/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        [
+                            id: 'candidate3',
+                            assembly: 'GRCh38',
+                            role: 'candidate',
+                            source: 'igenomes'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/candidate3/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate3/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate3/genome.dict", checkIfExists: true)
+                    ],
+                    [
+                        [
+                            id: 'candidate4',
+                            assembly: 'GRCh38',
+                            role: 'candidate',
+                            source: 'ncbi'
+                        ],
+                        file("${projectDir}/tests/fixtures/compare_references/candidate4/genome.fa", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate4/genome.fa.fai", checkIfExists: true),
+                        file("${projectDir}/tests/fixtures/compare_references/candidate4/genome.dict", checkIfExists: true)
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert workflow.out.chr_comparison.size() == 3
+
+            def expected_pairs = [
+                "candidate3:chr1",
+                "candidate4:chr1",
+                "candidate4:chr2"
+            ].sort()
+
+            def observed_pairs = workflow.out.chr_comparison
+                .collect { "${it[1].id}:${it[2]}".toString() }
+                .sort()
+
+            def expected_reports = [
+                "original_multi_vs_candidate3.fai_mqc.json",
+                "original_multi_vs_candidate4.fai_mqc.json",
+                "original_multi_vs_candidate3.dict_mqc.json",
+                "original_multi_vs_candidate4.dict_mqc.json",
+                "original_multi_vs_candidate3_chr1.chr_mqc.json",
+                "original_multi_vs_candidate4_chr1.chr_mqc.json",
+                "original_multi_vs_candidate4_chr2.chr_mqc.json"
+            ].sort()
+
+            def observed_reports = workflow.out.multiqc_files
+                .collect { new File(it).name }
+                .sort()
+
+            def results = workflow.out.chr_comparison.collectEntries {
+                def report = new groovy.json.JsonSlurper().parse(
+                    new File(it[3])
+                )
+
+                [
+                    ("${it[1].id}:${it[2]}".toString()):
+                    report.data.values().first()
+                ]
+            }
+
+            assertAll(
+                { assert workflow.out.fai_comparison.size() == 2 },
+                { assert workflow.out.fai_differences.size() == 2 },
+                { assert workflow.out.dict_comparison.size() == 2 },
+                { assert workflow.out.dict_differences.size() == 2 },
+                { assert workflow.out.multiqc_files.size() == 7 },
+                { assert workflow.out.versions.size() == 7 },
+
+                { assert workflow.out.chr_comparison.every {
+                    it[0].id == "original_multi"
+                } },
+
+                { assert observed_pairs == expected_pairs },
+                { assert observed_reports == expected_reports },
+
+                { assert results["candidate3:chr1"].known_bases_difference == 0 },
+                { assert results["candidate4:chr1"].known_bases_difference == -4 },
+                { assert results["candidate4:chr2"].normalized_md5_match == "Yes" },
+
+                { assert snapshot(workflow.out).match() }
+            )
+        }
+    }
+
+}

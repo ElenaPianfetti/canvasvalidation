@@ -1,0 +1,122 @@
+{
+    "Legacy k-mer generation": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy",
+                    "kmer.fa:md5,2cfe558d7952378561a7e3bbae5bf352"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy",
+                    "run_sanitized.log:md5,20daaa35af441bc10803fb92b3a1c4ae"
+                ]
+            ],
+            [
+                "versions.yml:md5,7da74f58eaa9f45eb6e97d4383ce9d82"
+            ]
+        ],
+        "timestamp": "2026-12-09T16:24:43.93541626",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Legacy patched k-mer generation": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy_patched",
+                    "kmer.fa:md5,2cfe558d7952378561a7e3bbae5bf352"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy_patched",
+                    "run_sanitized.log:md5,20daaa35af441bc10803fb92b3a1c4ae"
+                ]
+            ],
+            [
+                "versions.yml:md5,7da74f58eaa9f45eb6e97d4383ce9d82"
+            ]
+        ],
+        "timestamp": "2026-12-09T16:24:47.990065594",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "K-mer generation - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy_patched",
+                    "kmer.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "legacy_patched",
+                    "run.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                "versions.yml:md5,7da74f58eaa9f45eb6e97d4383ce9d82"
+            ]
+        ],
+        "timestamp": "2026-12-09T15:53:21.312946004",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Modern k-mer generation": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "modern",
+                    "kmer.fa:md5,2cfe558d7952378561a7e3bbae5bf352"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "modern",
+                    "run_sanitized.log:md5,20daaa35af441bc10803fb92b3a1c4ae"
+                ]
+            ],
+            [
+                "versions.yml:md5,f993d17ce5300e0eda70686e33f4d980"
+            ]
+        ],
+        "timestamp": "2026-12-09T16:24:39.840331748",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

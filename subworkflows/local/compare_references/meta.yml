@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "compare_references"
+description: Compare original and candidate reference genomes to identify differences in contig structure and sequence identity.
+keywords:
+  - reference
+  - fasta
+  - dictionary
+  - comparison
+  - validation
+components:
+  - comparefai
+  - comparedict
+  - comparechr
+input:
+  - ch_references:
+      type: file
+      description: Channel containing reference genomes and associated indexes and sequence dictionaries.
+      structure:
+        - meta:
+            type: map
+            description: Reference metadata containing id, assembly, role and source.
+        - fasta:
+            type: file
+            description: Reference genome FASTA file.
+            pattern: "*.fa"
+        - fai:
+            type: file
+            description: Reference genome FASTA index.
+            pattern: "*.fai"
+        - dict:
+            type: file
+            description: Reference genome sequence dictionary.
+            pattern: "*.dict"
+output:
+  - fai_comparison:
+      type: file
+      description: MultiQC-compatible FASTA index comparison reports.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - report:
+            type: file
+            pattern: "*.fai_mqc.json"
+  - fai_differences:
+      type: file
+      description: Detailed FASTA index comparison results.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - differences:
+            type: file
+            pattern: "*.fai_differences.tsv"
+  - dict_comparison:
+      type: file
+      description: MultiQC-compatible sequence dictionary comparison reports.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - report:
+            type: file
+            pattern: "*.dict_mqc.json"
+  - dict_differences:
+      type: file
+      description: Detailed sequence dictionary comparison results.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - differences:
+            type: file
+            pattern: "*.dict_differences.tsv"
+  - chr_comparison:
+      type: file
+      description: Direct sequence comparison reports for shared contigs with mismatching MD5 checksums.
+      structure:
+        - meta:
+            type: map
+            description: Original reference metadata.
+        - meta2:
+            type: map
+            description: Candidate reference metadata.
+        - contig:
+            type: string
+            description: Contig selected for sequence comparison.
+        - report:
+            type: file
+            pattern: "*.chr_mqc.json"
+  - multiqc_files:
+      type: file
+      description: Aggregated MultiQC-compatible reference comparison reports.
+      pattern: "*_mqc.json"
+  - versions:
+      type: file
+      description: Files containing software versions.
+      pattern: "versions.yml"
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

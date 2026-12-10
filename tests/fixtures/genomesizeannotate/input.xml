@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sequenceSizes genomeName="Homo sapiens (NCBI GRCh38)">
+    <chromosome contigName="chr1" totalBases="16" knownBases="16" md5="56b74a652b3ed2f610263b8bb423167c" type="Unknown" />
+    <chromosome contigName="chrX" totalBases="12" type="Unknown" />
+    <chromosome contigName="chrY" totalBases="8" type="Unknown" />
+    <chromosome contigName="chrM" totalBases="8" type="Unknown" />
+    <chromosome contigName="2" totalBases="16" type="Unknown" />
+    <chromosome contigName="X" totalBases="12" type="Unknown" />
+    <chromosome contigName="MT" totalBases="8" type="Unknown" />
+    <chromosome contigName="chrUn_test" totalBases="20" type="Unknown" />
+    <chromosome contigName="chr1_alt" totalBases="25" type="Unknown" />
+    <chromosome contigName="chrNovel" totalBases="10" type="Unknown" />
+</sequenceSizes>

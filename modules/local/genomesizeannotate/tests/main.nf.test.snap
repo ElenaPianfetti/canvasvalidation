@@ -1,0 +1,107 @@
+{
+    "Metadata annotation and attribute preservation": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "candidate",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,2f8fc21275ad678bf8a4d0e5c5f83a42"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,bdcf2f68ae2608fff568046ed83f9ab6"
+                ],
+                "versions": [
+                    "versions.yml:md5,bdcf2f68ae2608fff568046ed83f9ab6"
+                ],
+                "xml": [
+                    [
+                        {
+                            "id": "candidate",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,2f8fc21275ad678bf8a4d0e5c5f83a42"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:07:26.378838196",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Chromosome classification - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "candidate",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,bdcf2f68ae2608fff568046ed83f9ab6"
+                ],
+                "versions": [
+                    "versions.yml:md5,bdcf2f68ae2608fff568046ed83f9ab6"
+                ],
+                "xml": [
+                    [
+                        {
+                            "id": "candidate",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:07:30.264942499",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Chromosome classification": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "candidate",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,2f8fc21275ad678bf8a4d0e5c5f83a42"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,bdcf2f68ae2608fff568046ed83f9ab6"
+                ],
+                "versions": [
+                    "versions.yml:md5,bdcf2f68ae2608fff568046ed83f9ab6"
+                ],
+                "xml": [
+                    [
+                        {
+                            "id": "candidate",
+                            "assembly": "GRCh38"
+                        },
+                        "GenomeSize.xml:md5,2f8fc21275ad678bf8a4d0e5c5f83a42"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T13:07:22.396591881",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

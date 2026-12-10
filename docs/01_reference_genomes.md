@@ -4,22 +4,22 @@
 
 Four GRCh38 reference genomes are considered in this investigation.
 
-| Directory | Source | Reference genome |
-|---|---|---|
-| `illumina_GRCh38` | Illumina Canvas | GRCh38 |
-| `igenomes_hg38` | AWS iGenomes | UCSC hg38 |
-| `1000genomes_GRCh38` | 1000 Genomes Project | GRCh38 full analysis set plus decoy and HLA |
-| `ncbi_GRCh38` | NCBI | GRCh38 no ALT plus hs38d1 analysis set (GCA_000001405.15) |
+| Directory            | Source               | Reference genome                                          |
+| -------------------- | -------------------- | --------------------------------------------------------- |
+| `illumina_GRCh38`    | Illumina Canvas      | GRCh38                                                    |
+| `igenomes_hg38`      | AWS iGenomes         | UCSC hg38                                                 |
+| `1000genomes_GRCh38` | 1000 Genomes Project | GRCh38 full analysis set plus decoy and HLA               |
+| `ncbi_GRCh38`        | NCBI                 | GRCh38 no ALT plus hs38d1 analysis set (GCA_000001405.15) |
 
 The Illumina reference is used as the baseline for comparison and validation.
 
 Three GRCh37 reference genomes are considered.
 
-| Directory | Source | Reference genome |
-|---|---|---|
-| `illumina_GRCh37` | Illumina Canvas | GRCh37 |
-| `illumina_hg19` | Illumina Canvas | hg19 |
-| `igenomes_hg19` | AWS iGenomes | UCSC hg19 |
+| Directory         | Source          | Reference genome |
+| ----------------- | --------------- | ---------------- |
+| `illumina_GRCh37` | Illumina Canvas | GRCh37           |
+| `illumina_hg19`   | Illumina Canvas | hg19             |
+| `igenomes_hg19`   | AWS iGenomes    | UCSC hg19        |
 
 ## Download
 
@@ -83,15 +83,15 @@ The `fai` test reports counts of shared and exclusive contigs, length difference
 
 Available tests:
 
-| Test | Description |
-|---|---|
-| `fai` | Compare contig names, lengths and order using FASTA indexes. |
-| `dict` | Compare per-contig sequence MD5 checksums using sequence dictionaries. |
-| `chr1` | Compare chromosome 1 sequences after conversion to uppercase. |
+| Test         | Description                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------------- |
+| `fai`        | Compare contig names, lengths and order using FASTA indexes.                                         |
+| `dict`       | Compare per-contig sequence MD5 checksums using sequence dictionaries.                               |
+| `chr1`       | Compare chromosome 1 sequences after conversion to uppercase.                                        |
 | `normalized` | Compare all Illumina contigs after conversion to uppercase and replacement of non-ACGT bases with N. |
-| `knownbases` | Compare the number of A, C, G and T bases in chromosome 1. |
-| `shared` | Compare normalised sequences of shared contigs. |
-| `all` | Run all available comparisons. |
+| `knownbases` | Compare the number of A, C, G and T bases in chromosome 1.                                           |
+| `shared`     | Compare normalised sequences of shared contigs.                                                      |
+| `all`        | Run all available comparisons.                                                                       |
 
 Missing or outdated FASTA indexes and sequence dictionaries are generated automatically when required.
 

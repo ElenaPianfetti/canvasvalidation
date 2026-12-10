@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "aws_s3cp"
+description: Download an individual file from Amazon S3 using the AWS Command Line Interface.
+keywords:
+  - aws
+  - s3
+  - download
+  - storage
+  - file
+tools:
+  - aws:
+      description: Universal Command Line Interface for Amazon Web Services.
+      homepage: https://aws.amazon.com/cli/
+      documentation: https://docs.aws.amazon.com/cli/
+      tool_dev_url: https://github.com/aws/aws-cli
+      licence: ["Apache-2.0"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing resource metadata.
+    - url:
+        type: string
+        description: S3 URI of the source file.
+    - filename:
+        type: string
+        description: Name of the downloaded file.
+
+output:
+  file:
+    - - meta:
+          type: map
+          description: Groovy Map containing resource metadata.
+      - "${filename}":
+          type: file
+          description: File downloaded from the specified S3 URI.
+          pattern: "${filename}"
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions.
+        pattern: "versions.yml"
+        ontologies:
+          - edam: "http://edamontology.org/format_3750" # YAML
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

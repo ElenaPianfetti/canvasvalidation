@@ -1,0 +1,412 @@
+{
+    "Synthetic - chromosome aliases": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,31c337ed834be1ab2e76d423fb255bbf"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,31c337ed834be1ab2e76d423fb255bbf"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:23:10.767264167",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - different line wrapping": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,5c211eea8c2839c624ae33d8a3c19237"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,5c211eea8c2839c624ae33d8a3c19237"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:23:14.752144867",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - ambiguity codes": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,89a5e021a27a6b9586f80902dbd45ad5"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,89a5e021a27a6b9586f80902dbd45ad5"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:21:01.353025923",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:23:30.458451961",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - identical sequences": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,5c211eea8c2839c624ae33d8a3c19237"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,5c211eea8c2839c624ae33d8a3c19237"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:20:57.404882368",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - lowercase sequence": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,5c211eea8c2839c624ae33d8a3c19237"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,5c211eea8c2839c624ae33d8a3c19237"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:22:54.994177269",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - non-primary contig": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chrUn_KI270442v1",
+                        "original_vs_candidate_chrUn_KI270442v1.chr_mqc.json:md5,e631877f59518ee63ef34d3d96d31ed6"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chrUn_KI270442v1",
+                        "original_vs_candidate_chrUn_KI270442v1.chr_mqc.json:md5,e631877f59518ee63ef34d3d96d31ed6"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:23:18.675560227",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - nucleotide substitution": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,a72fa98cdf75544b1f164bceab34da99"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,a72fa98cdf75544b1f164bceab34da99"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:22:58.936422224",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - different lengths": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,cb41195bca018eeab68022d8f5b03902"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,cb41195bca018eeab68022d8f5b03902"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:23:06.844475999",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - unmasked bases": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,c26542304c583cc72badcd6b08f45c3b"
+                    ]
+                ],
+                "1": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ],
+                "comparison": [
+                    [
+                        {
+                            "id": "original"
+                        },
+                        {
+                            "id": "candidate"
+                        },
+                        "chr1",
+                        "original_vs_candidate_chr1.chr_mqc.json:md5,c26542304c583cc72badcd6b08f45c3b"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,d54fd1f2b2172173d8868b183fe08567"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:23:02.888868933",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,909 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Mono
+Source: http://download.mono-project.com/sources/mono/
+Files-Excluded:
+ acinclude.m4
+ aclocal.m4
+ compile
+ config.guess
+ config.h.in
+ config.rpath
+ config.sub
+ configure
+ Makefile.in
+ acceptance-tests/Makefile.in
+ data/Makefile.in
+ data/net_2_0/Browsers/Makefile.in
+ data/net_2_0/Makefile.in
+ data/net_4_0/Browsers/Makefile.in
+ data/net_4_0/Makefile.in
+ data/net_4_5/Browsers/Makefile.in
+ data/net_4_5/Makefile.in
+ docs/Makefile.in
+ external/api-doc-tools/external/SharpZipLib/Documentation
+ external/bdwgc/*.la
+ external/bdwgc/aclocal.m4
+ external/bdwgc/autom4te.cache
+ external/bdwgc/bdw-gc.pc
+ external/bdwgc/config.log
+ external/bdwgc/config.status
+ external/bdwgc/configure
+ external/bdwgc/libatomic_ops
+ external/bdwgc/libtool
+ external/bdwgc/m4
+ external/bdwgc/Makefile
+ external/bdwgc/Makefile.in
+ external/bdwgc/include/config.h
+ external/bdwgc/include/config.h.in
+ external/bdwgc/include/stamp-h1
+ external/binary-reference-assemblies/build/monodroid/*.dll
+ external/binary-reference-assemblies/build/monotouch/*.dll
+ external/binary-reference-assemblies/build/monowasm/*.dll
+ external/binary-reference-assemblies/mono/*.dll
+ external/binary-reference-assemblies/v2.0/*.dll
+ external/binary-reference-assemblies/v3.5/*.dll
+ external/binary-reference-assemblies/v4.0/*.dll
+ external/binary-reference-assemblies/v4.5.1/*.dll
+ external/binary-reference-assemblies/v4.5.1/Facades
+ external/binary-reference-assemblies/v4.5.2/*.dll
+ external/binary-reference-assemblies/v4.5.2/Facades
+ external/binary-reference-assemblies/v4.5/*.dll
+ external/binary-reference-assemblies/v4.5/Facades
+ external/binary-reference-assemblies/v4.6.1/*.dll
+ external/binary-reference-assemblies/v4.6.1/Facades
+ external/binary-reference-assemblies/v4.6.2/*.dll
+ external/binary-reference-assemblies/v4.6.2/Facades
+ external/binary-reference-assemblies/v4.6/*.dll
+ external/binary-reference-assemblies/v4.6/Facades
+ external/binary-reference-assemblies/v4.7.2/*.dll
+ external/binary-reference-assemblies/v4.7.2/Facades
+ external/binary-reference-assemblies/v4.7/*.dll
+ external/binary-reference-assemblies/v4.7/Facades
+ external/binary-reference-assemblies/v4.8/*.dll
+ external/binary-reference-assemblies/v4.8/Facades
+ external/cecil-legacy/symbols/mdb/Test/Resources/assemblies/*.exe.mdb
+ external/cecil/symbols/mdb/Test/Resources/assemblies/*.dll.mdb
+ external/cecil/symbols/mdb/Test/Resources/assemblies/*.exe.mdb
+ external/cecil/Test/Resources/assemblies/*.dll.mdb
+ external/illinker-test-assets
+ external/linker/external/cecil/symbols/mdb/Test/Resources/assemblies
+ external/linker/external/cecil/Test/Resources/assemblies
+ external/llvm-project
+ external/Newtonsoft.Json/Tools/7-zip
+ external/roslyn-binaries
+ external/rx/Rx/NET/Source/packages/*/*.nupkg
+ external/rx/Rx/NET/Source/Rx_Xamarin/iOS/libs/*.dll.mdb
+ ikvm-native/Makefile.in
+ llvm/Makefile.in
+ m4/Makefile.in
+ man/Makefile.in
+ mcs/class/lib/monolite-macos
+ mcs/class/lib/monolite-unix
+ mcs/class/lib/monolite-win32
+ mcs/class/Microsoft.Build.Tasks/Test/resources/binary
+ mcs/class/System.IO.Compression/Test/resources/test.nupkg
+ mono/arch/amd64/Makefile.in
+ mono/arch/arm64/Makefile.in
+ mono/arch/arm/Makefile.in
+ mono/arch/Makefile.in
+ mono/arch/mips/Makefile.in
+ mono/arch/ppc/Makefile.in
+ mono/arch/riscv/Makefile.in
+ mono/arch/s390x/Makefile.in
+ mono/arch/sparc/Makefile.in
+ mono/arch/x86/Makefile.in
+ mono/benchmark/Makefile.in
+ mono/btls/Makefile.in
+ mono/cil/Makefile.in
+ mono/culture/Makefile.in
+ mono/dis/Makefile.in
+ mono/eglib/Makefile.in
+ mono/eglib/test/Makefile.in
+ mono/Makefile.in
+ mono/metadata/Makefile.in
+ mono/mini/Makefile.in
+ mono/native/Makefile.in
+ mono/profiler/Makefile.in
+ mono/sgen/Makefile.in
+ mono/tests/assembly-load-reference/Makefile.in
+ mono/tests/fullaot-mixed/Makefile.in
+ mono/tests/gc-descriptors/Makefile.in
+ mono/tests/llvmonly-mixed/Makefile.in
+ mono/tests/Makefile.in
+ mono/tests/testing_gac/Makefile.in
+ mono/unit-tests/Makefile.in
+ mono/utils/jemalloc/Makefile.in
+ mono/utils/Makefile.in
+ mono/zlib/Makefile.in
+ msvc/Makefile.in
+ po/Makefile.in
+ runtime/Makefile.in
+ samples/Makefile.in
+ scripts/Makefile.in
+ support/Makefile.in
+ tools/locale-builder/Makefile.in
+ tools/Makefile.in
+ tools/mono-hang-watchdog/Makefile.in
+ tools/pedump/Makefile.in
+ tools/sgen/Makefile.in
+Comment: Binaries included to bootstrap. See README.source
+ Excluding other binaries and external libs that are rebuilt
+
+Files: *
+Copyright:
+           © 1995-1997 Peter Mattis, Spencer Kimball and Josh MacDonald
+           © 2000 Intel Corporation.  All rights reserved.
+           © 2001 Andreas Jonsson
+           © 2001 Andrew Sutton
+           © 2001 Bob Smith. http://www.thestuff.net
+           © 2001 Chris Hynes
+           © 2001 Christopher Podurgiel
+           © 2001 Daniel Weber
+           © 2001 David Dawkins
+           © 2001 Derek Holden (dholden@draper.com)
+           © 2001 Garrett Rooney (rooneg@electricjellyfish.net)
+           © 2001 John Barnette
+           © 2001 John R. Hicks (angryjohn69@nc.rr.com)
+           © 2001 Krister Hansson
+           © 2001 Mads Pultz
+           © 2001 Marcel Narings
+           © 2001 Martin Weindel
+           © 2001 Matthew S. Ford
+           © 2001 Michael Lambert, All Rights Reserved
+           © 2001 Moonlight Enterprises, All Rights Reserved
+           © 2001 Phillip Pearson (http://www.myelin.co.nz)
+           © 2001 Radek Doulik
+           © 2001 Ricardo Fernández Pascual
+           © 2001 Scott Sanders
+           © 2001 Wictor Wilén (wictor@iBizkit.se)
+           © 2001-2002 Jason Diamond  http://injektilo.org/
+           © 2001-2002 Marcin Szczepanski
+           © 2001-2002 Mike Kestner
+           © 2001-2002 Nick Drochak II
+           © 2001-2002 Southern Storm Software, Pty Ltd.
+           © 2001-2002 Vladimir Vukicevic (vladimir@pobox.com)
+           © 2001-2002 Wild West Software
+           © 2001-2003 Ximian, Inc.  http://www.ximian.com
+           © 2002 Alejandro Sánchez Acosta  <raciel@es.gnu.org>
+           © 2002 Ameya Sailesh Gargesh (ameya_13@yahoo.com)
+           © 2002 Brian Ritchie
+           © 2002 Chew Keong TAN
+           © 2002 Chris J Breisch
+           © 2002 Dan Lewis
+           © 2002 Daniel Stodden  <stodden@in.tum.de>   
+           © 2002 Duco Fijma
+           © 2002 Franklin Wise
+           © 2002 Free Software Foundation
+           © 2002 Gaurav Vaish
+           © 2002 Jaime Anguiano Olarra
+           © 2002 John Donagher
+           © 2002 Jon Guymon
+           © 2002 Kevin Winchester
+           © 2002 Kral Ferch
+           © 2002 Lawrence Pit
+           © 2002 Martin Adoue
+           © 2002 Martin Baulig
+           © 2002 Matt Hunter
+           © 2002 Miguel de Icaza
+           © 2002 Owen Brady (Ocean at owenbrady dot net)
+           © 2002 Piers Haken
+           © 2002 Rodrigo Moya
+           © 2002 Stuart Caborn
+           © 2002 Ulrich Kunitz
+           © 2002-2003 Dave Bettin
+           © 2002-2003 Eduardo Garcia Cebollero <kiwnix@yahoo.es>
+           © 2002-2003 Greg Reinacker, Reinacker & Associates, Inc. All rights reserved 
+           © 2002-2003 Jackson Harper, All rights reserved
+           © 2002-2003 Sergey Chaban (serge@wildwestsoftware.com)
+           © 2002-2003 Ville Palo
+           © 2002-2004 Motus Technologies Inc. (http://www.motus.com)
+           © 2002-2004 Neale Ferguson
+           © 2002-2004 Tim Coleman
+           © 2002-2005 Cesar Lopez Nataren
+           © 2002-2005 Lluis Sanchez Gual
+           © 2002-2005 Rafael Teixeira
+           © 2002-2008 Daniel Morgan
+           © 2002-2008 Mainsoft Corporation.
+           © 2002-2011 Novell, Inc (http://www.novell.com)
+           © 2003 Aleksey Sanin (aleksey@aleksey.com)
+           © 2003 Alexandre Pigolkine (pigolkine@gmx.de)
+           © 2003 Brad Fitzpatrick
+           © 2003 Dominik Fretz
+           © 2003 Duncan Mak, Ximian Inc.
+           © 2003 Eric Glass
+           © 2003 Erik LeBel
+           © 2003 Gilles Freart
+           © 2003 Ian MacLean
+           © 2003 Jean-Marc André <jean-marc.andre@polymtl.ca>
+           © 2003 Jochen Wezel (CompuMaster GmbH)
+           © 2003 Johannes Roith <johannes@jroith.de>
+           © 2003 Joshua Tauberer
+           © 2003 Latitude Geographics Group, All rights reserved
+           © 2003 Lee Mallabone <gnome@fonicmonkey.net>
+           © 2003 Martin Willemoes Hansen
+           © 2003 Oleg Tkachenko
+           © 2003 Patrick Kalkman
+           © 2003 Patrik Torstensson
+           © 2003 Pedro Martínez Juliá  <yoros@wanadoo.es>
+           © 2003 Peter Van Isacker
+           © 2003 Phillip Jerkins
+           © 2003 PT Cakram Datalingga Duaribu  http://www.cdl2000.com
+           © 2003 Stefan Görling
+           © 2003 The Mentalis.org Team (http://www.mentalis.org/)
+           © 2003 Thong (Tum) Nguyen [tum@veridicus.com]
+           © 2003-2004 Andreas Nahr
+           © 2003-2004 Atsushi Enomoto
+           © 2003-2004 Ben Maurer
+           © 2003-2004 Bernie Solomon
+           © 2003-2004 Carlos Guzman Alvarez
+           © 2003-2004 Todd Berman
+           © 2003-2007 Alp Toker <alp@atoker.com>
+           © 2003-2007 Juraj Skripsky
+           © 2003-2008 Jonathan Pryor
+           © 2003-2008 Niels Kokholm
+           © 2003-2008 Peter Sestoft
+           © 2004 Edd Dumbill
+           © 2004 Everaldo Canuto
+           © 2004 IT+ A/S (http://www.itplus.dk)
+           © 2004 Ivan Hamilton
+           © 2004 Luca Barbieri
+           © 2004 Matthijs ter Woord
+           © 2004 Punit Todi
+           © 2004-2005 Geoff Norton.
+           © 2004-2006 Jaroslaw Kowalski
+           © 2004-2006 John Luke
+           © 2004-2008 Gert Driesen
+           © 2004-2008 HotFeet GmbH (http://www.hotfeet.ch)
+           © 2004-2013 Charlie Poole
+           © 2005 akiramei (mei@work.email.ne.jp)
+           © 2005 Carlo Kok (ck@carlo-kok.com)
+           © 2005 David Waite (mass@akuma.org)
+           © 2005 Hubert FONGARNAND
+           © 2005 Iain McCoy
+           © 2005 Senganal T
+           © 2005 Sharif FarsiWeb, Inc. (http://www.farsiweb.info)
+           © 2005 Voelcker Informatik AG
+           © 2005-2007 Marek Sieradzki
+           © 2005-2008 Jiri George Moudry
+           © 2005-2008 Kornél Pál
+           © 2005-2015 Jb Evain (http://evain.net)
+           © 2006 Alexander Olk
+           © 2006 Broadcom
+           © 2006 Bruno Haible
+           © 2006 Evaluant RC S.A
+           © 2006 Forcom (http://www.forcom.com.pl/)
+           © 2006 Marek Habersack
+           © 2006 Matt Hargett
+           © 2006 Patrick Earl
+           © 2006 Sergey Tikhonov (tsv@solvo.ru)
+           © 2006 Sridhar Kulkarni
+           © 2006-2007 Dmitry S. Kataev
+           © 2006-2009 Daniel Nauck
+           © 2006-2009 Jonathan Chambers
+           © 2007 Andreas Noever
+           © 2007 Dean Brettle
+           © 2007 Marcos Cobena (http://www.youcannoteatbits.org/)
+           © 2007 Randolph Chung
+           © 2007-2008 Andreas Faerber
+           © 2007-2008 Andreia Gaita
+           © 2007-2008 Ivan N. Zlatev
+           © 2007-2008 Pascal Craponne
+           © 2007-2008 Stefan Klinger
+           © 2008 Andy Hume
+           © 2008 db4objects, Inc. (http://www.db4o.com)
+           © 2008 Eric Butler
+           © 2008 George Giolfan
+           © 2008 James Fitzsimons
+           © 2008 Michael Barker
+           © 2008 Realtime Worlds Ltd
+           © 2008-2009 Jérémie "Garuma" Laval
+           © 2009 Aaron Bockover
+           © 2009 Craig Sutherland
+           © 2009 Eric Maupin (http://www.ermau.com)
+           © 2009 Federico Di Gregorio
+           © 2009 leppie (http://xacc.wordpress.com/)
+           © 2009 Olivier Dufour olivier(dot)duff(at)gmail(dot)com
+           © 2011 Rodrigo Kumpera
+           © 2011-2018 Xamarin Inc (http://www.xamarin.com)
+           © 2015 Steffen Kiess
+           © 2015-2016 Quamotion (http://quamotion.mobi)
+           © 2015-2018 .NET Foundation
+           © 2016 Unity Technologies (https://www.unity3d.com)
+           © 2016 Dot net foundation.
+           © 2016-2018 Microsoft
+           © 2021 Thomas Kuehne
+           © 2024 Esme Povirk for CodeWeavers
+           © 2024 Bernhard Kölbl for CodeWeavers
+           © 2024 Wine project
+License: Expat
+
+Files: debian/*
+Copyright: © 2002 Robert McQueen <robot101@debian.org>
+           © 2002-2003 Alp Toker <alp@atoker.com>
+           © 2004-2013 Mirco Bauer <meebey@debian.org>
+           © 2008-2010 Jo Shields <directhex@apebox.org>
+License: GPL-3+
+
+Files: ltmain.sh
+Copyright: © 2004-2021, Bootstrap Authors
+           © 1996-2022, Free Software Foundation, Inc
+License: GPL-2+ with LibTool exception
+
+Files: mono/mini/cpu-loongarch64.md
+       mono/mini/exceptions-loongarch64.c
+       mono/mini/mini-loongarch64-gsharedvt.c
+       mono/mini/mini-loongarch64.c
+       mono/mini/mini-loongarch64.h
+       mono/mini/tramp-loongarch64-gsharedvt.c
+       mono/mini/tramp-loongarch64.c
+       mono/utils/mono-hwcap-loongarch64.c
+Copyright: © 2021 Loongson Technology, Inc
+License: Expat
+
+Files: external/api-doc-tools/external/SharpZipLib/*
+       mono/benchmark/logic.cs
+       mcs/tools/sqlsharp/SqlSharpCli.cs
+       mcs/class/ICSharpCode.SharpZipLib/*
+Copyright: © 1998-2001 Free Software Foundation, Inc.
+           © 2000-2016 SharpZipLib Contributors
+           © 2001 Southern Storm Software, Pty Ltd.
+           © 2001-2005 Mike Krueger
+           © 2004 Francisco T. Martinez <paco@mfcon.com>
+           © 2004-2005 John Reilly
+License: GPL-2+
+
+Files: mcs/tools/pdb2mdb/*
+       mcs/class/MicrosoftAjaxLibrary/*
+       docs/HtmlAgilityPack/*
+Copyright: © 2003 Ximian, Inc (http://www.ximian.com)
+           © 2007-2009 Microsoft Corporation
+           © 2009 Simon Mourier
+License: Ms-PL
+
+Files: external/api-doc-tools/external/Lucene.Net.Light/*
+       external/nuget-buildtasks/*
+       mcs/class/dlr/*
+Copyright: © 2004 The Apache Software Foundation
+           © 2015 .NET Foundation
+           © 2016 Microsoft Corporation
+License: Apache-2.0
+
+Files: mcs/tools/csharp/repl.cs
+       mcs/mcs/*
+Copyright: © 2001-2003 Ximian, Inc (http://www.ximian.com)
+           © 2003-2009 Novell, Inc
+           © 2008 John Resig (jquery.com)
+License: Expat or GPL-2
+
+Files: mcs/tools/csharp/getline.cs
+Copyright: © 2008 Novell, Inc.
+License: Expat or Apache-2.0
+
+Files: mcs/tools/lc/*
+Copyright: © 2009 RemObjects Software
+           © 2008 Novell (http://www.novell.com)
+License: Expat
+
+Files: mcs/class/System.Web.Extensions/System.Web.Script.Serialization/JSON/*
+Copyright: © 2007 James Newton-King
+License: Expat
+
+Files: external/ikdasm/*
+       external/ikvm/*
+Copyright: © 2000-2002 Philip A. Craig
+           © 2002-2004 James W. Newkirk
+           © 2002-2004 Michael C. Two
+           © 2002-2004 Alexei A. Vorontsov
+           © 2002-2008 Charlie Poole
+           © 2009-2015 Jeroen Frijters
+           © 2011 Marek Safar
+License: Zlib-variant
+
+Files: ikvm-native/*
+       mono/utils/freebsd-*
+       mcs/jay/*
+Copyright: © 1989-1993 The Regents of the University of California.  All rights reserved.
+           © 1996-1998 John D. Polstra.
+           © 2004 Apple Computer, Inc.
+           © 2004 Jeroen Frijters
+           © 2004 The Mozilla Foundation
+           © 2009 AMQP Working Group
+License: BSD-3-clause
+
+Files: mcs/class/Mono.CodeContracts/*
+Copyright: © 2010 Chris Bacon
+           © 2011 Alexander Chebaturkin
+License: Expat
+
+Files: mcs/class/Mono.Parallel/*
+Copyright: © 2008-2011 Jérémie "Garuma" Laval
+License: Expat
+
+Files: mcs/class/RabbitMQ.Client/*
+Copyright: © 2003 Ximian, Inc. http://www.ximian.com
+           © 2007-2009 Cohesive Financial Technologies
+           © 2007-2009 LShift Ltd., Cohesive Financial
+           © 2007-2009 Rabbit Technologies Ltd
+License: Apache-2.0 or MPL-1.1
+
+Files: mcs/class/referencesource/mscorlib/system/globalization/idnmapping.cs
+Copyright: © Microsoft Corporation
+           © 2003 The Internet Society
+License: Expat and ISRFC
+
+Files: mcs/class/System.ComponentModel.Composition.4.5/*
+Copyright: © Microsoft Corporation.  All rights reserved.
+License: Ms-PL
+Comment:
+  This directory contains an import of Microsoft's Mananged Extensibility 2
+  Preview 4 as downloaded from: http://mef.codeplex.com/
+  Licensed under Ms-PL: http://mef.codeplex.com/license
+
+Files: mcs/class/System.Net.Http/*
+Copyright: © 2011-2012 Xamarin Inc (http://www.xamarin.com)
+License: Expat
+
+Files: mcs/class/System.Threading.Tasks.Dataflow/*
+Copyright: © 2011 Jérémie "garuma" Laval
+           © 2012 Petr Onderka
+License: Expat
+
+Files: external/aspnetwebstack/*
+       mcs/class/System.Json.Microsoft/*
+Copyright: © Microsoft Corporation. All rights reserved.
+License: Apache-2.0
+Comment:
+  This directory contains an import of Microsoft's ASP.NET MVC project:
+  http://aspnetwebstack.codeplex.com/
+  Licensed under Apache-2.0: http://aspnetwebstack.codeplex.com/license
+
+Files: external/aspnetwebstack/test/System.Web.Helpers.Test/TestFiles/xhtml11-flat.dtd
+Copyright: © 1998-2000 World Wide Web Consortium
+License: HPND-doc-xhtml
+
+Files: external/boringssl/*
+Copyright: © 1995-1998 Eric Young (eay@cryptsoft.com)
+           © 1998-2011 The OpenSSL Project.
+           © 2002 Sun Microsystems, Inc. ALL RIGHTS RESERVED.
+           © 2005 Nokia. All rights reserved.
+           © 2005-2015 Andy Polyakov <appro@openssl.org>
+           © 2014-2016 Google Inc.
+           © 2012-2014 Intel Corporation.
+           © 2004 Kungliga Tekniska Högskolan
+License: SSLeay and OpenSSL and ISC and BSD-3-clause
+
+Files: mcs/class/System.Json.Microsoft/Test/*
+Copyright: © 2011 Xamarin, Inc.
+License: Expat
+
+Files: mcs/class/System/Mono.Net.Dns/*
+Copyright: © 2011 Gonzalo Paniagua Javier
+License: Apache-2.0
+
+Files: external/Newtonsoft.Json/*
+Copyright: © 2007 James Newton-King
+License: Expat
+
+Files: external/Newtonsoft.Json/Src/Newtonsoft.Json/Utilities/LinqBridge.cs
+Copyright: © 2007-2009 Atif Aziz, Joseph Albahari. All rights reserved.
+License: BSD-3-clause
+
+Files: external/cecil/*
+Copyright: © 2002-2003 Ximian, Inc. http://www.ximian.com
+           © 2003 Motus Technologies Inc. (http://www.motus.com)
+           © 2004-2006 Novell Inc. (http://www.novell.com)
+           © 2008-2011 Jb Evain
+           © 2008 Juerg Billeter
+License: Expat
+
+Files: external/cecil/symbols/pdb/Microsoft.Cci.Pdb/*
+Copyright: © Microsoft. All rights reserved
+License: Ms-PL
+
+Files: external/rx/*
+Copyright: Microsoft Open Technologies, Inc. All rights reserved
+License: Apache-2.0
+Comment:
+  This directory contains an import of Microsoft's Reactive Extensions project:
+  http://rx.codeplex.com/
+  Licensed under Apache-2.0: http://rx.codeplex.com/license
+
+Files: support/*
+Copyright: © 1995-2006 Mark Adler
+           © 1995-2006 Jean-loup Gailly.
+           © 1998-2005 Gilles Vollant
+           © 2004-2006 Jonathan Pryor
+           © 2005 Daniel Drake
+           © 2005-2009 Novell, Inc.
+License: zlib/libpng
+
+Files: support/minizip/*
+Copyright: © 1990-2000 Info-ZIP.  All rights reserved.
+           © 1998-2005 Gilles Vollant
+License: zlib/libpng
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ .
+ http://www.apache.org/licenses/LICENSE-2.0
+ .
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+Comment:
+ On Debian systems, the complete text of the Apache License, Version 2.0
+ can be found in "/usr/share/common-licenses/Apache-2.0".
+
+License: BSD-3-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+ this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+ notice, this list of conditions and the following disclaimer in the
+ documentation and/or other materials provided with the distribution.
+ 3. Neither the name of the <ORGANIZATION> nor the names of its contributors
+ may be used to endorse or promote products derived from this software
+ without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE FOR
+ ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+ DAMAGE.
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining
+ a copy of this software and associated documentation files (the
+ "Software"), to deal in the Software without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, sublicense, and/or sell copies of the Software, and to
+ permit persons to whom the Software is furnished to do so, subject to
+ the following conditions:
+ .
+ The above copyright notice and this permission notice shall be
+ included in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+Comment:
+ On Debian systems, the complete text of the GNU General
+ Public License can be found in `/usr/share/common-licenses/GPL-3'.
+
+License: GPL-2
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, version 2.
+ .
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ more details.
+ .
+ You should have received a copy of the GNU General Public License along
+ with this program. If not, see <https://www.gnu.org/licenses/>.
+Comment:
+ On Debian systems, the complete text of the GNU General
+ Public License can be found in `/usr/share/common-licenses/GPL-2'.
+
+License: GPL-2+
+ This package is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This package is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program. If not, see <https://www.gnu.org/licenses/>
+Comment:
+ On Debian systems, the complete text of the GNU General
+ Public License version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: GPL-2+ with LibTool exception
+ GNU Libtool is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ As a special exception to the GNU General Public License,
+ if you distribute this file as part of a program or library that
+ is built using GNU Libtool, you may include this file under the
+ same distribution terms that you use for the rest of that program.
+ .
+ GNU Libtool is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+Comment:
+ On Debian systems, the complete text of the GNU General
+ Public License version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: HPND-doc-xhtml
+ Permission to use, copy, modify and distribute the XHTML DTD and its
+ accompanying documentation for any purpose and without fee is hereby
+ granted in perpetuity, provided that the above copyright notice and
+ this paragraph appear in all copies.  The copyright holders make no
+ representation about the suitability of the DTD for any purpose.
+ .
+ It is provided "as is" without expressed or implied warranty.
+
+License: ISC
+ Permission to use, copy, modify, and/or distribute this software for any
+ purpose with or without fee is hereby granted, provided that the above
+ copyright notice and this permission notice appear in all copies.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+ SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION
+ OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
+ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+License: ISRFC
+ This document and translations of it may be copied and furnished to
+ others, and derivative works that comment on or otherwise explain it
+ or assist in its implementation may be prepared, copied, published
+ and distributed, in whole or in part, without restriction of any
+ kind, provided that the above copyright notice and this paragraph are
+ included on all such copies and derivative works.  However, this
+ document itself may not be modified in any way, such as by removing
+ the copyright notice or references to the Internet Society or other
+ Internet organizations, except as needed for the purpose of
+ developing Internet standards in which case the procedures for
+ copyrights defined in the Internet Standards process must be
+ followed, or as required to translate it into languages other than
+ English.
+ .
+ The limited permissions granted above are perpetual and will not be
+ revoked by the Internet Society or its successors or assigns.
+ .
+ This document and the information contained herein is provided on an
+ "AS IS" basis and THE INTERNET SOCIETY AND THE INTERNET ENGINEERING
+ TASK FORCE DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING
+ BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION
+ HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF
+ MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+
+License: MPL-1.1
+ The contents of this file are subject to the Mozilla Public License Version
+ 1.1 (the "License"); you may not use this file except in compliance with the
+ License. You may obtain a copy of the License at https://www.mozilla.org/MPL/
+ .
+ Software distributed under the License is distributed on an "AS IS" basis,
+ WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License for
+ the specific language governing rights and limitations under the License.
+Comment:
+ On Debian systems, the complete text of the Mozilla Public License can be
+ found in "/usr/share/common-licenses/MPL-1.1".
+
+License: Ms-PL
+ This license governs use of the accompanying software. If you use the 
+ software, you accept this license. If you do not accept the license, do not 
+ use the software.
+ .
+ 1. Definitions
+ The terms "reproduce," "reproduction," "derivative works," and "distribution" 
+ have the same meaning here as under U.S. copyright law.
+ A "contribution" is the original software, or any additions or changes to 
+ the software.
+ A "contributor" is any person that distributes its contribution under this 
+ license.
+ "Licensed patents" are a contributor's patent claims that read directly on its 
+ contribution.
+ .
+ 2. Grant of Rights
+ (A) Copyright Grant- Subject to the terms of this license, including the 
+ license conditions and limitations in section 3, each contributor grants you 
+ a non-exclusive, worldwide, royalty-free copyright license to reproduce its 
+ contribution, prepare derivative works of its contribution, and distribute 
+ its contribution or any derivative works that you create.
+ (B) Patent Grant- Subject to the terms of this license, including the license 
+ conditions and limitations in section 3, each contributor grants you a 
+ non-exclusive, worldwide, royalty-free license under its licensed patents to 
+ make, have made, use, sell, offer for sale, import, and/or otherwise dispose 
+ of its contribution in the software or derivative works of the 
+ contribution in the software.
+ .
+ 3. Conditions and Limitations
+ (A) No Trademark License- This license does not grant you rights to use any 
+ contributors' name, logo, or trademarks.
+ (B) If you bring a patent claim against any contributor over patents that you 
+ claim are infringed by the software, your patent license from such 
+ contributor to the software ends automatically.
+ (C) If you distribute any portion of the software, you must retain all 
+ copyright, patent, trademark, and attribution notices that are present in the 
+ software.
+ (D) If you distribute any portion of the software in source code form, you may 
+ do so only under this license by including a complete copy of this license 
+ with your distribution. If you distribute any portion of the software in 
+ compiled or object code form, you may only do so under a license that complies 
+ with this license.
+ (E) The software is licensed "as-is." You bear the risk of using it. The 
+ contributors give no express warranties, guarantees or conditions. You may 
+ have additional consumer rights under your local laws which this license 
+ cannot change. To the extent permitted under your local laws, the contributors 
+ exclude the implied warranties of merchantability, fitness for a particular 
+ purpose and non-infringement.
+
+License: SSLeay
+ All rights reserved.
+ .
+ This package is an SSL implementation written
+ by Eric Young (eay@cryptsoft.com).
+ The implementation was written so as to conform with Netscapes SSL.
+ .
+ This library is free for commercial and non-commercial use as long as
+ the following conditions are a[d]heared to.  The following conditions
+ apply to all code found in this distribution, be it the RC4, RSA,
+ lhash, DES, etc., code; not just the SSL code.  The SSL documentation
+ included with this distribution is covered by the same copyright terms
+ except that the holder is Tim Hudson (tjh@cryptsoft.com).
+ .
+ Copyright remains Eric Young's, and as such any Copyright notices in
+ the code are not to be removed.
+ If this package is used in a product, Eric Young should be given attribution
+ as the author of the parts of the library used.
+ This can be in the form of a textual message at program startup or
+ in documentation (online or textual) provided with the package.
+ .
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. All advertising materials mentioning features or use of this software
+    must display the following acknowledgement:
+    "This product includes cryptographic software written by
+     Eric Young (eay@cryptsoft.com)"
+    The word 'cryptographic' can be left out if the rou[t]ines from the library
+    being used are not cryptographic related :-).
+ 4. If you include any Windows specific code (or a derivative thereof) from
+    the apps directory (application code) you must include an acknowledgement:
+    "This product includes software written by Tim Hudson (tjh@cryptsoft.com)"
+ .
+ THIS SOFTWARE IS PROVIDED BY ERIC YOUNG ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+ .
+ The licence and distribution terms for any publically available version or
+ derivative of this code cannot be changed.  i.e. this code cannot simply be
+ copied and put under another distribution licence
+ [including the GNU [General] Public Licen[s]e.]
+
+License: OpenSSL
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ .
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+ .
+ 3. All advertising materials mentioning features or use of this
+    software must display the following acknowledgment:
+    "This product includes software developed by the OpenSSL Project
+    for use in the OpenSSL Toolkit. (http://www.openssl.org/)"
+ .
+ 4. The names "OpenSSL Toolkit" and "OpenSSL Project" must not be used to
+    endorse or promote products derived from this software without
+    prior written permission. For written permission, please contact
+    openssl-core@openssl.org.
+ .
+ 5. Products derived from this software may not be called "OpenSSL"
+    nor may "OpenSSL" appear in their names without prior written
+    permission of the OpenSSL Project.
+ .
+ 6. Redistributions of any form whatsoever must retain the following
+    acknowledgment:
+    "This product includes software developed by the OpenSSL Project
+    for use in the OpenSSL Toolkit (http://www.openssl.org/)"
+ .
+ THIS SOFTWARE IS PROVIDED BY THE OpenSSL PROJECT ``AS IS'' AND ANY
+ EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OpenSSL PROJECT OR
+ ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+ STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+ OF THE POSSIBILITY OF SUCH DAMAGE.
+ ====================================================================
+ .
+ This product includes cryptographic software written by Eric Young
+ (eay@cryptsoft.com).  This product includes software written by Tim
+ Hudson (tjh@cryptsoft.com).
+
+License: Zlib-variant
+ This software is provided 'as-is', without any express or implied warranty.
+ In no event will the authors be held liable for any damages arising from the
+ use of this software.
+ .
+ Permission is granted to anyone to use this software for any purpose, including
+ commercial applications, and to alter it and redistribute it freely, subject to
+ the following restrictions:
+ .
+  1. The origin of this software must not be misrepresented; you must not claim
+  that you wrote the original software. If you use this software in a product,
+  an acknowledgment (see the following) in the product documentation is
+  required.
+ .
+    Portions Copyright © 2002-2007 Charlie Poole or Copyright © 2002-2004 James
+    W. Newkirk, Michael C. Two, Alexei A. Vorontsov or Copyright © 2000-2002
+    Philip A. Craig
+ .
+  2. Altered source versions must be plainly marked as such, and must not be
+  misrepresented as being the original software.
+ .
+  3. This notice may not be removed or altered from any source distribution.
+
+License: zlib/libpng
+  This software is provided 'as-is', without any express or implied
+  warranty.  In no event will the authors be held liable for any damages
+  arising from the use of this software.
+ .
+  Permission is granted to anyone to use this software for any purpose,
+  including commercial applications, and to alter it and redistribute it
+  freely, subject to the following restrictions:
+ .
+  1. The origin of this software must not be misrepresented; you must not
+     claim that you wrote the original software. If you use this software
+     in a product, an acknowledgment in the product documentation would be
+     appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be
+     misrepresented as being the original software.
+  3. This notice may not be removed or altered from any source distribution.

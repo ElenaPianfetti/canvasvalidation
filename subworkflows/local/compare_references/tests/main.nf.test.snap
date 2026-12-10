@@ -1,0 +1,1243 @@
+{
+    "Synthetic - single candidate": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_mqc.json:md5,0153f6a61c0217be4bac6cdbc2bbbe64"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_mqc.json:md5,fa74fdfc493cb6f381e2954b49d98e40"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ]
+                ],
+                "4": [
+                    
+                ],
+                "5": [
+                    "original_vs_candidate1.dict_mqc.json:md5,fa74fdfc493cb6f381e2954b49d98e40",
+                    "original_vs_candidate1.fai_mqc.json:md5,0153f6a61c0217be4bac6cdbc2bbbe64"
+                ],
+                "6": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ],
+                "chr_comparison": [
+                    
+                ],
+                "dict_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_mqc.json:md5,fa74fdfc493cb6f381e2954b49d98e40"
+                    ]
+                ],
+                "dict_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ]
+                ],
+                "fai_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_mqc.json:md5,0153f6a61c0217be4bac6cdbc2bbbe64"
+                    ]
+                ],
+                "fai_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "multiqc_files": [
+                    "original_vs_candidate1.dict_mqc.json:md5,fa74fdfc493cb6f381e2954b49d98e40",
+                    "original_vs_candidate1.fai_mqc.json:md5,0153f6a61c0217be4bac6cdbc2bbbe64"
+                ],
+                "versions": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:39:32.998251379",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    
+                ],
+                "5": [
+                    "original_vs_candidate1.dict_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "original_vs_candidate1.fai_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "6": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ],
+                "chr_comparison": [
+                    
+                ],
+                "dict_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "dict_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "fai_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "fai_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_differences.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "multiqc_files": [
+                    "original_vs_candidate1.dict_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "original_vs_candidate1.fai_mqc.json:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:39:41.858942116",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - multiple MD5 mismatches across candidates": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.fai_mqc.json:md5,6fed3d843d227001e013ec8e6ae9df89"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_multi_vs_candidate4.fai_mqc.json:md5,b70127d5599217cb755ae5d2df156fb8"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_multi_vs_candidate4.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.dict_mqc.json:md5,818984da85e496ceaf62c87cc5ef7be7"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_multi_vs_candidate4.dict_mqc.json:md5,50dfc8aaabe3c7b5740557e507fa6108"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.dict_differences.tsv:md5,3d72d8f749469085a0def4277e84ec2d"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_multi_vs_candidate4.dict_differences.tsv:md5,78ca67a587a310812a42d0efaa1981ba"
+                    ]
+                ],
+                "4": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "chr1",
+                        "original_multi_vs_candidate3_chr1.chr_mqc.json:md5,0987f998fd760c2367ca0618d83abfde"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "chr1",
+                        "original_multi_vs_candidate4_chr1.chr_mqc.json:md5,7325d7b470f97ccdc714534389c769be"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "chr2",
+                        "original_multi_vs_candidate4_chr2.chr_mqc.json:md5,d2e8b1bea58b969e2a116ad371827f85"
+                    ]
+                ],
+                "5": [
+                    "original_multi_vs_candidate3.dict_mqc.json:md5,818984da85e496ceaf62c87cc5ef7be7",
+                    "original_multi_vs_candidate3.fai_mqc.json:md5,6fed3d843d227001e013ec8e6ae9df89",
+                    "original_multi_vs_candidate3_chr1.chr_mqc.json:md5,0987f998fd760c2367ca0618d83abfde",
+                    "original_multi_vs_candidate4.dict_mqc.json:md5,50dfc8aaabe3c7b5740557e507fa6108",
+                    "original_multi_vs_candidate4.fai_mqc.json:md5,b70127d5599217cb755ae5d2df156fb8",
+                    "original_multi_vs_candidate4_chr1.chr_mqc.json:md5,7325d7b470f97ccdc714534389c769be",
+                    "original_multi_vs_candidate4_chr2.chr_mqc.json:md5,d2e8b1bea58b969e2a116ad371827f85"
+                ],
+                "6": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,964d03e2be3ebb29733b383d17c97f2c",
+                    "versions.yml:md5,964d03e2be3ebb29733b383d17c97f2c",
+                    "versions.yml:md5,964d03e2be3ebb29733b383d17c97f2c",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ],
+                "chr_comparison": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "chr1",
+                        "original_multi_vs_candidate3_chr1.chr_mqc.json:md5,0987f998fd760c2367ca0618d83abfde"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "chr1",
+                        "original_multi_vs_candidate4_chr1.chr_mqc.json:md5,7325d7b470f97ccdc714534389c769be"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "chr2",
+                        "original_multi_vs_candidate4_chr2.chr_mqc.json:md5,d2e8b1bea58b969e2a116ad371827f85"
+                    ]
+                ],
+                "dict_comparison": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.dict_mqc.json:md5,818984da85e496ceaf62c87cc5ef7be7"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_multi_vs_candidate4.dict_mqc.json:md5,50dfc8aaabe3c7b5740557e507fa6108"
+                    ]
+                ],
+                "dict_differences": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.dict_differences.tsv:md5,3d72d8f749469085a0def4277e84ec2d"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_multi_vs_candidate4.dict_differences.tsv:md5,78ca67a587a310812a42d0efaa1981ba"
+                    ]
+                ],
+                "fai_comparison": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.fai_mqc.json:md5,6fed3d843d227001e013ec8e6ae9df89"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_multi_vs_candidate4.fai_mqc.json:md5,b70127d5599217cb755ae5d2df156fb8"
+                    ]
+                ],
+                "fai_differences": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ],
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate4",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_multi_vs_candidate4.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "multiqc_files": [
+                    "original_multi_vs_candidate3.dict_mqc.json:md5,818984da85e496ceaf62c87cc5ef7be7",
+                    "original_multi_vs_candidate3.fai_mqc.json:md5,6fed3d843d227001e013ec8e6ae9df89",
+                    "original_multi_vs_candidate3_chr1.chr_mqc.json:md5,0987f998fd760c2367ca0618d83abfde",
+                    "original_multi_vs_candidate4.dict_mqc.json:md5,50dfc8aaabe3c7b5740557e507fa6108",
+                    "original_multi_vs_candidate4.fai_mqc.json:md5,b70127d5599217cb755ae5d2df156fb8",
+                    "original_multi_vs_candidate4_chr1.chr_mqc.json:md5,7325d7b470f97ccdc714534389c769be",
+                    "original_multi_vs_candidate4_chr2.chr_mqc.json:md5,d2e8b1bea58b969e2a116ad371827f85"
+                ],
+                "versions": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,964d03e2be3ebb29733b383d17c97f2c",
+                    "versions.yml:md5,964d03e2be3ebb29733b383d17c97f2c",
+                    "versions.yml:md5,964d03e2be3ebb29733b383d17c97f2c",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:38:58.264962937",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - single MD5 mismatch": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.fai_mqc.json:md5,6fed3d843d227001e013ec8e6ae9df89"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.dict_mqc.json:md5,818984da85e496ceaf62c87cc5ef7be7"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.dict_differences.tsv:md5,3d72d8f749469085a0def4277e84ec2d"
+                    ]
+                ],
+                "4": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "chr1",
+                        "original_multi_vs_candidate3_chr1.chr_mqc.json:md5,0987f998fd760c2367ca0618d83abfde"
+                    ]
+                ],
+                "5": [
+                    "original_multi_vs_candidate3.dict_mqc.json:md5,818984da85e496ceaf62c87cc5ef7be7",
+                    "original_multi_vs_candidate3.fai_mqc.json:md5,6fed3d843d227001e013ec8e6ae9df89",
+                    "original_multi_vs_candidate3_chr1.chr_mqc.json:md5,0987f998fd760c2367ca0618d83abfde"
+                ],
+                "6": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,964d03e2be3ebb29733b383d17c97f2c",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ],
+                "chr_comparison": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "chr1",
+                        "original_multi_vs_candidate3_chr1.chr_mqc.json:md5,0987f998fd760c2367ca0618d83abfde"
+                    ]
+                ],
+                "dict_comparison": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.dict_mqc.json:md5,818984da85e496ceaf62c87cc5ef7be7"
+                    ]
+                ],
+                "dict_differences": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.dict_differences.tsv:md5,3d72d8f749469085a0def4277e84ec2d"
+                    ]
+                ],
+                "fai_comparison": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.fai_mqc.json:md5,6fed3d843d227001e013ec8e6ae9df89"
+                    ]
+                ],
+                "fai_differences": [
+                    [
+                        {
+                            "id": "original_multi",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate3",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_multi_vs_candidate3.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ]
+                ],
+                "multiqc_files": [
+                    "original_multi_vs_candidate3.dict_mqc.json:md5,818984da85e496ceaf62c87cc5ef7be7",
+                    "original_multi_vs_candidate3.fai_mqc.json:md5,6fed3d843d227001e013ec8e6ae9df89",
+                    "original_multi_vs_candidate3_chr1.chr_mqc.json:md5,0987f998fd760c2367ca0618d83abfde"
+                ],
+                "versions": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,964d03e2be3ebb29733b383d17c97f2c",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:38:53.205093668",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    },
+    "Synthetic - multiple candidates": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_mqc.json:md5,0153f6a61c0217be4bac6cdbc2bbbe64"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate2",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_vs_candidate2.fai_mqc.json:md5,3c81fcdff2c18439330de59578c754be"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate2",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_vs_candidate2.fai_differences.tsv:md5,5822765a4a1741f1f6a0b70bf836310f"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_mqc.json:md5,fa74fdfc493cb6f381e2954b49d98e40"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate2",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_vs_candidate2.dict_mqc.json:md5,e97ddea273dfb3a2eab4b03da646bb1a"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate2",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_vs_candidate2.dict_differences.tsv:md5,cb45f4ba45222f2ef8d3f12bb7879832"
+                    ]
+                ],
+                "4": [
+                    
+                ],
+                "5": [
+                    "original_vs_candidate1.dict_mqc.json:md5,fa74fdfc493cb6f381e2954b49d98e40",
+                    "original_vs_candidate1.fai_mqc.json:md5,0153f6a61c0217be4bac6cdbc2bbbe64",
+                    "original_vs_candidate2.dict_mqc.json:md5,e97ddea273dfb3a2eab4b03da646bb1a",
+                    "original_vs_candidate2.fai_mqc.json:md5,3c81fcdff2c18439330de59578c754be"
+                ],
+                "6": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ],
+                "chr_comparison": [
+                    
+                ],
+                "dict_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_mqc.json:md5,fa74fdfc493cb6f381e2954b49d98e40"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate2",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_vs_candidate2.dict_mqc.json:md5,e97ddea273dfb3a2eab4b03da646bb1a"
+                    ]
+                ],
+                "dict_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.dict_differences.tsv:md5,21217b9ccc160545585967160e233ded"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate2",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_vs_candidate2.dict_differences.tsv:md5,cb45f4ba45222f2ef8d3f12bb7879832"
+                    ]
+                ],
+                "fai_comparison": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_mqc.json:md5,0153f6a61c0217be4bac6cdbc2bbbe64"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate2",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_vs_candidate2.fai_mqc.json:md5,3c81fcdff2c18439330de59578c754be"
+                    ]
+                ],
+                "fai_differences": [
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate1",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "igenomes"
+                        },
+                        "original_vs_candidate1.fai_differences.tsv:md5,e7505bbffb63c74f0cecf6e0706d8c0e"
+                    ],
+                    [
+                        {
+                            "id": "original",
+                            "assembly": "GRCh38",
+                            "role": "original",
+                            "source": "illumina"
+                        },
+                        {
+                            "id": "candidate2",
+                            "assembly": "GRCh38",
+                            "role": "candidate",
+                            "source": "ncbi"
+                        },
+                        "original_vs_candidate2.fai_differences.tsv:md5,5822765a4a1741f1f6a0b70bf836310f"
+                    ]
+                ],
+                "multiqc_files": [
+                    "original_vs_candidate1.dict_mqc.json:md5,fa74fdfc493cb6f381e2954b49d98e40",
+                    "original_vs_candidate1.fai_mqc.json:md5,0153f6a61c0217be4bac6cdbc2bbbe64",
+                    "original_vs_candidate2.dict_mqc.json:md5,e97ddea273dfb3a2eab4b03da646bb1a",
+                    "original_vs_candidate2.fai_mqc.json:md5,3c81fcdff2c18439330de59578c754be"
+                ],
+                "versions": [
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,20045d111e5d33ae52a2338d6fda7854",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d",
+                    "versions.yml:md5,9da9507fec8ecae2a30e4ff0473d9d4d"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T10:39:37.558357833",
+        "meta": {
+            "nf-test": "0.9.4",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+
+name: "ploidycreate"
+description: Generate Canvas-specific male and female reference ploidy VCFs
+keywords:
+  - reference
+  - genome
+  - ploidy
+  - pseudoautosomal
+  - chromosome
+  - vcf
+  - canvas
+tools:
+  - "python":
+      description: "Python programming language"
+      homepage: "https://www.python.org/"
+      documentation: "https://docs.python.org/3/"
+      licence: ["PSF-2.0"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing reference metadata
+    - fai:
+        type: file
+        description: Reference genome FASTA index
+        pattern: "*.fai"
+    - par:
+        type: file
+        description: Assembly-specific pseudoautosomal region coordinates
+        pattern: "*.tsv"
+
+output:
+  ploidy:
+    - - meta:
+          type: map
+          description: Reference metadata
+      - ploidy_male.vcf:
+          type: file
+          description: Canvas male reference ploidy VCF
+          pattern: "ploidy_male.vcf"
+      - ploidy_female.vcf:
+          type: file
+          description: Canvas female reference ploidy VCF
+          pattern: "ploidy_female.vcf"
+  versions:
+    - "versions.yml":
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"
