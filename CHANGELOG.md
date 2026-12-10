@@ -1,16 +1,51 @@
 # ElenaPianfetti/canvasvalidation: Changelog
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v1.0.0dev - [unreleased<!-- TODO nf-core: replace with date on release -->]
+## v1.0.0 - 2026-12-10
 
-Initial release of ElenaPianfetti/canvasvalidation, created with the [nf-core](https://nf-co.re/) template.
+First stable release of Canvasvalidation, introducing a modular Nextflow implementation of the historical Canvas reference input investigation using the [nf-core](https://nf-co.re/) pipeline template.
 
-### `Added`
+### Added
 
-### `Fixed`
+- Nextflow DSL2 pipeline for reference genome preparation, comparison and Canvas reference input validation.
+- Support for GRCh38 references from Illumina, iGenomes, NCBI and the 1000 Genomes Project.
+- Reference FASTA indexing and sequence dictionary generation.
+- Reference sequence, contig and checksum comparisons.
+- Generation, annotation and comparison of GenomeSize XML files.
+- Modern and legacy Canvas k-mer uniqueness mask generation modules.
+- Detailed k-mer disagreement inspection and exact occurrence analysis.
+- Reconstruction and annotation of genomic exclusion filters.
+- Generation and comparison of sex-specific reference ploidy VCFs.
+- MultiQC reporting of reference and Canvas input comparisons.
+- Parameter schema and samplesheet validation.
+- Local execution profile with resource limits.
+- Automated module, subworkflow and pipeline testing using nf-test.
+- GitHub Actions continuous integration and pipeline download validation.
+- Pipeline usage, output, architecture and regression validation documentation.
+- Regression comparison against the historical Bash/Python implementation.
 
-### `Dependencies`
+### Fixed
 
-### `Deprecated`
+- Conda dependency channel for AWS CLI.
+- Container discovery through static modern and legacy k-mer generation modules.
+- Compatibility issues introduced by upstream nf-core utility updates.
+- Hosted CI configuration for modules requiring private Canvas containers.
+- Software version representation and deterministic regression snapshots.
+
+### Changed
+
+- Refactored historical reference input generation and comparison into reusable Nextflow modules and subworkflows.
+- Preserved the standalone Bash/Python implementation and historical scientific results.
+- Removed third-party Canvas binaries and compiled patching executables from the distributed repository.
+- Retained source code for the custom experimental patching utilities.
+
+### Known limitations
+
+- Custom Canvas and CreateGenomeSizeFile containers must be built or obtained separately.
+- Complete pipeline execution has been validated locally using Docker.
+- Hosted CI does not execute processes requiring private containers.
+- Full offline execution of the downloaded pipeline has not been validated.
+- Full-genome regression validation reused precomputed k-mer masks.
+- Hybrid k-mer generation, Canvas CNV calling and GIAB functional validation remain outside the current Nextflow implementation.
+- Historical GRCh37 reference input reconstruction remains incomplete.
