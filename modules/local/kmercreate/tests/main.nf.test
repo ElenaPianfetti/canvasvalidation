@@ -9,8 +9,7 @@ nextflow_process {
     tag "kmercreate"
     tag "local_only"
 
-    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
-     test("Modern k-mer generation") {
+    test("Modern k-mer generation") {
 
         when {
             process {
@@ -36,104 +35,6 @@ nextflow_process {
                 { assert process.out.sanitized_log.size() == 1 },
                 { assert process.out.sanitized_log[0][0].id == 'test' },
                 { assert process.out.sanitized_log[0][1] == 'modern' },
-                { assert path(process.out.sanitized_log[0][2]).exists() },
-                {
-                    def raw_log = path(process.out.log[0][2]).readLines()
-                    def sanitized_log = path(process.out.sanitized_log[0][2]).readLines()
-
-                    assert sanitized_log == raw_log.collect { line ->
-                        line.replaceFirst(
-                            /^[0-9]{2}\/[0-9]{2}\/[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} /,
-                            ''
-                        )
-                    }
-                },
-                {
-                    assert snapshot(
-                        process.out.kmer,
-                        process.out.sanitized_log,
-                        process.out.versions
-                    ).match()
-                }
-            )
-        }
-    }
-
-    test("Legacy k-mer generation") {
-
-        when {
-            process {
-                """
-                input[0] = [
-                    [ id: 'test' ],
-                    file("\${projectDir}/tests/fixtures/kmercreate/genome.fa", checkIfExists: true),
-                    'legacy'
-                ]
-                """
-            }
-        }
-
-        then {
-            assertAll(
-                { assert process.success },
-                { assert process.out.kmer.size() == 1 },
-                { assert process.out.kmer[0][0].id == 'test' },
-                { assert process.out.kmer[0][1] == 'legacy' },
-                { assert path(process.out.kmer[0][2]).md5 == '2cfe558d7952378561a7e3bbae5bf352' },
-                { assert process.out.log.size() == 1 },
-                { assert path(process.out.log[0][2]).exists() },
-                { assert process.out.sanitized_log.size() == 1 },
-                { assert process.out.sanitized_log[0][0].id == 'test' },
-                { assert process.out.sanitized_log[0][1] == 'legacy' },
-                { assert path(process.out.sanitized_log[0][2]).exists() },
-                {
-                    def raw_log = path(process.out.log[0][2]).readLines()
-                    def sanitized_log = path(process.out.sanitized_log[0][2]).readLines()
-
-                    assert sanitized_log == raw_log.collect { line ->
-                        line.replaceFirst(
-                            /^[0-9]{2}\/[0-9]{2}\/[0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} /,
-                            ''
-                        )
-                    }
-                },
-                {
-                    assert snapshot(
-                        process.out.kmer,
-                        process.out.sanitized_log,
-                        process.out.versions
-                    ).match()
-                }
-            )
-        }
-    }
-
-    test("Legacy patched k-mer generation") {
-
-        when {
-            process {
-                """
-                input[0] = [
-                    [ id: 'test' ],
-                    file("\${projectDir}/tests/fixtures/kmercreate/genome.fa", checkIfExists: true),
-                    'legacy_patched'
-                ]
-                """
-            }
-        }
-
-        then {
-            assertAll(
-                { assert process.success },
-                { assert process.out.kmer.size() == 1 },
-                { assert process.out.kmer[0][0].id == 'test' },
-                { assert process.out.kmer[0][1] == 'legacy_patched' },
-                { assert path(process.out.kmer[0][2]).md5 == '2cfe558d7952378561a7e3bbae5bf352' },
-                { assert process.out.log.size() == 1 },
-                { assert path(process.out.log[0][2]).exists() },
-                { assert process.out.sanitized_log.size() == 1 },
-                { assert process.out.sanitized_log[0][0].id == 'test' },
-                { assert process.out.sanitized_log[0][1] == 'legacy_patched' },
                 { assert path(process.out.sanitized_log[0][2]).exists() },
                 {
                     def raw_log = path(process.out.log[0][2]).readLines()
@@ -205,7 +106,7 @@ nextflow_process {
                 input[0] = [
                     [ id: 'test' ],
                     file("\${projectDir}/tests/fixtures/kmercreate/genome.fa", checkIfExists: true),
-                    'legacy_patched'
+                    'modern'
                 ]
                 """
             }

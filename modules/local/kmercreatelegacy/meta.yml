@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "kmercreatelegacy"
+description: Generate a k-mer uniqueness mask using Canvas 1.11.0 with the original or patched utility
+keywords:
+  - canvas
+  - kmer
+  - reference
+  - uniqueness
+tools:
+  - canvas:
+      description: Copy number variant calling software providing the FlagUniqueKmers utility
+      homepage: https://github.com/Illumina/canvas
+      documentation: https://github.com/Illumina/canvas
+      tool_dev_url: https://github.com/Illumina/canvas
+      licence: ["GPL-3.0-only"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy Map containing reference metadata
+    - fasta:
+        type: file
+        description: Reference genome FASTA file
+        pattern: "*.{fa,fasta,fna}"
+    - mode:
+        type: string
+        description: >
+          K-mer generation mode: legacy or legacy_patched (with dictionary limit
+          and bookkeeping patches).
+
+output:
+  kmer:
+    - - meta:
+          type: map
+          description: Groovy Map containing reference metadata
+      - mode:
+          type: string
+          description: K-mer generation mode
+      - kmer.fa:
+          type: file
+          description: Case-sensitive FASTA encoding k-mer uniqueness
+          pattern: "kmer.fa"
+
+  log:
+    - - meta:
+          type: map
+          description: Groovy Map containing reference metadata
+      - mode:
+          type: string
+          description: K-mer generation mode
+      - run.log:
+          type: file
+          description: FlagUniqueKmers execution log
+          pattern: "run.log"
+
+  sanitized_log:
+    - - meta:
+          type: map
+          description: Groovy Map containing reference metadata
+      - mode:
+          type: string
+          description: K-mer generation mode
+      - run_sanitized.log:
+          type: file
+          description: FlagUniqueKmers execution log, without timestamps
+          pattern: "run_sanitized.log"
+
+  versions:
+    - versions.yml:
+        type: file
+        description: File containing software versions
+        pattern: "versions.yml"
+authors:
+  - "@ElenaPianfetti"
+maintainers:
+  - "@ElenaPianfetti"

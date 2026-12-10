@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-
 name: "kmercreate"
-description: Generate a k-mer uniqueness mask using historical Canvas versions
+description: Generate a k-mer uniqueness mask using Canvas 1.40.0.1613
 keywords:
   - canvas
   - kmer
@@ -25,10 +24,7 @@ input:
         pattern: "*.{fa,fasta,fna}"
     - mode:
         type: string
-        description: >
-          K-mer generation mode: modern (Canvas 1.40.0.1613),
-          legacy (Canvas 1.11.0), or legacy_patched
-          (Canvas 1.11.0 with dictionary limit and bookkeeping patches).
+        description: K-mer generation mode (modern).
 
 output:
   kmer:
