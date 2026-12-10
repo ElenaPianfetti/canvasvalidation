@@ -1,6 +1,4 @@
 import groovy.json.JsonSlurper
-// TODO nf-core: Once you have added the required tests, please run the following command to build this file:
-// nf-core modules test ploidycompare
 nextflow_process {
 
     name "Test Process PLOIDYCOMPARE"
@@ -898,7 +896,7 @@ nextflow_process {
         }
     }
 
-    test("Stub - Compare ploidy VCFs") {
+    test("Compare ploidy VCFs - stub") {
 
         options "-stub-run"
 
