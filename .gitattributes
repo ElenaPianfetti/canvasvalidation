@@ -1,5 +1,7 @@
 *.config linguist-language=nextflow
 *.nf.test linguist-language=nextflow
+# Generated scientific reports
+results/**/*.html linguist-generated=true
 modules/nf-core/** linguist-generated
 subworkflows/nf-core/** linguist-generated
 # Preserve original third-party licensing files
