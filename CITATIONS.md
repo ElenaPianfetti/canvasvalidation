@@ -14,7 +14,66 @@
 
 > Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics. 2016 Oct 1;32(19):3047-8. doi: 10.1093/bioinformatics/btw354. Epub 2016 Jun 16. PubMed PMID: 27312411; PubMed Central PMCID: PMC5039924.
 
+- [Canvas](https://github.com/Illumina/canvas)
+
+  > Roller E, Ivakhno S, Lee S, Royce T, Tanner S. Canvas: versatile and scalable detection of copy number variants. Bioinformatics. 2016;32(15):2375–2377. doi: 10.1093/bioinformatics/btw163.
+
+  Canvas provides the FlagUniqueKmers utility used to generate reference-specific k-mer uniqueness masks.
+
+  The main Nextflow workflow uses Canvas 1.40.0.1613, while Canvas 1.11.0 is retained for historical reproduction and module-level testing.
+
+- [Pisces / CreateGenomeSizeFile](https://github.com/Illumina/Pisces)
+
+  The CreateGenomeSizeFile utility distributed with Pisces v5.2.10.49 is used to generate GenomeSize.xml files from reference genome FASTAs.
+
+  See the [historical software release](https://github.com/Illumina/Pisces/releases/tag/v5.2.10.49) and the [container provenance documentation](containers/create-genome-size/SOURCE.md).
+
+- [SAMtools](https://www.htslib.org/)
+
+  > Danecek P, Bonfield JK, Liddle J, Marshall J, Ohan V, Pollard MO, Whitwham A, Keane T, McCarthy SA, Davies RM, Li H. Twelve years of SAMtools and BCFtools. GigaScience. 2021;10(2):giab008. doi: 10.1093/gigascience/giab008.
+
+  SAMtools is used for FASTA indexing, sequence dictionary generation and targeted sequence extraction.
+
+## Reference genomes and annotations
+
+### Reference genome distributions
+
+The pipeline compares four distributions of the GRCh38 human reference assembly.
+
+- [Illumina Canvas reference resources](https://canvas-cnv-public.s3.amazonaws.com/): original GRCh38 reference genome and associated Canvas input files.
+- [Illumina iGenomes](https://support.illumina.com/sequencing/sequencing_software/igenome.html): UCSC hg38 reference genome distributed through iGenomes.
+- [NCBI GRCh38](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000001405.15/): GRCh38 reference assembly and associated analysis set.
+- [1000 Genomes Project](https://www.internationalgenome.org/): GRCh38 full analysis set including decoy and HLA sequences.
+
+The exact reference download locations used by the Nextflow implementation are defined in [`conf/references.config`](conf/references.config).
+
+The scientific differences between these reference distributions are described in [Reference genomes](docs/01_reference_genomes.md).
+
+### Genomic annotations
+
+- [Genome Reference Consortium](https://www.ncbi.nlm.nih.gov/grc): GRCh38 modelled-region annotations used to reconstruct Canvas exclusion filters.
+- [UCSC Genome Browser](https://genome.ucsc.edu/): hg38 gap and centromere annotations used to investigate the coverage of the original Canvas exclusion filter.
+- [nf-core](https://nf-co.re/): GRCh38 ploidy reference templates used to validate the generated sex-specific ploidy VCF files.
+
+The bundled auxiliary reference files are retained under [`bin/data/`](bin/data/).
+
+See the [exclusion filter investigation](docs/04_filter.md) and [ploidy investigation](docs/05_ploidy.md) for the corresponding scientific methodology.
+
+## Standalone functional validation
+
+- [Genome in a Bottle Consortium](https://www.nist.gov/programs-projects/genome-bottle)
+
+  Genome in a Bottle HG002 sequencing data and benchmark resources are used in the original standalone experiments to evaluate the functional effects of different Canvas reference-specific inputs.
+
+  See [GIAB functional validation](docs/06_GIAB_validation.md) for the experimental configurations, data sources and results.
+
+  These experiments are not part of the current Nextflow workflow.
+
 ## Software packaging/containerisation tools
+
+The project uses software packaging and containerisation technologies inherited from the nf-core template, alongside custom Docker containers for historical Illumina software.
+Docker is the validated execution environment for the complete Nextflow pipeline.
+The inclusion of citations for alternative software environments does not imply that complete pipeline execution has been validated using them.
 
 - [Anaconda](https://anaconda.com)
 
