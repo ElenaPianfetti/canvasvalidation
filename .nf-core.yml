@@ -36,10 +36,8 @@ nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   author: ElenaPianfetti
-  description: Nextflow pipeline for the reproduction, validation and benchmarking
-    of Canvas-based copy number variant (CNV) detection, including reference resource
-    generation and assessment of reference genome and k-mer uniqueness effects using
-    Genome in a Bottle (GIAB) data.
+  description: An nf-core-style Nextflow pipeline for the independent generation, comparison
+    and validation of reference-specific inputs for Canvas germline copy number variant detection.
   force: false
   is_nfcore: false
   name: canvasvalidation

@@ -1,32 +1,36 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/ElenaPianfetti/canvasvalidation/main/assets/schema_input.json",
-    "title": "ElenaPianfetti/canvasvalidation pipeline - params.input schema",
-    "description": "Schema for the file provided with params.input",
+    "title": "ElenaPianfetti/canvasvalidation reference samplesheet",
+    "description": "Schema for the reference samplesheet provided using the input parameter.",
     "type": "array",
     "items": {
         "type": "object",
         "properties": {
             "reference_id": {
                 "type": "string",
+                "description": "Unique identifier for the reference genome, used to associate resources and organise published outputs.",
                 "pattern": "^[A-Za-z0-9_-]+$",
                 "errorMessage": "Reference ID must contain only letters, numbers, underscores and hyphens",
                 "meta": ["id"]
             },
             "assembly": {
                 "type": "string",
+                "description": "Reference genome assembly. Currently restricted to GRCh38.",
                 "enum": ["GRCh38"],
                 "errorMessage": "Only GRCh38 is currently supported",
                 "meta": ["assembly"]
             },
             "role": {
                 "type": "string",
+                "description": "Reference role in the analysis. The original reference provides the comparison baseline, while candidate references are compared against it.",
                 "enum": ["original", "candidate"],
                 "errorMessage": "Reference role must be original or candidate",
                 "meta": ["role"]
             },
             "source": {
                 "type": "string",
+                "description": "Reference genome distribution. Determines the configured download source when existing local resources are not provided.",
                 "enum": ["illumina", "igenomes", "ncbi", "1000genomes"],
                 "errorMessage": "Unsupported reference source",
                 "meta": ["source"]
@@ -35,14 +39,14 @@
                 "type": "string",
                 "format": "file-path",
                 "exists": true,
-                "description": "Path to an existing original Canvas k-mer mask",
+                "description": "Optional path to an existing original Canvas k-mer mask. Overrides the default original Illumina mask.",
                 "meta": ["kmer_original"]
             },
             "kmer_1_40": {
                 "type": "string",
                 "format": "file-path",
                 "exists": true,
-                "description": "Path to an existing k-mer mask generated using Canvas 1.40",
+                "description": "Optional path to an existing k-mer mask generated using Canvas 1.40. Supplying this file bypasses mask generation for the corresponding reference. Mask provenance is not independently verified.",
                 "meta": ["kmer_1_40"]
             }
         },

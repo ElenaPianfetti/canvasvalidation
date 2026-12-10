@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/ElenaPianfetti/canvasvalidation/main/nextflow_schema.json",
     "title": "ElenaPianfetti/canvasvalidation pipeline parameters",
-    "description": "Nextflow pipeline for the reproduction, validation and benchmarking of Canvas-based copy number variant (CNV) detection, including reference resource generation and assessment of reference genome and k-mer uniqueness effects using Genome in a Bottle (GIAB) data.",
+    "description": "An nf-core-style Nextflow pipeline for the independent generation, comparison and validation of reference-specific inputs for Canvas germline copy number variant detection.",
     "type": "object",
     "$defs": {
         "input_output_options": {
@@ -19,16 +19,16 @@
                     "schema": "assets/schema_input.json",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.csv$",
-                    "description": "Path to comma-separated file containing the references to analyse.",
-                    "help_text": "The samplesheet must contain reference_id, assembly, role and source columns.",
+                    "description": "Path to a CSV samplesheet describing the reference genomes to analyse.",
+                    "help_text": "The samplesheet must contain reference_id, assembly, role and source columns. Reference identifiers must be unique. Exactly one original Illumina reference and at least one candidate reference are required. Only GRCh38 is currently supported. The optional kmer_original and kmer_1_40 columns allow existing k-mer masks to be reused. See the usage documentation for the samplesheet format and examples.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "ref_dir": {
                     "type": "string",
                     "format": "directory-path",
                     "exists": true,
-                    "description": "Directory containing previously downloaded reference and auxiliary resources.",
-                    "help_text": "If provided, reference and auxiliary resource downloads are skipped.",
+                    "description": "Directory containing previously downloaded reference genomes, original Canvas inputs and auxiliary genomic annotations.",
+                    "help_text": "If provided, reference and auxiliary resource downloads are skipped. Reference directory names must match the reference identifiers in the samplesheet. The directory must follow the layout described in the usage documentation. Bundled PAR annotations and ploidy templates are used when the corresponding local files are absent.",
                     "fa_icon": "fas fa-folder-open"
                 },
                 "outdir": {

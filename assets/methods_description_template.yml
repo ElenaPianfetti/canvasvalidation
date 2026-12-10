@@ -3,12 +3,14 @@ description: "Suggested text and references to use when describing pipeline usag
 section_name: "ElenaPianfetti/canvasvalidation Methods Description"
 section_href: "https://github.com/ElenaPianfetti/canvasvalidation"
 plot_type: "html"
-## TODO nf-core: Update the HTML below to your preferred methods description, e.g. add publication citation for this pipeline
-## You inject any metadata in the Nextflow '${workflow}' object
 data: |
   <h4>Methods</h4>
-  <p>Data was processed using ElenaPianfetti/canvasvalidation v${workflow.manifest.version} ${doi_text} of the nf-core collection of workflows (<a href="https://doi.org/10.1038/s41587-020-0439-x">Ewels <em>et al.</em>, 2020</a>), utilising reproducible software environments from the Bioconda (<a href="https://doi.org/10.1038/s41592-018-0046-7">Grüning <em>et al.</em>, 2018</a>) and Biocontainers (<a href="https://doi.org/10.1093/bioinformatics/btx192">da Veiga Leprevost <em>et al.</em>, 2017</a>) projects.</p>
-  <p>The pipeline was executed with Nextflow v${workflow.nextflow.version} (<a href="https://doi.org/10.1038/nbt.3820">Di Tommaso <em>et al.</em>, 2017</a>) with the following command:</p>
+  <p>Reference-specific inputs for Canvas germline copy number variant detection were analysed using ElenaPianfetti/canvasvalidation v${workflow.manifest.version} ${doi_text}, an independent Nextflow pipeline developed using the nf-core framework and development conventions (<a href="https://doi.org/10.1038/s41587-020-0439-x">Ewels <em>et al.</em>, 2020</a>).</p>
+  <p>The pipeline compares GRCh38 reference genome composition, sequence lengths and sequence identity, and generates and validates GenomeSize.xml files, k-mer uniqueness masks, exclusion filters and sex-specific ploidy VCFs.</p>
+  <p>Modern k-mer uniqueness masks are generated using Canvas 1.40 or reused from user-supplied precomputed files.</p>
+  <p>Selected differences in k-mer uniqueness annotations are investigated by extracting the corresponding sequences and counting exact forward and reverse-complement occurrences across the reference genome.</p>
+  <p>Software environments use packages and containers from the Bioconda (<a href="https://doi.org/10.1038/s41592-018-0046-7">Grüning <em>et al.</em>, 2018</a>) and BioContainers (<a href="https://doi.org/10.1093/bioinformatics/btx192">da Veiga Leprevost <em>et al.</em>, 2017</a>) projects, together with custom software containers for historical Illumina tools.</p>
+  <p>The pipeline was executed with Nextflow v${workflow.nextflow.version} (<a href="https://doi.org/10.1038/nbt.3820">Di Tommaso <em>et al.</em>, 2017</a>) using the following command:</p>
   <pre><code>${workflow.commandLine}</code></pre>
   <p>${tool_citations}</p>
   <h4>References</h4>
@@ -23,7 +25,9 @@ data: |
     <h5>Notes:</h5>
     <ul>
       ${nodoi_text}
-      <li>The command above does not include parameters contained in any configs or profiles that may have been used. Ensure the config file is also uploaded with your publication!</li>
-      <li>You should also cite all software used within this run. Check the "Software Versions" of this report to get version information.</li>
+      <li>The command above does not include parameters contained in configuration files or profiles. Retain the configuration files and reference samplesheet used for the analysis.</li>
+      <li>Record the source and generation software version of any user-supplied precomputed k-mer masks. Their provenance is not independently verified by the pipeline.</li>
+      <li>K-mer uniqueness investigations cover selected disagreement positions rather than every position with differing annotations.</li>
+      <li>Cite all software used within this run. Check the Software Versions section of this report for version information.</li>
     </ul>
   </div>
