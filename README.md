@@ -73,9 +73,10 @@ The [investigations directory](docs/investigations/README.md) contains the main 
   and analyses.
 
 The pipeline has been validated locally using the Docker profile.
-The custom containers must be built locally before execution.
+Modern k-mer mask generation uses the publicly available nf-core Canvas container (`quay.io/nf-core/canvas:1.40.0`).
+The custom CreateGenomeSizeFile container must be built locally before execution.
 
-### Build the containers
+### Build the custom container
 
 From the repository root:
 
@@ -84,17 +85,12 @@ docker build --platform linux/amd64 \
     -f containers/create-genome-size/Dockerfile.nextflow \
     -t localhost:5000/create-genome-size-nextflow:5.2.10.49 \
     containers/create-genome-size
-
-docker build --platform linux/amd64 \
-    -f containers/canvas-1.40/Dockerfile.nextflow \
-    -t localhost:5000/canvas-nextflow:1.40.0.1613 \
-    containers/canvas-1.40
 ```
 
-The container tags correspond to those used by the Nextflow modules.
-A running local container registry is not required when the images are already available in the local Docker image store.
+The container tag corresponds to that used by the Nextflow module.
+A running local container registry is not required when the image is already available in the local Docker image store.
 
-The historical Canvas 1.11 container is required for the legacy KMERCREATELEGACY module modes but is not used by the main workflow.
+The historical Canvas 1.11 container is required for the legacy and legacy_patched modes of the KMERCREATELEGACY module but is not used by the main workflow.
 See the [container documentation](containers/) for build instructions, software provenance and redistribution limitations.
 
 ### Run the test dataset

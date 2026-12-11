@@ -26,10 +26,12 @@ The pipeline has been validated locally using:
 
 An internet connection is required to download software containers and reference resources that are not already available locally.
 
-### Custom containers
+### Software containers
 
-The pipeline uses custom containers for historical Illumina software.
-These must be built locally before running the pipeline.
+Modern k-mer mask generation uses the publicly available nf-core Canvas container (`quay.io/nf-core/canvas:1.40.0`), which provides Canvas version 1.40.0.1613.
+Nextflow retrieves this container automatically when required.
+
+The custom CreateGenomeSizeFile container must be built locally before running the pipeline.
 
 From the repository root:
 
@@ -38,19 +40,15 @@ docker build --platform linux/amd64 \
     -f containers/create-genome-size/Dockerfile.nextflow \
     -t localhost:5000/create-genome-size-nextflow:5.2.10.49 \
     containers/create-genome-size
-
-docker build --platform linux/amd64 \
-    -f containers/canvas-1.40/Dockerfile.nextflow \
-    -t localhost:5000/canvas-nextflow:1.40.0.1613 \
-    containers/canvas-1.40
 ```
 
-The historical Canvas 1.11 container is required when testing the legacy and legacy_patched KMERCREATE module modes:
+The historical Canvas 1.11 container is required when testing the legacy and legacy_patched modes of the KMERCREATELEGACY module:
 
 ```bash
 docker build --platform linux/amd64 \
     -f containers/canvas-1.11/Dockerfile.nextflow \
-    -t localhost:5000/canvas-nextflow:1.11.0 .
+    -t localhost:5000/canvas-nextflow:1.11.0 \
+    containers/canvas-1.11
 ```
 
 This container is not required by the main pipeline workflow.
@@ -61,8 +59,9 @@ A running registry at localhost:5000 is not required when the images are already
 For software provenance, build instructions, modifications and redistribution limitations, see the individual container documentation:
 
 - [CreateGenomeSizeFile](../containers/create-genome-size/README.md)
-- [Canvas 1.40](../containers/canvas-1.40/README.md)
 - [Canvas 1.11](../containers/canvas-1.11/README.md)
+
+The [historical Canvas 1.40 container](../containers/canvas-1.40/README.md) is retained for the original standalone analyses but is no longer required by the Nextflow pipeline.
 
 ## Samplesheet input
 

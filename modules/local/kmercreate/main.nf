@@ -2,7 +2,7 @@ process KMERCREATE {
     tag "$meta.id"
     label 'process_high_memory'
 
-    container 'localhost:5000/canvas-nextflow:1.40.0.1613'
+    container 'quay.io/nf-core/canvas:1.40.0'
 
     input:
     tuple val(meta), path(fasta, stageAs: 'genome.fa'), val(mode)
@@ -25,7 +25,10 @@ process KMERCREATE {
     """
     test -s genome.fa
 
-    FlagUniqueKmers genome.fa kmer.fa > run.log 2>&1
+    bash /opt/canvas/Tools/FlagUniqueKmers/FlagUniqueKmers genome.fa kmer.fa > run.log 2>&1 || {
+        cat run.log >&2
+        exit 1
+    }
 
     test -s kmer.fa
 

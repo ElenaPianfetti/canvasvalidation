@@ -49,3 +49,15 @@ First stable release of Canvasvalidation, introducing a modular Nextflow impleme
 - Full-genome regression validation reused precomputed k-mer masks.
 - Hybrid k-mer generation, Canvas CNV calling and GIAB functional validation remain outside the current Nextflow implementation.
 - Historical GRCh37 reference input reconstruction remains incomplete.
+
+## [Unreleased]
+
+### Changed
+
+- Replaced the custom Canvas 1.40 container with `quay.io/nf-core/canvas:1.40.0` for Nextflow and standalone modern k-mer mask generation.
+- Enabled hosted CI regression testing for the KMERCREATE module.
+- Updated software requirements, container setup instructions and reproducibility documentation.
+
+### Fixed
+
+- Improved FlagUniqueKmers execution error reporting.
