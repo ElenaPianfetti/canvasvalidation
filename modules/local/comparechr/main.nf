@@ -1,6 +1,3 @@
-
-
-
 process COMPARECHR {
     tag "$meta.id"
     label 'process_single'
@@ -12,13 +9,15 @@ process COMPARECHR {
         'community.wave.seqera.io/library/samtools_python:40f587740a2a4cd3' }"
 
     input:
-    tuple val(meta),
+    tuple (
+        val(meta),
         path(original_fasta, stageAs: 'original.fa'),
         path(original_fai, stageAs: 'original.fa.fai'),
         val(meta2),
         path(candidate_fasta, stageAs: 'candidate.fa'),
         path(candidate_fai, stageAs: 'candidate.fa.fai'),
         val(contig)
+    )
 
     output:
 
@@ -32,7 +31,7 @@ process COMPARECHR {
 
     script:
     prefix = "${meta.id}_vs_${meta2.id}_${contig}"
-template 'comparechr.py'
+    template 'comparechr.py'
 
     stub:
     prefix = "${meta.id}_vs_${meta2.id}_${contig}"
