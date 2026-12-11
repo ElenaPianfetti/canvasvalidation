@@ -1,6 +1,8 @@
 # Canvas 1.40 container
 
-This directory provides container build configurations for the historical Illumina Canvas 1.40.0.1613 release, used to reproduce and investigate Canvas reference genome input files.
+This directory provides the standalone container build configuration for the historical Illumina Canvas 1.40.0.1613 release, retained for the reproduction of the original GIAB functional validation experiments.
+
+Modern k-mer mask generation now uses the publicly available nf-core Canvas container.
 
 ## Software versions
 
@@ -17,49 +19,55 @@ This directory provides container build configurations for the historical Illumi
 - Git commit: `5d187fcaeff0a5edecbfd0bc6ac5038f6ec34e07`
 - Historical source tree: https://github.com/Illumina/canvas/tree/5d187fcaeff0a5edecbfd0bc6ac5038f6ec34e07
 
-## Container configurations
-
-Two Dockerfiles are provided for distinct purposes.
-
-### Nextflow container
-
-`Dockerfile.nextflow` provides a reduced distribution containing the historical FlagUniqueKmers utility and its retained runtime dependencies.
-
-The following components are excluded:
-
-- Canvas applications other than FlagUniqueKmers.
-- The legacy libpng12 system package.
-- `libFileCompression.so`.
-- `FileCompression.dll`.
-
-The original FlagUniqueKmers application binaries and scientific implementation are retained without modification. The original application dependency manifest is also preserved.
-
-The container is intended for processing uncompressed FASTA files.
-
-### Standalone container
+## Standalone container
 
 `Dockerfile` retains the historical full Canvas distribution for functional validation experiments.
 
-The standalone configuration has not been modified as part of the Nextflow container reduction and is outside the scope of the reduced container licensing and packaging audit.
+Build the container from the repository root:
 
-## Functional validation
+```bash
+docker build --platform linux/amd64 \
+    -t canvas:1.40.0.1613 \
+    containers/canvas-1.40
+```
 
-The original and reduced Nextflow containers were compared using identical synthetic FASTA input.
+This container is required by the original standalone CNV calling and GIAB validation scripts.
 
-The following checks passed:
+It is no longer required for modern k-mer mask generation or execution of the current Nextflow pipeline.
 
-- Byte-level comparison of retained application files.
-- Byte-level comparison of generated k-mer uniqueness masks.
-- Independent exclusion tests for the compression libraries.
-- Existing KMERCREATE nf-test regression tests.
+Replacement of this container remains pending comparative validation of CNV calling using the nf-core Canvas container.
 
-No changes to the existing expected outputs or test snapshots were required.
+## Modern k-mer generation
 
-The validated synthetic k-mer mask MD5 checksum is:
+Both the Nextflow KMERCREATE module and the standalone k-mer generation script now use:
+
+`quay.io/nf-core/canvas:1.40.0`
+
+The nf-core container provides Canvas version 1.40.0.1613.
+
+### Functional validation
+
+The FlagUniqueKmers application assemblies in the former custom Nextflow container and the nf-core container have identical SHA-256 checksums:
+
+`878dff977cd6390f190a0f35ce10577fcdff668e065c251a1b8536e85eae5394`
+
+The following validation checks passed:
+
+- Local KMERCREATE nf-test regression tests.
+- Hosted KMERCREATE nf-test regression tests.
+- Nextflow pipeline test execution.
+- Standalone k-mer generation using the synthetic reference FASTA fixture.
+- Comparison against the expected synthetic k-mer mask checksum.
+
+The validated synthetic k-mer mask MD5 checksum remains:
 
 `2cfe558d7952378561a7e3bbae5bf352`
 
-The container size reported by Docker decreased from 504 MB to 266 MB following the initial reduction to FlagUniqueKmers.
+No changes to the scientific implementation, expected outputs or regression test snapshots were required.
+
+Full-genome regeneration and CNV calling equivalence have not yet been validated using the nf-core container.
+
+See the [k-mer generation documentation](../../docs/03_kmer.md) for execution instructions.
 
 ## Licensing
 
@@ -69,26 +77,21 @@ The original licensing statement, GPLv3 licence text and third-party copyright n
 
 Other software and runtime dependencies remain subject to their respective licences.
 
-The licence and corresponding-source availability of three external Illumina managed assemblies remain unresolved. Consequently, public redistribution of the prebuilt container is deferred.
+The licence and corresponding-source availability of three external Illumina managed assemblies remain unresolved.
+Consequently, public redistribution of the custom prebuilt container remains deferred.
 
-## Building the Nextflow container
+## Historical container documentation
 
-Run from the repository root:
+The former reduced Nextflow container configuration and its build instructions remain available in the [v1.0.0 release](https://github.com/ElenaPianfetti/canvasvalidation/tree/v1.0.0/containers/canvas-1.40).
 
-```bash
-docker build --platform linux/amd64 \
-    -f containers/canvas-1.40/Dockerfile.nextflow \
-    -t localhost:5000/canvas-nextflow:1.40.0.1613 \
-    containers/canvas-1.40
-```
-
-The image is intended for local Nextflow execution. No running local container registry is required when the image is available in the local Docker image store.
-
-## Documentation
+The following documents are retained for historical provenance and reproducibility:
 
 - [SOURCE.md](SOURCE.md): historical source provenance, dependency investigation and functional validation.
-- [BUILD.md](BUILD.md): container build and validation procedures, and source build limitations.
+- [BUILD.md](https://github.com/ElenaPianfetti/canvasvalidation/blob/v1.0.0/containers/canvas-1.40/BUILD.md): historical reduced container build and validation procedures.
 - [THIRD_PARTY.md](THIRD_PARTY.md): third-party dependencies, licensing and outstanding redistribution considerations.
-- [ubuntu-sources.tsv](ubuntu-sources.tsv): Ubuntu source package inventory.
+- [ubuntu-sources.tsv](ubuntu-sources.tsv): historical Ubuntu source package inventory.
 
-The historical operating system and runtime are retained for reproducibility. They are not intended for general-purpose or security-sensitive deployment.
+These investigations concern the former reduced Nextflow container and do not constitute an audit of the full standalone container or the nf-core container.
+
+The historical operating system and runtime are retained for reproducibility.
+They are not intended for general-purpose or security-sensitive deployment.

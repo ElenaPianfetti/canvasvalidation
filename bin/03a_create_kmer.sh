@@ -9,7 +9,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RESULTS_DIR="${ROOT_DIR}/results/kmer_creation"
 
 VERSION="1.40"
-IMAGE="canvas:1.40.0.1613"
+IMAGE="quay.io/nf-core/canvas:1.40.0"
 
 usage() {
     cat <<'EOF'
@@ -130,11 +130,10 @@ trap sanitize_log EXIT
         exit 0
     fi
 
-    # Check required Docker image
-    docker image inspect "${IMAGE}" >/dev/null 2>&1 || {
-        echo "ERROR: Docker image not found: ${IMAGE}" >&2
-        exit 2
-    }
+    # Retrieve the public Docker image if not available locally
+    if ! docker image inspect "${IMAGE}" >/dev/null 2>&1; then
+        docker pull "${IMAGE}"
+    fi
 
     stage="$(mktemp -d "${OUT_DIR}/.run.XXXXXX")"
 
@@ -143,7 +142,9 @@ trap sanitize_log EXIT
         --user "$(id -u):$(id -g)" \
         -v "${REF}:/reference/$(basename "${REF}"):ro" \
         -v "${stage}:/output" \
+        --entrypoint /bin/bash \
         "${IMAGE}" \
+        /opt/canvas/Tools/FlagUniqueKmers/FlagUniqueKmers \
         "/reference/$(basename "${REF}")" \
         /output/kmer.fa || { echo "ERROR: K-mer generation failed; see ${stage}" >&2; exit 2; }
 

@@ -23,23 +23,33 @@ The standard generation script uses [Canvas 1.40.0.1613](https://github.com/Illu
 
 The utility is distributed as `FlagUniqueKmers.dll` within the `Tools/FlagUniqueKmers/` directory of the Canvas release.
 
-A dedicated Docker image is provided to run the utility using the legacy .NET Core 2.0 runtime.
+### Docker container
 
-### Build the Docker images
+Modern k-mer mask generation uses the publicly available nf-core Canvas container:
 
-The Docker image extends the environment previously created for the Pisces `CreateGenomeSizeFile` utility, reusing its .NET Core runtime.
-
-If the base image has not already been built:
-
-```bash
-docker build -t create-genome-size:5.2.10.49 containers/create-genome-size/
+```text
+quay.io/nf-core/canvas:1.40.0
 ```
 
-Build the Canvas image:
+The container provides the historical Canvas application and its .NET Core runtime.
+
+The generation script automatically retrieves the image if it is not already available locally.
+
+Alternatively, the image can be downloaded manually:
 
 ```bash
-docker build -t canvas:1.40.0.1613 containers/canvas-1.40/
+docker pull quay.io/nf-core/canvas:1.40.0
 ```
+
+No custom container build is required for modern k-mer mask generation.
+
+### Container validation
+
+The FlagUniqueKmers application assemblies in the original custom container and the nf-core container have identical SHA-256 checksums:
+
+`878dff977cd6390f190a0f35ce10577fcdff668e065c251a1b8536e85eae5394`
+
+Functional equivalence was validated using a synthetic reference FASTA through both the standalone generation script and the Nextflow KMER
 
 ## Usage
 

@@ -37,7 +37,6 @@ fi
 source "${ROOT_DIR}/bin/lib/reproduction_helpers.sh"
 activate_environment
 
-ensure_image canvas:1.40.0.1613 containers/canvas-1.40
 bash bin/03a_create_kmer.sh "${ILLUMINA_DIR}/Sequence/WholeGenomeFasta/genome.fa" illumina_GRCh38 "${FORCE_ARGS[@]}"
 
 out="${KMER_DIR}/1.11/dict85M_bookkeeping/illumina_GRCh38"
