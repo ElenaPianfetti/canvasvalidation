@@ -521,11 +521,11 @@ Local modules implement the Canvas-specific generation and comparison processes.
 Modern k-mer mask generation uses the publicly available nf-core Canvas container.
 Custom Docker containers provide the remaining historical Illumina software required by the generation modules.
 
-| Module | Software | Container |
-| ------ | -------- | --------- |
-| `GENOMESIZECREATE` | CreateGenomeSizeFile 5.2.10.49 | Custom |
-| `KMERCREATE` | Canvas 1.40.0.1613 | `quay.io/nf-core/canvas:1.40.0` |
-| `KMERCREATELEGACY` | Canvas 1.11.0 | Custom |
+| Module             | Software                       | Container                       |
+| ------------------ | ------------------------------ | ------------------------------- |
+| `GENOMESIZECREATE` | CreateGenomeSizeFile 5.2.10.49 | Custom                          |
+| `KMERCREATE`       | Canvas 1.40.0.1613             | `quay.io/nf-core/canvas:1.40.0` |
+| `KMERCREATELEGACY` | Canvas 1.11.0                  | Custom                          |
 
 The original standalone software environments are retained separately from the Nextflow-specific containers.
 
