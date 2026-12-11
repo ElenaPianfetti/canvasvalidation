@@ -7,7 +7,6 @@ nextflow_process {
     tag "modules"
     tag "modules_"
     tag "kmercreate"
-    tag "local_only"
 
     test("Modern k-mer generation") {
 
