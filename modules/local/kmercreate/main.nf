@@ -25,7 +25,10 @@ process KMERCREATE {
     """
     test -s genome.fa
 
-    bash /opt/canvas/Tools/FlagUniqueKmers/FlagUniqueKmers genome.fa kmer.fa > run.log 2>&1
+    bash /opt/canvas/Tools/FlagUniqueKmers/FlagUniqueKmers genome.fa kmer.fa > run.log 2>&1 || {
+        cat run.log >&2
+        exit 1
+    }
 
     test -s kmer.fa
 
