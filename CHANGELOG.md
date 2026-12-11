@@ -57,7 +57,9 @@ First stable release of Canvasvalidation, introducing a modular Nextflow impleme
 - Replaced the custom Canvas 1.40 container with `quay.io/nf-core/canvas:1.40.0` for Nextflow and standalone modern k-mer mask generation.
 - Enabled hosted CI regression testing for the KMERCREATE module.
 - Updated software requirements, container setup instructions and reproducibility documentation.
+- Standardised Conda dependency ordering in local module environment definitions.
 
 ### Fixed
 
+- Corrected COMPARECHR input tuple formatting to prevent an exception during nf-core module linting.
 - Improved FlagUniqueKmers execution error reporting.
